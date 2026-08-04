@@ -75,6 +75,7 @@ var AUTH_DISPATCH_ALLOWLIST = [
   'getProgramReports', 'listSessions', 'createExamSession', 'activateExamSession', 'getActiveExamSession',
   'listImportLog', 'listUnmatchedInstructors',
   'listSourceSessions', 'importStudents', 'listStudentImportSessions', 'listCollectionStatus',
+  'importExamSchedule',
   'excludeSection', 'restoreSection', 'listExcludedSections',
   'listMaterialsStatus', 'getExamStorageInfo', 'getAuditLog',
   'getSheetsSummary', 'getSecuritySettings', 'getStatusReference',

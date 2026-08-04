@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <style>
-    :root{--blue:#5b50c7;--blue-dark:#29235c;--bg:#f7f5fb;--card:#ffffff;--text:#242033;--muted:#716b7d;--border:#e9e4f0;--green:#16866b;--red:#d64c69;--amber:#c57828;--lilac:#efeafe;}
+    :root{--blue:#33518c;--blue-dark:#16213e;--bg:#f5f7fb;--card:#ffffff;--text:#1c2333;--muted:#6b7280;--border:#e2e6f0;--green:#16866b;--red:#d64c69;--amber:#c57828;--lilac:#e8ecfa;}
     *{box-sizing:border-box;}
     body{font-family:'Sarabun','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);margin:0;}
     .hidden{display:none !important;}
@@ -125,11 +125,16 @@
 </style>
 <style id="prototype-design-overrides">
   :root{
-    --ink:#2f2934;--ink-soft:#544b59;--muted:#766e79;
-    --purple-950:#38263f;--purple-900:#4d3158;--purple-800:#62406c;
-    --purple-700:#765080;--purple-600:#8b6494;--purple-150:#e8dce9;
-    --purple-100:#f1e9f1;--purple-50:#faf6fa;--cream:#fffdf9;
-    --paper:#fff;--page:#f8f5f7;--line:#e7dfe6;--line-strong:#d8ced8;
+    --ink:#1a2136;--ink-soft:#3c4560;--muted:#666f85;
+    /* Faculty color per th.wikipedia.org's infobox for this faculty: "สีกรมท่า"
+       (a traditional Thai navy/indigo), not CMU's own university purple
+       (#9E76B4, "สีม่วงดอกรัก" per cmu.ac.th/content/images/university/cmucolor.pdf).
+       Shade values below are an approximation of กรมท่า -- swap for the
+       faculty's exact Pantone/hex if their office has one on file. */
+    --purple-950:#16213e;--purple-900:#1e2f56;--purple-800:#28406f;
+    --purple-700:#33518c;--purple-600:#4a68a8;--purple-150:#dbe3f3;
+    --purple-100:#e9eef9;--purple-50:#f4f7fc;--cream:#fdfdff;
+    --paper:#fff;--page:#f6f7fa;--line:#e2e6ef;--line-strong:#ccd3e2;
     --peach:#bd713a;--peach-soft:#fff1e4;--sage:#3d7b62;
     --sage-soft:#e9f4ee;--sky:#52799b;--sky-soft:#eaf2f8;
     --rose:#a84f5d;--rose-soft:#fbebee;--amber:#a36a25;
@@ -2405,6 +2410,14 @@ function renderMyResponseTab() {
       var studentImport = '<div class="import-box"><div><label for="student-term">ภาคการศึกษาของไฟล์รายชื่อ</label><select id="student-term">' + termOptions + '</select>' +
         '<label for="student-csv" style="display:block;margin-top:12px">ไฟล์ regist_student_faculty.csv</label><input id="student-csv" type="file" accept=".csv,text/csv"></div>' +
         '<button type="button" class="btn-primary" id="btn-import-students" onclick="importStudentRoster()">นำเข้ารายชื่อนักศึกษา</button></div><div id="student-import-msg"></div>' + studentSummary;
+      var examScheduleImport = activeRow
+        ? '<div class="import-box"><div><label for="exam-schedule-file" style="display:block">ไฟล์ opencourse.xls (คอลัมน์ MID_DAY/MID_TIME/FIN_DAY/FIN_TIME)</label>' +
+          '<input id="exam-schedule-file" type="file" accept=".xls,.xlsx,.html,text/html"></div>' +
+          '<div class="wizard-note" style="margin-top:8px">นำเข้าให้รอบสอบที่ใช้งานอยู่: <strong>' + escapeHtml(activeRow.name || activeRow.sessionId) +
+          '</strong> (' + (activeRow.sessionType === 'MID' ? 'กลางภาค — ใช้เฉพาะ MID_DAY/MID_TIME ในไฟล์ ไม่มีตารางสอบสำรอง' : 'ปลายภาค — ใช้ FIN_DAY/FIN_TIME ในไฟล์ก่อน ถ้าว่างจะลองเทียบกับตารางสอบปกติของสำนักทะเบียนแทน') + ')</div>' +
+          '<button type="button" class="btn-primary" id="btn-import-exam-schedule" onclick="importExamScheduleFile()">นำเข้าวันสอบ</button></div>' +
+          '<div id="exam-schedule-import-msg"></div><div id="exam-schedule-import-detail"></div>'
+        : '<p class="muted">ต้องเปิดรอบสอบก่อน (ดู "สร้างรอบสอบใหม่" ด้านบน) จึงจะนำเข้าวันสอบได้</p>';
       var workflow = '<section class="content-card"><h2>ผู้ดูแลระบบต้องทำอะไรตั้งแต่เริ่ม</h2>' +
         '<div class="stat-grid">' +
         '<div class="stat-card"><div class="stat-label">1 · ข้อมูลวิชาและผู้สอน</div><div class="stat-value" style="font-size:1.05rem">กดซิงก์ข้อมูล</div><small>เลือกภาค แล้วดึงจาก e‑Overloadpay ซึ่งใช้รายชื่อบุคลากรเป็นข้อมูลหลัก</small></div>' +
@@ -2414,9 +2427,12 @@ function renderMyResponseTab() {
         '</div><div class="row" style="margin-top:14px"><button type="button" class="btn-secondary" onclick="setActiveTab(\'collection\')">ไปหน้ารายวิชาและผู้รับผิดชอบ</button></div></section>';
       document.getElementById('main').innerHTML =
         pageIntroHtml('ตั้งค่าภาคการศึกษาและรอบสอบ', 'ภาคการศึกษาและรอบสอบ', 'ทำตาม 4 ขั้นตอนด้านล่าง ระบบจะกำหนดอาจารย์ที่สอนคนเดียวให้อัตโนมัติ และให้เซคที่มีหลายคนรอยืนยันตนเอง') + workflow +
-        cardWrap('สร้างรอบสอบใหม่', form) + cardWrap('รายชื่อนักศึกษาประจำภาคการศึกษา', studentImport) + cardWrap('รอบสอบทั้งหมด', table);
+        cardWrap('สร้างรอบสอบใหม่', form) + cardWrap('รายชื่อนักศึกษาประจำภาคการศึกษา', studentImport) +
+        cardWrap('นำเข้าวันสอบจาก opencourse', examScheduleImport) + cardWrap('รอบสอบทั้งหมด', table);
       if (state.sessionMessage) setMsg('session-msg', state.sessionMessage, 'ok');
       if (state.studentImportMessage) setMsg('student-import-msg', state.studentImportMessage, 'ok');
+      if (state.examScheduleImportMessage) setMsg('exam-schedule-import-msg', state.examScheduleImportMessage, 'ok');
+      renderExamScheduleFallbackReview(state.examScheduleFallbackSections || []);
       updateSessionSyncStatus();
     }).catch(function (err) { renderError(err); });
   }
@@ -2441,6 +2457,49 @@ function renderMyResponseTab() {
     };
     reader.onerror = function () { button.disabled = false; button.textContent = 'นำเข้ารายชื่อนักศึกษา'; setMsg('student-import-msg', 'ไม่สามารถอ่านไฟล์ได้'); };
     reader.readAsText(file, 'utf-8');
+  }
+
+  function importExamScheduleFile() {
+    var input = document.getElementById('exam-schedule-file');
+    var file = input && input.files && input.files[0];
+    if (!file) { setMsg('exam-schedule-import-msg', 'กรุณาเลือกไฟล์ opencourse'); return; }
+    var button = document.getElementById('btn-import-exam-schedule');
+    button.disabled = true; button.innerHTML = '<span class="spinner"></span>กำลังนำเข้า...';
+    var detailEl = document.getElementById('exam-schedule-import-detail');
+    if (detailEl) detailEl.innerHTML = '';
+    var reader = new FileReader();
+    reader.onload = function () {
+      api('importExamSchedule', String(reader.result || '')).then(function (result) {
+        var typeLabel = result.sessionType === 'MID' ? 'กลางภาค' : 'ปลายภาค';
+        state.examScheduleImportMessage = 'นำเข้าวันสอบรอบ' + typeLabel + 'สำเร็จ: กำหนดแล้ว ' + result.scheduledCount +
+          ' เซค (จากไฟล์ตรงๆ ' + result.explicitCount + ' · ตามตารางสอบปกติ ' + result.fallbackCount +
+          ') · ยังไม่มีกำหนด ' + result.unscheduledCount + ' เซค';
+        state.examScheduleFallbackSections = result.fallbackSections || [];
+        rerenderIfActive('sessions', renderSessions);
+      }).catch(function (err) {
+        button.disabled = false; button.textContent = 'นำเข้าวันสอบ';
+        setMsg('exam-schedule-import-msg', String(err && err.message ? err.message : err));
+      });
+    };
+    reader.onerror = function () { button.disabled = false; button.textContent = 'นำเข้าวันสอบ'; setMsg('exam-schedule-import-msg', 'ไม่สามารถอ่านไฟล์ได้'); };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /** Sections that got their exam date from the registrar's regular-exam fallback table (not opencourse's
+   *  own explicit FIN_DAY). Surfaced so an admin can manually exclude any yearly-system courses in the
+   *  list before instructors see these dates -- opencourse.xls has no yearly-system flag to check automatically. */
+  function renderExamScheduleFallbackReview(sections) {
+    var el = document.getElementById('exam-schedule-import-detail');
+    if (!el) return;
+    if (!sections || !sections.length) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="wizard-note" style="margin-top:10px;border-color:#efd4bd;background:var(--peach-soft);color:#70441f">' +
+      '<strong>ตรวจสอบก่อนเผยแพร่ให้อาจารย์เห็น:</strong> ' + sections.length + ' เซคด้านล่างได้วันสอบจาก "ตารางสอบปกติ" ของสำนักทะเบียน ' +
+      '(ไม่ใช่วันที่ระบุมาตรงๆ ในไฟล์) ตารางสอบปกตินี้ไม่ใช้กับวิชาระบบชั้นปี — หากมีวิชาระบบชั้นปีปนอยู่ในรายการนี้ ' +
+      'ให้กด "ไม่นำมาคิดในรอบนี้" ที่หน้ารายวิชาและผู้รับผิดชอบ หรือลบแถวนั้นในชีต Schedules ด้วยตนเอง</div>' +
+      tableHtml(sections, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec' }, { key: 'lab', label: 'Lab' },
+        { key: 'day', label: 'วันเรียน' }, { key: 'beginTime', label: 'เวลาเริ่มเรียน' }
+      ]);
   }
 
   function updateSessionSyncStatus() {

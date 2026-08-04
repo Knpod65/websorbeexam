@@ -1533,8 +1533,8 @@ function getSecuritySettings(email) {
     otpMaxTries: OTP_MAX_TRIES,
     otpResendCooldownSec: OTP_RESEND_COOLDOWN_SEC,
     otpMaxPerHour: OTP_MAX_PER_HOUR,
-    otpMailMode: 'MailApp · ข้อความล้วนและ HTML',
-    otpFromEmail: '(บัญชีเจ้าของ deployment ที่ Google ยืนยันแล้ว)',
+    otpMailMode: 'GmailApp · ข้อความล้วนและ HTML',
+    otpFromEmail: PropertiesService.getScriptProperties().getProperty('OTP_FROM_EMAIL') || 'polsci.ecwp@gmail.com',
     otpReplyTo: PropertiesService.getScriptProperties().getProperty('OTP_REPLY_TO_EMAIL') || 'polsci.ecwp@gmail.com'
   };
 }
