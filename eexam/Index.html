@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบบริหารจัดการสอบ e‑EXAM</title>
+  <meta name="application-name" content="ระบบบริหารจัดการสอบ e‑EXAM">
+  <meta name="description" content="ระบบยืนยันข้อมูลการสอบและส่งไฟล์ข้อสอบ คณะรัฐศาสตร์และรัฐประศาสนศาสตร์ มหาวิทยาลัยเชียงใหม่">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ระบบบริหารจัดการสอบ e‑EXAM">
+  <meta property="og:description" content="ยืนยันข้อมูลการสอบ ตรวจรายชื่อนักศึกษา และส่งไฟล์ข้อสอบในพื้นที่เดียว">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ระบบบริหารจัดการสอบ e‑EXAM">
+  <meta name="twitter:description" content="ระบบงานสอบ คณะรัฐศาสตร์และรัฐประศาสนศาสตร์ มหาวิทยาลัยเชียงใหม่">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--blue:#5b50c7;--blue-dark:#29235c;--bg:#f7f5fb;--card:#ffffff;--text:#242033;--muted:#716b7d;--border:#e9e4f0;--green:#16866b;--red:#d64c69;--amber:#c57828;--lilac:#efeafe;}
+    *{box-sizing:border-box;}
+    body{font-family:'Sarabun','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);margin:0;}
+    .hidden{display:none !important;}
+    .center-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;width:100%;max-width:380px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+    .card h1{font-size:20px;margin:0 0 4px;}
+    .card p.sub{color:var(--muted);font-size:13px;margin:0 0 20px;}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
+    input[type=text],input[type=email],input[type=number],textarea,select{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px;margin-bottom:14px;font-family:inherit;
+    }
+    textarea{resize:vertical;min-height:70px;}
+    button{cursor:pointer;border:none;border-radius:8px;font-size:14px;font-weight:600;padding:10px 16px;font-family:inherit;}
+    .btn-primary{background:var(--blue);color:#fff;width:100%;}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed;}
+    .btn-secondary{background:#fff;color:var(--text);border:1px solid var(--border) !important;}
+    .btn-link{background:none;color:var(--blue);padding:6px 0;text-decoration:underline;font-size:13px;}
+    .btn-danger{background:var(--red);color:#fff;}
+    .btn-green{background:var(--green);color:#fff;}
+    .msg{font-size:13px;padding:8px 10px;border-radius:6px;margin-bottom:12px;}
+    .msg-error{background:#fef2f2;color:var(--red);}
+    .msg-ok{background:#f0fdf4;color:var(--green);}
+    header.topbar{background:linear-gradient(135deg,#29235c,#51469f);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 8px 28px rgba(41,35,92,.18);}
+    header.topbar .brand{font-weight:800;font-size:18px;letter-spacing:.02em;}
+    header.topbar .who{font-size:13px;opacity:.9;}
+    nav.tabs{display:flex;gap:6px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);padding:8px 16px;overflow-x:auto;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);}
+    nav.tabs button{background:none;border-radius:9px;padding:10px 14px;font-weight:600;color:var(--muted);border:0 !important;white-space:nowrap;}
+    nav.tabs button.active{color:var(--blue);background:var(--lilac);}
+    main{max-width:1180px;margin:0 auto;padding:24px 18px 72px;}
+    .section-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 8px 30px rgba(56,45,90,.055);}
+    .section-card h3{margin:0 0 4px;font-size:15px;}
+    .section-card .meta{font-size:12px;color:var(--muted);margin-bottom:8px;}
+    .badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;}
+    .badge-draft{background:#f3f4f6;color:#374151;}
+    .badge-confirmed{background:#eff6ff;color:#1d4ed8;}
+    .badge-submitted{background:#fffbeb;color:var(--amber);}
+    .badge-revision{background:#fef2f2;color:var(--red);}
+    .badge-approved{background:#f0fdf4;color:var(--green);}
+    .badge-not_started{background:#f3f4f6;color:#9ca3af;}
+    .row{display:flex;gap:8px;flex-wrap:wrap;}
+    .empty{color:var(--muted);font-size:14px;padding:20px;text-align:center;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--border);}
+    .spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:-2px;margin-right:6px;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .notif-dot{background:var(--red);color:#fff;border-radius:999px;font-size:10px;padding:1px 6px;margin-left:4px;}
+      .subtabs { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+    .subtab { padding: 6px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 13px; }
+    .subtab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .data-table th, .data-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+    .data-table th { background: #f8fafc; }
+    .muted { color: #64748b; font-size: 13px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card { background: linear-gradient(145deg,#fff,#faf8ff); border: 1px solid var(--border); border-radius: 16px; padding: 17px 18px; box-shadow:0 8px 26px rgba(56,45,90,.05); }
+    .stat-card .stat-label { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+    .stat-card .stat-value { font-size: 26px; font-weight: 700; color: #0f172a; }
+    .progress-track { background: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden; margin-top: 4px; min-width: 80px; }
+    .progress-fill { background: #1d4ed8; height: 100%; border-radius: 999px; }
+    .progress-fill.full { background: #16a34a; }
+    .progress-row { display: flex; align-items: center; gap: 10px; }
+    .progress-row .progress-track { flex: 1; }
+    .task-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; gap: 10px; }
+    .task-item:last-child { border-bottom: none; }
+    .task-item .task-title { font-weight: 600; font-size: 14px; }
+    .task-item .task-detail { font-size: 12px; color: #64748b; }
+    .task-item button { white-space: nowrap; }
+    .two-col { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 16px; }
+    #role-switch{width:auto;min-width:150px;margin:0 0 0 8px;padding:7px 32px 7px 10px;background:#ffffff;color:#29235c;border:0;}
+    @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+    .backlog-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+  .backlog-item:last-child { border-bottom: none; }
+  .loading-panel{display:grid;place-items:center;min-height:260px;text-align:center;color:var(--muted)}
+  .loading-panel .spinner{width:28px;height:28px;margin:0 0 12px;border-color:#76508033;border-top-color:var(--purple-700)}
+  .workflow-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+  .workflow-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.9)}
+  .workflow-step span{display:grid;width:30px;height:30px;place-items:center;border-radius:99px;background:var(--purple-100);color:var(--purple-800);font-weight:800}
+  .workflow-step strong{display:block;font-size:.93rem}.workflow-step small{display:block;color:var(--muted);font-size:.78rem;line-height:1.45}
+  .preview-notice{padding:8px 14px;border-bottom:1px solid #e7d8b8;background:#fff7df;color:#76511e;text-align:center;font-size:.82rem}
+  .app-dialog{width:min(560px,calc(100% - 28px));padding:0;border:1px solid var(--line-strong);border-radius:22px;background:#fff;box-shadow:var(--shadow)}
+  .app-dialog::backdrop{background:rgba(37,28,39,.45);backdrop-filter:blur(3px)}
+  .dialog-form{padding:24px}.dialog-form h2{margin:0;font-size:1.3rem}.dialog-form>p{margin:5px 0 18px;color:var(--muted);font-size:.9rem}
+  .dialog-fields{display:grid;gap:2px}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:8px}
+  .dialog-actions .btn-primary{width:auto}.toast-region{position:fixed;right:20px;bottom:22px;z-index:100;display:grid;gap:8px;max-width:min(420px,calc(100% - 40px))}
+  .toast{padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--shadow);font-size:.88rem}
+  .toast.ok{border-color:#badfcd;background:#f1fbf6;color:#236449}.toast.error{border-color:#efc8cf;background:#fff4f6;color:#943c4c}
+  .admin-session-select{width:min(1180px,100%);padding:34px}.admin-session-select>header{text-align:center;margin-bottom:26px}
+  .admin-session-select>header h1{margin:5px 0 8px;font-size:clamp(1.9rem,4vw,3.6rem);font-weight:500}.admin-session-select>header p{color:var(--muted)}
+  .admin-session-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .admin-session-card{display:grid;gap:13px;padding:24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-sm)}
+  .admin-session-card-head{display:flex;align-items:center;justify-content:space-between}.admin-session-card h2{margin:0;font-size:1.5rem}.admin-session-card p{margin:0;color:var(--muted)}
+  .admin-session-card.active{border-color:var(--purple-600);box-shadow:0 16px 38px rgba(98,64,108,.12)}.admin-session-meta{font-size:.88rem}
+  .admin-session-card .btn-primary,.admin-session-card .btn-secondary{width:100%}.admin-session-footer{display:flex;justify-content:center;gap:10px;margin-top:22px}
+  .login-helper{display:block;margin:-6px 0 16px;color:var(--muted);font-size:.78rem;line-height:1.5}
+  .otp-delivery{display:grid;gap:4px;margin-bottom:16px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--purple-50)}
+  .otp-delivery span{color:var(--muted);font-size:.8rem}.otp-delivery strong{font-size:.95rem;overflow-wrap:anywhere}
+  .otp-code-input{min-height:62px!important;text-align:center;font-size:1.65rem!important;font-weight:700;letter-spacing:.45em;font-variant-numeric:tabular-nums}
+  .otp-countdown{min-height:25px;margin:-5px 0 12px;color:var(--purple-800);font-size:.82rem;text-align:center}
+  .otp-countdown.expired{color:var(--rose)}
+  .otp-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+  .otp-actions .btn-link{text-decoration:none}.otp-actions .btn-link:disabled{color:var(--muted);cursor:not-allowed}
+  .otp-help{margin-top:18px;padding:12px 13px;border-radius:12px;background:#fff8eb;color:#76511e;font-size:.78rem;line-height:1.55}
+  .otp-security{margin-top:11px;color:var(--muted);font-size:.74rem;line-height:1.5;text-align:center}
+</style>
+<style id="prototype-design-overrides">
+  :root{
+    --ink:#2f2934;--ink-soft:#544b59;--muted:#766e79;
+    --purple-950:#38263f;--purple-900:#4d3158;--purple-800:#62406c;
+    --purple-700:#765080;--purple-600:#8b6494;--purple-150:#e8dce9;
+    --purple-100:#f1e9f1;--purple-50:#faf6fa;--cream:#fffdf9;
+    --paper:#fff;--page:#f8f5f7;--line:#e7dfe6;--line-strong:#d8ced8;
+    --peach:#bd713a;--peach-soft:#fff1e4;--sage:#3d7b62;
+    --sage-soft:#e9f4ee;--sky:#52799b;--sky-soft:#eaf2f8;
+    --rose:#a84f5d;--rose-soft:#fbebee;--amber:#a36a25;
+    --amber-soft:#fff2dc;--shadow-sm:0 7px 22px rgba(62,43,64,.055);
+    --shadow:0 20px 52px rgba(62,43,64,.11);--radius:20px;
+  }
+  html{min-width:320px;background:var(--page);font-size:17px;scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(circle at 4% 2%,rgba(241,224,240,.62),transparent 26rem),
+      radial-gradient(circle at 98% 4%,rgba(255,235,214,.56),transparent 24rem),
+      linear-gradient(180deg,#fffefb 0%,#faf7f8 46%,#f6f3f5 100%);
+    color:var(--ink);font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+    font-size:18px;line-height:1.72;text-rendering:optimizeLegibility
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(118,80,128,.25);outline-offset:2px
+  }
+  .center-screen{background:linear-gradient(135deg,#faf6fa,#fff7ed)}
+  .login-card{
+    width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+    border:1px solid var(--line-strong);border-radius:26px;background:rgba(255,255,255,.94);
+    box-shadow:var(--shadow)
+  }
+  .login-visual{
+    display:flex;min-height:520px;flex-direction:column;justify-content:space-between;
+    padding:42px;background:linear-gradient(145deg,#4d3158,#765080 58%,#bd713a);color:white
+  }
+  .login-visual .brand-mark{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:white}
+  .login-visual h2{margin:24px 0 8px;font-size:2rem;line-height:1.35}
+  .login-visual p{margin:0;color:rgba(255,255,255,.86);font-size:1.08rem}
+  .login-points{display:grid;gap:11px;margin-top:30px}
+  .login-points span{display:flex;align-items:center;gap:10px;font-size:.94rem}
+  .login-form{display:flex;flex-direction:column;justify-content:center;padding:44px}
+  .login-form h1{margin:0;font-size:1.85rem}
+  .login-form .sub{margin:5px 0 26px!important;font-size:1rem!important}
+  label{font-size:.94rem;color:var(--ink-soft);font-weight:600}
+  input[type=text],input[type=email],input[type=number],input[type=date],input[type=time],input[type=datetime-local],textarea,select{
+    min-height:48px;border-color:var(--line-strong);border-radius:12px;background:#fff;font-size:1rem
+  }
+  .btn-primary,.primary-button{
+    min-height:46px;border:1px solid var(--purple-800);border-radius:12px;
+    background:linear-gradient(135deg,var(--purple-700),var(--purple-900));color:white;
+    box-shadow:0 8px 18px rgba(88,52,96,.18)
+  }
+  .btn-secondary,.secondary-button{
+    min-height:42px;border:1px solid var(--line-strong)!important;border-radius:12px;
+    background:white;color:var(--purple-800)
+  }
+  .app-shell{min-height:100vh}
+  header.topbar{
+    position:sticky;top:0;z-index:40;display:grid;min-height:76px;
+    grid-template-columns:minmax(270px,1fr) auto minmax(470px,1fr);align-items:center;
+    gap:22px;padding:9px clamp(20px,3vw,52px);border-bottom:1px solid rgba(75,48,82,.08);
+    background:rgba(255,253,249,.92);color:var(--ink);box-shadow:none;backdrop-filter:blur(18px)
+  }
+  .brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{
+    display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;
+    border:1px solid #d8c5da;border-radius:14px;background:linear-gradient(145deg,#f3e8f4,#fff3e6);
+    color:var(--purple-700);box-shadow:0 7px 18px rgba(78,45,87,.09);font-size:1.3rem
+  }
+  .brand-mark svg{width:23px;height:23px}
+  .brand-copy{display:grid;line-height:1.3}
+  .brand-copy strong{font-size:1.3rem}
+  .brand-copy small{color:var(--muted);font-size:.84rem}
+  .session-switcher{
+    display:flex;min-height:42px;align-items:center;gap:8px;justify-self:center;
+    padding:0 11px;border:1px solid var(--line-strong);border-radius:13px;background:rgba(255,255,255,.88)
+  }
+  .session-switcher span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+  .session-switcher strong{color:var(--purple-900);font-size:1rem}
+  .top-actions{display:flex;align-items:center;justify-self:end;gap:8px;min-width:0}
+  .language-button,.notification-button,.mobile-menu{
+    display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--purple-800)
+  }
+  .mobile-menu{display:none}
+  #role-switch{
+    width:auto;max-width:205px;min-width:140px;min-height:42px;margin:0;
+    padding:7px 34px 7px 10px;border:1px solid var(--line-strong);background:var(--purple-50);
+    color:var(--purple-900);font-size:.9rem;font-weight:700
+  }
+  #preview-control select{
+    width:auto;max-width:210px;min-height:42px;margin:0;padding:7px 34px 7px 10px;
+    border:1px solid var(--line-strong);border-radius:12px;background:var(--purple-50);
+    color:var(--purple-900);font-size:.86rem;font-weight:700
+  }
+  .profile-chip{display:flex;align-items:center;gap:9px;min-width:0}
+  .profile-avatar{
+    display:grid;width:40px;height:40px;flex:0 0 40px;place-items:center;border-radius:12px;
+    background:linear-gradient(145deg,var(--purple-700),var(--purple-950));color:#fff;font-weight:700
+  }
+  .who{display:grid!important;max-width:165px;color:var(--ink)!important;line-height:1.25;opacity:1!important}
+  .who #who-name{overflow:hidden;font-size:.92rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+  .who #who-role{overflow:hidden;color:var(--muted);font-size:.76rem;text-overflow:ellipsis;white-space:nowrap}
+  .logout-button{min-width:42px;padding:8px 10px!important}
+  .context-bar{
+    position:sticky;top:76px;z-index:35;display:flex;min-height:40px;align-items:center;
+    justify-content:space-between;gap:16px;padding:5px clamp(20px,3vw,52px);
+    border-bottom:1px solid #ebe3e8;background:rgba(250,246,249,.94);color:var(--ink-soft);
+    backdrop-filter:blur(12px);font-size:.9rem
+  }
+  .context-bar>div{display:flex;align-items:center;gap:9px}
+  .context-bar strong{color:var(--purple-900)}
+  .live-dot{width:8px;height:8px;border-radius:99px;background:#48a477;box-shadow:0 0 0 4px rgba(72,164,119,.13)}
+  .app-layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 116px)}
+  .sidebar{
+    position:sticky;top:116px;display:flex;height:calc(100vh - 116px);flex-direction:column;
+    gap:16px;overflow-y:auto;padding:22px 14px 20px;border-right:1px solid rgba(85,62,88,.08);
+    background:rgba(255,253,251,.72)
+  }
+  .role-summary{
+    display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);
+    border-radius:17px;background:rgba(255,255,255,.78)
+  }
+  .role-summary .profile-avatar{width:36px;height:36px;flex-basis:36px}
+  .role-summary>div{display:grid;min-width:0;line-height:1.35}
+  .role-summary small{color:var(--muted);font-size:.74rem}
+  .role-summary strong{font-size:.9rem}
+  .role-summary p{margin:2px 0 0;color:var(--muted);font-size:.75rem}
+  nav.tabs{
+    position:static;display:grid;gap:5px;overflow:visible;padding:0;border:0;background:transparent;
+    backdrop-filter:none
+  }
+  nav.tabs button{
+    display:grid;min-height:56px;grid-template-columns:32px minmax(0,1fr);align-items:center;
+    gap:9px;padding:8px 10px;border:1px solid transparent!important;border-radius:13px;
+    background:transparent;color:var(--ink-soft);text-align:left;white-space:normal
+  }
+  .nav-icon{display:grid;place-items:center;color:var(--ink-soft)}
+  .nav-icon svg{width:22px;height:22px}
+  nav.tabs button.active .nav-icon{color:var(--purple-800)}
+  .notification-button svg,.mobile-menu svg{width:20px;height:20px}
+  .mobile-bottom-nav svg{width:19px;height:19px}
+  nav.tabs button:hover{background:rgba(246,239,247,.8);color:var(--purple-800)}
+  nav.tabs button.active{
+    border-color:#ddcfdf!important;background:linear-gradient(120deg,#f2e9f3,#fff4e9);
+    color:var(--purple-900);box-shadow:0 5px 15px rgba(79,48,84,.05)
+  }
+  .nav-icon{display:grid;width:28px;height:28px;place-items:center;color:var(--purple-700);font-size:1.05rem}
+  .nav-copy{display:grid;line-height:1.28}
+  .nav-copy strong{font-size:.92rem;font-weight:600}
+  .nav-copy small{margin-top:1px;color:var(--muted);font-size:.69rem}
+  .sidebar-help{
+    margin-top:auto;padding:12px;border:1px solid #e3d6e4;border-radius:16px;
+    background:#faf5fa;color:var(--purple-800)
+  }
+  .sidebar-help strong{font-size:.88rem}
+  .sidebar-help p{margin:3px 0 0;color:var(--muted);font-size:.76rem;line-height:1.5}
+  .content-wrap{min-width:0}
+  .subtabs{max-width:1480px;margin:18px auto 0;padding:0 clamp(22px,3.2vw,54px)}
+  .subtab{min-height:40px;padding:6px 15px;border-color:var(--line-strong);font-size:.88rem;font-weight:600}
+  .subtab.active{border-color:var(--purple-800);background:var(--purple-800)}
+  main{
+    width:100%;min-width:0;max-width:1480px;margin:0 auto;padding:30px clamp(22px,3.2vw,54px) 72px
+  }
+  .page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+  .page-intro .eyebrow{margin:0 0 4px;color:var(--purple-700);font-size:.84rem;font-weight:700;letter-spacing:.08em}
+  .page-intro h1{margin:0;font-size:clamp(1.65rem,2.4vw,2.22rem);line-height:1.35}
+  .page-intro p{max-width:780px;margin:6px 0 0;color:var(--muted);font-size:1.05rem}
+  .content-card,.section-card,.stat-card{
+    border:1px solid rgba(219,208,218,.9);border-radius:var(--radius);
+    background:rgba(255,255,255,.93);box-shadow:var(--shadow-sm)
+  }
+  .content-card{overflow:hidden;margin-bottom:18px;padding:20px}
+  .content-card h2{margin:0 0 14px;font-size:1.26rem}
+  .section-card{padding:20px}
+  .stat-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .stat-card{min-height:112px;padding:18px;background:linear-gradient(145deg,#fbf7fb,#f3e9f4)}
+  .stat-card:nth-child(2){background:linear-gradient(145deg,#fffcf8,#fff0e3)}
+  .stat-card:nth-child(3){background:linear-gradient(145deg,#fbfffd,#e8f3ed)}
+  .stat-card:nth-child(4){background:linear-gradient(145deg,#fbfdff,#e9f1f7)}
+  .stat-card .stat-label{font-size:.9rem}
+  .stat-card .stat-value{font-size:1.8rem;color:var(--ink)}
+  .instructor-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
+  .instructor-stat small{display:block;margin-top:3px;color:var(--muted);font-size:.76rem}
+  .instructor-responsibility{margin-bottom:18px}
+  .instructor-responsibility h2{margin:2px 0 4px;font-size:1.25rem}
+  .instructor-responsibility p{max-width:850px;margin:0 0 6px;color:var(--ink-soft);font-size:.9rem}
+  .instructor-responsibility small{color:var(--muted)}
+  .section-kicker{color:var(--purple-800);font-size:.82rem;font-weight:800;letter-spacing:.04em}
+  .instructor-overview-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px;align-items:start}
+  .priority-task{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .priority-task:last-child{border-bottom:0}
+  .priority-task>div{display:grid;line-height:1.4}
+  .priority-task strong{font-size:.93rem}.priority-task small{color:var(--muted);font-size:.78rem}
+  .priority-number{display:grid;width:30px;height:30px;place-items:center;border-radius:99px;background:var(--purple-100);color:var(--purple-800);font-weight:800}
+  .deadline-card dl{margin:10px 0 0}.deadline-card dl>div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .deadline-card dl>div:last-child{border-bottom:0}.deadline-card dt{color:var(--muted);font-size:.84rem}.deadline-card dd{margin:0;text-align:right;font-weight:700;font-size:.84rem}
+  .empty-state-compact{display:grid;gap:3px;padding:20px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--purple-50)}
+  .empty-state-compact span,.table-subline{display:block;color:var(--muted);font-size:.76rem}
+  .page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.86)}
+  .page-toolbar input,.page-toolbar select{min-height:42px;margin:0}.page-toolbar input{max-width:420px}
+  .page-toolbar .row{margin-left:auto}.status-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .status-tile{display:grid;gap:3px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left}.status-tile strong{font-size:1.55rem;color:var(--purple-900)}.status-tile span{color:var(--muted);font-size:.82rem}
+  .file-summary,.audit-event,.notice-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+  .file-summary:last-child,.audit-event:last-child,.notice-row:last-child{border-bottom:0}.file-summary small,.audit-event small,.notice-row small{display:block;color:var(--muted)}
+  .schedule-list{display:grid;gap:12px}.schedule-card{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(170px,.35fr);gap:18px;align-items:center}.schedule-date{display:grid;place-items:center;min-height:86px;border-radius:14px;background:linear-gradient(145deg,#f2e9f3,#fff4e9);text-align:center}.schedule-date strong{font-size:1.1rem}.schedule-main h2{margin:3px 0;font-size:1.08rem}.schedule-main p{margin:0;color:var(--muted)}
+  .report-hero{display:grid;grid-template-columns:minmax(220px,.45fr) minmax(0,1fr);gap:14px;margin-bottom:18px}.report-score{display:grid;align-content:center;padding:22px;border-radius:20px;background:linear-gradient(135deg,var(--purple-700),var(--purple-950));color:#fff}.report-score strong{font-size:2.8rem}.report-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.report-facts .stat-card{min-height:90px}
+  .import-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.import-box input[type=file]{display:block;margin-top:7px}
+  .data-table{font-size:.9rem}
+  .data-table th{padding:12px 10px;background:#fbf9fa;color:var(--muted);font-size:.8rem}
+  .data-table td{padding:13px 10px;vertical-align:top}
+  .data-table button,.task-item button{min-height:38px;border:1px solid var(--line-strong);background:#fff;color:var(--purple-800)}
+  .table-scroll{
+    position:relative;max-height:clamp(280px,54vh,560px);overflow:auto;overscroll-behavior:contain;
+    margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#fff;
+    scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--purple-600) transparent
+  }
+  .table-scroll::-webkit-scrollbar{width:10px;height:10px}
+  .table-scroll::-webkit-scrollbar-track{background:transparent}
+  .table-scroll::-webkit-scrollbar-thumb{border:2px solid #fff;border-radius:99px;background:var(--purple-600)}
+  .table-scroll .data-table{min-width:760px;margin-top:0}
+  .table-scroll .data-table thead th{
+    position:sticky;top:0;z-index:3;background:#fbf9fa;box-shadow:0 1px 0 var(--line)
+  }
+  .table-scroll:focus-visible{outline:3px solid rgba(118,80,128,.22);outline-offset:2px}
+  .progress-track{height:9px;background:#ede7ee}
+  .progress-fill{background:linear-gradient(90deg,var(--purple-600),var(--purple-800))}
+  .badge{font-size:.76rem;padding:4px 9px}
+  .task-item{padding:13px 2px}
+  .task-item .task-title{font-size:.95rem}
+  .task-item .task-detail,.muted{font-size:.84rem;color:var(--muted)}
+  .msg{font-size:.9rem;padding:10px 12px;border-radius:10px}
+  .wizard-shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+  .wizard-steps{position:sticky;top:136px;overflow:hidden;padding:8px}
+  .wizard-step{
+    display:grid;width:100%;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;
+    min-height:60px;padding:8px 9px;border:0;border-radius:13px;background:transparent;text-align:left
+  }
+  .wizard-step:hover{background:var(--purple-50)}
+  .wizard-step.active{background:linear-gradient(120deg,#f2e9f3,#fff4e9);color:var(--purple-900)}
+  .wizard-step.done .step-number{background:var(--sage);color:white}
+  .step-number{
+    display:grid;width:30px;height:30px;place-items:center;border-radius:99px;background:var(--purple-100);
+    color:var(--purple-800);font-size:.82rem;font-weight:700
+  }
+  .wizard-step strong{display:block;font-size:.86rem;line-height:1.35}
+  .wizard-step small{display:block;color:var(--muted);font-size:.7rem}
+  .wizard-panel{min-height:560px;padding:24px}
+  .wizard-panel>header{margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+  .wizard-panel>header p{margin:4px 0 0;color:var(--muted);font-size:.94rem}
+  .wizard-panel h2{margin:0;font-size:1.38rem}
+  .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .choice{
+    display:flex;min-height:72px;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--line-strong);
+    border-radius:14px;background:#fff;color:var(--ink);font-weight:500
+  }
+  .choice input{width:auto;margin:6px 0 0;accent-color:var(--purple-700)}
+  .choice.selected{border-color:var(--purple-700);background:var(--purple-50);box-shadow:0 0 0 2px rgba(118,80,128,.08)}
+  .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .field-grid .full{grid-column:1/-1}
+  .wizard-note{padding:13px 14px;border:1px solid #efd4bd;border-radius:13px;background:var(--peach-soft);color:#70441f}
+  .wizard-actions{
+    position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:24px -24px -24px;padding:14px 24px;border-top:1px solid var(--line);
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px)
+  }
+  .wizard-actions>div{display:flex;gap:9px}.autosave-status{color:var(--muted);font-size:.78rem}
+  .review-summary{display:grid;gap:9px}
+  .review-summary>div{display:grid;grid-template-columns:190px 1fr;gap:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .review-summary dt{color:var(--muted)}.review-summary dd{margin:0;font-weight:600}
+  .section-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+  .section-hero h1{margin:0;font-size:1.65rem}.section-hero p{margin:3px 0 0;color:var(--muted)}
+  .responsibility-alert{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px;
+    border:1px solid #efd4bd;border-radius:17px;background:linear-gradient(145deg,#fffdf8,#fff1e4)
+  }
+  .mobile-bottom-nav{display:none}
+  @media(max-width:1180px){
+    header.topbar{grid-template-columns:1fr auto}.session-switcher{display:none}
+    .profile-chip .who{display:none!important}
+  }
+  @media(max-width:900px){
+    header.topbar{min-height:68px;padding-inline:16px}.brand-copy small,#role-switch,#preview-control,.profile-chip{display:none!important}
+    .mobile-menu{display:inline-flex}.context-bar{top:68px;padding-inline:16px}
+    .app-layout{display:block}.sidebar{position:fixed;top:0;left:0;z-index:70;width:300px;height:100vh;
+      transform:translateX(-105%);background:var(--cream);box-shadow:var(--shadow);transition:transform .2s ease-out}
+    .sidebar.open{transform:translateX(0)}main{padding:25px 18px 88px}.subtabs{padding-inline:18px}
+    .mobile-bottom-nav{position:fixed;right:0;bottom:0;left:0;z-index:60;display:grid;
+      grid-template-columns:repeat(5,1fr);min-height:68px;border-top:1px solid var(--line);
+      background:rgba(255,253,250,.96);backdrop-filter:blur(16px)}
+    .mobile-bottom-nav button{display:grid;place-items:center;align-content:center;gap:1px;border:0;background:transparent;
+      color:var(--muted);font-size:.68rem}.mobile-bottom-nav button.active{color:var(--purple-800)}
+    .wizard-shell{grid-template-columns:1fr}.wizard-steps{position:static;display:flex;overflow-x:auto}
+    .wizard-step{min-width:180px}.wizard-panel{min-height:0}
+    .instructor-overview-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    body{font-size:16px}.brand-copy strong{font-size:1.04rem}.context-bar>div:last-child{display:none}
+    .page-intro{display:grid;gap:12px}.page-intro h1{font-size:1.5rem}.page-intro p{font-size:.96rem}
+    .stat-grid{grid-template-columns:1fr 1fr}.stat-card{min-height:100px;padding:14px}
+    .table-scroll{max-height:62vh;border-radius:12px}.table-scroll .data-table,.data-table{min-width:0}.data-table thead{display:none}
+    .data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%}
+    .data-table tr{padding:11px 12px;border-top:1px solid var(--line)}
+    .data-table td{padding:5px 0;border:0}.data-table td+td{color:var(--ink-soft)}
+    .two-col{grid-template-columns:1fr}.login-card{grid-template-columns:1fr}.login-visual{display:none}.login-form{padding:30px 24px}
+    .choice-grid,.field-grid{grid-template-columns:1fr}.review-summary>div{grid-template-columns:1fr;gap:2px}
+    .page-toolbar,.import-box{display:grid}.page-toolbar input{max-width:none}.schedule-card{grid-template-columns:1fr}.schedule-date{min-height:64px}.report-hero{grid-template-columns:1fr}.report-facts{grid-template-columns:1fr 1fr}
+    .wizard-panel{padding:18px}.wizard-actions{margin:22px -18px -18px;padding:12px 18px}
+    .instructor-stats{grid-template-columns:1fr}.instructor-responsibility{display:grid}.priority-task{grid-template-columns:30px minmax(0,1fr)}.priority-task button{grid-column:2}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="screen-login" class="center-screen">
+    <div class="login-card">
+      <section class="login-visual" aria-hidden="true">
+        <div>
+          <div class="brand-lockup">
+            <span class="brand-mark"><i data-lucide="calendar-days"></i></span>
+            <div class="brand-copy"><strong>ระบบบริหารจัดการสอบ</strong><small>คณะรัฐศาสตร์และรัฐประศาสนศาสตร์ · มช.</small></div>
+          </div>
+          <h2>งานสอบเยอะ<br>แต่รู้ทันทีว่าต้องทำอะไรต่อ</h2>
+          <p>ยืนยันข้อมูลการสอบ ตรวจรายชื่อนักศึกษา และส่งไฟล์ข้อสอบในพื้นที่เดียว</p>
+        </div>
+        <div class="login-points">
+          <span>✓ แสดงเฉพาะงานตามบทบาทและหลักสูตร</span>
+          <span>✓ ติดตามสถานะกลางภาคและปลายภาคแยกกัน</span>
+          <span>✓ บันทึกประวัติการยืนยันและการแก้ไข</span>
+        </div>
+      </section>
+      <section class="login-form">
+        <h1>เข้าสู่ระบบ e‑EXAM</h1>
+        <p class="sub">ใช้ CMU Email เพื่อรับรหัสยืนยันอายุ 10 นาที</p>
+        <div id="login-msg" role="status" aria-live="polite"></div>
+
+        <div id="login-step-email">
+          <label for="login-email">อีเมล CMU</label>
+          <input type="email" id="login-email" placeholder="name@cmu.ac.th" autocomplete="email">
+          <small class="login-helper">ใช้บัญชี @cmu.ac.th ที่ได้รับสิทธิ์ในระบบ ไม่ต้องใช้รหัสผ่าน CMU</small>
+          <button class="btn-primary" id="btn-send-otp" onclick="handleSendOtp()">ส่งรหัสยืนยัน (OTP)</button>
+        </div>
+
+        <div id="login-step-otp" class="hidden">
+          <div class="otp-delivery"><span>ส่งรหัสยืนยัน 6 หลักไปที่</span><strong id="otp-email-label">—</strong></div>
+          <label for="login-otp">กรอกรหัสยืนยัน</label>
+          <input class="otp-code-input" type="text" id="login-otp" maxlength="6" placeholder="000000" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-describedby="otp-countdown otp-help">
+          <div id="otp-countdown" class="otp-countdown" aria-live="polite">รหัสใช้ได้ 10 นาที</div>
+          <button class="btn-primary" id="btn-verify-otp" onclick="handleVerifyOtp()">ยืนยันและเข้าสู่ระบบ</button>
+          <div class="otp-actions"><button class="btn-link" id="btn-resend-otp" onclick="handleResendOtp()">ส่งรหัสใหม่</button><button class="btn-link" onclick="backToEmailStep()">เปลี่ยนอีเมล</button></div>
+          <div id="otp-help" class="otp-help"><strong>ยังไม่พบอีเมล?</strong><br>รอประมาณ 1–2 นาที แล้วตรวจโฟลเดอร์ Junk/Spam หรือค้นหาคำว่า “e-EXAM”</div>
+          <div class="otp-security">เพื่อความปลอดภัย เจ้าหน้าที่จะไม่ขอรหัส OTP จากคุณทางโทรศัพท์หรือแชท</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Admin only: choose which exam session is globally active. -->
+  <div id="screen-session-select" class="center-screen hidden">
+    <section class="admin-session-select">
+      <header>
+        <p class="eyebrow">เฉพาะผู้ดูแลระบบ · เลือกบริบทการทำงาน</p>
+        <h1>เลือกรอบสอบที่ต้องการเข้าสู่ระบบ</h1>
+        <p>Admin เป็นผู้เปิดรอบสอบให้ทั้งระบบ ผู้ใช้อื่นจะเข้าสู่รอบที่เปิดใช้งานโดยอัตโนมัติ</p>
+      </header>
+      <div id="admin-session-select-msg"></div>
+      <div id="admin-session-cards" class="admin-session-grid"><div class="empty">กำลังโหลดรอบสอบ...</div></div>
+      <div class="admin-session-footer">
+        <button type="button" class="btn-secondary" onclick="enterAdminSessionManagement()">สร้างหรือจัดการรอบสอบ</button>
+        <button type="button" class="btn-link" onclick="handleLogout()">กลับหน้าเข้าสู่ระบบ</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="screen-app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark"><i data-lucide="calendar-days"></i></span>
+        <div class="brand-copy"><strong>ระบบบริหารจัดการสอบ</strong><small>คณะรัฐศาสตร์และรัฐประศาสนศาสตร์ · มช.</small></div>
+      </div>
+      <div class="session-switcher"><span>รอบที่ใช้งาน</span><strong id="active-session-label">กำลังโหลด...</strong></div>
+      <div class="top-actions">
+        <button class="language-button" type="button" aria-label="เปลี่ยนภาษา">TH</button>
+        <button class="notification-button" type="button" aria-label="เปิดการแจ้งเตือน" onclick="setActiveTab('notifications')"><i data-lucide="bell"></i></button>
+        <select id="role-switch" class="hidden" aria-label="เลือกบทบาทที่ใช้งาน" onchange="handleRoleSwitch(this.value)"></select>
+        <div id="preview-control"></div>
+        <div class="profile-chip">
+          <span class="profile-avatar" id="profile-avatar">ผ</span>
+          <div class="who"><span id="who-name"></span><span id="who-role"></span></div>
+        </div>
+        <button class="btn-secondary logout-button" aria-label="ออกจากระบบ" onclick="handleLogout()">ออก</button>
+        <button class="mobile-menu" type="button" aria-label="เปิดเมนู" onclick="toggleSidebar()"><i data-lucide="menu"></i></button>
+      </div>
+    </header>
+    <div class="context-bar">
+      <div><span class="live-dot"></span><strong id="context-session-label">กำลังโหลดรอบสอบ...</strong><span id="context-session-deadline"></span></div>
+      <div><i data-lucide="shield-check" aria-hidden="true"></i><span id="scope-label">แสดงข้อมูลตามสิทธิ์ของคุณ</span></div>
+    </div>
+    <div id="preview-notice" class="preview-notice hidden">กำลังดูตัวอย่างโครงสร้างหน้าจอของบทบาทอื่น ข้อมูลที่แสดงยังอยู่ภายใต้สิทธิ์ผู้ดูแลระบบของคุณ</div>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="role-summary">
+          <span class="profile-avatar" id="sidebar-avatar">ผ</span>
+          <div><small>กำลังดูในบทบาท</small><strong id="sidebar-role">ผู้ใช้งาน</strong><p id="sidebar-scope">ข้อมูลตามสิทธิ์</p></div>
+        </div>
+        <nav class="tabs" id="tabs" aria-label="เมนูหลัก"></nav>
+        <div class="sidebar-help"><div><strong>ระบบนี้ใช้ทำอะไร</strong><p>ยืนยันข้อมูลของแต่ละวิชา–ตอน และส่งไฟล์ข้อสอบเป็นข้อมูลฉบับใช้งาน</p></div></div>
+      </aside>
+      <div class="content-wrap">
+        <div class="subtabs" id="subtabs-bar"></div>
+        <main id="main"></main>
+      </div>
+    </div>
+    <nav class="mobile-bottom-nav" id="mobile-tabs" aria-label="เมนูมือถือ"></nav>
+  </div>
+
+  <dialog id="action-dialog" class="app-dialog" aria-labelledby="dialog-title">
+    <form id="action-dialog-form" class="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel" class="btn-secondary">ยกเลิก</button>
+        <button type="submit" id="dialog-confirm" class="btn-primary">ยืนยัน</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<script>
+  // ---------------------------------------------------------------
+  // Session + low-level RPC helpers
+  // ---------------------------------------------------------------
+  var SESSION_KEY = 'eexam_session_token';
+  var state = { token: localStorage.getItem(SESSION_KEY) || null, profile: null, role: null, activeTab: null, busy: false, viewEpoch: 0, adminSessionChoiceConfirmed: false };
+
+  function escapeHtml(value) {
+    return String(value === undefined || value === null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  function personLabel(name, email, fallback) {
+    var humanName = String(name || '').trim();
+    if (humanName) return humanName;
+    var account = String(email || '').trim();
+    return account || fallback || 'ยังไม่มีผู้ยืนยัน';
+  }
+
+  function gsrun(fnName) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (resolve, reject) {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(function (err) { reject(err); })[fnName].apply(null, args);
+    });
+  }
+
+  /** Authenticated call through Auth.gs's apiCall dispatcher. */
+  function api(fnName) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return gsrun('apiCall', state.token, fnName, args).then(function (res) {
+      if (!res || !res.ok) {
+        var err = new Error((res && res.error) || 'เกิดข้อผิดพลาด');
+        err.code = res && res.code;
+        if (res && res.error === 'UNAUTHENTICATED') { forceLogout(); }
+        throw err;
+      }
+      return res.data;
+    });
+  }
+
+  var VIEW_RPC_TIMEOUT_MS = 45000;
+  var VIEW_RPC_RETRY_DELAY_MS = 1200;
+
+  function viewRpcTimeout_(promise, fnName) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = window.setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        var error = new Error('การเชื่อมต่อใช้เวลานานเกินไป กรุณาลองอีกครั้ง');
+        error.code = 'VIEW_TIMEOUT';
+        error.fnName = fnName;
+        reject(error);
+      }, VIEW_RPC_TIMEOUT_MS);
+      promise.then(function (value) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        resolve(value);
+      }).catch(function (error) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        reject(error);
+      });
+    });
+  }
+
+  function isTransientViewError_(error) {
+    var message = String(error && error.message ? error.message : error || '').toLowerCase();
+    return (error && error.code === 'VIEW_TIMEOUT') ||
+      message.indexOf('http 0') !== -1 || message.indexOf('networkerror') !== -1 ||
+      message.indexOf('network error') !== -1 || message.indexOf('quic') !== -1 ||
+      message.indexOf('การเชื่อมต่อ') !== -1 || message.indexOf('failed to fetch') !== -1;
+  }
+
+  function callReadOnlyView_(fnName, args, attempt) {
+    return viewRpcTimeout_(api.apply(null, [fnName].concat(args)), fnName).catch(function (error) {
+      if (attempt < 1 && isTransientViewError_(error)) {
+        return new Promise(function (resolve) {
+          window.setTimeout(resolve, VIEW_RPC_RETRY_DELAY_MS);
+        }).then(function () {
+          return callReadOnlyView_(fnName, args, attempt + 1);
+        });
+      }
+      throw error;
+    });
+  }
+
+  function renderViewConnectionError_(error, tabId) {
+    if (state.activeTab !== tabId) return;
+    var main = document.getElementById('main');
+    if (!main) return;
+    var transient = isTransientViewError_(error);
+    var detail = transient
+      ? 'การเชื่อมต่อกับ Google ขาดช่วงชั่วคราว ระบบยังไม่ได้เปลี่ยนแปลงข้อมูลใด ๆ'
+      : String(error && error.message ? error.message : error || 'ไม่สามารถโหลดข้อมูลได้');
+    main.innerHTML = '<section class="content-card" style="max-width:720px;margin:32px auto;text-align:center">' +
+      '<div class="brand-mark" style="margin:0 auto 14px"><i data-lucide="wifi-off"></i></div>' +
+      '<h2 style="margin:0 0 7px">โหลดข้อมูลหน้านี้ไม่สำเร็จ</h2>' +
+      '<p class="muted" style="margin:0 0 18px">' + escapeHtml(detail) + '</p>' +
+      '<button type="button" class="btn-primary" style="width:auto" onclick="retryActiveView()">ลองโหลดอีกครั้ง</button>' +
+      '<p class="muted" style="margin:13px 0 0;font-size:.76rem">หากยังไม่สำเร็จ ให้รอสักครู่แล้วลองใหม่ โดยไม่ต้องเข้าสู่ระบบซ้ำ</p>' +
+      '</section>';
+    window.setTimeout(refreshIcons, 0);
+  }
+
+  function retryActiveView() {
+    if (state.activeTab) setActiveTab(state.activeTab);
+  }
+
+  /** Read-only calls made by a page renderer. Older results are discarded after tab changes. */
+  function viewApi(fnName) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    var epoch = state.viewEpoch;
+    var tabId = state.activeTab;
+    return callReadOnlyView_(fnName, args, 0).then(function (data) {
+      if (epoch !== state.viewEpoch || tabId !== state.activeTab) {
+        return new Promise(function () {});
+      }
+      return data;
+    }).catch(function (error) {
+      if (epoch === state.viewEpoch && tabId === state.activeTab) {
+        renderViewConnectionError_(error, tabId);
+      }
+      // Keep the caller's render chain from running with undefined data. The
+      // visible error panel above gives the user a deterministic recovery path.
+      return new Promise(function () {});
+    });
+  }
+
+  function beginViewRender() {
+    state.viewEpoch += 1;
+    return state.viewEpoch;
+  }
+
+  function rerenderIfActive(tabId, renderer) {
+    if (state.activeTab === tabId) renderer();
+  }
+
+  function showToast(text, kind) {
+    var region = document.getElementById('toast-region');
+    if (!region) return;
+    var toast = document.createElement('div');
+    toast.className = 'toast ' + (kind || 'ok');
+    toast.textContent = String(text || '');
+    region.appendChild(toast);
+    window.setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 4200);
+  }
+
+  function openActionDialog(options) {
+    options = options || {};
+    var dialog = document.getElementById('action-dialog');
+    var form = document.getElementById('action-dialog-form');
+    var fields = document.getElementById('dialog-fields');
+    document.getElementById('dialog-title').textContent = options.title || 'ยืนยันรายการ';
+    document.getElementById('dialog-description').textContent = options.description || '';
+    document.getElementById('dialog-confirm').textContent = options.confirmLabel || 'ยืนยัน';
+    fields.innerHTML = (options.fields || []).map(function (field) {
+      var id = 'dialog-field-' + escapeHtml(field.name);
+      var input;
+      if (field.type === 'select') {
+        input = '<select id="' + id + '" name="' + escapeHtml(field.name) + '"' + (field.required ? ' required' : '') + '>' +
+          (field.options || []).map(function (item) {
+            return '<option value="' + escapeHtml(item.value) + '"' + (String(item.value) === String(field.value || '') ? ' selected' : '') + '>' + escapeHtml(item.label) + '</option>';
+          }).join('') + '</select>';
+      } else if (field.type === 'textarea') {
+        input = '<textarea id="' + id + '" name="' + escapeHtml(field.name) + '" placeholder="' + escapeHtml(field.placeholder || '') + '"' + (field.required ? ' required' : '') + '>' + escapeHtml(field.value || '') + '</textarea>';
+      } else {
+        input = '<input id="' + id + '" type="' + escapeHtml(field.type || 'text') + '" name="' + escapeHtml(field.name) + '" value="' + escapeHtml(field.value || '') + '" placeholder="' + escapeHtml(field.placeholder || '') + '"' + (field.required ? ' required' : '') + '>';
+      }
+      return '<label for="' + id + '">' + escapeHtml(field.label) + (field.required ? ' *' : '') + '</label>' + input;
+    }).join('');
+    return new Promise(function (resolve) {
+      var settled = false;
+      function finish(value) {
+        if (settled) return;
+        settled = true;
+        dialog.close();
+        resolve(value);
+      }
+      document.getElementById('dialog-cancel').onclick = function () { finish(null); };
+      dialog.oncancel = function (event) { event.preventDefault(); finish(null); };
+      form.onsubmit = function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        var output = {};
+        (options.fields || []).forEach(function (field) {
+          var control = form.elements[field.name];
+          output[field.name] = control ? String(control.value || '').trim() : '';
+        });
+        finish(output);
+      };
+      dialog.showModal();
+      var first = fields.querySelector('input,select,textarea');
+      if (first) window.setTimeout(function () { first.focus(); }, 0);
+    });
+  }
+
+  function setMsg(elId, text, kind) {
+    var el = document.getElementById(elId);
+    el.innerHTML = '';
+    if (!text) return;
+    var message = document.createElement('div');
+    message.className = 'msg msg-' + (kind || 'error');
+    message.textContent = String(text);
+    el.appendChild(message);
+  }
+
+  // ---------------------------------------------------------------
+  // Login flow
+  // ---------------------------------------------------------------
+  var otpExpiryTimer = null;
+  var otpResendTimer = null;
+
+  function validCmuEmail(email) {
+    return /^[^@\s]+@cmu\.ac\.th$/i.test(String(email || '').trim());
+  }
+
+  function otpClockText(totalSeconds) {
+    var seconds = Math.max(0, Math.ceil(Number(totalSeconds) || 0));
+    var minutes = Math.floor(seconds / 60);
+    return minutes + ':' + String(seconds % 60).padStart(2, '0');
+  }
+
+  function clearOtpUiTimers() {
+    if (otpExpiryTimer) window.clearInterval(otpExpiryTimer);
+    if (otpResendTimer) window.clearInterval(otpResendTimer);
+    otpExpiryTimer = null;
+    otpResendTimer = null;
+  }
+
+  function startOtpExpiryTimer(expiresAt, serverNow) {
+    if (otpExpiryTimer) window.clearInterval(otpExpiryTimer);
+    var ttlMs = Math.max(0, Number(expiresAt || 0) - Number(serverNow || 0));
+    if (!ttlMs) ttlMs = 10 * 60 * 1000;
+    var deadline = Date.now() + ttlMs;
+    var label = document.getElementById('otp-countdown');
+    var verifyButton = document.getElementById('btn-verify-otp');
+    function tick() {
+      var seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (seconds <= 0) {
+        label.textContent = 'รหัสหมดอายุแล้ว กรุณากด “ส่งรหัสใหม่”';
+        label.classList.add('expired');
+        verifyButton.disabled = true;
+        window.clearInterval(otpExpiryTimer);
+        otpExpiryTimer = null;
+        return;
+      }
+      label.textContent = 'รหัสนี้เหลือเวลา ' + otpClockText(seconds) + ' นาที';
+      label.classList.remove('expired');
+      verifyButton.disabled = false;
+    }
+    tick();
+    otpExpiryTimer = window.setInterval(tick, 1000);
+  }
+
+  function startOtpResendTimer(seconds) {
+    if (otpResendTimer) window.clearInterval(otpResendTimer);
+    var button = document.getElementById('btn-resend-otp');
+    var deadline = Date.now() + Math.max(0, Number(seconds || 60)) * 1000;
+    function tick() {
+      var left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (left <= 0) {
+        button.disabled = false;
+        button.textContent = 'ส่งรหัสใหม่';
+        window.clearInterval(otpResendTimer);
+        otpResendTimer = null;
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'ส่งใหม่ได้ใน ' + otpClockText(left);
+    }
+    tick();
+    otpResendTimer = window.setInterval(tick, 1000);
+  }
+
+  function showOtpStep(email, response) {
+    window._pendingEmail = String(email || '').trim().toLowerCase();
+    document.getElementById('login-step-email').classList.add('hidden');
+    document.getElementById('login-step-otp').classList.remove('hidden');
+    document.getElementById('otp-email-label').textContent = window._pendingEmail;
+    document.getElementById('login-otp').value = '';
+    startOtpExpiryTimer(response && response.expiresAt, response && response.serverNow);
+    startOtpResendTimer(response && response.resendAfterSeconds);
+    setMsg('login-msg', 'ส่งรหัสแล้ว กรุณาตรวจอีเมลและกรอกรหัส 6 หลัก', 'ok');
+    document.getElementById('login-otp').focus();
+  }
+
+  function handleSendOtp() {
+    var email = document.getElementById('login-email').value.trim().toLowerCase();
+    setMsg('login-msg', '');
+    if (!validCmuEmail(email)) { setMsg('login-msg', 'กรุณากรอกอีเมล @cmu.ac.th ให้ถูกต้อง'); document.getElementById('login-email').focus(); return; }
+    var btn = document.getElementById('btn-send-otp');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>กำลังส่ง...';
+    gsrun('requestLoginOtp', email).then(function (res) {
+      btn.disabled = false; btn.textContent = 'ส่งรหัสยืนยัน (OTP)';
+      if (!res.ok) { setMsg('login-msg', res.error, 'error'); return; }
+      showOtpStep(email, res);
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = 'ส่งรหัสยืนยัน (OTP)';
+      setMsg('login-msg', String(err && err.message ? err.message : err), 'error');
+    });
+  }
+
+  function handleResendOtp() { handleSendOtpFor(window._pendingEmail); }
+  function handleSendOtpFor(email) {
+    if (!email) { backToEmailStep(); return; }
+    setMsg('login-msg', '');
+    var button = document.getElementById('btn-resend-otp');
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner"></span>กำลังส่ง...';
+    gsrun('requestLoginOtp', email).then(function (res) {
+      button.textContent = 'ส่งรหัสใหม่';
+      if (!res.ok) { button.disabled = false; setMsg('login-msg', res.error, 'error'); return; }
+      showOtpStep(email, res);
+      setMsg('login-msg', 'ส่งรหัสใหม่แล้ว กรุณาใช้รหัสล่าสุดเท่านั้น', 'ok');
+    }).catch(function (err) {
+      button.disabled = false; button.textContent = 'ส่งรหัสใหม่';
+      setMsg('login-msg', String(err && err.message ? err.message : err), 'error');
+    });
+  }
+
+  function backToEmailStep() {
+    clearOtpUiTimers();
+    document.getElementById('login-step-otp').classList.add('hidden');
+    document.getElementById('login-step-email').classList.remove('hidden');
+    document.getElementById('login-otp').value = '';
+    setMsg('login-msg', '');
+    document.getElementById('login-email').focus();
+  }
+
+  function handleVerifyOtp() {
+    var input = document.getElementById('login-otp');
+    var code = input.value.replace(/\D/g, '').slice(0, 6);
+    input.value = code;
+    if (code.length !== 6) { setMsg('login-msg', 'กรุณากรอกรหัสยืนยันให้ครบ 6 หลัก'); input.focus(); return; }
+    var btn = document.getElementById('btn-verify-otp');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>กำลังตรวจสอบ...';
+    gsrun('verifyLoginOtp', window._pendingEmail, code).then(function (res) {
+      btn.disabled = false; btn.textContent = 'ยืนยันและเข้าสู่ระบบ';
+      if (!res.ok) { setMsg('login-msg', res.error, 'error'); input.focus(); input.select(); return; }
+      clearOtpUiTimers();
+      state.token = res.token; state.profile = res.profile; state.role = res.profile.role;
+      localStorage.setItem(SESSION_KEY, res.token);
+      enterApp();
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = 'ยืนยันและเข้าสู่ระบบ';
+      setMsg('login-msg', String(err && err.message ? err.message : err), 'error');
+      input.focus();
+    });
+  }
+
+  function forceLogout() {
+    clearOtpUiTimers();
+    window._pendingEmail = null;
+    state.token = null; state.profile = null; state.role = null; state.previewRole = null; state.activeTab = null; state.activeSession = null; state.adminSessionChoiceConfirmed = false; state.viewEpoch += 1;
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById('preview-notice').classList.add('hidden');
+    document.getElementById('screen-session-select').classList.add('hidden');
+    document.getElementById('screen-app').classList.add('hidden');
+    document.getElementById('screen-login').classList.remove('hidden');
+    document.getElementById('login-step-otp').classList.add('hidden');
+    document.getElementById('login-step-email').classList.remove('hidden');
+    document.getElementById('login-otp').value = '';
+  }
+  function handleLogout() {
+    var t = state.token;
+    forceLogout();
+    if (t) gsrun('logout', t).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------
+  // Boot: if we already have a token, try to resume the session by
+  // making a harmless authenticated call and reading its own profile.
+  // ---------------------------------------------------------------
+  function boot() {
+    if (!state.token) return;
+    resumeSession();
+  }
+
+  function resumeSession() {
+    // getUserProfile(email) expects an email, but through apiCall the first
+    // arg is auto-injected as the authenticated caller's email, so we pass
+    // no extra args here; the server fills callerEmail in for us.
+    api('getUserProfile').then(function (profile) {
+      if (!profile || !profile.active || !profile.roles || !profile.roles.length) {
+        forceLogout();
+        setMsg('login-msg', 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน e-EXAM กรุณาติดต่อผู้ดูแลระบบ');
+        return;
+      }
+      state.profile = profile; state.role = profile.role;
+      enterApp();
+    }).catch(function () { forceLogout(); });
+  }
+
+  // ---------------------------------------------------------------
+  // App shell
+  // ---------------------------------------------------------------
+  function enterApp() {
+    if (!state.profile || !state.profile.active || !state.profile.roles || !state.profile.roles.length) {
+      forceLogout();
+      setMsg('login-msg', 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน e-EXAM กรุณาติดต่อผู้ดูแลระบบ');
+      return;
+    }
+    if (state.role === 'admin' && !state.adminSessionChoiceConfirmed) {
+      showAdminSessionSelector();
+      return;
+    }
+    openAppShell();
+  }
+
+  function openAppShell() {
+    document.getElementById('screen-login').classList.add('hidden');
+    document.getElementById('screen-session-select').classList.add('hidden');
+    document.getElementById('screen-app').classList.remove('hidden');
+    document.getElementById('who-name').textContent = state.profile.name || state.profile.email;
+    var availableRoles = state.profile.roles && state.profile.roles.length ? state.profile.roles : [state.profile.role].filter(Boolean);
+    if (availableRoles.indexOf(state.role) === -1) state.role = availableRoles[0] || null;
+    var roleLabel = { instructor: 'ผู้สอน', program_staff: 'เจ้าหน้าที่หลักสูตร', admin: 'ผู้ดูแลระบบ' }[state.role] || 'ไม่มีสิทธิ์ใช้งาน';
+    document.getElementById('who-role').textContent = roleLabel;
+    updateShellForRole();
+    renderRoleSwitcher(availableRoles);
+    if (state.role === 'admin') { initRolePreviewControl(); }
+    refreshActiveSessionContext().then(function () { buildTabs(); });
+  }
+
+  function showAdminSessionSelector() {
+    if (state.role !== 'admin') {
+      openAppShell();
+      return;
+    }
+    document.getElementById('screen-login').classList.add('hidden');
+    document.getElementById('screen-app').classList.add('hidden');
+    document.getElementById('screen-session-select').classList.remove('hidden');
+    setMsg('admin-session-select-msg', '');
+    document.getElementById('admin-session-cards').innerHTML = '<div class="empty"><span class="spinner"></span> กำลังโหลดรอบสอบ...</div>';
+    api('listSessions').then(function (sessions) {
+      renderAdminSessionCards(sessions || []);
+      window.setTimeout(refreshIcons, 0);
+    }).catch(function (err) {
+      document.getElementById('admin-session-cards').innerHTML = '<div class="empty">ไม่สามารถโหลดรอบสอบได้</div>';
+      setMsg('admin-session-select-msg', err && err.message ? err.message : String(err));
+    });
+  }
+
+  function renderAdminSessionCards(sessions) {
+    var cards = document.getElementById('admin-session-cards');
+    if (!sessions.length) {
+      cards.innerHTML = '<div class="empty">ยังไม่มีรอบสอบ กรุณาเลือก “สร้างหรือจัดการรอบสอบ”</div>';
+      return;
+    }
+    var statusLabels = { open: 'เปิดรับข้อมูล', draft: 'ยังไม่เปิด', paused: 'พักการใช้งาน', closed: 'ปิดรอบแล้ว' };
+    cards.innerHTML = sessions.map(function (session) {
+      var status = String(session.status || 'draft').toLowerCase();
+      var active = Boolean(session.active);
+      var dates = [];
+      if (session.openAt) dates.push('เปิด ' + new Date(session.openAt).toLocaleDateString('th-TH'));
+      if (session.closeAt) dates.push('ปิด ' + new Date(session.closeAt).toLocaleDateString('th-TH'));
+      var action = active
+        ? '<button type="button" class="btn-primary" onclick="enterAdminActiveSession()">เข้าสู่รอบสอบ <span aria-hidden="true">→</span></button>'
+        : '<button type="button" class="btn-secondary" data-session-id="' + escapeHtml(session.sessionId) + '" data-session-name="' + escapeHtml(session.name || session.sessionId) + '" onclick="activateAdminSessionFromSelector(this.dataset.sessionId,this.dataset.sessionName)">ตั้งเป็นรอบที่ใช้งาน <span aria-hidden="true">→</span></button>';
+      return '<article class="admin-session-card' + (active ? ' active' : '') + '">' +
+        '<div class="admin-session-card-head"><i data-lucide="calendar-days" aria-hidden="true"></i><span class="badge badge-' + escapeHtml(status) + '">' + escapeHtml(active ? 'รอบที่ใช้งาน' : (statusLabels[status] || status)) + '</span></div>' +
+        '<h2>' + escapeHtml(session.name || session.sessionId) + '</h2>' +
+        '<p>' + escapeHtml(dates.join(' · ') || 'ยังไม่กำหนดช่วงเวลา') + '</p>' +
+        '<p class="admin-session-meta">ข้อมูลวิชา–ตอน ' + escapeHtml(session.courseRows || 0) + ' รายการ</p>' +
+        action + '</article>';
+    }).join('');
+  }
+
+  function enterAdminActiveSession() {
+    if (state.role !== 'admin') return;
+    state.adminSessionChoiceConfirmed = true;
+    state.activeTab = 'overview';
+    openAppShell();
+  }
+
+  function activateAdminSessionFromSelector(sessionId, sessionName) {
+    if (state.role !== 'admin' || !sessionId) return;
+    openActionDialog({
+      title: 'เปิดใช้งาน ' + (sessionName || sessionId),
+      description: 'รอบนี้จะเป็นรอบที่ใช้งานของทั้งระบบ อาจารย์และเจ้าหน้าที่หลักสูตรจะเข้าสู่รอบนี้โดยอัตโนมัติ',
+      confirmLabel: 'ยืนยันและเข้าสู่รอบนี้'
+    }).then(function (values) {
+      if (!values) return;
+      setMsg('admin-session-select-msg', 'กำลังเปิดใช้งานรอบสอบ...', 'ok');
+      api('activateExamSession', sessionId).then(function () {
+        state.adminSessionChoiceConfirmed = true;
+        state.activeTab = 'overview';
+        showToast('เปิดใช้งาน ' + (sessionName || sessionId) + ' แล้ว', 'ok');
+        openAppShell();
+      }).catch(function (err) {
+        setMsg('admin-session-select-msg', err && err.message ? err.message : String(err));
+      });
+    });
+  }
+
+  function enterAdminSessionManagement() {
+    if (state.role !== 'admin') return;
+    state.adminSessionChoiceConfirmed = true;
+    state.activeTab = 'sessions';
+    openAppShell();
+  }
+
+  function refreshActiveSessionContext() {
+    return api('getActiveExamSession').then(function (session) {
+      state.activeSession = session;
+      var label = session.name || session.sessionId || 'ยังไม่มีรอบสอบ';
+      document.getElementById('active-session-label').textContent = label;
+      document.getElementById('context-session-label').textContent = label;
+      document.getElementById('context-session-deadline').textContent =
+        session.closeAt ? 'เปิดรับข้อมูลถึง ' + new Date(session.closeAt).toLocaleDateString('th-TH') :
+        (session.legacy ? 'กรุณาสร้างรอบกลางภาคหรือปลายภาค' : '');
+      return session;
+    }).catch(function () { state.activeSession = null; });
+  }
+
+  function roleMeta(role) {
+    return {
+      instructor: {
+        label: 'อาจารย์ผู้สอน',
+        scope: 'เห็นทุกเซคที่ตนเป็นผู้สอน',
+        eyebrow: 'พื้นที่ทำงานของอาจารย์ผู้สอน'
+      },
+      program_staff: {
+        label: 'เจ้าหน้าที่ผู้ดูแลหลักสูตร',
+        scope: 'เห็นเฉพาะหลักสูตรและระดับที่ได้รับมอบหมาย',
+        eyebrow: 'พื้นที่ตรวจสอบระดับหลักสูตร'
+      },
+      admin: {
+        label: 'ผู้ดูแลระบบ · เจ้าหน้าที่จัดสอบ',
+        scope: 'เห็นทุกหลักสูตรและการตั้งค่าระบบ',
+        eyebrow: 'ศูนย์บัญชาการงานสอบ'
+      }
+    }[role] || { label: role || 'ผู้ใช้งาน', scope: 'ข้อมูลตามสิทธิ์', eyebrow: 'พื้นที่ทำงาน' };
+  }
+
+  function updateShellForRole() {
+    var activeRole = state.previewRole || state.role;
+    var meta = roleMeta(activeRole);
+    var initial = String((state.profile && (state.profile.name || state.profile.email)) || 'ผ').trim().charAt(0) || 'ผ';
+    document.getElementById('profile-avatar').textContent = initial;
+    document.getElementById('sidebar-avatar').textContent = initial;
+    document.getElementById('sidebar-role').textContent = meta.label;
+    document.getElementById('sidebar-scope').textContent = meta.scope;
+    document.getElementById('scope-label').textContent = meta.scope;
+  }
+
+  function renderRoleSwitcher(roles) {
+    var select = document.getElementById('role-switch');
+    if (!roles || roles.length < 2) {
+      select.classList.add('hidden');
+      return;
+    }
+    var labels = { instructor: 'อาจารย์ผู้สอน', program_staff: 'เจ้าหน้าที่หลักสูตร', admin: 'ผู้ดูแลระบบ / จัดสอบ' };
+    select.innerHTML = roles.map(function (role) {
+      return '<option value="' + escapeHtml(role) + '"' + (role === state.role ? ' selected' : '') + '>' + escapeHtml(labels[role] || role) + '</option>';
+    }).join('');
+    select.classList.remove('hidden');
+  }
+
+  function handleRoleSwitch(role) {
+    var roles = state.profile && state.profile.roles ? state.profile.roles : [];
+    if (roles.indexOf(role) === -1) return;
+    state.role = role;
+    state.previewRole = null;
+    if (role === 'admin' && !state.adminSessionChoiceConfirmed) {
+      showAdminSessionSelector();
+      return;
+    }
+    document.getElementById('preview-notice').classList.add('hidden');
+    document.getElementById('who-role').textContent =
+      ({ instructor: 'ผู้สอน', program_staff: 'เจ้าหน้าที่หลักสูตร', admin: 'ผู้ดูแลระบบ' })[role] || role;
+    updateShellForRole();
+    buildTabs();
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+    }
+  }
+
+    var NAV_BY_ROLE = {
+    instructor: [
+      { id: 'overview', label: 'ภาพรวมงานของฉัน', hint: 'งานที่ควรทำก่อน', icon: 'layout-dashboard' },
+      { id: 'sections', label: 'รายวิชาและเซคที่สอน', hint: 'ตรวจรายชื่อและเลือกผู้รับผิดชอบ', icon: 'book-open' },
+      { id: 'response', label: 'กรอกข้อมูลและส่งข้อสอบ', hint: 'ดำเนินงานวิชาที่รับผิดชอบ', icon: 'edit-3' },
+      { id: 'notifications', label: 'การแจ้งเตือนและประวัติ', hint: 'ติดตามความเคลื่อนไหว', icon: 'bell' }
+    ],
+    program_staff: [
+      { id: 'overview', label: 'ภาพรวมหลักสูตร', hint: 'สถานะหลักสูตรที่ได้รับมอบหมาย', icon: 'layout-dashboard' },
+      { id: 'review', label: 'ข้อมูลและข้อสอบที่ส่งแล้ว', hint: 'เปิดดูและดาวน์โหลดฉบับล่าสุด', icon: 'clipboard-check' },
+      { id: 'tracking', label: 'รายวิชาและผู้รับผิดชอบ', hint: 'ติดตามแต่ละวิชา–ตอน', icon: 'list-checks' },
+      { id: 'changes', label: 'คำขอแก้ไขข้อมูล', hint: 'พิจารณาคำขอจากอาจารย์', icon: 'refresh-cw' },
+      { id: 'programReports', label: 'รายงานหลักสูตร', hint: 'สรุปความพร้อมทั้งหมด', icon: 'bar-chart-3' }
+    ],
+    admin: [
+      { id: 'overview', label: 'ศูนย์บัญชาการ', hint: 'ภาพรวมทุกหลักสูตร', icon: 'layout-dashboard' },
+      { id: 'sessions', label: 'ตั้งค่าภาคและรอบสอบ', hint: 'ซิงก์ข้อมูลและเปิดรอบ', icon: 'calendar-days' },
+      { id: 'collection', label: 'รายวิชาและผู้รับผิดชอบ', hint: 'ตรวจการกำหนดผู้รับผิดชอบ', icon: 'clipboard-list' },
+      { id: 'materials', label: 'ติดตามไฟล์ข้อสอบ', hint: 'รับและดาวน์โหลดไฟล์', icon: 'file-up' },
+      { id: 'reports', label: 'รายงานและบันทึกการใช้งาน', hint: 'ตรวจสอบย้อนหลัง', icon: 'history' },
+      { id: 'system', label: 'ผู้ใช้และสิทธิ์ดูแลหลักสูตร', hint: 'จัดการบัญชีและขอบเขตงาน', icon: 'settings-2' },
+      { id: 'notifications', label: 'การแจ้งเตือนและประวัติ', hint: 'ติดตามความเคลื่อนไหว', icon: 'bell' }
+    ]
+  };
+
+  var TAB_RENDERERS = {
+    overview: renderOverview,
+    sections: renderMySections,
+    response: renderMyResponseTab,
+    review: renderFinalSubmissions,
+    tracking: renderTracking,
+    changes: renderChanges,
+    programReports: renderProgramReports,
+    sessions: renderSessions,
+    collection: renderCollection,
+    materials: renderMaterials,
+    reports: renderReports,
+    system: renderSystem,
+    notifications: renderNotifications
+  };
+
+  function initRolePreviewControl() {
+    if (document.getElementById('role-preview-select')) return;
+    var bar = document.getElementById('preview-control');
+    bar.innerHTML = '<select id="role-preview-select" aria-label="ดูตัวอย่างในบทบาท">' +
+      '<option value="">ใช้งานจริง: ผู้ดูแลระบบ</option>' +
+      '<option value="instructor">ดูตัวอย่างเมนูอาจารย์</option>' +
+      '<option value="program_staff">ดูตัวอย่างเมนูเจ้าหน้าที่หลักสูตร</option>' +
+      '</select>';
+    document.getElementById('role-preview-select').addEventListener('change', function (e) {
+      state.previewRole = e.target.value || null;
+      document.getElementById('preview-notice').classList.toggle('hidden', !state.previewRole);
+      var who = document.getElementById('who-role');
+      if (who) {
+        var lbl = { instructor: 'อาจารย์ผู้สอน', program_staff: 'เจ้าหน้าที่หลักสูตร', admin: 'ผู้ดูแลระบบ' };
+        who.textContent = (state.previewRole ? '(ตัวอย่าง) ' : '') + lbl[state.previewRole || state.role];
+      }
+      updateShellForRole();
+      if (state.previewRole) showToast('นี่คือโครงสร้างหน้าจอตัวอย่าง ข้อมูลยังใช้สิทธิ์ผู้ดูแลระบบ', 'ok');
+      buildTabs();
+      var nav = navForRole();
+      var first = nav[0] ? nav[0].id : 'overview';
+      setActiveTab(first);
+    });
+  }
+function navForRole() {
+    return NAV_BY_ROLE[state.previewRole || state.role] || NAV_BY_ROLE.instructor;
+  }
+
+  function buildTabs() {
+    var nav = navForRole();
+    var tabsEl = document.getElementById('tabs');
+    tabsEl.innerHTML = nav.map(function (t) {
+      return '<button type="button" class="tab-btn" data-tab="' + t.id + '" onclick="setActiveTab(\'' + t.id + '\')">' +
+        '<span class="nav-icon" aria-hidden="true"><i data-lucide="' + t.icon + '"></i></span>' +
+        '<span class="nav-copy"><strong>' + t.label + '</strong><small>' + t.hint + '</small></span></button>';
+    }).join('');
+    var mobile = document.getElementById('mobile-tabs');
+    mobile.innerHTML = nav.slice(0, 5).map(function (t) {
+      return '<button type="button" data-tab="' + t.id + '" onclick="setActiveTab(\'' + t.id + '\')"><span aria-hidden="true"><i data-lucide="' + t.icon + '"></i></span><span>' + t.label + '</span></button>';
+    }).join('');
+    var first = nav[0] ? nav[0].id : 'overview';
+    setActiveTab(state.activeTab && nav.some(function (t) { return t.id === state.activeTab; }) ? state.activeTab : first);
+    window.setTimeout(refreshIcons, 0);
+  }
+
+  function setActiveTab(tabId) {
+    state.viewEpoch += 1;
+    state.activeTab = tabId;
+    var buttons = document.querySelectorAll('#tabs .tab-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].className = buttons[i].getAttribute('data-tab') === tabId ? 'tab-btn active' : 'tab-btn';
+    }
+    var mobileButtons = document.querySelectorAll('#mobile-tabs button');
+    for (var j = 0; j < mobileButtons.length; j++) {
+      mobileButtons[j].className = mobileButtons[j].getAttribute('data-tab') === tabId ? 'active' : '';
+    }
+    document.getElementById('sidebar').classList.remove('open');
+    var bar = document.getElementById('subtabs-bar'); if (tabId !== 'planning' && tabId !== 'system') { bar.innerHTML = ''; }
+    var fn = TAB_RENDERERS[tabId];
+    var main = document.getElementById('main');
+    if (!fn) { main.innerHTML = '<div class="content-card">ยังไม่รองรับหน้านี้</div>'; return; }
+    main.innerHTML = '<div class="loading-panel"><div><span class="spinner"></span><strong>กำลังเตรียมข้อมูลหน้านี้</strong><div>กรุณารอสักครู่</div></div></div>';
+    try { fn(); } catch (err) { renderError(err); }
+  }
+
+  function tableHtml(rows, cols) {
+    if (!rows || !rows.length) return '<p class="muted">ไม่มีข้อมูล</p>';
+    var thead = '<tr>' + cols.map(function (c) { return '<th>' + c.label + '</th>'; }).join('') + '</tr>';
+    var tbody = rows.map(function (r) {
+      return '<tr>' + cols.map(function (c) {
+        var v = typeof c.fmt === 'function' ? c.fmt(r) : escapeHtml(r[c.key] === undefined || r[c.key] === null ? '' : r[c.key]);
+        return '<td>' + v + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<div class="table-scroll" role="region" tabindex="0" aria-label="ตารางข้อมูลแบบเลื่อนได้">' +
+      '<table class="data-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>';
+  }
+
+    function progressBar(percent) {
+    var p = Math.max(0, Math.min(100, Number(percent) || 0));
+    return '<div class="progress-row"><div class="progress-track"><div class="progress-fill' + (p >= 100 ? ' full' : '') + '" style="width:' + p + '%"></div></div><span class="muted">' + p + '%</span></div>';
+  }
+  function statCard(label, value) {
+    return '<div class="stat-card"><div class="stat-label">' + label + '</div><div class="stat-value">' + value + '</div></div>';
+  }
+
+  function cardWrap(title, bodyHtml) {
+    return '<section class="content-card"><h2>' + title + '</h2>' + bodyHtml + '</section>';
+  }
+
+  function pageIntroHtml(eyebrow, title, description, actionHtml) {
+    return '<section class="page-intro"><div><p class="eyebrow">' + escapeHtml(eyebrow) + '</p>' +
+      '<h1>' + escapeHtml(title) + '</h1><p>' + escapeHtml(description) + '</p></div>' +
+      (actionHtml || '') + '</section>';
+  }
+
+  function workflowGuideHtml(role) {
+    var steps = {
+      instructor: [
+        ['1', 'ตรวจรายวิชา', 'ตรวจเซคและรายชื่อนักศึกษาที่ระบบดึงมาให้'],
+        ['2', 'ยืนยันผู้รับผิดชอบ', 'เซคที่สอนคนเดียวกำหนดให้ทันที เซคร่วมให้ผู้รับผิดชอบกดยืนยัน'],
+        ['3', 'กรอกข้อมูลสอบ', 'ระบุรูปแบบ วันเวลา และยืนยันรายชื่อนักศึกษา'],
+        ['4', 'ยืนยันข้อมูลฉบับใช้งาน', 'อัปโหลดไฟล์และยืนยันให้ระบบนำข้อมูลล่าสุดไปใช้ทันที']
+      ],
+      program_staff: [
+        ['1', 'ดูรายการในขอบเขต', 'ระบบแสดงเฉพาะหลักสูตรและระดับที่ได้รับมอบหมาย'],
+        ['2', 'เปิดข้อมูลและไฟล์', 'ดูรายละเอียดและดาวน์โหลดข้อสอบฉบับล่าสุด'],
+        ['3', 'ติดตามความครบถ้วน', 'เห็นว่าวิชาใดยังเป็นแบบร่างหรือยืนยันแล้ว'],
+        ['4', 'ใช้ข้อมูลตามอาจารย์', 'ไม่มีขั้นอนุมัติหรือส่งกลับแก้ไข']
+      ],
+      admin: [
+        ['1', 'ซิงก์รายชื่อบุคลากร', 'อัปเดตผู้ใช้จากรายชื่อบุคลากรหลักของ e‑Overloadpay'],
+        ['2', 'ซิงก์ข้อมูลภาค', 'ดึงวิชา ผู้สอน และนำเข้ารายชื่อนักศึกษาของภาคเดียวกัน'],
+        ['3', 'สร้างและเปิดรอบ', 'เลือกกลางภาคหรือปลายภาค แล้วเปิดให้ผู้ใช้ดำเนินงาน'],
+        ['4', 'ติดตามข้อมูลฉบับใช้งาน', 'ตรวจผู้รับผิดชอบ ข้อมูล และไฟล์ข้อสอบทุกหลักสูตร']
+      ]
+    }[role] || [];
+    return '<section class="workflow-guide" aria-label="ขั้นตอนการทำงาน">' + steps.map(function (step) {
+      return '<article class="workflow-step"><span>' + step[0] + '</span><div><strong>' + escapeHtml(step[1]) + '</strong><small>' + escapeHtml(step[2]) + '</small></div></article>';
+    }).join('') + '</section>';
+  }
+
+  function tableToolbarHtml(placeholder, tableId) {
+    return '<div class="page-toolbar"><input type="search" placeholder="' + escapeHtml(placeholder || 'ค้นหา') +
+      '" aria-label="ค้นหา" oninput="filterTableRows(\'' + escapeHtml(tableId) + '\',this.value)">' +
+      '<span class="muted">ค้นหาจากข้อมูลที่แสดงอยู่</span></div>';
+  }
+
+  function filterTableRows(tableId, query) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var needle = String(query || '').trim().toLowerCase();
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
+      row.style.display = !needle || row.textContent.toLowerCase().indexOf(needle) !== -1 ? '' : 'none';
+    });
+  }
+
+  function attachIdToFirstTable(containerId, tableId) {
+    var container = document.getElementById(containerId);
+    var table = container && container.querySelector('table');
+    if (table) table.id = tableId;
+  }
+
+  function csvEscape(value) {
+    var s = String(value === undefined || value === null ? '' : value);
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function downloadCsvFile(filename, headers, rows) {
+    var content = '\uFEFF' + [headers].concat(rows).map(function (row) {
+      return row.map(csvEscape).join(',');
+    }).join('\r\n');
+    var url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
+    var link = document.createElement('a');
+    link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+function statusLabel(s) {
+    return {
+      not_started: 'ยังไม่มีผู้รับผิดชอบ', confirmed: 'ยืนยันผู้รับผิดชอบแล้ว',
+      draft: 'กำลังจัดทำข้อมูล', submitted: 'ข้อมูลฉบับใช้งาน',
+      revision: 'แบบร่างเดิม — แก้ไขได้', approved: 'ข้อมูลฉบับใช้งาน', locked: 'ข้อมูลฉบับใช้งาน'
+    }[s] || s;
+  }
+
+  function workflowIsOpen() {
+    return !!(state.activeSession && !state.activeSession.legacy && state.activeSession.sessionId);
+  }
+
+  function workflowClosedNotice() {
+    return '<div class="msg msg-error" style="margin-bottom:16px">ยังไม่มีรอบสอบที่เปิดใช้งาน ขณะนี้ดูข้อมูลรายวิชาได้อย่างเดียว กรุณารอผู้ดูแลระบบสร้างและเปิดรอบกลางภาคหรือปลายภาคก่อนยืนยันหรือกรอกข้อมูล</div>';
+  }
+
+  function sectionPartDisplay(value) {
+    var text = String(value === undefined || value === null ? '' : value).trim();
+    if (!text || /^0+$/.test(text)) return '000';
+    if (/^\d+$/.test(text)) {
+      var numberText = String(parseInt(text, 10));
+      return numberText.length >= 3 ? numberText : ('000' + numberText).slice(-3);
+    }
+    return text;
+  }
+
+  function sectionDisplay(row) {
+    if (row && row.sectionLabel) return String(row.sectionLabel);
+    row = row || {};
+    return sectionPartDisplay(row.sec !== undefined ? row.sec : row.Sec) + '-' +
+      sectionPartDisplay(row.lab !== undefined ? row.lab : row.Lab);
+  }
+
+  function formatFileSize(bytes) {
+    var size = Number(bytes) || 0;
+    if (size >= 1024 * 1024) return (size / (1024 * 1024)).toFixed(1) + ' MB';
+    if (size >= 1024) return Math.round(size / 1024) + ' KB';
+    return size + ' B';
+  }
+
+  function examFilesHtml(files, canDelete, context) {
+    files = (files || []).filter(function (file) { return String(file.Status || 'uploaded').toLowerCase() !== 'deleted'; });
+    if (!files.length) return '<div class="wizard-note">ยังไม่มีไฟล์ข้อสอบ</div>';
+    return '<div class="exam-file-list">' + files.map(function (file) {
+      var actions = '<button type="button" class="btn-secondary" data-file-id="' + escapeHtml(file.File_ID) + '" onclick="downloadExamMaterial(this.dataset.fileId)">ดาวน์โหลด</button>';
+      if (canDelete) actions += '<button type="button" class="btn-secondary" data-file-id="' + escapeHtml(file.File_ID) + '" data-context="' + escapeHtml(context || '') + '" onclick="deleteExamMaterial(this.dataset.fileId,this.dataset.context)">ลบ</button>';
+      return '<div class="file-summary"><div><strong>' + escapeHtml(file.File_Name || 'ไฟล์ข้อสอบ') + '</strong><small>ไฟล์ลำดับที่ ' + escapeHtml(file.Version || '-') + ' · ' + escapeHtml(formatFileSize(file.Size_Bytes)) + ' · อัปโหลด ' + escapeHtml(file.Uploaded_At || '-') + '</small></div><div class="row">' + actions + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  // ---------------------------------------------------------------
+  // Instructor: My Sections
+  // ---------------------------------------------------------------
+    function renderMySections() {
+    beginViewRender();
+    viewApi('listMySectionsWithCompleteness').then(function (rows) {
+      var workflowOpen = workflowIsOpen();
+      var waiting = rows.filter(function (r) { return r.status === 'not_started'; }).length;
+      var html = pageIntroHtml(
+        'พื้นที่ทำงานของอาจารย์ผู้สอน',
+        'รายวิชาและเซคที่ฉันสอน',
+        'เซคที่มีผู้รับผิดชอบแล้วเริ่มตรวจรายชื่อนักศึกษา กรอกข้อมูลสอบ และส่งข้อสอบได้ทันที'
+      ) +
+      (workflowOpen ? '' : workflowClosedNotice()) +
+      '<div class="wizard-note" style="margin-bottom:16px"><strong>ทำงานแยกเป็นรายเซค</strong><br>เซคที่ระบบกำหนดผู้รับผิดชอบแล้วดำเนินการต่อได้เลย ไม่ต้องรอให้ครบทุกเซคหรือรอผู้ดูแลระบบกด “ไม่นำมาคิดในรอบนี้” ส่วนเซคที่มีผู้สอนหลายคนรอเฉพาะเซคนั้นจนมีผู้รับผิดชอบกดยืนยันตนเอง</div>' +
+      '<div class="stat-grid">' + statCard('เซคที่ฉันสอน', rows.length) + statCard('รอผู้รับผิดชอบ', waiting) +
+      statCard('กำลังดำเนินการ', rows.filter(function (r) { return ['confirmed','draft','revision'].indexOf(r.status) !== -1; }).length) +
+      statCard('ข้อมูลฉบับใช้งาน', rows.filter(function (r) { return ['submitted','approved','locked'].indexOf(r.status) !== -1; }).length) + '</div>' +
+      tableToolbarHtml('ค้นหารหัสวิชา ชื่อวิชา หรือผู้รับผิดชอบ', 'my-sections-table') +
+      '<div id="my-sections-table-wrap">' + cardWrap('พบ ' + rows.length + ' เซค', tableHtml(rows, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay }, { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } },
+        { key: 'completeness', label: 'ความครบถ้วน', fmt: function (r) { return progressBar(r.completeness); } },
+        { key: 'action', label: '', fmt: function (r) {
+          if (!workflowOpen) return '<span class="muted">รอเปิดรอบสอบ</span>';
+          return r.status === 'not_started'
+            ? '<button type="button" onclick="doConfirmResponsibility(\'' + r.sectionKey + '\')">ยืนยันหน้าที่</button>'
+            : '<button type="button" onclick="openSectionDetail(\'' + r.sectionKey + '\')">เปิด</button>';
+        } }
+      ])) + '</div>';
+      document.getElementById('main').innerHTML = html;
+      attachIdToFirstTable('my-sections-table-wrap', 'my-sections-table');
+    });
+  }
+
+  var WIZARD_STEPS = [
+    ['รูปแบบการสอบ', 'ตารางกลาง / ออนไลน์ / ในคาบ / จัดเอง / ไม่มีสอบ'],
+    ['วัน เวลา และการจัดสอบ', 'ยืนยันกำหนดเดิมหรือขอเปลี่ยน'],
+    ['รายชื่อนักศึกษา', 'ตรวจจำนวนและแจ้งความคลาดเคลื่อน'],
+    ['ห้องและข้อกำหนดพิเศษ', 'ความต้องการห้อง อุปกรณ์ และการเข้าถึง'],
+    ['ไฟล์และรูปแบบข้อสอบ', 'ไฟล์ วิธีพิมพ์ การเย็บ และช่วงหน้า'],
+    ['จำนวนและวัสดุ', 'ข้อสอบสำรอง กระดาษคำตอบ และอุปกรณ์'],
+    ['ตรวจทานและส่ง', 'ตรวจความครบถ้วนและยืนยันฉบับใช้งาน']
+  ];
+
+  function initialWizardStep(resp) {
+    var saved = Number(resp.Draft_Step || 1);
+    if (Number(resp.Wizard_Version || 0) >= 2) return Math.max(1, Math.min(7, saved));
+    if (saved === 2) return 1;
+    if (saved === 3) return 2;
+    if (saved === 4) return 3;
+    return Math.max(1, Math.min(7, saved));
+  }
+
+  function openSectionDetail(sectionKey) {
+    beginViewRender();
+    var main = document.getElementById('main');
+    if (!workflowIsOpen()) {
+      main.innerHTML = workflowClosedNotice() + '<button type="button" class="btn-secondary" onclick="setActiveTab(\'sections\')">กลับไปรายวิชา</button>';
+      return;
+    }
+    main.innerHTML = '<div class="empty">กำลังโหลดข้อมูลรายวิชา...</div>';
+    viewApi('getSectionDetail', sectionKey).then(function (d) {
+      var resp = d.response || {};
+      state.wizard = {
+        sectionKey: sectionKey,
+        detail: d,
+        step: initialWizardStep(resp),
+        draft: {
+          examMode: resp.Exam_Mode || '',
+          examFormat: resp.Exam_Format || '',
+          scheduleConfirmed: String(resp.Schedule_Confirmed || ''),
+          requestedExamDate: resp.Requested_Exam_Date || '',
+          requestedStartTime: resp.Requested_Start_Time || '',
+          requestedEndTime: resp.Requested_End_Time || '',
+          scheduleChangeReason: resp.Schedule_Change_Reason || '',
+          studentListConfirmed: String(resp.Student_List_Confirmed || ''),
+          studentNotes: resp.Student_Notes || '',
+          roomType: resp.Room_Type || '',
+          expectedRoomCount: resp.Expected_Room_Count === '' || resp.Expected_Room_Count === null || resp.Expected_Room_Count === undefined ? '' : resp.Expected_Room_Count,
+          specialAccommodations: resp.Special_Accommodations || '',
+          materialSource: resp.Material_Source || '',
+          printSided: resp.Print_Sided || '',
+          stapleMode: resp.Staple_Mode || '',
+          pageRanges: resp.Page_Ranges || '',
+          bluebooksPerStudent: resp.Bluebooks_Per_Student === '' || resp.Bluebooks_Per_Student === null || resp.Bluebooks_Per_Student === undefined ? '' : resp.Bluebooks_Per_Student,
+          a4PerStudent: resp.A4_Per_Student === '' || resp.A4_Per_Student === null || resp.A4_Per_Student === undefined ? '' : resp.A4_Per_Student,
+          answerSheetType: resp.Answer_Sheet_Type || '',
+          answerSheetSendForGrading: String(resp.Answer_Sheet_Send_For_Grading || ''),
+          answerSheetsNeeded: resp.Answer_Sheets_Needed || '',
+          materialNotes: resp.Material_Notes || '',
+          specialInstructions: resp.Special_Instructions || ''
+        }
+      };
+      renderSectionWizard();
+    }).catch(function (err) { renderError(err); });
+  }
+
+  function renderSectionWizard() {
+    var w = state.wizard;
+    if (!w) return;
+    var d = w.detail, resp = d.response || {}, section = d.section;
+    var isResponsible = normalizeClientEmail(resp.Responsible_Email) === normalizeClientEmail(state.profile.email);
+    var title = escapeHtml(section.courseCode) + ' · ตอน ' + escapeHtml(sectionDisplay(section));
+    var header = '<button class="btn-link" onclick="setActiveTab(\'sections\')">&larr; กลับไปหน้ารายวิชา</button>' +
+      '<section class="section-hero"><div><h1>' + title + '</h1><p>' + escapeHtml(section.courseTitle || '') +
+      ' · นักศึกษา ' + escapeHtml((d.students && d.students.length) || section.students || 0) + ' คน</p></div>' +
+      '<span class="badge badge-' + escapeHtml(resp.Status || 'not_started') + '">' + escapeHtml(statusLabel(resp.Status || 'not_started')) + '</span></section>';
+
+    if (!resp.Responsible_Email) {
+      document.getElementById('main').innerHTML = header +
+        '<section class="responsibility-alert"><div><strong>เซคนี้ยังไม่มีผู้รับผิดชอบหลัก</strong>' +
+        '<p class="muted">หากคุณเป็นผู้รับผิดชอบข้อมูลการสอบ กรุณากดยืนยันด้วยตนเอง ระบบไม่อนุญาตให้เลือกชื่อแทนผู้สอนคนอื่น</p></div>' +
+        '<button class="btn-primary" style="width:auto" onclick="doConfirmResponsibility(\'' + escapeHtml(w.sectionKey) + '\')">ยืนยันหน้าที่ของฉัน</button></section>' +
+        '<div id="detail-msg"></div>';
+      return;
+    }
+    if (!isResponsible) {
+      document.getElementById('main').innerHTML = header +
+        cardWrap('ติดตามข้อมูลร่วมกัน', '<p>ผู้รับผิดชอบหลักคือ <strong>' + escapeHtml(personLabel(resp.Responsible_Name, resp.Responsible_Email)) +
+          '</strong></p><p class="muted">คุณเห็นสถานะและติดตามความคืบหน้าได้ แต่แก้ข้อมูลไม่ได้ หากต้องเปลี่ยนผู้รับผิดชอบให้ส่งคำขอผ่านเจ้าหน้าที่หลักสูตร</p>');
+      return;
+    }
+
+    var stepsHtml = WIZARD_STEPS.map(function (item, index) {
+      var number = index + 1;
+      var classes = 'wizard-step' + (w.step === number ? ' active' : '') + (w.step > number ? ' done' : '');
+      return '<button type="button" class="' + classes + '" onclick="goWizardStep(' + number + ')">' +
+        '<span class="step-number">' + (w.step > number ? '✓' : number) + '</span><span><strong>' +
+        escapeHtml(item[0]) + '</strong><small>' + escapeHtml(item[1]) + '</small></span></button>';
+    }).join('');
+    var revision = '';
+    var responsibilityBanner = '<div class="wizard-note" style="margin-bottom:14px"><strong>ผู้รับผิดชอบข้อมูลรอบนี้:</strong> ' + escapeHtml(personLabel(resp.Responsible_Name, resp.Responsible_Email)) +
+      '<br>การยืนยันผู้รับผิดชอบเสร็จแล้ว จึงไม่ใช้พื้นที่หนึ่งขั้นของแบบฟอร์ม</div>';
+    document.getElementById('main').innerHTML = header + revision + responsibilityBanner +
+      '<div class="wizard-shell"><aside class="wizard-steps content-card">' + stepsHtml + '</aside>' +
+      '<section class="wizard-panel content-card">' + wizardPanelHtml(w) + '</section></div><div id="detail-msg"></div>';
+  }
+
+  function wizardPanelHtml(w) {
+    var step = w.step, x = w.draft, d = w.detail;
+    var body = '';
+    if (step === 1) {
+      body = '<header><h2>เลือกรูปแบบการจัดสอบ</h2><p>ระบุว่ารายวิชานี้จัดสอบอย่างไร เพื่อให้ข้อมูลฉบับใช้งานครบถ้วน</p></header>' +
+        choiceGrid('w-exam-mode', [
+          ['central','สอบในช่วงเวลาสอบที่กำหนด'],['online','สอบออนไลน์'],['in_class','สอบในคาบเรียน'],
+          ['self_arranged','จัดสอบนอกช่วงเวลาด้วยตนเอง'],['no_exam','ไม่มีการสอบ'],['other','รูปแบบอื่น']
+        ], x.examMode) +
+        '<label style="margin-top:15px">ลักษณะข้อสอบ</label><select id="w-exam-format">' +
+        optionList(['','ปรนัย','อัตนัย','ผสม','ปฏิบัติ'], x.examFormat, 'เลือกประเภทข้อสอบ') + '</select>';
+    } else if (step === 2) {
+      body = '<header><h2>ตรวจสอบวันและเวลาสอบ</h2><p>หากข้อมูลเดิมไม่ถูกต้อง ให้ระบุวันเวลาใหม่พร้อมเหตุผล ส่วนห้องสอบและผู้คุมสอบดำเนินการนอกระบบนี้</p></header>' +
+        '<div class="wizard-note">กำหนดเดิม: ' + escapeHtml(d.section.examDate || 'รอจัดตาราง') + ' ' +
+        escapeHtml(d.section.startTime || '') + '</div>' +
+        '<div style="margin-top:15px">' + choiceGrid('w-schedule-confirmed', [['yes','ยืนยันกำหนดเดิม'],['no','ขอเปลี่ยนวันหรือเวลา']], x.scheduleConfirmed) + '</div>' +
+        '<div class="field-grid" style="margin-top:15px"><div><label>วันที่ต้องการ</label><input type="date" id="w-requested-date" value="' + escapeHtml(x.requestedExamDate) + '"></div>' +
+        '<div><label>เวลาเริ่ม</label><input type="time" id="w-requested-start" value="' + escapeHtml(x.requestedStartTime) + '"></div>' +
+        '<div><label>เวลาสิ้นสุด</label><input type="time" id="w-requested-end" value="' + escapeHtml(x.requestedEndTime) + '"></div>' +
+        '<div class="full"><label>เหตุผลที่ขอเปลี่ยน</label><textarea id="w-schedule-reason">' + escapeHtml(x.scheduleChangeReason) + '</textarea></div></div>';
+    } else if (step === 3) {
+      var students = d.students || [];
+      body = '<header><h2>ตรวจรายชื่อนักศึกษา</h2><p>ตรวจจำนวนและรายชื่อ หากคลาดเคลื่อนให้แจ้งในหมายเหตุโดยไม่แก้ข้อมูลนำเข้าดิบ</p></header>' +
+        '<div class="stat-grid"><div class="stat-card"><div class="stat-label">นักศึกษาที่ลงทะเบียน</div><div class="stat-value">' + students.length + '</div></div></div>' +
+        choiceGrid('w-student-confirmed', [['yes','รายชื่อและจำนวนถูกต้อง'],['no','พบข้อมูลคลาดเคลื่อน']], x.studentListConfirmed) +
+        '<label style="margin-top:15px">หมายเหตุเกี่ยวกับรายชื่อ</label><textarea id="w-student-notes">' + escapeHtml(x.studentNotes) + '</textarea>' +
+        '<button type="button" class="btn-secondary" style="width:auto;margin:12px 0" onclick="createRosterChangeRequest()">สร้างคำขอแก้ไขรายชื่อ</button>' +
+        '<details><summary>ดูรายชื่อนักศึกษา (' + students.length + ' คน)</summary>' +
+        tableHtml(students.slice(0, 100), [
+          {key:'studentId',label:'รหัสนักศึกษา'},{key:'name',label:'ชื่อ'},{key:'sname',label:'นามสกุล'},{key:'major',label:'สาขา'}
+        ]) + '</details>';
+    } else if (step === 4) {
+      var roomNotRequired = x.examMode === 'online' || x.examMode === 'no_exam';
+      body = '<header><h2>ห้องและข้อกำหนดพิเศษ</h2><p>แจ้งความต้องการเพื่อให้เจ้าหน้าที่นำไปประกอบการจัดห้องภายนอกระบบ</p></header>' +
+        '<div class="wizard-note"><strong>ขอบเขตของหน้านี้</strong><br>เป็นการแจ้งประเภทห้อง จำนวนโดยประมาณ และข้อกำหนดการเข้าถึงเท่านั้น การจัดห้องจริงและผู้คุมสอบยังดำเนินการด้วยมือภายนอกระบบตามที่กำหนดไว้</div>' +
+        (roomNotRequired
+          ? '<div class="wizard-note" style="margin-top:14px">รูปแบบการสอบที่เลือกไม่ต้องให้ระบบเตรียมห้อง หากมีข้อกำหนดพิเศษยังสามารถบันทึกด้านล่างได้</div>'
+          : '<div class="field-grid" style="margin-top:16px"><div><label for="w-room-type">ประเภทห้องที่ต้องการ</label><select id="w-room-type">' + optionList(['','normal','computer','accessible','other'], x.roomType, 'เลือกประเภทห้อง', {normal:'ห้องสอบปกติ',computer:'ห้องคอมพิวเตอร์',accessible:'ห้องที่รองรับการเข้าถึง',other:'รูปแบบอื่น'}) + '</select></div>' +
+            '<div><label for="w-room-count">จำนวนห้องโดยประมาณ</label><input type="number" id="w-room-count" min="1" step="1" inputmode="numeric" value="' + escapeHtml(x.expectedRoomCount) + '" placeholder="เช่น 1"></div></div>') +
+        '<label style="margin-top:16px">ข้อกำหนดพิเศษ อุปกรณ์ หรือการเข้าถึง</label><textarea id="w-special-accommodations" placeholder="เช่น ต้องใช้ห้องคอมพิวเตอร์ มีนักศึกษาที่ต้องใช้พื้นที่รถเข็น หรือมีข้อจำกัดการจัดที่นั่ง">' + escapeHtml(x.specialAccommodations) + '</textarea>';
+    } else if (step === 5) {
+      body = '<header><h2>ไฟล์และรูปแบบข้อสอบ</h2><p>อัปโหลดได้มากกว่าหนึ่งไฟล์ พร้อมระบุวิธีพิมพ์ การจัดชุด และช่วงหน้าที่เจ้าหน้าที่ต้องใช้</p></header>' +
+        choiceGrid('w-material-source', [['upload','ส่งไฟล์ข้อสอบผ่านระบบ'],['bring_own','นำไฟล์หรือข้อสอบมาส่งเอง'],['not_required','ไม่มีไฟล์ข้อสอบที่ต้องส่ง']], x.materialSource) +
+        '<div style="margin-top:15px">' + examFilesHtml(d.materials || [], true, 'wizard') + '</div>' +
+        '<div class="wizard-note" style="margin-top:15px"><strong>เพิ่มไฟล์ข้อสอบ</strong><br>' +
+        '<input type="file" id="wizard-file" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="uploadWizardFiles(this)">' +
+        '<div id="wizard-file-msg" class="muted">ระบบตรวจสิทธิ์ซ้ำก่อนเก็บไฟล์ทุกครั้ง</div></div>' +
+        '<div class="field-grid" style="margin-top:16px"><div><label for="w-print-sided">วิธีพิมพ์</label><select id="w-print-sided">' + optionList(['','single','double','by_range'], x.printSided, 'เลือกวิธีพิมพ์', {single:'พิมพ์หน้าเดียว',double:'พิมพ์หน้า–หลัง',by_range:'แตกต่างกันตามช่วงหน้า'}) + '</select></div>' +
+        '<div><label for="w-staple-mode">การจัดชุดและการเย็บ</label><select id="w-staple-mode">' + optionList(['','staple_each','no_staple','separate_sets'], x.stapleMode, 'เลือกวิธีจัดชุด', {staple_each:'เย็บมุมทุกชุด',no_staple:'ไม่เย็บ',separate_sets:'แยกเป็นหลายชุดตามช่วงหน้า'}) + '</select></div>' +
+        '<div class="full"><label for="w-page-ranges">ช่วงหน้าที่ต้องพิมพ์</label><input id="w-page-ranges" value="' + escapeHtml(x.pageRanges) + '" placeholder="เช่น ทั้งหมด หรือ 1–5 หน้า–หลัง; 6–8 หน้าเดียว"><small class="muted">หากพิมพ์ทั้งไฟล์ให้กรอก “ทั้งหมด”</small></div></div>' +
+        '<label style="margin-top:15px">หมายเหตุถึงเจ้าหน้าที่หลักสูตร (ถ้ามี)</label>' +
+        '<textarea id="w-special-notes" placeholder="เช่น ไฟล์นี้เป็นฉบับแก้ไข หรือมีรายละเอียดที่เจ้าหน้าที่ควรทราบ">' + escapeHtml(x.specialInstructions) + '</textarea>';
+    } else if (step === 6) {
+      var studentCount = Number((d.students && d.students.length) || d.section.students || 0);
+      var sparePercent = 5;
+      body = '<header><h2>จำนวนและวัสดุ</h2><p>ระบุจำนวนที่ใช้ต่อคน ระบบคำนวณยอดที่ต้องเตรียมโดยเผื่อสำรอง 5% ให้ทุกประเภท</p></header>' +
+        '<div class="wizard-note"><strong>วิธีกรอก</strong><br>หากไม่ต้องการสมุดเขียนตอบหรือกระดาษ A4 ให้กรอก <strong>0</strong> ห้ามปล่อยช่องว่าง เพื่อให้เจ้าหน้าที่ทราบว่าได้ตรวจสอบแล้ว</div>' +
+        '<div class="field-grid" style="margin-top:16px">' +
+        '<div><label for="w-bluebooks">สมุดเขียนตอบต่อคน</label><input type="number" id="w-bluebooks" min="0" step="1" inputmode="numeric" value="' + escapeHtml(x.bluebooksPerStudent) + '" placeholder="ไม่ใช้ให้กรอก 0" oninput="updateMaterialPreview()"><small class="muted">จำนวนเล่มต่อคน · ไม่ใช้ให้กรอก 0</small></div>' +
+        '<div><label for="w-a4">กระดาษ A4 ต่อคน</label><input type="number" id="w-a4" min="0" step="1" inputmode="numeric" value="' + escapeHtml(x.a4PerStudent) + '" placeholder="ไม่ใช้ให้กรอก 0" oninput="updateMaterialPreview()"><small class="muted">จำนวนแผ่นต่อคน · ไม่ใช้ให้กรอก 0</small></div>' +
+        '</div>' +
+        '<div style="margin-top:18px"><label>กระดาษคำตอบแบบฝนมาตรฐาน</label>' +
+        choiceGrid('w-answer-sheet-use', [['use','ใช้'],['not_use','ไม่ใช้']], normalizeAnswerSheetChoice(x.answerSheetType)) + '</div>' +
+        '<div class="wizard-note" style="margin-top:12px"><strong>เลือก “ใช้”</strong> เมื่อต้องการกระดาษคำตอบแบบฝนมาตรฐาน ระบบจะคำนวณคนละ 1 แผ่นและสำรอง 5%<br><strong>ไม่รวม</strong> ใบคำตอบแบบฝนที่อาจารย์ออกแบบหรือจัดทำมาเอง — กรณีนั้นให้เลือก “ไม่ใช้”</div>' +
+        '<div id="material-preview" style="margin-top:16px">' + materialPreviewHtml(studentCount, x.bluebooksPerStudent, x.a4PerStudent, normalizeAnswerSheetChoice(x.answerSheetType), sparePercent) + '</div>' +
+        '<label style="margin-top:16px">อุปกรณ์หรือหมายเหตุเพิ่มเติม (ถ้ามี)</label><textarea id="w-material-notes" placeholder="เช่น ต้องการกระดาษทด หรือมีวัสดุอื่นที่เจ้าหน้าที่ควรเตรียม">' + escapeHtml(x.materialNotes) + '</textarea>';
+    } else {
+      var reviewStudentCount = Number((d.students && d.students.length) || d.section.students || 0);
+      var reviewAnswerSheet = normalizeAnswerSheetChoice(x.answerSheetType);
+      body = '<header><h2>ตรวจทานและบันทึกเป็นข้อมูลฉบับใช้งาน</h2><p>เมื่อยืนยันแล้ว ระบบจะใช้ข้อมูลและไฟล์ล่าสุดนี้ทันที อาจารย์ผู้รับผิดชอบยังกลับมาแก้ไขภายหลังได้</p></header>' +
+        '<dl class="review-summary">' +
+        reviewRow('รูปแบบการจัดสอบ', labelValue(x.examMode)) +
+        reviewRow('ประเภทข้อสอบ', x.examFormat || '-') +
+        reviewRow('วัน เวลา และการจัดสอบ', x.scheduleConfirmed === 'yes' ? 'ยืนยันกำหนดเดิม' : 'ขอเปลี่ยน: ' + (x.requestedExamDate || '-')) +
+        reviewRow('รายชื่อนักศึกษา', x.studentListConfirmed === 'yes' ? 'ยืนยันว่าถูกต้อง' : 'มีหมายเหตุให้ตรวจสอบ') +
+        reviewRow('ห้องและข้อกำหนดพิเศษ', roomRequirementLabel(x)) +
+        reviewRow('ไฟล์ข้อสอบ', labelValue(x.materialSource)) +
+        reviewRow('วิธีพิมพ์และการจัดชุด', printRequirementLabel(x)) +
+        reviewRow('สมุดเขียนตอบ', materialReviewLabel(x.bluebooksPerStudent, reviewStudentCount, 'เล่ม')) +
+        reviewRow('กระดาษ A4', materialReviewLabel(x.a4PerStudent, reviewStudentCount, 'แผ่น')) +
+        reviewRow('กระดาษคำตอบแบบฝนมาตรฐาน', reviewAnswerSheet === 'use' ? materialTotal(reviewStudentCount, 1, 5) + ' แผ่น (รวมสำรอง 5%)' : 'ไม่ใช้') +
+        reviewRow('หมายเหตุวัสดุ', x.materialNotes || '-') +
+        reviewRow('หมายเหตุถึงเจ้าหน้าที่', x.specialInstructions || '-') + '</dl>' +
+        '<div class="wizard-note" style="margin-top:16px">การกด “ยืนยันข้อมูลฉบับใช้งาน” จะบันทึกเวลาและบัญชีผู้ยืนยันในประวัติระบบ โดยไม่ต้องรอเจ้าหน้าที่อนุมัติและไม่มีขั้นตอนส่งกลับแก้ไข</div>';
+    }
+    return body + wizardActionsHtml(w);
+  }
+
+  function wizardActionsHtml(w) {
+    return '<footer class="wizard-actions"><span class="autosave-status" id="autosave-status">บันทึกร่างอัตโนมัติเมื่อเปลี่ยนขั้น</span>' +
+      '<div>' + (w.step > 1 ? '<button class="btn-secondary" onclick="wizardPrevious()">ย้อนกลับ</button>' : '') +
+      (w.step < 7
+        ? '<button class="btn-primary" style="width:auto" onclick="wizardNext()">บันทึกและถัดไป</button>'
+        : '<button class="btn-primary" style="width:auto" onclick="submitWizard()">ยืนยันข้อมูลฉบับใช้งาน</button>') +
+      '</div></footer>';
+  }
+
+  function choiceGrid(name, choices, selected) {
+    return '<div class="choice-grid">' + choices.map(function (choice) {
+      return '<label class="choice' + (String(selected) === choice[0] ? ' selected' : '') + '">' +
+        '<input type="radio" name="' + name + '" value="' + escapeHtml(choice[0]) + '"' +
+        (String(selected) === choice[0] ? ' checked' : '') + ' onchange="markChoiceSelected(this)"><span>' + escapeHtml(choice[1]) + '</span></label>';
+    }).join('') + '</div>';
+  }
+
+  function optionList(values, selected, placeholder, labels) {
+    return values.map(function (value, index) {
+      var label = labels && labels[value] ? labels[value] : (value || placeholder || '');
+      return '<option value="' + escapeHtml(value) + '"' + (String(selected) === String(value) ? ' selected' : '') +
+        (index === 0 && value === '' ? ' disabled' : '') + '>' + escapeHtml(label) + '</option>';
+    }).join('');
+  }
+
+  function markChoiceSelected(input) {
+    var labels = document.querySelectorAll('input[name="' + input.name + '"]');
+    for (var i = 0; i < labels.length; i++) labels[i].parentNode.classList.remove('selected');
+    input.parentNode.classList.add('selected');
+    if (input.name === 'w-answer-sheet-use') updateMaterialPreview();
+  }
+
+  function normalizeAnswerSheetChoice(value) {
+    var text = String(value || '').toLowerCase();
+    if (['use','yes','standard','standard_omr','ใช้','ใช้และส่งตรวจ'].indexOf(text) !== -1) return 'use';
+    if (['not_use','no','none','ไม่ใช้'].indexOf(text) !== -1) return 'not_use';
+    return '';
+  }
+
+  function materialTotal(studentCount, perStudent, sparePercent) {
+    var students = Math.max(0, Number(studentCount) || 0);
+    var perPerson = Math.max(0, Number(perStudent) || 0);
+    var base = students * perPerson;
+    return base ? base + Math.ceil(base * (Number(sparePercent) || 0) / 100) : 0;
+  }
+
+  function materialReviewLabel(perStudent, studentCount, unit) {
+    if (perStudent === '' || perStudent === null || perStudent === undefined) return 'ยังไม่ได้ระบุ';
+    return escapeHtml(perStudent) + ' ' + unit + '/คน · เตรียมรวม ' + materialTotal(studentCount, perStudent, 5) + ' ' + unit + ' (รวมสำรอง 5%)';
+  }
+
+  function roomRequirementLabel(x) {
+    if (x.examMode === 'online' || x.examMode === 'no_exam') {
+      return 'ไม่ต้องจัดห้อง' + (x.specialAccommodations ? ' · ' + x.specialAccommodations : '');
+    }
+    var roomLabels = {normal:'ห้องสอบปกติ',computer:'ห้องคอมพิวเตอร์',accessible:'ห้องที่รองรับการเข้าถึง',other:'รูปแบบอื่น',not_required:'ไม่ต้องจัดห้อง'};
+    var value = roomLabels[x.roomType] || 'ยังไม่ได้ระบุประเภทห้อง';
+    if (x.expectedRoomCount !== '' && x.expectedRoomCount !== undefined) value += ' · ประมาณ ' + x.expectedRoomCount + ' ห้อง';
+    if (x.specialAccommodations) value += ' · ' + x.specialAccommodations;
+    return value;
+  }
+
+  function printRequirementLabel(x) {
+    if (x.materialSource !== 'upload') return 'ไม่ต้องระบุคำสั่งพิมพ์ในระบบ';
+    var printLabels = {single:'หน้าเดียว',double:'หน้า–หลัง',by_range:'ตามช่วงหน้า'};
+    var stapleLabels = {staple_each:'เย็บมุมทุกชุด',no_staple:'ไม่เย็บ',separate_sets:'แยกหลายชุด'};
+    return (printLabels[x.printSided] || 'ยังไม่ได้ระบุวิธีพิมพ์') + ' · ' +
+      (stapleLabels[x.stapleMode] || 'ยังไม่ได้ระบุการจัดชุด') + ' · หน้า ' + (x.pageRanges || 'ยังไม่ได้ระบุ');
+  }
+
+  function materialPreviewHtml(studentCount, bluebooks, a4, answerSheetChoice, sparePercent) {
+    var examSets = materialTotal(studentCount, 1, sparePercent);
+    var bluebookText = bluebooks === '' || bluebooks === undefined ? 'รอระบุ' : materialTotal(studentCount, bluebooks, sparePercent) + ' เล่ม';
+    var a4Text = a4 === '' || a4 === undefined ? 'รอระบุ' : materialTotal(studentCount, a4, sparePercent) + ' แผ่น';
+    var answerText = answerSheetChoice === 'use' ? materialTotal(studentCount, 1, sparePercent) + ' แผ่น' : (answerSheetChoice === 'not_use' ? 'ไม่ใช้' : 'รอเลือก');
+    return '<div class="stat-grid">' +
+      statCard('ชุดข้อสอบ', examSets + ' ชุด') +
+      statCard('สมุดเขียนตอบ', bluebookText) +
+      statCard('กระดาษ A4', a4Text) +
+      statCard('แบบฝนมาตรฐาน', answerText) + '</div>' +
+      '<p class="muted" style="margin-top:8px">คำนวณจากนักศึกษา ' + escapeHtml(studentCount) + ' คน และปัดจำนวนสำรองขึ้นเป็นหน่วยเต็ม</p>';
+  }
+
+  function updateMaterialPreview() {
+    if (!state.wizard) return;
+    var target = document.getElementById('material-preview');
+    if (!target) return;
+    var students = Number((state.wizard.detail.students && state.wizard.detail.students.length) || state.wizard.detail.section.students || 0);
+    target.innerHTML = materialPreviewHtml(students, inputValue('w-bluebooks'), inputValue('w-a4'), selectedRadio('w-answer-sheet-use'), 5);
+  }
+
+  function normalizeClientEmail(value) { return String(value || '').trim().toLowerCase(); }
+  function selectedRadio(name) {
+    var input = document.querySelector('input[name="' + name + '"]:checked');
+    return input ? input.value : '';
+  }
+  function inputValue(id) { var el = document.getElementById(id); return el ? el.value : undefined; }
+
+  function collectWizardStep() {
+    var x = state.wizard.draft, step = state.wizard.step, value;
+    if (step === 1) {
+      x.examMode = selectedRadio('w-exam-mode') || x.examMode;
+      value = inputValue('w-exam-format'); if (value !== undefined) x.examFormat = value;
+    } else if (step === 2) {
+      x.scheduleConfirmed = selectedRadio('w-schedule-confirmed') || x.scheduleConfirmed;
+      x.requestedExamDate = inputValue('w-requested-date') || '';
+      x.requestedStartTime = inputValue('w-requested-start') || '';
+      x.requestedEndTime = inputValue('w-requested-end') || '';
+      x.scheduleChangeReason = inputValue('w-schedule-reason') || '';
+    } else if (step === 3) {
+      x.studentListConfirmed = selectedRadio('w-student-confirmed') || x.studentListConfirmed;
+      x.studentNotes = inputValue('w-student-notes') || '';
+    } else if (step === 4) {
+      if (x.examMode === 'online' || x.examMode === 'no_exam') {
+        x.roomType = 'not_required';
+        x.expectedRoomCount = 0;
+      } else {
+        value = inputValue('w-room-type'); if (value !== undefined) x.roomType = value;
+        value = inputValue('w-room-count'); if (value !== undefined) x.expectedRoomCount = value;
+      }
+      x.specialAccommodations = inputValue('w-special-accommodations') || '';
+    } else if (step === 5) {
+      x.materialSource = selectedRadio('w-material-source') || x.materialSource;
+      value = inputValue('w-print-sided'); if (value !== undefined) x.printSided = value;
+      value = inputValue('w-staple-mode'); if (value !== undefined) x.stapleMode = value;
+      value = inputValue('w-page-ranges'); if (value !== undefined) x.pageRanges = value.trim();
+      x.specialInstructions = inputValue('w-special-notes') || '';
+    } else if (step === 6) {
+      value = inputValue('w-bluebooks'); if (value !== undefined) x.bluebooksPerStudent = value;
+      value = inputValue('w-a4'); if (value !== undefined) x.a4PerStudent = value;
+      x.answerSheetType = selectedRadio('w-answer-sheet-use') || x.answerSheetType;
+      x.answerSheetSendForGrading = x.answerSheetType === 'use' ? 'yes' : 'no';
+      x.answerSheetsNeeded = x.answerSheetType === 'use'
+        ? materialTotal(Number((state.wizard.detail.students && state.wizard.detail.students.length) || state.wizard.detail.section.students || 0), 1, 5)
+        : 0;
+      x.materialNotes = inputValue('w-material-notes') || '';
+    }
+    x.draftStep = step;
+    return x;
+  }
+
+  function goWizardStep(step) {
+    collectWizardStep();
+    state.wizard.step = Math.max(1, Math.min(7, step));
+    renderSectionWizard();
+  }
+  function wizardPrevious() { goWizardStep(state.wizard.step - 1); }
+  function wizardNext() {
+    if (state.wizard.step === 4) {
+      var roomError = validateRoomStepClient();
+      if (roomError) { setMsg('detail-msg', roomError); return; }
+    }
+    if (state.wizard.step === 5) {
+      var printError = validateFileAndPrintStepClient();
+      if (printError) { setMsg('detail-msg', printError); return; }
+    }
+    if (state.wizard.step === 6) {
+      var materialError = validateMaterialStepClient();
+      if (materialError) {
+        setMsg('detail-msg', materialError);
+        return;
+      }
+    }
+    var next = Math.min(7, state.wizard.step + 1);
+    saveWizardDraft(false, next).then(function () { state.wizard.step = next; renderSectionWizard(); });
+  }
+
+  function validateRoomStepClient() {
+    var x = state.wizard.draft;
+    if (x.examMode !== 'central') return '';
+    var roomType = inputValue('w-room-type');
+    var count = inputValue('w-room-count');
+    if (!roomType) return 'กรุณาเลือกประเภทห้องที่ต้องการ';
+    if (count === '' || !isFinite(Number(count)) || Number(count) < 1 || Math.floor(Number(count)) !== Number(count)) {
+      return 'กรุณาระบุจำนวนห้องโดยประมาณเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป';
+    }
+    return '';
+  }
+
+  function validateFileAndPrintStepClient() {
+    var source = selectedRadio('w-material-source');
+    if (!source) return 'กรุณาเลือกวิธีส่งหรือจัดเตรียมข้อสอบ';
+    if (source !== 'upload') return '';
+    if (!inputValue('w-print-sided')) return 'กรุณาเลือกวิธีพิมพ์ข้อสอบ';
+    if (!inputValue('w-staple-mode')) return 'กรุณาเลือกวิธีจัดชุดหรือการเย็บข้อสอบ';
+    if (!String(inputValue('w-page-ranges') || '').trim()) return 'กรุณาระบุช่วงหน้าที่ต้องพิมพ์ หรือกรอก “ทั้งหมด”';
+    return '';
+  }
+
+  function validateMaterialStepClient() {
+    var bluebooks = inputValue('w-bluebooks');
+    var a4 = inputValue('w-a4');
+    var answerSheet = selectedRadio('w-answer-sheet-use');
+    function validWholeNumber(value) {
+      return value !== '' && isFinite(Number(value)) && Number(value) >= 0 && Math.floor(Number(value)) === Number(value);
+    }
+    if (!validWholeNumber(bluebooks)) return 'กรุณาระบุสมุดเขียนตอบต่อคนเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป หากไม่ใช้ให้กรอก 0';
+    if (!validWholeNumber(a4)) return 'กรุณาระบุกระดาษ A4 ต่อคนเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป หากไม่ใช้ให้กรอก 0';
+    if (!answerSheet) return 'กรุณาเลือก “ใช้” หรือ “ไม่ใช้” กระดาษคำตอบแบบฝนมาตรฐาน';
+    return '';
+  }
+  function submitWizard() {
+    openActionDialog({
+      title: 'ยืนยันข้อมูลฉบับใช้งาน',
+      description: 'ระบบจะใช้ข้อมูลและไฟล์ล่าสุดนี้ทันทีโดยไม่ผ่านขั้นอนุมัติ คุณสามารถกลับมาแก้ไขเซคของตนเองได้ภายหลัง',
+      confirmLabel: 'ยืนยันข้อมูลฉบับใช้งาน'
+    }).then(function (result) {
+      if (!result) return;
+      saveWizardDraft(true).then(function () {
+        showToast('บันทึกข้อมูลและไฟล์ข้อสอบเป็นฉบับใช้งานแล้ว', 'ok');
+        setActiveTab('overview');
+      });
+    });
+  }
+  function saveWizardDraft(submit, targetStep) {
+    var payload = collectWizardStep();
+    payload.wizardVersion = 2;
+    payload.draftStep = submit ? 7 : (targetStep || state.wizard.step);
+    var status = document.getElementById('autosave-status');
+    if (status) status.textContent = 'กำลังบันทึก...';
+    return api('saveExamResponse', state.wizard.sectionKey, payload, !!submit).then(function (result) {
+      if (status) status.textContent = submit ? 'ส่งข้อมูลแล้ว' : 'บันทึกร่างล่าสุดเมื่อสักครู่';
+      return result;
+    }).catch(function (err) {
+      setMsg('detail-msg', String(err && err.message ? err.message : err));
+      throw err;
+    });
+  }
+
+  function readAndUploadExamFile(file, sectionKey) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        api('uploadExamFile', sectionKey, {
+          name: file.name, mimeType: file.type, base64: String(reader.result || '').split(',')[1] || ''
+        }).then(resolve).catch(reject);
+      };
+      reader.onerror = function () { reject(new Error('ไม่สามารถอ่านไฟล์ ' + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function uploadExamFileQueue(files, sectionKey, onProgress) {
+    var list = Array.prototype.slice.call(files || []);
+    var uploaded = [];
+    return list.reduce(function (chain, file, index) {
+      return chain.then(function () {
+        if (onProgress) onProgress(index + 1, list.length, file.name);
+        return readAndUploadExamFile(file, sectionKey).then(function (result) { uploaded.push(result); });
+      });
+    }, Promise.resolve()).then(function () { return uploaded; }).catch(function (err) {
+      err.uploadedResults = uploaded;
+      throw err;
+    });
+  }
+
+  function uploadWizardFiles(input) {
+    var files = input.files;
+    if (!files || !files.length || !state.wizard) return;
+    var msg = document.getElementById('wizard-file-msg');
+    input.disabled = true;
+    uploadExamFileQueue(files, state.wizard.sectionKey, function (current, total, name) {
+      if (msg) msg.textContent = 'กำลังอัปโหลด ' + current + '/' + total + ' · ' + name;
+    }).then(function (results) {
+      var added = results.map(function (result) { return result.material; }).filter(Boolean).reverse();
+      state.wizard.detail.materials = added.concat(state.wizard.detail.materials || []);
+      input.disabled = false; input.value = '';
+      renderSectionWizard();
+      showToast('อัปโหลดสำเร็จ ' + results.length + ' ไฟล์', 'ok');
+    }).catch(function (err) {
+      input.disabled = false; input.value = '';
+      var completed = (err && err.uploadedResults) || [];
+      if (completed.length) {
+        var partial = completed.map(function (result) { return result.material; }).filter(Boolean).reverse();
+        state.wizard.detail.materials = partial.concat(state.wizard.detail.materials || []);
+        renderSectionWizard();
+      }
+      showToast((completed.length ? 'อัปโหลดสำเร็จ ' + completed.length + ' ไฟล์ แต่มีไฟล์ที่ไม่สำเร็จ: ' : '') + String(err && err.message ? err.message : err), 'error');
+    });
+  }
+
+  function createRosterChangeRequest() {
+    if (!state.wizard) return;
+    collectWizardStep();
+    openActionDialog({
+      title: 'แจ้งแก้ไขรายชื่อนักศึกษา',
+      description: 'ระบุรหัสนักศึกษาและข้อมูลที่คลาดเคลื่อน เจ้าหน้าที่จะตรวจสอบก่อนแก้ข้อมูลต้นทาง',
+      confirmLabel: 'ส่งคำขอแก้ไข',
+      fields: [{ name: 'detail', label: 'รายละเอียดที่ต้องแก้ไข', type: 'textarea', required: true, value: state.wizard.draft.studentNotes || '', placeholder: 'เช่น 6501xxxx ไม่พบรายชื่อในเซค' }]
+    }).then(function (result) {
+      if (!result) return;
+      api('requestChange', state.wizard.sectionKey, 'รายชื่อนักศึกษา: ' + result.detail).then(function () {
+        showToast('ส่งคำขอแก้ไขแล้ว ข้อมูลต้นทางยังไม่เปลี่ยนจนกว่าเจ้าหน้าที่ตรวจสอบ', 'ok');
+      }).catch(function (err) { showToast(err.message || err, 'error'); });
+    });
+  }
+
+  function reviewRow(label, value) {
+    return '<div><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(value || '-') + '</dd></div>';
+  }
+  function labelValue(value) {
+    return {
+      central:'สอบในช่วงเวลาสอบที่กำหนด',online:'สอบออนไลน์',in_class:'สอบในคาบเรียน',
+      self_arranged:'จัดสอบนอกช่วงเวลาด้วยตนเอง',no_exam:'ไม่มีการสอบ',other:'รูปแบบอื่น',
+      upload:'ส่งไฟล์ข้อสอบผ่านระบบ',bring_own:'นำไฟล์หรือข้อสอบมาส่งเอง',not_required:'ไม่มีไฟล์ข้อสอบที่ต้องส่ง'
+    }[value] || value || '-';
+  }
+
+  function doConfirmResponsibility(sectionKey) {
+    if (!workflowIsOpen()) {
+      renderError(new Error('ยังไม่มีรอบสอบที่เปิดใช้งาน กรุณารอ Admin เปิดรอบสอบก่อน'));
+      return;
+    }
+    api('confirmResponsibility', sectionKey).then(function () { openSectionDetail(sectionKey); }).catch(function (err) {
+      if (document.getElementById('detail-msg')) {
+        setMsg('detail-msg', String(err && err.message ? err.message : err));
+      } else {
+        renderError(err);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Program staff / admin: read-only final instructor submissions
+  // ---------------------------------------------------------------
+  function renderFinalSubmissions() {
+    beginViewRender();
+    viewApi('listFinalSubmissions').then(function (rows) {
+      state.finalSubmissionRows = rows;
+      var main = document.getElementById('main');
+      var intro = pageIntroHtml('ข้อมูลล่าสุดในขอบเขตหลักสูตร', 'ข้อมูลและข้อสอบที่อาจารย์ส่งแล้ว', 'ข้อมูลที่อาจารย์ยืนยันถือเป็นฉบับใช้งานทันที เจ้าหน้าที่เปิดดูและดาวน์โหลดได้โดยไม่มีขั้นอนุมัติหรือส่งกลับแก้ไข');
+      if (!rows.length) { main.innerHTML = intro + cardWrap('ข้อมูลที่ส่งแล้ว', '<p class="muted">ยังไม่มีอาจารย์ยืนยันข้อมูลฉบับใช้งานในขณะนี้</p>'); return; }
+      var listHtml = rows.map(function (r, i) {
+        return '<button type="button" class="task-item" style="width:100%;cursor:pointer;text-align:left" onclick="selectFinalSubmissionRow(' + i + ')"><div><div class="task-title">' + escapeHtml(r.courseCode) + ' ตอน ' + escapeHtml(sectionDisplay(r)) + '</div>' +
+          '<div class="task-detail">' + escapeHtml(r.courseTitle || '') + ' · ' + escapeHtml(personLabel(r.responsibleName, r.responsibleEmail)) + '</div></div></button>';
+      }).join('');
+      main.innerHTML = intro + '<div class="stat-grid">' + statCard('ข้อมูลฉบับใช้งาน', rows.length) +
+        statCard('สิทธิ์เจ้าหน้าที่', 'ดู / ดาวน์โหลด') + statCard('การตัดสินใจ', 'ยึดตามอาจารย์') + '</div><div class="two-col">' +
+        cardWrap('รายการที่อาจารย์ส่งแล้ว (' + rows.length + ')', listHtml) +
+        '<div class="content-card" id="review-detail"></div>' +
+        '</div>';
+      selectFinalSubmissionRow(0);
+    });
+  }
+  function selectFinalSubmissionRow(i) {
+    beginViewRender();
+    var r = state.finalSubmissionRows[i];
+    if (!r) return;
+    state.finalSubmissionIndex = i;
+    var detail = document.getElementById('review-detail');
+    detail.innerHTML = '<p class="muted">กำลังโหลด...</p>';
+    viewApi('getSectionDetail', r.sectionKey).then(function (d) {
+      var response = d.response || {};
+      var reviewStudentCount = Number((d.students && d.students.length) || d.section.students || 0);
+      var reviewAnswerSheet = normalizeAnswerSheetChoice(response.Answer_Sheet_Type);
+      var rows2 = [
+        { label: 'ผู้รับผิดชอบ', value: personLabel(response.Responsible_Name, response.Responsible_Email) },
+        { label: 'รูปแบบการสอบ', value: labelValue(response.Exam_Mode) || '-' },
+        { label: 'ประเภทข้อสอบ', value: response.Exam_Format || '-' },
+        { label: 'วันและเวลา', value: response.Schedule_Confirmed === 'yes' ? 'ยืนยันกำหนดเดิม' : 'มีคำขอเปลี่ยนแปลง' },
+        { label: 'รายชื่อนักศึกษา', value: response.Student_List_Confirmed === 'yes' ? 'ยืนยันว่าถูกต้อง' : (response.Student_Notes || '-') },
+        { label: 'ห้องและข้อกำหนดพิเศษ', value: roomRequirementLabel({examMode:response.Exam_Mode,roomType:response.Room_Type,expectedRoomCount:response.Expected_Room_Count,specialAccommodations:response.Special_Accommodations}) },
+        { label: 'การส่งไฟล์ข้อสอบ', value: labelValue(response.Material_Source) || '-' },
+        { label: 'วิธีพิมพ์และการจัดชุด', value: printRequirementLabel({materialSource:response.Material_Source,printSided:response.Print_Sided,stapleMode:response.Staple_Mode,pageRanges:response.Page_Ranges}) },
+        { label: 'สมุดเขียนตอบ', value: materialReviewLabel(response.Bluebooks_Per_Student, reviewStudentCount, 'เล่ม') },
+        { label: 'กระดาษ A4', value: materialReviewLabel(response.A4_Per_Student, reviewStudentCount, 'แผ่น') },
+        { label: 'กระดาษคำตอบแบบฝนมาตรฐาน', value: reviewAnswerSheet === 'use' ? materialTotal(reviewStudentCount, 1, 5) + ' แผ่น (รวมสำรอง 5%)' : (reviewAnswerSheet === 'not_use' ? 'ไม่ใช้' : 'ยังไม่ได้ระบุ') },
+        { label: 'หมายเหตุวัสดุ', value: response.Material_Notes || '-' },
+        { label: 'หมายเหตุถึงหลักสูตร', value: response.Special_Instructions || '-' }
+      ];
+      var fieldsHtml = rows2.map(function (f) {
+        return '<div class="task-item"><div><div class="task-title">' + (f.value && f.value !== '-' ? '✅ ' : '⬜ ') + escapeHtml(f.label) + '</div>' +
+          '<div class="task-detail">' + escapeHtml(f.value) + '</div></div></div>';
+      }).join('');
+      var fileHtml = examFilesHtml(d.materials || [], false, 'review');
+      var auditHtml = (d.audit || []).slice(0, 5).map(function (event) {
+        return '<div class="audit-event"><div><strong>' + escapeHtml(event.Action) + '</strong><small>' + escapeHtml(personLabel(event.Actor_Name, event.Actor_Email, 'ระบบ')) + ' · ' + escapeHtml(event.Created_At) + '</small></div><span class="muted">' + escapeHtml(event.Detail || '') + '</span></div>';
+      }).join('') || '<p class="muted">ยังไม่มีประวัติรายการ</p>';
+      detail.innerHTML = '<h2>' + escapeHtml(r.courseCode) + ' ตอน ' + escapeHtml(sectionDisplay(r)) + ' — ' + escapeHtml(r.courseTitle || '') + '</h2>' +
+        '<div class="review-tabs"><strong>ข้อมูลสอบ</strong></div>' + fieldsHtml +
+        '<h3 style="margin-top:18px">ไฟล์ข้อสอบ</h3>' + fileHtml +
+        '<h3 style="margin-top:18px">ประวัติการดำเนินงาน</h3>' + auditHtml +
+        '<div class="wizard-note" style="margin-top:14px">ข้อมูลนี้เป็นฉบับใช้งานล่าสุดของอาจารย์ผู้รับผิดชอบ เจ้าหน้าที่ไม่ต้องอนุมัติและไม่สามารถส่งกลับแก้ไข</div>';
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Notifications
+  // ---------------------------------------------------------------
+  function renderNotifications() {
+    beginViewRender();
+    viewApi('listNotifications').then(function (items) {
+      var main = document.getElementById('main');
+      var intro = pageIntroHtml('เฉพาะข้อมูลที่เกี่ยวข้องกับรายวิชาของคุณ', 'การแจ้งเตือนและประวัติ',
+        'ติดตามการยืนยัน การตรวจ การเปลี่ยนแปลง ไฟล์ และกิจกรรมสำคัญ',
+        items.length ? '<button class="btn-secondary" onclick="doMarkAllRead()">อ่านแล้วทั้งหมด</button>' : '');
+      if (!items.length) { main.innerHTML = intro + '<div class="content-card empty">ไม่มีการแจ้งเตือน</div>'; return; }
+      main.innerHTML = intro + '<section class="content-card">' + items.map(function (n) {
+        return '<article class="notice-row" style="' + (n.Read ? 'opacity:.58;' : '') + '"><div><strong>' + escapeHtml(n.Title) +
+          '</strong><p style="margin:4px 0">' + escapeHtml(n.Detail || '') + '</p><small>' + escapeHtml(new Date(n.Created_At).toLocaleString('th-TH')) +
+          '</small></div>' + (!n.Read ? '<span class="badge badge-submitted">ใหม่</span>' : '') + '</article>';
+      }).join('') + '</section>';
+    }).catch(function (err) { renderError(err); });
+  }
+  function doMarkAllRead() { api('markNotificationsRead', 'all').then(function () { rerenderIfActive('notifications', renderNotifications); }); }
+
+  // ---------------------------------------------------------------
+  // Admin: Users
+  // ---------------------------------------------------------------
+  var adminUsersCache = [];
+
+  function adminRoleLabels(value) {
+    var labels = { instructor: 'ผู้สอน', program_staff: 'เจ้าหน้าที่หลักสูตร', admin: 'ผู้ดูแลระบบ' };
+    return String(value || '').split(',').map(function (role) {
+      role = role.trim();
+      return labels[role] || role;
+    }).filter(Boolean).join(', ');
+  }
+
+  function adminUserIsActive(value) {
+    return !(value === false || String(value).toUpperCase() === 'FALSE');
+  }
+
+  function renderAdminUsers() {
+    beginViewRender();
+    viewApi('listUsers').then(function (users) {
+      adminUsersCache = users || [];
+      var main = document.getElementById('main');
+      var rows = adminUsersCache.map(function (u, index) {
+        var active = adminUserIsActive(u.Active);
+        return '<tr><td>' + escapeHtml(u.Email) + '</td><td>' + escapeHtml(u.Name || '') + '</td>' +
+          '<td>' + escapeHtml(adminRoleLabels(u.Role)) + '</td>' +
+          '<td><span class="badge badge-' + (active ? 'approved' : 'not_started') + '">' +
+          (active ? 'เปิดใช้งาน' : 'ปิดใช้งาน') + '</span></td>' +
+          '<td><button type="button" class="btn-secondary" data-user-index="' + index +
+          '" onclick="editAdminUser(Number(this.dataset.userIndex))">แก้ไข</button></td></tr>';
+      }).join('');
+      main.innerHTML =
+        '<div class="section-card">' +
+        '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px">' +
+        '<div><h3 style="margin-bottom:4px">ผู้ใช้งานจากบัญชี CMU</h3>' +
+        '<p class="muted" style="margin:0">ซิงก์รายชื่อบุคลากรหลักจาก e‑Overloadpay แล้วกำหนดบทบาทที่ใช้ในระบบสอบ</p></div>' +
+        '<button type="button" class="btn-secondary" id="btn-sync-users" style="width:auto" onclick="doSyncUsersFromContacts()">ซิงก์รายชื่อบุคลากร</button></div>' +
+        '<div id="user-sync-msg"></div>' +
+        '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">' +
+        '<h3 id="user-form-title">เพิ่มผู้ใช้งาน</h3>' +
+        '<label>อีเมลมหาวิทยาลัย</label><input type="email" id="u-email" placeholder="name@cmu.ac.th">' +
+        '<label>ชื่อ</label><input type="text" id="u-name">' +
+        '<label>บทบาท (เลือกได้มากกว่า 1)</label>' +
+        '<div class="row" style="margin-bottom:14px">' +
+        '<label><input type="checkbox" class="u-role" value="instructor" checked style="width:auto"> ผู้สอน</label>' +
+        '<label><input type="checkbox" class="u-role" value="program_staff" style="width:auto"> เจ้าหน้าที่หลักสูตร</label>' +
+        '<label><input type="checkbox" class="u-role" value="admin" style="width:auto"> ผู้ดูแลระบบ</label>' +
+        '</div>' +
+        '<label><input type="checkbox" id="u-active" checked style="width:auto;display:inline-block;margin-right:6px;"> เปิดใช้งาน</label>' +
+        '<div class="row"><button class="btn-primary" style="width:auto;margin-top:8px;" onclick="doUpsertUser()">บันทึก</button>' +
+        '<button class="btn-secondary" style="width:auto;margin-top:8px;" onclick="resetAdminUserForm()">ล้างแบบฟอร์ม</button></div>' +
+        '<div id="user-msg"></div>' +
+        '</div>' +
+        '<div class="section-card"><div class="row" style="justify-content:space-between"><h3>ผู้ใช้งานทั้งหมด</h3>' +
+        '<span class="muted">' + adminUsersCache.length + ' บัญชี</span></div>' +
+        '<div class="table-scroll" role="region" tabindex="0" aria-label="ตารางผู้ใช้งานแบบเลื่อนได้"><table class="data-table"><thead><tr><th>อีเมล</th><th>ชื่อ</th><th>บทบาท</th><th>สถานะ</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+        '<div id="system-assignment-inline" class="section-card"><p class="muted">กำลังโหลดขอบเขตผู้ดูแล...</p></div>';
+      viewApi('listProgramAssignments').then(function (assignments) {
+        var holder = document.getElementById('system-assignment-inline');
+        if (!holder) return;
+        holder.innerHTML = '<div class="row" style="justify-content:space-between"><div><h3>ขอบเขตของเจ้าหน้าที่หลักสูตร</h3><p class="muted">กำหนดว่าเจ้าหน้าที่แต่ละคนดูแลหลักสูตร ระดับ และกลุ่มรหัสวิชาใด</p></div>' +
+          '<button type="button" class="btn-secondary" onclick="doAddProgramAssignment()">+ เพิ่มการมอบหมาย</button></div>' + tableHtml(assignments, [
+            { key: 'Email', label: 'ผู้ดูแล' }, { key: 'Program_Code', label: 'หลักสูตร' }, { key: 'Education_Level', label: 'ระดับ', fmt: function (r) { return ({all:'ทุกระดับ',undergraduate:'ปริญญาตรี',graduate:'บัณฑิตศึกษา'})[String(r.Education_Level).toLowerCase()] || r.Education_Level; } },
+            { key: 'Course_Prefixes', label: 'รหัสวิชา' }, { key: 'Start_Date', label: 'เริ่ม' }, { key: 'End_Date', label: 'สิ้นสุด' },
+            { key: 'Status', label: 'สถานะ' }, { key: 'action', label: '', fmt: function (r) { return String(r.Status).toLowerCase() === 'active' ? '<button type="button" data-id="' + escapeHtml(r.Id) + '" onclick="doEndProgramAssignment(this.dataset.id)">ยุติ</button>' : ''; } }
+          ]);
+      });
+    }).catch(function (err) { renderError(err); });
+  }
+
+  function editAdminUser(index) {
+    var user = adminUsersCache[index];
+    if (!user) return;
+    document.getElementById('user-form-title').textContent = 'แก้ไขผู้ใช้งาน';
+    document.getElementById('u-email').value = user.Email || '';
+    document.getElementById('u-name').value = user.Name || '';
+    var roles = String(user.Role || '').split(',').map(function (role) { return role.trim(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.u-role'), function (el) {
+      el.checked = roles.indexOf(el.value) !== -1;
+    });
+    document.getElementById('u-active').checked = adminUserIsActive(user.Active);
+    document.getElementById('user-form-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetAdminUserForm() {
+    var title = document.getElementById('user-form-title');
+    if (!title) return;
+    title.textContent = 'เพิ่มผู้ใช้งาน';
+    document.getElementById('u-email').value = '';
+    document.getElementById('u-name').value = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.u-role'), function (el) {
+      el.checked = el.value === 'instructor';
+    });
+    document.getElementById('u-active').checked = true;
+    setMsg('user-msg', '');
+  }
+
+  function doSyncUsersFromContacts() {
+    var button = document.getElementById('btn-sync-users');
+    if (button) button.disabled = true;
+    setMsg('user-sync-msg', 'กำลังซิงก์รายชื่อบุคลากรจาก e‑Overloadpay...', 'ok');
+    api('syncUsersFromEOverloadContacts').then(function (result) {
+      setMsg('user-sync-msg', 'ซิงก์แล้ว: อาจารย์ ' + result.facultyCount + ' คน · ผู้ใช้ทั้งหมด ' + result.usersCount + ' บัญชี', 'ok');
+      window.setTimeout(function () { rerenderIfActive('system', renderAdminUsers); }, 700);
+    }).catch(function (err) {
+      if (button) button.disabled = false;
+      setMsg('user-sync-msg', String(err && err.message ? err.message : err));
+    });
+  }
+
+  function doUpsertUser() {
+    var email = document.getElementById('u-email').value.trim();
+    var name = document.getElementById('u-name').value.trim();
+    var role = Array.prototype.slice.call(document.querySelectorAll('.u-role:checked'))
+      .map(function (el) { return el.value; }).join(',');
+    if (!role) { setMsg('user-msg', 'กรุณาเลือกอย่างน้อย 1 บทบาท'); return; }
+    var active = document.getElementById('u-active').checked;
+    api('upsertUser', email, name, role, active).then(function () { rerenderIfActive('system', renderAdminUsers); }).catch(function (err) {
+      setMsg('user-msg', String(err && err.message ? err.message : err));
+    });
+  }
+
+    /** ----- overview ----- */
+    function renderOverview() {
+    beginViewRender();
+    viewApi('getOverviewCounts', state.previewRole || state.role).then(function (d) {
+      var main = document.getElementById('main');
+      if (d.role === 'instructor') {
+        var activeSession = d.activeSession || state.activeSession || {};
+        var workflowOpen = !activeSession.legacy && !!activeSession.sessionId;
+        var closeDate = activeSession.closeAt
+          ? new Date(activeSession.closeAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })
+          : 'รอกำหนดวัน';
+        var intro = pageIntroHtml(
+          'พื้นที่ทำงานของอาจารย์ผู้สอน',
+          'งานสอบของฉันในรอบนี้',
+          'เซคที่คุณเป็นผู้รับผิดชอบเริ่มตรวจรายชื่อนักศึกษา กรอกข้อมูลสอบ และส่งข้อสอบได้ทันที โดยไม่ต้องรอเซคอื่น',
+          '<button class="btn-primary" style="width:auto" onclick="setActiveTab(\'sections\')">ดูเซคและดำเนินการต่อ</button>'
+        );
+        var stats =
+          '<article class="stat-card instructor-stat"><div class="stat-label">เซคที่ฉันสอน</div><div class="stat-value">' + d.total + '</div><small>เห็นข้อมูลร่วมกันทุกเซค</small></article>' +
+          '<article class="stat-card instructor-stat"><div class="stat-label">รอผู้รับผิดชอบ</div><div class="stat-value">' + d.pending + '</div><small>ยังไม่มีผู้สอนยืนยัน</small></article>' +
+          '<article class="stat-card instructor-stat"><div class="stat-label">ข้อมูลฉบับใช้งาน</div><div class="stat-value">' + d.approved + '</div><small>อาจารย์ยืนยันแล้วและยังแก้ไขได้</small></article>';
+
+        var responsibility = workflowOpen ? '' : workflowClosedNotice();
+        if (workflowOpen && d.unownedSection) {
+          var unowned = d.unownedSection;
+          var teachers = (unowned.instructorNames || []).join(' · ') || 'ผู้สอนในเซคนี้';
+          responsibility = '<section class="responsibility-alert instructor-responsibility">' +
+            '<div><div class="section-kicker">' + escapeHtml(unowned.courseCode + ' · ตอน ' + sectionDisplay(unowned)) + '</div>' +
+            '<h2>ยังไม่มีผู้รับผิดชอบ</h2>' +
+            '<p>เซคนี้มีผู้สอนร่วมกัน ผู้ที่จะรับผิดชอบต้องกดยืนยันด้วยตนเอง ผู้สอนคนอื่นยังเห็นสถานะและติดตามข้อมูลร่วมกันได้</p>' +
+            '<small>ผู้สอนในเซค: ' + escapeHtml(teachers) + '</small></div>' +
+            '<button type="button" class="btn-primary" data-section-key="' + escapeHtml(unowned.sectionKey) +
+            '" onclick="doConfirmResponsibility(this.dataset.sectionKey)">ยืนยันหน้าที่ของฉัน</button></section>';
+        }
+
+        var tasks = (workflowOpen ? (d.actionItems || []) : []).map(function (t, index) {
+          var btn = t.action === 'confirm'
+            ? '<button type="button" data-section-key="' + escapeHtml(t.sectionKey) + '" onclick="doConfirmResponsibility(this.dataset.sectionKey)">ยืนยันหน้าที่</button>'
+            : '<button type="button" data-section-key="' + escapeHtml(t.sectionKey) + '" onclick="openSectionDetail(this.dataset.sectionKey)">ดำเนินการต่อ</button>';
+          return '<div class="priority-task"><span class="priority-number">' + (index + 1) + '</span><div><strong>' + escapeHtml(t.title) +
+            '</strong><small>' + escapeHtml(t.detail) + '</small></div>' + btn + '</div>';
+        }).join('') || '<div class="empty-state-compact"><strong>ไม่มีงานค้างในตอนนี้</strong><span>รายการใหม่จะปรากฏเมื่อมีงานต้องยืนยันหรือแก้ไข</span></div>';
+
+        var deadlines = '<aside class="content-card deadline-card"><h2>กำหนดสำคัญ</h2>' +
+          '<p class="muted">' + escapeHtml(activeSession.name || 'รอบสอบที่กำลังใช้งาน') + '</p>' +
+          '<dl><div><dt>เซคที่มีผู้รับผิดชอบแล้ว</dt><dd>เริ่มดำเนินการได้ทันที</dd></div>' +
+          '<div><dt>ส่งข้อมูลให้หลักสูตร</dt><dd>' + escapeHtml(closeDate) + '</dd></div>' +
+          '<div><dt>ส่งไฟล์ข้อสอบ</dt><dd>พร้อมข้อมูลการสอบ</dd></div>' +
+          '<div><dt>ช่วงสอบ</dt><dd>ตามรอบที่เลือก</dd></div></dl></aside>';
+
+        var recentCols = [
+          { key: 'courseCode', label: 'รายวิชาและเซค', fmt: function (r) {
+            return '<strong>' + escapeHtml(r.courseCode + ' · ตอน ' + sectionDisplay(r)) + '</strong><small class="table-subline">' +
+              escapeHtml(r.courseTitle || '') + '</small><small class="table-subline">' +
+              escapeHtml((r.programCode || '-') + ' · ' + (r.students || 0) + ' คน') + '</small>';
+          } },
+          { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (r) { return escapeHtml(personLabel(r.responsibleName, r.responsibleEmail)); } },
+          { key: 'completeness', label: 'ความครบถ้วน', fmt: function (r) { return '<strong>' + r.completeness + '%</strong>' + progressBar(r.completeness); } },
+          { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } },
+          { key: 'action', label: '', fmt: function (r) {
+            return '<button type="button" data-section-key="' + escapeHtml(r.sectionKey || '') +
+              '" onclick="openSectionDetail(this.dataset.sectionKey)">ดูรายละเอียด</button>';
+          } }
+        ];
+        main.innerHTML = intro + workflowGuideHtml('instructor') + '<div class="stat-grid instructor-stats">' + stats + '</div>' + responsibility +
+          '<div class="instructor-overview-grid"><section class="content-card"><h2>งานที่ต้องทำก่อน</h2><p class="muted">เรียงตามงานที่ควรดำเนินการก่อน</p>' + tasks + '</section>' + deadlines + '</div>' +
+          cardWrap('รายการที่มีความเคลื่อนไหวล่าสุด', tableHtml(d.recentRows, recentCols));
+      } else {
+        var overviewRole = d.role === 'admin' ? 'ศูนย์บัญชาการงานสอบ' : 'พื้นที่ตรวจสอบระดับหลักสูตร';
+        var overviewTitle = d.role === 'admin' ? 'ภาพรวมการเตรียมสอบทุกหลักสูตร' : 'ภาพรวมหลักสูตรที่ฉันดูแล';
+        var overviewDescription = d.role === 'admin'
+          ? 'ติดตามผู้รับผิดชอบ ความครบถ้วน ข้อมูลฉบับใช้งาน ไฟล์ข้อสอบ และงานที่ต้องเร่งดำเนินการจากจุดเดียว'
+          : 'เห็นเฉพาะหลักสูตรและระดับที่ได้รับมอบหมาย พร้อมข้อมูลฉบับล่าสุดและรายการที่ต้องติดตาม';
+        var r = d.readiness, b = d.backlogByOwner, total = d.total || 1;
+        var readinessHtml = '<section class="content-card"><h2>ความพร้อมแยกตามขั้นตอน</h2>' +
+          '<p class="muted">มีผู้รับผิดชอบ ' + r.hasResponsible + '/' + d.total + '</p>' + progressBar(Math.round(r.hasResponsible / total * 100)) +
+          '<p class="muted" style="margin-top:10px">ข้อมูลสอบครบ ' + r.dataComplete + '/' + d.total + '</p>' + progressBar(Math.round(r.dataComplete / total * 100)) +
+          '<p class="muted" style="margin-top:10px">ระบุข้อมูลไฟล์ข้อสอบแล้ว ' + r.filesComplete + '/' + d.total + '</p>' + progressBar(Math.round(r.filesComplete / total * 100)) +
+          '<p class="muted" style="margin-top:10px">ข้อมูลฉบับใช้งาน ' + r.reviewed + '/' + d.total + '</p>' + progressBar(Math.round(r.reviewed / total * 100)) +
+          '</section>';
+        var backlogHtml = '<section class="content-card"><h2>งานค้างตามเจ้าของงาน</h2>' +
+          '<div class="backlog-item"><span>อาจารย์ผู้สอน</span><strong>' + b.instructor + ' รายการ</strong></div>' +
+          '<div class="backlog-item"><span>เจ้าหน้าที่หลักสูตร</span><strong>' + b.program + ' รายการ</strong></div>' +
+          '<div class="backlog-item"><span>ผู้ดูแลระบบ</span><strong>' + b.admin + ' รายการ</strong></div>' +
+          '</section>';
+        var queueCols = [
+          { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay }, { key: 'courseTitle', label: 'ชื่อวิชา' },
+          { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (r) { return escapeHtml(personLabel(r.responsibleName, r.responsibleEmail)); } },
+          { key: 'completeness', label: 'ความครบถ้วน', fmt: function (r) { return progressBar(r.completeness); } },
+          { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } }
+        ];
+        var metricHtml = '<div class="stat-grid">' +
+          statCard(d.role === 'admin' ? 'วิชา–ตอนทั้งหมด' : 'เซคในขอบเขต', d.total) +
+          statCard('ยังไม่มีผู้รับผิดชอบ', Math.max(0, d.total - r.hasResponsible)) +
+          statCard('ยังจัดทำไม่เสร็จ', b.instructor) +
+          statCard('ข้อมูลฉบับใช้งาน', r.reviewed) + '</div>';
+        var roleBanner = d.role === 'admin'
+          ? '<section class="responsibility-alert" style="margin-bottom:18px"><div><strong>รอบสอบที่กำลังใช้งาน</strong><p>' + escapeHtml((state.activeSession && state.activeSession.name) || 'ยังไม่มีรอบสอบที่เปิดใช้งาน') + '</p></div><button type="button" class="btn-primary" onclick="setActiveTab(\'sessions\')">จัดการรอบสอบ</button></section>'
+          : '<section class="responsibility-alert" style="margin-bottom:18px"><div><strong>ขอบเขตข้อมูลของคุณ</strong><p>แสดงเฉพาะหลักสูตร ระดับ และช่วงวันที่ที่ได้รับมอบหมายในระบบ</p></div><button type="button" class="btn-secondary" onclick="setActiveTab(\'tracking\')">ดูการมอบหมาย</button></section>';
+        main.innerHTML = pageIntroHtml(overviewRole, overviewTitle, overviewDescription) + workflowGuideHtml(d.role) + roleBanner + metricHtml +
+          '<div class="two-col">' + readinessHtml + backlogHtml + '</div>' +
+          cardWrap('รายการที่ควรตรวจวันนี้', tableHtml(d.todayQueue, queueCols));
+      }
+    });
+  }
+
+function renderMyResponseTab() {
+    beginViewRender();
+    viewApi('listMySections').then(function (rows) {
+      var workflowOpen = workflowIsOpen();
+      var actionable = rows;
+      var html = pageIntroHtml('แบบฟอร์มแบบทีละขั้น', 'กรอกและแก้ไขข้อมูลการสอบ', 'ข้อมูลที่ยืนยันแล้วนำไปใช้ทันที และอาจารย์ผู้รับผิดชอบกลับมาแก้ไขเซคของตนเองได้ตลอดช่วงที่เปิดรับข้อมูล') +
+        (workflowOpen ? '' : workflowClosedNotice()) +
+        cardWrap('รายวิชาที่ต้องดำเนินการ', tableHtml(actionable, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay }, { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } },
+        { key: 'action', label: '', fmt: function (r) { return workflowOpen ? '<button type="button" onclick="openSectionDetail(\'' + r.sectionKey + '\')">เปิด</button>' : '<span class="muted">รอเปิดรอบสอบ</span>'; } }
+      ]));
+      document.getElementById('main').innerHTML = html;
+    });
+  }
+
+  /** ----- program: tracking ----- */
+  function renderTracking() {
+    beginViewRender();
+    Promise.all([viewApi('listTracking'), viewApi('listExternalSections')]).then(function (result) {
+      var rows = result[0], external = result[1] || [];
+      var noOwner = rows.filter(function (r) { return !r.responsibleEmail; }).length;
+      var draft = rows.filter(function (r) { return ['confirmed','draft'].indexOf(r.status) !== -1; }).length;
+      var submitted = rows.filter(function (r) { return ['submitted','approved','locked'].indexOf(r.status) !== -1; }).length;
+      var legacyDraft = rows.filter(function (r) { return r.status === 'revision'; }).length;
+      var board = [['ยังไม่มีผู้รับผิดชอบ',noOwner,'ยังไม่มีผู้รับผิดชอบ'],['กำลังกรอก',draft + legacyDraft,'กำลังจัดทำข้อมูล'],['ข้อมูลฉบับใช้งาน',submitted,'ข้อมูลฉบับใช้งาน']].map(function (x) {
+        return '<button type="button" class="status-tile" onclick="filterTableRows(\'tracking-table\',\'' + escapeHtml(x[2]) + '\')"><strong>' + x[1] + '</strong><span>' + escapeHtml(x[0]) + '</span></button>';
+      }).join('');
+      var externalTable = tableHtml(external, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay },
+        { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'instructorNames', label: 'รายชื่อจากต้นทาง', fmt: function (r) { return escapeHtml((r.instructorNames || []).join(', ') || '-'); } }
+      ]);
+      var html = pageIntroHtml('เห็นรายวิชา ผู้สอน และเจ้าของงานในที่เดียว', 'รายวิชาและผู้รับผิดชอบของหลักสูตร', 'ตรวจว่าแต่ละเซคมีใครสอน ใครเป็นผู้รับผิดชอบ และอยู่ในขั้นตอนไหน') +
+        '<div class="stat-grid">' + statCard('วิชา–ตอนทั้งหมด', rows.length) + statCard('ยังไม่มีผู้รับผิดชอบ', noOwner) +
+        statCard('กำลังกรอก', draft + legacyDraft) + statCard('ข้อมูลฉบับใช้งาน', submitted) + '</div>' +
+        '<section class="status-board">' + board + '</section>' +
+        tableToolbarHtml('ค้นหารหัสวิชา ชื่อวิชา หรือผู้รับผิดชอบ', 'tracking-table') +
+        '<div id="tracking-table-wrap">' + cardWrap('รายการทั้งหมดในขอบเขต', tableHtml(rows, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay }, { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'instructorNames', label: 'ผู้สอนภายใน', fmt: function (r) { return escapeHtml((r.instructorNames || []).join(', ') || '-'); } },
+        { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } },
+        { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (r) { return escapeHtml(personLabel(r.responsibleName, r.responsibleEmail)); } },
+        { key: 'completeness', label: 'ความครบถ้วน', fmt: function (r) { return progressBar(r.completeness); } }
+      ])) + '</div>' + cardWrap('จัดสอบภายนอกคณะ (' + external.length + ')', externalTable);
+      document.getElementById('main').innerHTML = html;
+      attachIdToFirstTable('tracking-table-wrap', 'tracking-table');
+    });
+  }
+
+  /** ----- program: change requests ----- */
+  function renderChanges() {
+    beginViewRender();
+    viewApi('listChangeRequests').then(function (rows) {
+      var html = pageIntroHtml('การแก้ไขที่ตรวจสอบย้อนหลังได้', 'คำขอเปลี่ยนแปลงข้อมูล', 'จัดการคำขอแก้ข้อมูลที่นำเข้า ผู้รับผิดชอบ หรือกำหนดสอบ โดยไม่แก้ข้อมูลต้นทางโดยตรง') +
+        cardWrap('คำขอทั้งหมด (' + rows.length + ')', tableHtml(rows, [
+        { key: 'Section_Key', label: 'รายวิชา' }, { key: 'Requested_By_Name', label: 'ผู้ขอ', fmt: function (r) { return escapeHtml(personLabel(r.Requested_By_Name, r.Requested_By)); } }, { key: 'Detail', label: 'รายละเอียด' },
+        { key: 'Status', label: 'สถานะ', fmt: function (r) { return changeStatusLabel(r.Status); } },
+        { key: 'action', label: '', fmt: function (r) {
+          return r.Status === 'open' ? '<div class="row"><button type="button" class="btn-secondary" onclick="doResolveChange(\'' + escapeHtml(r.Id) + '\',\'more_info\')">ขอข้อมูลเพิ่ม</button>' +
+            '<button type="button" class="btn-primary" onclick="doResolveChange(\'' + escapeHtml(r.Id) + '\',\'approved\')">อนุมัติ</button></div>' : escapeHtml(r.Resolution || '');
+        } }
+      ]));
+      document.getElementById('main').innerHTML = html;
+    });
+  }
+  function changeStatusLabel(status) {
+    return ({ open: 'รอพิจารณา', more_info: 'ขอข้อมูลเพิ่ม', approved: 'อนุมัติแล้ว', rejected: 'ไม่อนุมัติ', resolved: 'ดำเนินการแล้ว' })[status] || status;
+  }
+  function doResolveChange(id, decision) {
+    var approved = decision === 'approved';
+    openActionDialog({
+      title: approved ? 'อนุมัติคำขอแก้ไข' : 'ขอข้อมูลเพิ่มเติม',
+      description: approved ? 'บันทึกวิธีดำเนินการและผลที่เกิดขึ้น' : 'ระบุข้อมูลที่ต้องการให้ผู้ขอชี้แจงเพิ่มเติม',
+      confirmLabel: approved ? 'บันทึกว่าอนุมัติ' : 'ส่งคำขอข้อมูลเพิ่ม',
+      fields: [{ name: 'resolution', label: approved ? 'ผลการดำเนินการ' : 'ข้อมูลที่ต้องการ', type: 'textarea', required: true }]
+    }).then(function (result) {
+      if (!result) return;
+      api('resolveChangeRequest', id, result.resolution, decision).then(function () { showToast('บันทึกผลคำขอแล้ว', 'ok'); rerenderIfActive('changes', renderChanges); }).catch(function (e) { showToast(e.message || e, 'error'); });
+    });
+  }
+
+  /** ----- program: reports ----- */
+  function renderProgramReports() {
+    beginViewRender();
+    viewApi('getProgramReports').then(function (r) {
+      var rows = Object.keys(r.byStatus).map(function (k) { return { label: k, value: r.byStatus[k] }; });
+      state.programReportRows = r.rows || [];
+      var html = pageIntroHtml('รายงานเฉพาะหลักสูตรที่ได้รับมอบหมาย', 'รายงานหลักสูตร', 'ดูยอดปัจจุบัน งานค้าง และรายชื่อที่ควรติดตาม โดยไม่เปิดเผยข้อมูลข้ามหลักสูตร',
+        '<button type="button" class="btn-secondary" onclick="exportProgramReport()">ส่งออกตาราง CSV</button>') +
+        '<section class="report-hero"><div class="report-score"><span>ยืนยันเป็นฉบับใช้งาน</span><strong>' + escapeHtml(r.readinessPercent || 0) + '%</strong><small>คำนวณจากรายการที่อาจารย์ยืนยันแล้ว</small></div><div class="report-facts">' +
+        statCard('วิชา–ตอนทั้งหมด', r.totalSections) + statCard('ยังไม่ยืนยัน', (r.pendingRows || []).length) + statCard('ข้อมูลฉบับใช้งาน', (r.byStatus.submitted || 0) + (r.byStatus.approved || 0) + (r.byStatus.locked || 0)) + statCard('แบบร่างเดิม', r.byStatus.revision || 0) + '</div></section>' +
+        '<div class="stat-grid">' + statCard('วิชา–ตอนทั้งหมด', r.totalSections) +
+        statCard('กำลังจัดทำ', (r.byStatus.draft || 0) + (r.byStatus.confirmed || 0)) + statCard('ข้อมูลฉบับใช้งาน', (r.byStatus.submitted || 0) + (r.byStatus.approved || 0) + (r.byStatus.locked || 0)) +
+        statCard('ยังไม่มีผู้รับผิดชอบ', r.byStatus.not_started || 0) + '</div>' +
+        cardWrap('สถานะแยกตามขั้นตอน', tableHtml(rows, [
+        { key: 'label', label: 'สถานะ', fmt: function (x) { return statusLabel(x.label); } }, { key: 'value', label: 'จำนวน' }
+      ])) + cardWrap('รายชื่อที่ควรติดตาม', tableHtml((r.pendingRows || []).slice(0, 30), [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay }, { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (x) { return escapeHtml(personLabel(x.responsibleName, x.responsibleEmail)); } },
+        { key: 'status', label: 'สถานะ', fmt: function (x) { return statusLabel(x.status); } }
+      ]));
+      document.getElementById('main').innerHTML = html;
+    });
+  }
+
+  function exportProgramReport() {
+    var rows = state.programReportRows || [];
+    downloadCsvFile('program-readiness.csv', ['รหัสวิชา','ตอน','ชื่อวิชา','ผู้รับผิดชอบ','ความครบถ้วน','สถานะ'], rows.map(function (r) {
+      return [r.courseCode, sectionDisplay(r), r.courseTitle, personLabel(r.responsibleName, r.responsibleEmail, ''), r.completeness, statusLabel(r.status)];
+    }));
+  }
+
+  /** ----- admin: sessions ----- */
+  function renderSessions() {
+    beginViewRender();
+    Promise.all([viewApi('listSessions'), viewApi('listSourceSessions'), viewApi('listImportLog'), viewApi('listStudentImportSessions')]).then(function (result) {
+      var rows = result[0], terms = result[1], importLog = result[2], studentImports = result[3] || [];
+      state.sessionSyncLog = importLog || [];
+      var activeRow = rows.filter(function (row) { return row.active; })[0] || null;
+      var preferredTerm = (state.activeSession && state.activeSession.termId) || (activeRow && activeRow.termId) || (terms[0] && terms[0].sessionId) || '';
+      var termOptions = terms.map(function (term) {
+        return '<option value="' + escapeHtml(term.sessionId) + '"' + (String(term.sessionId) === String(preferredTerm) ? ' selected' : '') + '>' + escapeHtml(term.sessionId + ' · ' + (term.name || '')) + '</option>';
+      }).join('');
+      var form = '<div class="field-grid"><div><label>ภาคการศึกษาหลัก</label><select id="es-term" onchange="updateSessionSyncStatus()">' + termOptions + '</select></div>' +
+        '<div><label>ประเภทรอบสอบ</label><select id="es-type"><option value="MID">กลางภาค</option><option value="FINAL">ปลายภาค</option></select></div>' +
+        '<div><label>ชื่อรอบสอบ</label><input type="text" id="es-name" placeholder="เว้นว่างเพื่อสร้างชื่ออัตโนมัติ"></div>' +
+        '<div><label>เปิดรับข้อมูล</label><input type="datetime-local" id="es-open"></div>' +
+        '<div><label>ปิดรับข้อมูล</label><input type="datetime-local" id="es-close"></div></div>' +
+        '<div class="wizard-note" id="es-sync-status">กำลังตรวจสถานะข้อมูล...</div>' +
+        '<div class="row" style="margin-top:14px">' +
+        '<button class="btn-secondary" id="btn-session-sync" style="width:auto" onclick="syncSelectedTerm()">ซิงก์ข้อมูลภาคนี้</button>' +
+        '<button class="btn-primary" id="btn-create-session" style="width:auto" onclick="doCreateExamSession()">สร้างรอบและเปิดใช้งาน</button></div><div id="session-msg"></div>';
+      var table = tableHtml(rows, [
+        { key: 'name', label: 'รอบสอบ' }, { key: 'termId', label: 'ภาคหลัก' },
+        { key: 'sessionType', label: 'ประเภท', fmt: function (r) { return r.sessionType === 'MID' ? 'กลางภาค' : 'ปลายภาค'; } },
+        { key: 'courseRows', label: 'วิชา–ตอน' }, { key: 'status', label: 'สถานะ', fmt: function (r) { return ({open:'เปิดใช้งาน',paused:'พักไว้',draft:'แบบร่าง',closed:'ปิดแล้ว'})[String(r.status).toLowerCase()] || r.status; } },
+        { key: 'active', label: '', fmt: function (r) {
+          return r.active ? '<span class="badge badge-approved">กำลังใช้งาน</span>' :
+            '<button type="button" data-session-id="' + escapeHtml(r.sessionId) + '" onclick="doActivateExamSession(this.dataset.sessionId)">เปิดรอบนี้</button>';
+        } }
+      ]);
+      var studentSummary = studentImports.length ? tableHtml(studentImports, [
+        { key: 'sessionId', label: 'ภาคการศึกษา' }, { key: 'studentRows', label: 'จำนวนรายการลงทะเบียน' }
+      ]) : '<p class="muted">ยังไม่ได้นำเข้ารายชื่อนักศึกษา</p>';
+      var studentImport = '<div class="import-box"><div><label for="student-term">ภาคการศึกษาของไฟล์รายชื่อ</label><select id="student-term">' + termOptions + '</select>' +
+        '<label for="student-csv" style="display:block;margin-top:12px">ไฟล์ regist_student_faculty.csv</label><input id="student-csv" type="file" accept=".csv,text/csv"></div>' +
+        '<button type="button" class="btn-primary" id="btn-import-students" onclick="importStudentRoster()">นำเข้ารายชื่อนักศึกษา</button></div><div id="student-import-msg"></div>' + studentSummary;
+      var workflow = '<section class="content-card"><h2>ผู้ดูแลระบบต้องทำอะไรตั้งแต่เริ่ม</h2>' +
+        '<div class="stat-grid">' +
+        '<div class="stat-card"><div class="stat-label">1 · ข้อมูลวิชาและผู้สอน</div><div class="stat-value" style="font-size:1.05rem">กดซิงก์ข้อมูล</div><small>เลือกภาค แล้วดึงจาก e‑Overloadpay ซึ่งใช้รายชื่อบุคลากรเป็นข้อมูลหลัก</small></div>' +
+        '<div class="stat-card"><div class="stat-label">2 · รายชื่อนักศึกษา</div><div class="stat-value" style="font-size:1.05rem">นำเข้า CSV</div><small>นำเข้า regist_student_faculty.csv ของภาคเดียวกันเมื่อมีไฟล์ใหม่</small></div>' +
+        '<div class="stat-card"><div class="stat-label">3 · รอบสอบ</div><div class="stat-value" style="font-size:1.05rem">สร้างและเปิดใช้</div><small>เลือกกลางภาคหรือปลายภาค พร้อมวันเปิด–ปิดรับข้อมูล</small></div>' +
+        '<div class="stat-card"><div class="stat-label">4 · ตรวจเจ้าของงาน</div><div class="stat-value" style="font-size:1.05rem">ดูรายวิชา</div><small>ตรวจผู้สอน ผู้รับผิดชอบ และรายการที่รอยืนยัน</small></div>' +
+        '</div><div class="row" style="margin-top:14px"><button type="button" class="btn-secondary" onclick="setActiveTab(\'collection\')">ไปหน้ารายวิชาและผู้รับผิดชอบ</button></div></section>';
+      document.getElementById('main').innerHTML =
+        pageIntroHtml('ตั้งค่าภาคการศึกษาและรอบสอบ', 'ภาคการศึกษาและรอบสอบ', 'ทำตาม 4 ขั้นตอนด้านล่าง ระบบจะกำหนดอาจารย์ที่สอนคนเดียวให้อัตโนมัติ และให้เซคที่มีหลายคนรอยืนยันตนเอง') + workflow +
+        cardWrap('สร้างรอบสอบใหม่', form) + cardWrap('รายชื่อนักศึกษาประจำภาคการศึกษา', studentImport) + cardWrap('รอบสอบทั้งหมด', table);
+      if (state.sessionMessage) setMsg('session-msg', state.sessionMessage, 'ok');
+      if (state.studentImportMessage) setMsg('student-import-msg', state.studentImportMessage, 'ok');
+      updateSessionSyncStatus();
+    }).catch(function (err) { renderError(err); });
+  }
+
+  function importStudentRoster() {
+    var term = document.getElementById('student-term');
+    var input = document.getElementById('student-csv');
+    var file = input && input.files && input.files[0];
+    if (!term || !term.value || !file) { setMsg('student-import-msg', 'กรุณาเลือกภาคการศึกษาและไฟล์ CSV'); return; }
+    if (!/\.csv$/i.test(file.name)) { setMsg('student-import-msg', 'รองรับไฟล์ CSV เท่านั้น'); return; }
+    var button = document.getElementById('btn-import-students');
+    button.disabled = true; button.innerHTML = '<span class="spinner"></span>กำลังนำเข้า...';
+    var reader = new FileReader();
+    reader.onload = function () {
+      api('importStudents', term.value, String(reader.result || '')).then(function (result) {
+        state.studentImportMessage = 'นำเข้ารายชื่อนักศึกษาแล้ว ' + result.count + ' รายการสำหรับ ' + result.sessionId;
+        rerenderIfActive('sessions', renderSessions);
+      }).catch(function (err) {
+        button.disabled = false; button.textContent = 'นำเข้ารายชื่อนักศึกษา';
+        setMsg('student-import-msg', String(err && err.message ? err.message : err));
+      });
+    };
+    reader.onerror = function () { button.disabled = false; button.textContent = 'นำเข้ารายชื่อนักศึกษา'; setMsg('student-import-msg', 'ไม่สามารถอ่านไฟล์ได้'); };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function updateSessionSyncStatus() {
+    var termEl = document.getElementById('es-term');
+    var statusEl = document.getElementById('es-sync-status');
+    if (!termEl || !statusEl) return;
+    var termId = termEl.value;
+    state.pendingSyncTerm = null;
+    var syncButton = document.getElementById('btn-session-sync');
+    if (syncButton && !syncButton.disabled) syncButton.textContent = 'ซิงก์ข้อมูลภาคนี้';
+    var rows = state.sessionSyncLog || [];
+    var latest = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i].Session_ID) === String(termId)) { latest = rows[i]; break; }
+    }
+    statusEl.innerHTML = latest
+      ? '<strong>ซิงก์ล่าสุด:</strong> ' + escapeHtml(latest.Pulled_At || '-') +
+        ' · วิชา–ตอน ' + escapeHtml(latest.Courses_Count || 0) +
+        ' · จับคู่ได้ ' + escapeHtml(latest.Matched_Count || 0) +
+        ' · นอก Contacts ' + escapeHtml(latest.Unmatched_Count || 0)
+      : '<strong>ยังไม่มีข้อมูลสำเนาของภาคนี้</strong> กรุณากดซิงก์ก่อนสร้างรอบสอบ';
+  }
+
+  function syncSelectedTerm() {
+    var termEl = document.getElementById('es-term');
+    var termId = termEl && termEl.value;
+    var btn = document.getElementById('btn-session-sync');
+    if (!termId) { setMsg('session-msg', 'กรุณาเลือกภาคการศึกษา'); return; }
+    if (state.pendingSyncTerm !== termId) {
+      state.pendingSyncTerm = termId;
+      btn.textContent = 'ยืนยันซิงก์ ' + termId;
+      setMsg('session-msg', 'กดปุ่ม “ยืนยันซิงก์ ' + termId + '” อีกครั้งเพื่อแทนข้อมูลสำเนาเดิม', 'ok');
+      return;
+    }
+    state.pendingSyncTerm = null;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>กำลังซิงก์...';
+    setMsg('session-msg', 'กำลังดึงข้อมูลวิชาและผู้สอน...', 'ok');
+    api('triggerEtlPull', termId).then(function (r) {
+      state.sessionMessage = 'ซิงก์ ' + r.sessionId + ' สำเร็จ · วิชา–ตอน ' + r.coursesCount +
+        ' · จับคู่ผู้สอน ' + r.matchedCount +
+        ' · นอก Contacts ' + r.unmatchedCount +
+        ' · กำหนดผู้รับผิดชอบเพิ่ม ' + r.autoAssignedCount;
+      rerenderIfActive('sessions', renderSessions);
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = 'ซิงก์ข้อมูลภาคนี้';
+      setMsg('session-msg', String(err && err.message ? err.message : err));
+    });
+  }
+
+  function doCreateExamSession() {
+    var payload = {
+      termId: document.getElementById('es-term').value,
+      sessionType: document.getElementById('es-type').value,
+      name: document.getElementById('es-name').value,
+      openAt: document.getElementById('es-open').value,
+      closeAt: document.getElementById('es-close').value,
+      activate: true
+    };
+    var button = document.getElementById('btn-create-session');
+    if (button) { button.disabled = true; button.innerHTML = '<span class="spinner"></span>กำลังสร้างรอบ...'; }
+    api('createExamSession', payload).then(function (r) {
+      refreshActiveSessionContext();
+      state.sessionMessage = 'สร้างและเปิดใช้งาน ' + r.sessionId + ' แล้ว';
+      rerenderIfActive('sessions', renderSessions);
+    }).catch(function (err) {
+      if (button) { button.disabled = false; button.textContent = 'สร้างรอบและเปิดใช้งาน'; }
+      setMsg('session-msg', String(err && err.message ? err.message : err));
+    });
+  }
+
+  function doActivateExamSession(sessionId) {
+    openActionDialog({
+      title: 'เปิดใช้งานรอบสอบ',
+      description: 'เมื่อเปิดรอบ ' + sessionId + ' ระบบจะพักรอบเดิม และกำหนดผู้รับผิดชอบอัตโนมัติให้เซคที่มีผู้สอนภายในคนเดียว',
+      confirmLabel: 'เปิดใช้งานรอบนี้'
+    }).then(function (result) {
+      if (!result) return;
+      api('activateExamSession', sessionId).then(function (activation) {
+        state.sessionMessage = 'เปิดใช้งานแล้ว · กำหนดผู้รับผิดชอบอัตโนมัติ ' + (activation.autoAssignedCount || 0) + ' วิชา–ตอน';
+        return refreshActiveSessionContext();
+      }).then(function () { rerenderIfActive('sessions', renderSessions); }).catch(function (err) { showToast(err.message || err, 'error'); });
+    });
+  }
+
+  /** ----- admin: collection status ----- */
+  function renderCollection() {
+    beginViewRender();
+    Promise.all([viewApi('listCollectionStatus'), viewApi('listExcludedSections'), viewApi('listExternalSections')]).then(function (result) {
+      var rows = result[0], excluded = result[1], external = result[2] || [];
+      var activeTable = tableHtml(rows, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay },
+        { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'instructorNames', label: 'ผู้สอนภายใน', fmt: function (r) { return escapeHtml((r.instructorNames || []).join(', ') || '-'); } },
+        { key: 'responsibilityMode', label: 'วิธีกำหนด', fmt: function (r) { return r.responsibilityMode === 'automatic' ? 'อัตโนมัติ (ผู้สอนคนเดียว)' : 'รอผู้สอนยืนยัน'; } },
+        { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } },
+        { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (r) { return escapeHtml(personLabel(r.responsibleName, r.responsibleEmail, 'รอเลือกผู้รับผิดชอบ')); } },
+        { key: 'action', label: '', fmt: function (r) {
+          return '<button type="button" class="btn-secondary" data-section-key="' + escapeHtml(r.sectionKey) +
+            '" data-label="' + escapeHtml(r.courseCode + ' ตอน ' + sectionDisplay(r)) +
+            '" onclick="doExcludeSection(this.dataset.sectionKey,this.dataset.label)">ไม่นำมาคิดในรอบนี้</button>';
+        } }
+      ]);
+      var excludedTable = tableHtml(excluded, [
+        { key: 'Course_Code', label: 'รหัสวิชา' }, { key: 'Sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay },
+        { key: 'Course_Title', label: 'ชื่อวิชา' }, { key: 'Reason', label: 'เหตุผล' },
+        { key: 'action', label: '', fmt: function (r) {
+          return '<button type="button" data-section-key="' + escapeHtml(r.Section_Key) +
+            '" onclick="doRestoreSection(this.dataset.sectionKey)">นำกลับมาคิด</button>';
+        } }
+      ]);
+      var externalTable = tableHtml(external, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay },
+        { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'instructorNames', label: 'รายชื่อจากต้นทาง', fmt: function (r) { return escapeHtml((r.instructorNames || []).join(', ') || '-'); } },
+        { key: 'reason', label: 'เหตุผล' }
+      ]);
+      var assigned = rows.filter(function (row) { return !!row.responsibleEmail; }).length;
+      var waiting = rows.length - assigned;
+      var reconcileMessage = state.reconcileMessage
+        ? '<div class="wizard-note" style="margin-bottom:14px">' + escapeHtml(state.reconcileMessage) + '</div>'
+        : '';
+      document.getElementById('main').innerHTML =
+        pageIntroHtml('พื้นที่ติดตามของผู้ดูแลระบบ', 'รายวิชาและผู้รับผิดชอบ', 'เห็นรายวิชา ผู้สอนภายใน ผู้รับผิดชอบ และรายการที่จัดสอบภายนอกคณะอย่างชัดเจน',
+          '<button type="button" class="btn-primary" style="width:auto" onclick="reconcileResponsibilities()">ประมวลผลผู้รับผิดชอบอีกครั้ง</button>') +
+        reconcileMessage +
+        '<div class="stat-grid">' + statCard('วิชา–ตอนภายใน', rows.length) + statCard('มีผู้รับผิดชอบแล้ว', assigned) + statCard('รอผู้สอนยืนยัน', waiting) + statCard('จัดสอบภายนอกคณะ', external.length) + '</div>' +
+        tableToolbarHtml('ค้นหารหัสวิชา ชื่อวิชา หรือชื่อผู้สอน', 'collection-table') +
+        '<div id="collection-table-wrap">' +
+        cardWrap('วิชา–ตอนที่นำมาคิด (' + rows.length + ')', activeTable) +
+        '</div>' + cardWrap('จัดสอบภายนอกคณะตามรายชื่อบุคลากรหลัก (' + external.length + ')', externalTable) +
+        cardWrap('รายการที่ผู้ดูแลระบบไม่นำมาคิดในรอบนี้ (' + excluded.length + ')', excludedTable);
+      attachIdToFirstTable('collection-table-wrap', 'collection-table');
+    }).catch(function (err) { renderError(err); });
+  }
+
+  function reconcileResponsibilities() {
+    state.reconcileMessage = 'กำลังประมวลผลผู้รับผิดชอบของรอบที่ใช้งาน…';
+    api('reconcileActiveSessionResponsibilities').then(function (result) {
+      state.reconcileMessage = 'ประมวลผลแล้ว · กำหนดอัตโนมัติ ' + result.assignedCount +
+        ' วิชา–ตอน · รอผู้สอนยืนยัน ' + result.waitingForSelfConfirmation +
+        ' · จัดสอบภายนอกคณะ ' + result.externalSections;
+      rerenderIfActive('collection', renderCollection);
+    }).catch(function (err) {
+      state.reconcileMessage = 'ประมวลผลไม่สำเร็จ: ' + (err.message || err);
+      rerenderIfActive('collection', renderCollection);
+    });
+  }
+
+  function doExcludeSection(sectionKey, label) {
+    openActionDialog({
+      title: 'ไม่นำวิชา–ตอนนี้มาคิดในรอบ',
+      description: label + ' จะหายจากรายการติดตามของรอบนี้ และสามารถนำกลับมาได้ภายหลัง',
+      confirmLabel: 'ยืนยันไม่นำมาคิด',
+      fields: [{ name: 'reason', label: 'เหตุผล', type: 'textarea', required: true, value: 'ไม่มีการสอบในรอบนี้' }]
+    }).then(function (result) {
+      if (!result) return;
+      api('excludeSection', sectionKey, result.reason).then(function () { showToast('นำวิชา–ตอนออกจากการติดตามรอบนี้แล้ว', 'ok'); rerenderIfActive('collection', renderCollection); }).catch(function (err) {
+        showToast(err.message || err, 'error');
+      });
+    });
+  }
+
+  function doRestoreSection(sectionKey) {
+    openActionDialog({
+      title: 'นำวิชา–ตอนกลับมาติดตาม',
+      description: 'ระบบจะนำรายการนี้กลับเข้ากระบวนการและประมวลผลผู้รับผิดชอบอีกครั้ง',
+      confirmLabel: 'นำกลับมาติดตาม'
+    }).then(function (result) {
+      if (!result) return;
+      api('restoreSection', sectionKey).then(function () { showToast('นำวิชา–ตอนกลับมาติดตามแล้ว', 'ok'); rerenderIfActive('collection', renderCollection); }).catch(function (err) {
+        showToast(err.message || err, 'error');
+      });
+    });
+  }
+
+  /** ----- admin: materials ----- */
+  function renderMaterials() {
+    beginViewRender();
+    Promise.all([viewApi('listMaterialsStatus'), viewApi('getExamStorageInfo')]).then(function (result) {
+      var rows = result[0], storage = result[1];
+      var withFile = rows.filter(function (r) { return Number(r.fileCount || 0) > 0; }).length;
+      var totalFiles = rows.reduce(function (sum, r) { return sum + Number(r.fileCount || 0); }, 0);
+      var submitted = rows.filter(function (r) { return r.status === 'submitted' || r.status === 'approved'; }).length;
+      var intro = pageIntroHtml('พื้นที่ติดตามของผู้ดูแลระบบ', 'ติดตามไฟล์ข้อสอบ', 'ไฟล์ถูกเก็บแยกตามวิชา–ตอนใน Google Drive ของเจ้าของ Apps Script โดยไม่รวมขั้นตอนการพิมพ์หรือแจกจ่าย',
+        '<a class="btn-secondary" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="' + escapeHtml(storage.folderUrl) + '">เปิดโฟลเดอร์ Google Drive</a>');
+      var stats = '<div class="stat-grid">' +
+        statCard('รายวิชาที่มีข้อมูล', rows.length) +
+        statCard('วิชาที่มีไฟล์แล้ว', withFile) +
+        statCard('ส่งตรวจแล้ว', submitted) +
+        statCard('ไฟล์ทั้งหมด', totalFiles) + '</div>';
+      document.getElementById('main').innerHTML = intro + '<div class="wizard-note" style="margin-bottom:16px"><strong>ตำแหน่งจัดเก็บ:</strong> ' + escapeHtml(storage.locationLabel) + ' / โฟลเดอร์แยกตามวิชา–ตอน</div>' + stats + cardWrap('รายการไฟล์ข้อสอบ', tableHtml(rows, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'ตอน' },
+        { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (r) { return escapeHtml(personLabel(r.responsibleName, r.responsibleEmail)); } },
+        { key: 'status', label: 'สถานะ', fmt: function (r) { return escapeHtml(statusLabel(r.status)); } },
+        { key: 'files', label: 'ไฟล์ข้อสอบ', fmt: function (r) { return examFilesHtml(r.files || [], true, 'admin'); } },
+        { key: 'action', label: '', fmt: function (r) {
+          return '<button type="button" data-section-key="' + escapeHtml(r.sectionKey) + '" onclick="openExamFilePicker(this.dataset.sectionKey)">เพิ่มไฟล์</button>';
+        } }
+      ]) +
+      '<input type="file" id="exam-file-input" class="hidden" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleExamFilesSelected(this)">' +
+      '<div id="material-msg"></div>');
+    });
+  }
+
+  function openExamFilePicker(sectionKey) {
+    state.uploadSectionKey = sectionKey;
+    var input = document.getElementById('exam-file-input');
+    input.value = '';
+    input.click();
+  }
+
+  function handleExamFilesSelected(input) {
+    var files = input.files;
+    if (!files || !files.length || !state.uploadSectionKey) return;
+    input.disabled = true;
+    uploadExamFileQueue(files, state.uploadSectionKey, function (current, total, name) {
+      setMsg('material-msg', 'กำลังอัปโหลด ' + current + '/' + total + ' · ' + name, 'ok');
+    }).then(function (results) {
+      input.disabled = false; input.value = '';
+      showToast('อัปโหลดสำเร็จ ' + results.length + ' ไฟล์', 'ok');
+      rerenderIfActive('materials', renderMaterials);
+    }).catch(function (err) {
+      input.disabled = false; input.value = '';
+      var completed = (err && err.uploadedResults) || [];
+      if (completed.length) rerenderIfActive('materials', renderMaterials);
+      showToast((completed.length ? 'อัปโหลดสำเร็จ ' + completed.length + ' ไฟล์ แต่มีไฟล์ที่ไม่สำเร็จ: ' : '') + String(err && err.message ? err.message : err), 'error');
+    });
+  }
+
+  function downloadExamMaterial(fileId) {
+    api('downloadExamFile', fileId).then(function (result) {
+      var binary = atob(result.base64);
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes], { type: result.mimeType || 'application/octet-stream' }));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = result.name || 'exam-file';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }).catch(function (err) {
+      if (document.getElementById('material-msg')) setMsg('material-msg', String(err && err.message ? err.message : err));
+      else showToast(String(err && err.message ? err.message : err), 'error');
+    });
+  }
+
+  function deleteExamMaterial(fileId, context) {
+    openActionDialog({
+      title: 'ลบไฟล์ข้อสอบ',
+      description: 'ไฟล์นี้จะถูกนำออกจากระบบและย้ายไปถังขยะของ Google Drive ผู้ดูแลยังสามารถกู้คืนจากถังขยะได้',
+      confirmLabel: 'ยืนยันการลบไฟล์'
+    }).then(function (result) {
+      if (!result) return;
+      api('deleteExamFile', fileId).then(function () {
+        showToast('ลบไฟล์แล้ว และยังสามารถกู้คืนจากถังขยะของ Google Drive ได้', 'ok');
+        if (context === 'wizard' && state.wizard && state.wizard.detail) {
+          state.wizard.detail.materials = (state.wizard.detail.materials || []).filter(function (file) {
+            return String(file.File_ID) !== String(fileId);
+          });
+          if (state.wizard.detail.response && ['submitted', 'approved', 'locked'].indexOf(String(state.wizard.detail.response.Status)) !== -1) {
+            state.wizard.detail.response.Status = 'submitted';
+          }
+          renderSectionWizard();
+        } else {
+          rerenderIfActive('materials', renderMaterials);
+        }
+      }).catch(function (err) { showToast(String(err && err.message ? err.message : err), 'error'); });
+    });
+  }
+
+  /** ----- admin: reports & audit log ----- */
+  function renderReports() {
+    beginViewRender();
+    Promise.all([viewApi('getAuditLog'), viewApi('getOverviewCounts', 'admin')]).then(function (result) {
+      var rows = result[0], overview = result[1];
+      state.auditRows = rows;
+      var actionCounts = {};
+      rows.forEach(function (r) { actionCounts[r.Action] = (actionCounts[r.Action] || 0) + 1; });
+      document.getElementById('main').innerHTML = pageIntroHtml('รายงานและประวัติที่ตรวจสอบย้อนหลังได้', 'รายงานและบันทึกการใช้งาน', 'ตรวจยอดความพร้อมและประวัติการเพิ่ม แก้ ยืนยัน เปิด และดาวน์โหลดไฟล์',
+        '<button type="button" class="btn-secondary" onclick="exportAuditReport()">ส่งออกบันทึกเป็น CSV</button>') +
+        '<div class="stat-grid">' + statCard('วิชา–ตอนทั้งหมด', overview.total || 0) + statCard('ข้อมูลฉบับใช้งาน', overview.readiness.reviewed || 0) +
+        statCard('บันทึกล่าสุด', rows.length) + statCard('ประเภทกิจกรรม', Object.keys(actionCounts).length) + '</div>' +
+        tableToolbarHtml('ค้นหาผู้ใช้ การกระทำ หรือรายการ', 'audit-table') + '<div id="audit-table-wrap">' + cardWrap('บันทึกการใช้งานล่าสุด', tableHtml(rows, [
+        { key: 'Created_At', label: 'เวลา' }, { key: 'Actor_Email', label: 'ผู้ทำรายการ' }, { key: 'Action', label: 'การกระทำ' },
+        { key: 'Entity_Key', label: 'รายการ' }, { key: 'Detail', label: 'รายละเอียด' }
+      ])) + '</div>';
+      attachIdToFirstTable('audit-table-wrap', 'audit-table');
+    });
+  }
+
+  function exportAuditReport() {
+    var rows = state.auditRows || [];
+    downloadCsvFile('exam-audit.csv', ['เวลา','ผู้ทำรายการ','การกระทำ','รายการ','รายละเอียด','เหตุผล'], rows.map(function (r) {
+      return [r.Created_At, r.Actor_Email, r.Action, r.Entity_Key, r.Detail, r.Reason];
+    }));
+  }
+
+  /** ----- admin: system (users / sheets / security / states / settings; pills live in #subtabs-bar) ----- */
+  function renderSystem() {
+    beginViewRender();
+    state.systemTab = state.systemTab || 'users';
+    var tabs = [
+      { id: 'users', label: 'ผู้ใช้และการมอบหมาย' },
+      { id: 'sheets', label: 'โครงสร้างข้อมูล' }, { id: 'security', label: 'ความปลอดภัย' },
+      { id: 'states', label: 'ความหมายสถานะงาน' }
+    ];
+    var bar = document.getElementById('subtabs-bar');
+    bar.innerHTML = tabs.map(function (t) {
+      return '<button type="button" class="' + (state.systemTab === t.id ? 'subtab active' : 'subtab') + '" onclick="setSystemTab(\'' + t.id + '\')">' + t.label + '</button>';
+    }).join('');
+    renderSystemBody();
+  }
+  function setSystemTab(t) { state.systemTab = t; renderSystem(); }
+  function renderSystemBody() {
+    if (state.systemTab === 'users') { renderAdminUsers(); return; }
+    var target = document.getElementById('main');
+    if (state.systemTab === 'sheets') {
+      viewApi('getSheetsSummary').then(function (rows) {
+        target.innerHTML = cardWrap('สรุปชีตข้อมูลในระบบ', tableHtml(rows, [
+          { key: 'sheetName', label: 'ชื่อชีต' }, { key: 'rowCount', label: 'จำนวนแถว' },
+          { key: 'exists', label: 'สถานะ', fmt: function (r) { return r.exists ? 'พบชีต' : 'ยังไม่ถูกสร้าง'; } }
+        ]));
+      });
+      return;
+    }
+    if (state.systemTab === 'security') {
+      viewApi('getSecuritySettings').then(function (s) {
+        var labels = {
+          sessionTtlHours: 'อายุการเข้าสู่ระบบ (ชั่วโมง)', otpTtlMinutes: 'อายุรหัส OTP (นาที)',
+          otpMaxTries: 'จำนวนครั้งที่กรอก OTP ผิดได้', otpResendCooldownSec: 'เวลารอก่อนส่ง OTP ซ้ำ (วินาที)',
+          otpMaxPerHour: 'จำนวน OTP สูงสุดต่อชั่วโมง', otpMailMode: 'รูปแบบการส่ง OTP',
+          otpFromEmail: 'บัญชี From ที่ใช้ส่ง OTP', otpReplyTo: 'อีเมลสำหรับตอบกลับ'
+        };
+        var rows = Object.keys(s).map(function (k) { return { label: labels[k] || k, value: s[k] }; });
+        target.innerHTML = cardWrap('ค่าตั้งต้นด้านความปลอดภัย', tableHtml(rows, [
+          { key: 'label', label: 'รายการ' }, { key: 'value', label: 'ค่า' }
+        ]));
+      });
+      return;
+    }
+    if (state.systemTab === 'states') {
+      viewApi('getStatusReference').then(function (rows) {
+        target.innerHTML = cardWrap('สถานะงานทั้งหมดในระบบ', tableHtml(rows, [
+          { key: 'key', label: 'รหัสสถานะ' }, { key: 'label', label: 'คำอธิบาย' }
+        ]));
+      });
+      return;
+    }
+  }
+
+  function doAddProgramAssignment() {
+    var staff = (adminUsersCache || []).filter(function (user) {
+      return adminUserIsActive(user.Active) && String(user.Role || '').split(',').map(function (role) { return role.trim(); }).indexOf('program_staff') !== -1;
+    });
+    if (!staff.length) {
+      showToast('กรุณากำหนดบทบาท “เจ้าหน้าที่หลักสูตร” ให้ผู้ใช้อย่างน้อย 1 คนก่อน', 'error');
+      return;
+    }
+    openActionDialog({
+      title: 'เพิ่มขอบเขตเจ้าหน้าที่หลักสูตร',
+      description: 'เจ้าหน้าที่จะเห็นและตรวจได้เฉพาะวิชา–ตอนที่ตรงกับขอบเขตนี้',
+      confirmLabel: 'บันทึกขอบเขต',
+      fields: [
+        { name: 'email', label: 'เจ้าหน้าที่ผู้ดูแล', type: 'select', required: true, options: staff.map(function (user) { return { value: user.Email, label: (user.Name || user.Email) + ' · ' + user.Email }; }) },
+        { name: 'programCode', label: 'หลักสูตร', type: 'select', required: true, options: [
+          { value: 'IA', label: 'IA · การระหว่างประเทศ' }, { value: 'GOV', label: 'GOV · การเมืองและการปกครอง' },
+          { value: 'PA', label: 'PA · รัฐประศาสนศาสตร์' }, { value: 'STB', label: 'STB · สังคมศาสตร์บูรณาการ' }
+        ] },
+        { name: 'educationLevel', label: 'ระดับการศึกษา', type: 'select', required: true, value: 'all', options: [
+          { value: 'all', label: 'ทุกระดับ' }, { value: 'undergraduate', label: 'ปริญญาตรี' }, { value: 'graduate', label: 'บัณฑิตศึกษา' }
+        ] },
+        { name: 'coursePrefixes', label: 'กลุ่มรหัสวิชา', type: 'text', required: true, placeholder: 'เช่น 126 หรือ 131,140' },
+        { name: 'startDate', label: 'เริ่มมีผล (ไม่บังคับ)', type: 'date' },
+        { name: 'endDate', label: 'สิ้นสุด (ไม่บังคับ)', type: 'date' }
+      ]
+    }).then(function (result) {
+      if (!result) return;
+      api('upsertProgramAssignment', {
+        email: result.email,
+        programCode: result.programCode,
+        educationLevel: result.educationLevel,
+        coursePrefixes: result.coursePrefixes,
+        startDate: result.startDate,
+        endDate: result.endDate,
+        status: 'active'
+      }).then(function () { showToast('บันทึกขอบเขตเจ้าหน้าที่แล้ว', 'ok'); rerenderIfActive('system', renderAdminUsers); }).catch(function (err) { showToast(err.message || err, 'error'); });
+    });
+  }
+
+  function doEndProgramAssignment(id) {
+    openActionDialog({
+      title: 'ยุติขอบเขตการดูแล',
+      description: 'เจ้าหน้าที่จะไม่เห็นรายการใหม่ในขอบเขตนี้หลังยุติการมอบหมาย',
+      confirmLabel: 'ยืนยันการยุติ'
+    }).then(function (result) {
+      if (!result) return;
+      api('endProgramAssignment', id)
+        .then(function () { showToast('ยุติขอบเขตการดูแลแล้ว', 'ok'); rerenderIfActive('system', renderAdminUsers); })
+        .catch(function (err) { showToast(err.message || err, 'error'); });
+    });
+  }
+
+function renderError(err) {
+    if (err && (err.code === 'STALE_VIEW' || err.message === 'STALE_VIEW')) return;
+    var main = document.getElementById('main');
+    main.innerHTML = '';
+    var message = document.createElement('div');
+    message.className = 'msg msg-error';
+    message.textContent = String(err && err.message ? err.message : err);
+    main.appendChild(message);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('login-email').addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { event.preventDefault(); handleSendOtp(); }
+    });
+    document.getElementById('login-otp').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 6);
+      if (this.value.length === 6 && !document.getElementById('btn-verify-otp').disabled) handleVerifyOtp();
+    });
+    document.getElementById('login-otp').addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { event.preventDefault(); handleVerifyOtp(); }
+    });
+    refreshIcons();
+    boot();
+  });
+</script>
+</body>
+</html>
