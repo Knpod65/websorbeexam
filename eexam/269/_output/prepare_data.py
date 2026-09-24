@@ -11,12 +11,15 @@
      ของรอบนี้ (ประวัติเดิมใน stack ไม่แตะ)
 """
 import json
+import sys
 import openpyxl
 
 SRC = '../_data/examdata.xlsx'
 SESSION = '1/2569-FINAL'
 TERM = '1/2569'
-OUT = 'opt_input.json'
+# รูปแบบที่จะรัน — ว่าง = ตามที่เป็นอยู่จริง, A/B/C/D = ทางเลือกใน admin_actions.json
+SCENARIO = (sys.argv[1] if len(sys.argv) > 1 else '').strip().upper()
+OUT = 'opt_input%s.json' % (('_' + SCENARIO) if SCENARIO else '')
 
 CENTRAL = 'central'
 
@@ -175,6 +178,15 @@ admin_choice = {str(x['Course_Code']): x for x in ADMIN.get('course_choices', []
 admin_override = {str(x['Section_Key']): x for x in ADMIN.get('section_overrides', [])}
 admin_slot = {str(x['Section_Key']): x for x in ADMIN.get('slot_decisions', [])}
 
+# ทางเลือกที่กำลังเทียบกันอยู่ — ทับคำตัดสินปกติเฉพาะตอนที่ระบุ
+SC = (ADMIN.get('scenarios', {}) or {}).get(SCENARIO, {}) if SCENARIO else {}
+for mv in SC.get('slot_moves', []):
+    admin_slot[str(mv['Section_Key'])] = {'Decision': 'ผู้ดูแลกำหนดเอง',
+                                          'Custom_Slot': mv['Slot'],
+                                          'Reason': '[' + SCENARIO + '] ' + mv.get('Reason', '')}
+scenario_drop = {str(x['Section_Key']): x.get('Reason', '')
+                 for x in SC.get('drop_sections', [])}
+
 
 def parse_slot_text(t):
     import re
@@ -284,6 +296,8 @@ for r in responses:
     dec = decision[c]
     mode = str(r.get('Exam_Mode') or '').strip()
     if excluded.get(key):
+        continue
+    if key in scenario_drop:       # ตัดออกตามรูปแบบที่กำลังเทียบ (เช่น ยกไปสอบนอกคณะ)
         continue
 
     ad = admin_slot.get(key) or {}
@@ -588,6 +602,10 @@ for p in people_for_ctx:
 out = {
     'meta': {
         'session': SESSION, 'term': TERM,
+        'scenario': SCENARIO, 'scenario_name': SC.get('name', 'ตามที่เป็นอยู่'),
+        'scenario_note': SC.get('note', ''),
+        'scenario_moves': SC.get('slot_moves', []),
+        'scenario_drops': SC.get('drop_sections', []),
         'assumption_1_needsChoice_courses': overridden_courses,
         'assumption_1_added_sections': len(override_log),
         'admin_actions_file': 'admin_actions.json',

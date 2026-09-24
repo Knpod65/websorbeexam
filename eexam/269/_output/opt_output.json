@@ -14729,14 +14729,183 @@
    "staffNeeded": 1
   },
   {
-   "sectionKey": "1/2569-FINAL|131204|701|000",
-   "course": "131204",
-   "sec": "701",
+   "sectionKey": "EXTRA|EXT-9003",
+   "course": "213362",
+   "sec": "702",
    "lab": "000",
    "room": "PSB1205",
    "zone": "PS",
    "seq": 1,
    "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "window": {
+    "from": 720,
+    "to": 900
+   },
+   "period": "P2",
+   "students": 35,
+   "idFrom": "",
+   "idTo": "",
+   "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    }
+   ],
+   "hasFaculty": "",
+   "facultyEmail": "",
+   "hasRealIds": false,
+   "isExtra": true,
+   "extraKind": "ตอนสร้างใหม่",
+   "noDuty": false,
+   "staffNeeded": 2
+  },
+  {
+   "sectionKey": "1/2569-FINAL|131204|701|000",
+   "course": "131204",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "seq": 1,
+   "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
    "window": {
@@ -15393,7 +15562,7 @@
    "course": "128403",
    "sec": "002",
    "lab": "000",
-   "room": "PSB1204",
+   "room": "PSB1205",
    "zone": "PS",
    "seq": 1,
    "date": "2026-10-29",
@@ -18189,6 +18358,111 @@
    "staffNeeded": 1
   },
   {
+   "sectionKey": "EXTRA|EXT-9002",
+   "course": "213362",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1208",
+   "zone": "PS",
+   "seq": 1,
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "window": {
+    "from": 720,
+    "to": 900
+   },
+   "period": "P2",
+   "students": 19,
+   "idFrom": "",
+   "idTo": "",
+   "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    }
+   ],
+   "hasFaculty": "",
+   "facultyEmail": "",
+   "hasRealIds": false,
+   "isExtra": true,
+   "extraKind": "ตอนสร้างใหม่",
+   "noDuty": false,
+   "staffNeeded": 2
+  },
+  {
    "sectionKey": "1/2569-FINAL|126216|003|000",
    "course": "126216",
    "sec": "003",
@@ -18561,7 +18835,7 @@
    "course": "128334",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1208",
+   "room": "PSB1311",
    "zone": "PS",
    "seq": 1,
    "date": "2026-10-22",
@@ -18782,14 +19056,14 @@
    "extraKind": "",
    "noDuty": false,
    "staffNeeded": 0,
-   "distHelps": "pitcha.k@cmu.ac.th"
+   "distHelps": "mathawee.m@cmu.ac.th"
   },
   {
    "sectionKey": "1/2569-FINAL|140106|001|000",
    "course": "140106",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1311",
+   "room": "PSB1312",
    "zone": "PS",
    "seq": 1,
    "date": "2026-10-22",
@@ -19229,8 +19503,8 @@
    "zones": [
     {
      "zone": "PS",
-     "rooms": 2,
-     "distributor": "a@cmu.ac.th"
+     "rooms": 3,
+     "distributor": "pitcha.k@cmu.ac.th"
     }
    ]
   },
@@ -19244,7 +19518,7 @@
    "zones": [
     {
      "zone": "PS",
-     "rooms": 9,
+     "rooms": 10,
      "distributor": "warinthorn.s@cmu.ac.th"
     }
    ]
@@ -19425,7 +19699,7 @@
     {
      "zone": "PS",
      "rooms": 1,
-     "distributor": "pitcha.k@cmu.ac.th"
+     "distributor": "mathawee.m@cmu.ac.th"
     }
    ]
   },
@@ -19904,6 +20178,42 @@
    "period": "P2",
    "weekday": 4,
    "role": "คุมสอบ",
+   "sectionKey": "EXTRA|EXT-9003",
+   "room": "PSB1205"
+  },
+  {
+   "email": "atikant.s@cmu.ac.th",
+   "date": "2026-10-22",
+   "period": "P2",
+   "weekday": 4,
+   "role": "คุมสอบ",
+   "sectionKey": "EXTRA|EXT-9003",
+   "room": "PSB1205"
+  },
+  {
+   "email": "kotchakarn.th@cmu.ac.th",
+   "date": "2026-10-22",
+   "period": "P2",
+   "weekday": 4,
+   "role": "คุมสอบ",
+   "sectionKey": "EXTRA|EXT-9002",
+   "room": "PSB1208"
+  },
+  {
+   "email": "araya.fa@cmu.ac.th",
+   "date": "2026-10-22",
+   "period": "P2",
+   "weekday": 4,
+   "role": "คุมสอบ",
+   "sectionKey": "EXTRA|EXT-9002",
+   "room": "PSB1208"
+  },
+  {
+   "email": "phusanisa.sai@cmu.ac.th",
+   "date": "2026-10-22",
+   "period": "P2",
+   "weekday": 4,
+   "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|127416|001|000",
    "room": "AUD50"
   },
@@ -19919,7 +20229,7 @@
    "room": "AUD50"
   },
   {
-   "email": "atikant.s@cmu.ac.th",
+   "email": "thitaree.b@cmu.ac.th",
    "date": "2026-10-22",
    "period": "P2",
    "weekday": 4,
@@ -19939,7 +20249,7 @@
    "room": "PSB1201"
   },
   {
-   "email": "kotchakarn.th@cmu.ac.th",
+   "email": "pitcharee.l@cmu.ac.th",
    "date": "2026-10-22",
    "period": "P2",
    "weekday": 4,
@@ -19959,27 +20269,7 @@
    "room": "PSB1204"
   },
   {
-   "email": "araya.fa@cmu.ac.th",
-   "date": "2026-10-22",
-   "period": "P2",
-   "weekday": 4,
-   "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|131204|701|000",
-   "room": "PSB1205"
-  },
-  {
-   "email": "witchuda.s@cmu.ac.th",
-   "date": "2026-10-22",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 4,
-   "role": "อาจารย์คุมวิชาตนเอง",
-   "sectionKey": "1/2569-FINAL|131204|701|000",
-   "room": "PSB1205"
-  },
-  {
-   "email": "phusanisa.sai@cmu.ac.th",
+   "email": "wipawee.s@cmu.ac.th",
    "date": "2026-10-22",
    "period": "P2",
    "weekday": 4,
@@ -19999,13 +20289,13 @@
    "room": "PSB1207"
   },
   {
-   "email": "thitaree.b@cmu.ac.th",
+   "email": "waricha.s@cmu.ac.th",
    "date": "2026-10-22",
    "period": "P2",
    "weekday": 4,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|128334|001|000",
-   "room": "PSB1208"
+   "room": "PSB1311"
   },
   {
    "email": "kraiwuth.j@cmu.ac.th",
@@ -20016,7 +20306,7 @@
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "1/2569-FINAL|128334|001|000",
-   "room": "PSB1208"
+   "room": "PSB1311"
   },
   {
    "email": "paruedee.ngui@cmu.ac.th",
@@ -20027,7 +20317,7 @@
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "1/2569-FINAL|140106|001|000",
-   "room": "PSB1311"
+   "room": "PSB1312"
   },
   {
    "email": "malinee.k@cmu.ac.th",
@@ -20137,7 +20427,7 @@
    "room": "AUD50"
   },
   {
-   "email": "waricha.s@cmu.ac.th",
+   "email": "nattaya.siri@cmu.ac.th",
    "date": "2026-10-24",
    "period": "P3",
    "weekday": 6,
@@ -20146,7 +20436,7 @@
    "room": "PSB1101"
   },
   {
-   "email": "nattaya.siri@cmu.ac.th",
+   "email": "sapanyu.wong@cmu.ac.th",
    "date": "2026-10-24",
    "period": "P3",
    "weekday": 6,
@@ -20166,15 +20456,6 @@
    "room": "PSB1101"
   },
   {
-   "email": "sapanyu.wong@cmu.ac.th",
-   "date": "2026-10-24",
-   "period": "P3",
-   "weekday": 6,
-   "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|127101|002|000",
-   "room": "PSB1201"
-  },
-  {
    "email": "supheerutai.b@cmu.ac.th",
    "date": "2026-10-24",
    "period": "P3",
@@ -20185,6 +20466,15 @@
   },
   {
    "email": "veeraphat.han@cmu.ac.th",
+   "date": "2026-10-24",
+   "period": "P3",
+   "weekday": 6,
+   "role": "คุมสอบ",
+   "sectionKey": "1/2569-FINAL|127101|002|000",
+   "room": "PSB1201"
+  },
+  {
+   "email": "waricha.s@cmu.ac.th",
    "date": "2026-10-24",
    "period": "P3",
    "weekday": 6,
@@ -20309,7 +20599,7 @@
    "room": "PSB1307"
   },
   {
-   "email": "wipawee.s@cmu.ac.th",
+   "email": "atikant.s@cmu.ac.th",
    "date": "2026-10-25",
    "period": "P1",
    "weekday": 7,
@@ -20329,7 +20619,7 @@
    "room": "PSB1204"
   },
   {
-   "email": "atikant.s@cmu.ac.th",
+   "email": "wipawee.s@cmu.ac.th",
    "date": "2026-10-25",
    "period": "P1",
    "weekday": 7,
@@ -20944,15 +21234,6 @@
    "room": "PSB1307"
   },
   {
-   "email": "pitcharee.l@cmu.ac.th",
-   "date": "2026-10-27",
-   "period": "P2",
-   "weekday": 2,
-   "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|005|000",
-   "room": "PSB1204"
-  },
-  {
    "email": "a@cmu.ac.th",
    "date": "2026-10-27",
    "period": "P2",
@@ -20962,16 +21243,16 @@
    "room": "PSB1204"
   },
   {
-   "email": "wipawee.s@cmu.ac.th",
+   "email": "thanapat.p@cmu.ac.th",
    "date": "2026-10-27",
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|003|000",
-   "room": "PSB1208"
+   "sectionKey": "1/2569-FINAL|126101|005|000",
+   "room": "PSB1204"
   },
   {
-   "email": "thanapat.p@cmu.ac.th",
+   "email": "pitcharee.l@cmu.ac.th",
    "date": "2026-10-27",
    "period": "P2",
    "weekday": 2,
@@ -20985,8 +21266,8 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|007|000",
-   "room": "PSB1311"
+   "sectionKey": "1/2569-FINAL|126101|003|000",
+   "room": "PSB1208"
   },
   {
    "email": "warinthorn.s@cmu.ac.th",
@@ -21004,7 +21285,7 @@
    "weekday": 2,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|126101|007|000",
-   "room": "PSB1312"
+   "room": "PSB1311"
   },
   {
    "email": "sosittha.s@cmu.ac.th",
@@ -21017,6 +21298,15 @@
   },
   {
    "email": "chaitri.s@cmu.ac.th",
+   "date": "2026-10-27",
+   "period": "P2",
+   "weekday": 2,
+   "role": "คุมสอบ",
+   "sectionKey": "1/2569-FINAL|126101|007|000",
+   "room": "PSB1312"
+  },
+  {
+   "email": "wipawee.s@cmu.ac.th",
    "date": "2026-10-27",
    "period": "P2",
    "weekday": 2,
@@ -21125,7 +21415,7 @@
    "room": "PSB1303"
   },
   {
-   "email": "waricha.s@cmu.ac.th",
+   "email": "thitaree.b@cmu.ac.th",
    "date": "2026-10-27",
    "period": "P2",
    "weekday": 2,
@@ -21145,7 +21435,7 @@
    "room": "PSB1207"
   },
   {
-   "email": "thitaree.b@cmu.ac.th",
+   "email": "nattaya.siri@cmu.ac.th",
    "date": "2026-10-27",
    "period": "P2",
    "weekday": 2,
@@ -21203,7 +21493,7 @@
    "room": "PSB1307"
   },
   {
-   "email": "pitcharee.l@cmu.ac.th",
+   "email": "sakawkawin.kan@cmu.ac.th",
    "date": "2026-10-28",
    "period": "P2",
    "weekday": 3,
@@ -21243,7 +21533,7 @@
    "room": ""
   },
   {
-   "email": "nattaya.siri@cmu.ac.th",
+   "email": "waricha.s@cmu.ac.th",
    "date": "2026-10-28",
    "period": "P3",
    "weekday": 3,
@@ -21272,7 +21562,7 @@
    "room": "PSB1101"
   },
   {
-   "email": "wipawee.s@cmu.ac.th",
+   "email": "kotchakarn.th@cmu.ac.th",
    "date": "2026-10-28",
    "period": "P3",
    "weekday": 3,
@@ -21281,7 +21571,7 @@
    "room": "AUD50"
   },
   {
-   "email": "sakawkawin.kan@cmu.ac.th",
+   "email": "ketsinee.s@cmu.ac.th",
    "date": "2026-10-28",
    "period": "P3",
    "weekday": 3,
@@ -21301,7 +21591,7 @@
    "room": "AUD50"
   },
   {
-   "email": "kotchakarn.th@cmu.ac.th",
+   "email": "a@cmu.ac.th",
    "date": "2026-10-28",
    "period": "P3",
    "weekday": 3,
@@ -21321,7 +21611,7 @@
    "room": "PSB1201"
   },
   {
-   "email": "ketsinee.s@cmu.ac.th",
+   "email": "sirima.ch@cmu.ac.th",
    "date": "2026-10-28",
    "period": "P3",
    "weekday": 3,
@@ -21341,7 +21631,7 @@
    "room": "PSB1204"
   },
   {
-   "email": "a@cmu.ac.th",
+   "email": "pitcha.k@cmu.ac.th",
    "date": "2026-10-29",
    "period": "P2",
    "weekday": 4,
@@ -21384,8 +21674,28 @@
    "period": "P2",
    "weekday": 4,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|128403|002|000",
+   "sectionKey": "1/2569-FINAL|131204|701|000",
    "room": "PSB1204"
+  },
+  {
+   "email": "witchuda.s@cmu.ac.th",
+   "date": "2026-10-29",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "weekday": 4,
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "sectionKey": "1/2569-FINAL|131204|701|000",
+   "room": "PSB1204"
+  },
+  {
+   "email": "rungtiwa.p@cmu.ac.th",
+   "date": "2026-10-29",
+   "period": "P2",
+   "weekday": 4,
+   "role": "คุมสอบ",
+   "sectionKey": "1/2569-FINAL|128403|002|000",
+   "room": "PSB1205"
   },
   {
    "email": "udomchoke.a@cmu.ac.th",
@@ -21396,7 +21706,7 @@
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "1/2569-FINAL|128403|002|000",
-   "room": "PSB1204"
+   "room": "PSB1205"
   },
   {
    "email": "phusanisa.sai@cmu.ac.th",
@@ -21428,7 +21738,7 @@
    "room": ""
   },
   {
-   "email": "isaree.ph@cmu.ac.th",
+   "email": "nattaya.siri@cmu.ac.th",
    "date": "2026-10-31",
    "period": "P3",
    "weekday": 6,
@@ -21448,7 +21758,7 @@
    "room": "PSB1201"
   },
   {
-   "email": "waricha.s@cmu.ac.th",
+   "email": "isaree.ph@cmu.ac.th",
    "date": "2026-10-31",
    "period": "P3",
    "weekday": 6,
@@ -21577,7 +21887,7 @@
    "room": "PSB1310"
   },
   {
-   "email": "nattaya.siri@cmu.ac.th",
+   "email": "wachiravut.ya@cmu.ac.th",
    "date": "2026-11-01",
    "period": "P3",
    "weekday": 7,
@@ -21597,7 +21907,7 @@
    "room": "PSB1302"
   },
   {
-   "email": "wachiravut.ya@cmu.ac.th",
+   "email": "sapanyu.wong@cmu.ac.th",
    "date": "2026-11-01",
    "period": "P3",
    "weekday": 7,
@@ -21617,7 +21927,7 @@
    "room": "PSB1205"
   },
   {
-   "email": "sapanyu.wong@cmu.ac.th",
+   "email": "veeraphat.han@cmu.ac.th",
    "date": "2026-11-01",
    "period": "P3",
    "weekday": 7,
@@ -21706,7 +22016,7 @@
    "room": "PSB1207"
   },
   {
-   "email": "pitcha.k@cmu.ac.th",
+   "email": "mathawee.m@cmu.ac.th",
    "date": "2026-11-02",
    "period": "P2",
    "weekday": 1,
@@ -21728,7 +22038,7 @@
  ],
  "shortages": [],
  "baseCap": 5,
- "totalNeed": 139,
+ "totalNeed": 143,
  "openers": [
   {
    "date": "2026-10-19",
@@ -21793,7 +22103,7 @@
   "atikant.s@cmu.ac.th": 6,
   "pornchanok.s@cmu.ac.th": 5,
   "pitcha.k@cmu.ac.th": 4,
-  "mathawee.m@cmu.ac.th": 3,
+  "mathawee.m@cmu.ac.th": 4,
   "araya.fa@cmu.ac.th": 5,
   "phusanisa.sai@cmu.ac.th": 6,
   "napaksurang.t@cmu.ac.th": 5,
@@ -21808,27 +22118,27 @@
   "warinthorn.s@cmu.ac.th": 6,
   "ratchaneewan.p@cmu.ac.th": 5,
   "wachiravut.ya@cmu.ac.th": 4,
-  "rungtiwa.p@cmu.ac.th": 4,
+  "rungtiwa.p@cmu.ac.th": 5,
   "kotchakarn.th@cmu.ac.th": 4,
   "thitaree.b@cmu.ac.th": 5,
+  "pitcharee.l@cmu.ac.th": 4,
+  "wipawee.s@cmu.ac.th": 3,
   "waricha.s@cmu.ac.th": 4,
   "nattaya.siri@cmu.ac.th": 4,
   "supheerutai.b@cmu.ac.th": 4,
-  "veeraphat.han@cmu.ac.th": 3,
-  "wipawee.s@cmu.ac.th": 3,
-  "sirima.ch@cmu.ac.th": 3,
+  "veeraphat.han@cmu.ac.th": 4,
+  "sirima.ch@cmu.ac.th": 4,
   "sakawkawin.kan@cmu.ac.th": 3,
-  "pitcharee.l@cmu.ac.th": 4,
   "thanapat.p@cmu.ac.th": 3,
   "sosittha.s@cmu.ac.th": 2
  },
  "summary": {
-  "sectionsInput": 86,
-  "sectionsRoomed": 84,
-  "roomAllocations": 96,
+  "sectionsInput": 88,
+  "sectionsRoomed": 86,
+  "roomAllocations": 98,
   "examSlots": 23,
-  "dutiesTotal": 230,
-  "dutiesInvig": 110,
+  "dutiesTotal": 234,
+  "dutiesInvig": 114,
   "dutiesDist": 23,
   "dutiesFacultyOwn": 83,
   "ketdaoDuties": 0

@@ -2,6 +2,11 @@
  "meta": {
   "session": "1/2569-FINAL",
   "term": "1/2569",
+  "scenario": "",
+  "scenario_name": "ตามที่เป็นอยู่",
+  "scenario_note": "",
+  "scenario_moves": [],
+  "scenario_drops": [],
   "assumption_1_needsChoice_courses": [
    "126101",
    "127101",
@@ -21,33 +26,16 @@
   "admin_actions_file": "admin_actions.json",
   "admin_choices": 13,
   "admin_overrides": 1,
-  "admin_slot_decisions": 1,
-  "extras_used": 1,
-  "extras_blocked": [
-   {
-    "key": "EXTRA|EXT-9002",
-    "course": "213362",
-    "sec": "701",
-    "students": 19,
-    "why": "ยังไม่มีวันเวลาสอบ",
-    "reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302)"
-   },
-   {
-    "key": "EXTRA|EXT-9003",
-    "course": "213362",
-    "sec": "702",
-    "students": 35,
-    "why": "ยังไม่มีวันเวลาสอบ",
-    "reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701"
-   }
-  ],
+  "admin_slot_decisions": 2,
+  "extras_used": 3,
+  "extras_blocked": [],
   "open_questions": [
-   "213362 ทั้งสองตอนยังไม่มีวันเวลาสอบ — เป็นวิชาของคณะอื่น ตารางไม่ได้ส่งมาถึงเรา ต้องถามเจ้าของวิชา",
-   "140104 ตอน onsite ใช้ 20 ต.ค. ตามช่องสอบของวิชา (ที่แจ้งมาเขียน 20/09/69 แต่ทุกตอนของ 140104 อยู่ 20 ต.ค. 12:00-15:00)"
+   "128203 ตอน 001 (88 คน) ต้องย้ายออกจาก 27 ต.ค. 12:00-15:00 — เทียบ 4 ทางเลือกในไฟล์เปรียบเทียบ",
+   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา"
   ],
   "assumption_2_ketdao_removed_from_pool": true,
   "sections_total_responses": 178,
-  "sections_included": 88,
+  "sections_included": 90,
   "skipped_no_schedule": [],
   "skipped_no_students": [],
   "missing_pool_contacts": [],
@@ -59,22 +47,8 @@
    "rapattra.h@cmu.ac.th"
   ],
   "no_exam_duty_settings": {
-   "rapattra.h@cmu.ac.th": {
-    "Email": "rapattra.h@cmu.ac.th",
-    "Active": "TRUE",
-    "Invig_Eligible": "FALSE",
-    "Distributor_Pool": "FALSE",
-    "Opener_Rotation": "FALSE"
-   },
    "napaporn.ph@cmu.ac.th": {
     "Email": "napaporn.ph@cmu.ac.th",
-    "Active": "TRUE",
-    "Invig_Eligible": "FALSE",
-    "Distributor_Pool": "FALSE",
-    "Opener_Rotation": "FALSE"
-   },
-   "kraipol.p@cmu.ac.th": {
-    "Email": "kraipol.p@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -87,8 +61,22 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
+   "rapattra.h@cmu.ac.th": {
+    "Email": "rapattra.h@cmu.ac.th",
+    "Active": "TRUE",
+    "Invig_Eligible": "FALSE",
+    "Distributor_Pool": "FALSE",
+    "Opener_Rotation": "FALSE"
+   },
    "paweena.t@cmu.ac.th": {
     "Email": "paweena.t@cmu.ac.th",
+    "Active": "TRUE",
+    "Invig_Eligible": "FALSE",
+    "Distributor_Pool": "FALSE",
+    "Opener_Rotation": "FALSE"
+   },
+   "kraipol.p@cmu.ac.th": {
+    "Email": "kraipol.p@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -355,7 +343,7 @@
    "Sec": "701",
    "Lab": "000",
    "Course_Title": "Sustainable Transformation Management",
-   "Exam_Date": "2026-10-22",
+   "Exam_Date": "2026-10-29",
    "Start_Time": "12:00",
    "End_Time": "15:00",
    "Students": 34,
@@ -363,7 +351,7 @@
    "Include": "TRUE",
    "_own_mode": "central",
    "_assumed": false,
-   "_date_source": "อาจารย์กรอกเอง"
+   "_date_source": "ผู้ดูแลกำหนดเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|702|000",
@@ -1523,6 +1511,52 @@
    "_reason": "อาจารย์เขียนว่า 'ปกติเราสอบออนไลน์ แต่อยากให้จองห้อง 1 ห้องขนาดใหญ่ เผื่อน้อง ๆ ลงทะเบียนสอบออนไซต์' — จำนวน 50 คนผู้ดูแลกำหนด ไม่มีในทะเบียน",
    "_instructor_name": "",
    "_room_pref": "ห้องประชุมใหญ่ อาคาร 50 ปี"
+  },
+  {
+   "Section_Key": "EXTRA|EXT-9002",
+   "Course_Code": "213362",
+   "Sec": "701",
+   "Lab": "000",
+   "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 701)",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 19,
+   "Responsible_Email": "",
+   "Include": "TRUE",
+   "Is_Extra": "TRUE",
+   "Extra_Kind": "ตอนสร้างใหม่",
+   "Needs_Invigilation": "TRUE",
+   "_own_mode": "(ตอนเพิ่ม)",
+   "_assumed": false,
+   "_date_source": "ผู้ดูแลกำหนดเอง",
+   "_extra_id": "EXT-9002",
+   "_reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302) · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)",
+   "_instructor_name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
+   "_room_pref": ""
+  },
+  {
+   "Section_Key": "EXTRA|EXT-9003",
+   "Course_Code": "213362",
+   "Sec": "702",
+   "Lab": "000",
+   "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 702)",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 35,
+   "Responsible_Email": "",
+   "Include": "TRUE",
+   "Is_Extra": "TRUE",
+   "Extra_Kind": "ตอนสร้างใหม่",
+   "Needs_Invigilation": "TRUE",
+   "_own_mode": "(ตอนเพิ่ม)",
+   "_assumed": false,
+   "_date_source": "ผู้ดูแลกำหนดเอง",
+   "_extra_id": "EXT-9003",
+   "_reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701 · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)",
+   "_instructor_name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
+   "_room_pref": ""
   }
  ],
  "roster": {
@@ -18204,7 +18238,9 @@
     "name": "ศิวะวงศ์"
    }
   ],
-  "EXTRA|EXT-9001": []
+  "EXTRA|EXT-9001": [],
+  "EXTRA|EXT-9002": [],
+  "EXTRA|EXT-9003": []
  },
  "unavail": {
   "thanapat.p@cmu.ac.th|2026-10-24": [
@@ -22490,11 +22526,11 @@
    "confirmed": "เลือกวัน/เวลาเอง",
    "registrar": "2026-10-26 15:30-18:30",
    "instructor": "2026-10-22 12:00-15:00",
-   "used": "2026-10-22 12:00-15:00",
-   "used_source": "อาจารย์กรอกเอง",
-   "why": "อาจารย์เลือกวัน/เวลาเอง",
-   "admin_decision": "",
-   "admin_reason": "",
+   "used": "2026-10-29 12:00-15:00",
+   "used_source": "ผู้ดูแลกำหนดเอง",
+   "why": "ผู้ดูแลตัดสินทับ",
+   "admin_decision": "ผู้ดูแลกำหนดเอง",
+   "admin_reason": "ย้ายจากที่อาจารย์กรอกไว้ (22 ต.ค. 12:00-15:00) ตามการตัดสินของผู้ดูแล",
    "include": true
   },
   {
@@ -22735,6 +22771,12 @@
     "Decision": "ผู้ดูแลกำหนดเอง",
     "Custom_Slot": "2026-10-20 15:30-18:30",
     "Reason": "อาจารย์เขียนมาเป็นข้อความว่า 'ต้องการจัดสอบวันที่ 20 ตุลาคม เวลา 15.30-18.30 น.' ระบบอ่านเองไม่ได้"
+   },
+   {
+    "Section_Key": "1/2569-FINAL|131204|701|000",
+    "Decision": "ผู้ดูแลกำหนดเอง",
+    "Custom_Slot": "2026-10-29 12:00-15:00",
+    "Reason": "ย้ายจากที่อาจารย์กรอกไว้ (22 ต.ค. 12:00-15:00) ตามการตัดสินของผู้ดูแล"
    }
   ],
   "extra_sections": [
@@ -22765,9 +22807,9 @@
     "Sec": "701",
     "Lab": "000",
     "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 701)",
-    "Exam_Date": "",
-    "Start_Time": "",
-    "End_Time": "",
+    "Exam_Date": "2026-10-22",
+    "Start_Time": "12:00",
+    "End_Time": "15:00",
     "Students_Onsite": 19,
     "Room_Type": "normal",
     "Room_Preference": "",
@@ -22776,7 +22818,7 @@
     "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
     "Source_Section_Key": "",
     "Active": true,
-    "Reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302)"
+    "Reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302) · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)"
    },
    {
     "Extra_ID": "EXT-9003",
@@ -22785,9 +22827,9 @@
     "Sec": "702",
     "Lab": "000",
     "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 702)",
-    "Exam_Date": "",
-    "Start_Time": "",
-    "End_Time": "",
+    "Exam_Date": "2026-10-22",
+    "Start_Time": "12:00",
+    "End_Time": "15:00",
     "Students_Onsite": 35,
     "Room_Type": "normal",
     "Room_Preference": "",
@@ -22796,13 +22838,66 @@
     "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
     "Source_Section_Key": "",
     "Active": true,
-    "Reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701"
+    "Reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701 · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)"
    }
   ],
   "open_questions": [
-   "213362 ทั้งสองตอนยังไม่มีวันเวลาสอบ — เป็นวิชาของคณะอื่น ตารางไม่ได้ส่งมาถึงเรา ต้องถามเจ้าของวิชา",
-   "140104 ตอน onsite ใช้ 20 ต.ค. ตามช่องสอบของวิชา (ที่แจ้งมาเขียน 20/09/69 แต่ทุกตอนของ 140104 อยู่ 20 ต.ค. 12:00-15:00)"
-  ]
+   "128203 ตอน 001 (88 คน) ต้องย้ายออกจาก 27 ต.ค. 12:00-15:00 — เทียบ 4 ทางเลือกในไฟล์เปรียบเทียบ",
+   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา"
+  ],
+  "scenarios": {
+   "A": {
+    "name": "A · 128203 ย้ายไป 30 ต.ค. เที่ยง",
+    "note": "ช่วงที่โล่งที่สุดที่ยังเป็นช่วงเที่ยงเหมือนที่อาจารย์ขอ",
+    "slot_moves": [
+     {
+      "Section_Key": "1/2569-FINAL|128203|001|000",
+      "Slot": "2026-10-30 12:00-15:00",
+      "Reason": "ย้ายทั้งวัน คงช่วงเที่ยงไว้ตามที่อาจารย์ขอ"
+     }
+    ],
+    "drop_sections": []
+   },
+   "B": {
+    "name": "B · 128203 กลับไปตามตารางทะเบียน",
+    "note": "เฉพาะวิชานี้ — ตอนอื่นยังยึดวันเวลาที่อาจารย์กรอกเหมือนเดิม",
+    "slot_moves": [
+     {
+      "Section_Key": "1/2569-FINAL|128203|001|000",
+      "Slot": "2026-11-01 15:30-18:30",
+      "Reason": "กลับไปใช้ช่องที่ทะเบียนจัดไว้"
+     }
+    ],
+    "drop_sections": []
+   },
+   "C": {
+    "name": "C · 128203 อยู่ 27 ต.ค. แต่ย้ายไปตอนเย็น",
+    "note": "คงวันเดิมที่อาจารย์ขอ เปลี่ยนแค่ช่วงเป็น 15:30-18:30",
+    "slot_moves": [
+     {
+      "Section_Key": "1/2569-FINAL|128203|001|000",
+      "Slot": "2026-10-27 15:30-18:30",
+      "Reason": "คงวันเดิม เลี่ยงช่วงเที่ยงที่ 126101 ใช้ 9 ตอน"
+     }
+    ],
+    "drop_sections": []
+   },
+   "D": {
+    "name": "D · 126101 ตอน 701-702 ไปสอบนอกคณะ",
+    "note": "128203 อยู่ 27 ต.ค. เที่ยงตามที่อาจารย์กรอก แต่ตัด 2 ตอนของ 126101 ออกจากภาระของคณะ",
+    "slot_moves": [],
+    "drop_sections": [
+     {
+      "Section_Key": "1/2569-FINAL|126101|701|000",
+      "Reason": "นำไปสอบนอกคณะ ไม่ใช้ห้องและคนของคณะ"
+     },
+     {
+      "Section_Key": "1/2569-FINAL|126101|702|000",
+      "Reason": "นำไปสอบนอกคณะ ไม่ใช้ห้องและคนของคณะ"
+     }
+    ]
+   }
+  }
  },
  "decision_table": {
   "126101": {

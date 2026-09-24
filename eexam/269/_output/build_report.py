@@ -3,9 +3,12 @@
 import json
 import pandas as pd
 
-with open('opt_input.json', encoding='utf-8') as f:
+import sys
+SCENARIO = (sys.argv[1] if len(sys.argv) > 1 else '').strip().upper()
+SUF = ('_' + SCENARIO) if SCENARIO else ''
+with open('opt_input%s.json' % SUF, encoding='utf-8') as f:
     inp = json.load(f)
-with open('opt_output.json', encoding='utf-8') as f:
+with open('opt_output%s.json' % SUF, encoding='utf-8') as f:
     out = json.load(f)
 
 sections_by_key = {s['Section_Key']: s for s in inp['sections']}
@@ -32,6 +35,8 @@ def sec_title(key):
 sm = out['summary']
 rows_summary = [
     ['รอบ', inp['meta']['session']],
+    ['รูปแบบที่รัน', inp['meta'].get('scenario_name', '')],
+    ['เหตุผลของรูปแบบนี้', inp['meta'].get('scenario_note', '')],
     ['ตอนที่ตอบแบบสอบถามทั้งหมด (ทุก mode)', inp['meta']['sections_total_responses']],
     ['ตอนที่ถูกดึงเข้าสอบกลางในรันนี้ (Include=TRUE)', inp['meta']['sections_included']],
     ['  - ในจำนวนนี้ เพิ่มมาจาก assumption "ตอบไม่ตรงกัน แต่มีคนตอบสอบในตาราง -> เอาทั้งวิชา"',
@@ -428,7 +433,8 @@ df_adminlog = pd.DataFrame(log_rows,
 
 df_open = pd.DataFrame({'เรื่องที่ยังค้าง ต้องมีคนตอบ': inp['meta'].get('open_questions', [])})
 
-with pd.ExcelWriter('ผล_optimize_พรีวิว_1-2569-FINAL.xlsx', engine='openpyxl') as w:
+XLSX = 'ผล_optimize_1-2569-FINAL%s.xlsx' % (('_' + SCENARIO) if SCENARIO else '_ปัจจุบัน')
+with pd.ExcelWriter(XLSX, engine='openpyxl') as w:
     df_summary.to_excel(w, sheet_name='สรุป', index=False)
     assumptions_note.to_excel(w, sheet_name='สรุป', index=False, startrow=len(df_summary) + 2)
     warn_note.to_excel(w, sheet_name='สรุป', index=False,
@@ -481,5 +487,5 @@ with pd.ExcelWriter('ผล_optimize_พรีวิว_1-2569-FINAL.xlsx', engi
             width = max(12, min(60, maxlen + 4, len(str(col)) + 4))
             ws.column_dimensions[ws.cell(row=1, column=i).column_letter].width = width
 
-print('wrote ผล_optimize_พรีวิว_1-2569-FINAL.xlsx')
+print('wrote ' + XLSX)
 print(df_summary.to_string(index=False))

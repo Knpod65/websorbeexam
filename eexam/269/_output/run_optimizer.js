@@ -54,7 +54,9 @@ const ROOMS = [
 ].map(([code, seats, active]) => ({ code, seats, zone: 'PS', building: 'อาคารรัฐศาสตร์', floor: '1',
   active: active === undefined ? true : active }));
 
-const input = JSON.parse(fs.readFileSync(path.join(__dirname, 'opt_input.json'), 'utf8'));
+const SCENARIO = (process.argv[2] || '').trim().toUpperCase();
+const SUF = SCENARIO ? '_' + SCENARIO : '';
+const input = JSON.parse(fs.readFileSync(path.join(__dirname, 'opt_input' + SUF + '.json'), 'utf8'));
 
 const settings = input.settings;
 const contacts = input.contacts;
@@ -179,5 +181,5 @@ const output = {
     ketdaoDuties: ketdaoDuties.length,
   },
 };
-fs.writeFileSync(path.join(__dirname, 'opt_output.json'), JSON.stringify(output, null, 1));
-console.log('\nwrote opt_output.json');
+fs.writeFileSync(path.join(__dirname, 'opt_output' + SUF + '.json'), JSON.stringify(output, null, 1));
+console.log('\nwrote opt_output' + SUF + '.json');
