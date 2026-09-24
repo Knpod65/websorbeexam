@@ -46,17 +46,17 @@ eval(code);
 /* ── ห้องจริง 18 ห้อง 849 ที่นั่งใช้ได้ (ยืนยันแล้วว่าเป็นชุดเดียวกับที่ใช้จริงในระบบ) ──
  * PSB1301 ถูกงดใช้เฉพาะรอบนี้ตามคำขอ (active:false) — ยังอยู่ในชุด 18 ห้องเหมือนเดิม
  * แค่ตัดออกจากที่นั่งที่หาได้ ไม่ได้ลบออกจากผังห้องถาวร */
-const ROOMS = [
-  ['PSB1101', 150], ['PSB1201', 50], ['PSB1204', 40], ['PSB1205', 44], ['PSB1206', 44],
-  ['PSB1207', 25], ['PSB1208', 25], ['PSB1301', 33, false], ['PSB1302', 55], ['PSB1303', 10],
-  ['PSB1306', 10], ['PSB1307', 32], ['PSB1308', 44], ['PSB1309', 44], ['PSB1310', 54],
-  ['PSB1311', 25], ['PSB1312', 25], ['AUD50', 175],
-].map(([code, seats, active]) => ({ code, seats, zone: 'PS', building: 'อาคารรัฐศาสตร์', floor: '1',
-  active: active === undefined ? true : active }));
-
 const SCENARIO = (process.argv[2] || '').trim().toUpperCase();
 const SUF = SCENARIO ? '_' + SCENARIO : '';
 const input = JSON.parse(fs.readFileSync(path.join(__dirname, 'opt_input' + SUF + '.json'), 'utf8'));
+
+const ROOMS = input.rooms.map(r => ({
+  code: r.code, seats: r.seats, zone: r.zone || 'PS',
+  building: r.building || '', floor: '1',
+  borrowed: !!r.borrowed, ownerFaculty: r.owner_faculty || '',
+  active: r.active !== false,
+}));
+
 
 const settings = input.settings;
 const contacts = input.contacts;

@@ -143,9 +143,22 @@ function planRooms_(ctx) {
       return;
     }
 
+    /* ⭐ ตอนที่ถูกกำหนดให้ไปสอบที่ตึกคณะอื่น ใช้ได้เฉพาะห้องในโซนนั้น
+       และห้องที่ยืมมาจากคณะอื่น (borrowed) ก็ใช้ได้เฉพาะตอนที่ถูกกำหนดมาให้
+       ไม่งั้นตอนอื่นจะไหลไปนั่งห้องที่เรายืมมาเพื่อวิชาหนึ่งโดยเฉพาะ
+       โซนยังมีผลกับ "คนจ่ายข้อสอบ" ด้วย — คนละตึกต้องมีคนเดินส่งของตัวเอง */
+    const lockZone = String(sec.Room_Zone || '').trim();
     const free = ctx.rooms.filter(function (r) {
+      if (lockZone) { if (String(r.zone || '') !== lockZone) return false; }
+      else if (r.borrowed) return false;
       return roomFreeFor_(ctx, r.code, date, start, end) && !taken(r.code, date, w);
     });
+    if (lockZone && !free.length) {
+      problems.push({ code: 'ROOM_SEATS_SHORT', key: key,
+        detail: 'ตอน ' + key + ' ถูกกำหนดให้สอบที่โซน ' + lockZone +
+                ' แต่ยังไม่มีห้องในโซนนั้นที่ว่าง ' + date + ' ' + start + '–' + end });
+      return;
+    }
     const picked = pickRooms_(students, free);
 
     if (!picked || !picked.length) {

@@ -470,32 +470,41 @@ df_fairwk = pd.DataFrame(fair_rows).sort_values(
     ['⚠️ สองสุดสัปดาห์ติด', 'เสาร์ชนอาทิตย์', 'วันธรรมดาติดกัน', 'เวรทั้งหมด'],
     ascending=False)
 
-# ── ใครส่งไป ECON ได้บ้าง (วันที่ 126101 ตอน 701-702 ย้ายออกไป) ──
-ECON_DATE = '2026-10-27'
-_prev = (datetime.date.fromisoformat(ECON_DATE) - datetime.timedelta(days=1)).isoformat()
-_next = (datetime.date.fromisoformat(ECON_DATE) + datetime.timedelta(days=1)).isoformat()
+# ── ไปสอบที่ตึกคณะอื่น: ใครต้องไป และตึกนั้นต้องมีคนจ่ายข้อสอบของตัวเอง ──
+HOME_ZONE = 'PS'
+away = [a for a in out['allocations'] if str(a.get('zone') or '') not in ('', HOME_ZONE)]
+away_rooms = {a['room'] for a in away}
+away_slots = {(a['date'], a['start'], a['end'], a['zone']) for a in away}
+
 econ = []
-for e, st in settings.items():
-    if str(st.get('Active', 'TRUE')).upper() == 'FALSE':
-        continue
-    mine = _byp.get(e, [])
-    days = {d['date'] for d in mine}
-    block = []
-    if str(st.get('Invig_Eligible')).upper() != 'TRUE':
-        block.append('คุมสอบไม่ได้')
-    if ECON_DATE in days:
-        block.append('มีเวรวันนั้นแล้ว (' +
-                     '/'.join(sorted({d['role'] for d in mine if d['date'] == ECON_DATE})) + ')')
-    adj = sorted(days & {_prev, _next})
-    econ.append({'ส่งไปได้ไหม': '✅ ได้' if not block else '—',
-                 'ชื่อ': name_of(e), 'อีเมล': e,
-                 'เวรในรอบนี้': len(mine),
-                 'ทำงานวันก่อน/หลัง': ', '.join(adj) if adj else '— ไม่ติดวันไหน',
-                 'วันหยุดที่ทำไปแล้ว': sum(1 for d in days
-                                           if datetime.date.fromisoformat(d).isoweekday() >= 6),
-                 'ติดอะไร': ' · '.join(block)})
-df_econ = pd.DataFrame(econ).sort_values(
-    ['ส่งไปได้ไหม', 'เวรในรอบนี้', 'ชื่อ'], ascending=[False, True, True])
+for a in sorted(away, key=lambda x: (x['date'], x['start'], x['room'])):
+    econ.append({'ประเภท': '🏛 ห้องที่ยืม', 'โซน': a['zone'], 'วันเวลา': a['date'] + ' ' + a['start'] + '-' + a['end'],
+                 'ห้อง': a['room'], 'ใคร/อะไร': a['course'] + ' ตอน ' + a['sec'],
+                 'รายละเอียด': str(a['students']) + ' คน · ' +
+                               ('อาจารย์เจ้าของวิชาอยู่ห้องนี้' if a['hasFaculty'] else 'ไม่มีอาจารย์ในห้อง') +
+                               ' · ต้องมีพนักงานคุม ' + str(a['staffNeeded']) + ' คน',
+                 'เวรรวมในรอบนี้': ''})
+for d in out['duties']:
+    if d.get('room') in away_rooms:
+        econ.append({'ประเภท': '👤 ' + d['role'], 'โซน': '',
+                     'วันเวลา': d['date'] + ' ' + d.get('start', ''),
+                     'ห้อง': d.get('room', ''), 'ใคร/อะไร': name_of(d['email']),
+                     'รายละเอียด': (contacts.get(d['email'], {}) or {}).get('Unit', ''),
+                     'เวรรวมในรอบนี้': out['perPersonLoad'].get(d['email'], '')})
+# คนจ่ายข้อสอบของตึกนั้น — แยกจากตึกเรา เพราะเดินข้ามคณะไม่ทัน
+for (dt, st_, en_, zn) in sorted(away_slots):
+    same = [d for d in out['duties'] if d['role'] == 'จ่ายข้อสอบ' and d['date'] == dt]
+    for d in same:
+        econ.append({'ประเภท': '📦 จ่ายข้อสอบ (ผู้ที่ลงวันนั้น)', 'โซน': zn,
+                     'วันเวลา': d['date'], 'ห้อง': '',
+                     'ใคร/อะไร': name_of(d['email']),
+                     'รายละเอียด': 'ช่วงนี้ใช้คนจ่ายข้อสอบ ' + str(len(same)) +
+                                   ' คน เพราะมี ' + str(len({a['zone'] for a in out['allocations']
+                                                             if a['date'] == dt})) + ' ตึก',
+                     'เวรรวมในรอบนี้': out['perPersonLoad'].get(d['email'], '')})
+    break
+df_econ = pd.DataFrame(econ) if econ else pd.DataFrame(
+    [{'ประเภท': 'ไม่มีตอนไหนไปสอบตึกคณะอื่นในรอบนี้'}])
 
 # ── คนคุมสอบที่ยังว่างแต่ละวัน — ใช้ต่อรองวันกับคณะอื่นได้ ──
 _elig = [e for e, st in settings.items()
@@ -524,7 +533,7 @@ with pd.ExcelWriter(XLSX, engine='openpyxl') as w:
     warn_note.to_excel(w, sheet_name='สรุป', index=False,
                         startrow=len(df_summary) + 2 + len(assumptions_note) + 3)
     personnel_note.to_excel(w, sheet_name='การเปลี่ยนแปลงบุคลากร', index=False)
-    df_econ.to_excel(w, sheet_name='ส่งใครไป ECON ดี', index=False)
+    df_econ.to_excel(w, sheet_name='ไปสอบตึกคณะอื่น', index=False)
     df_free.to_excel(w, sheet_name='คนว่างรายวัน', index=False)
     df_fairwk.to_excel(w, sheet_name='ความเป็นธรรมวันหยุด', index=False)
     df_adminlog.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False)

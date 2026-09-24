@@ -162,7 +162,7 @@
   }
  ],
  "open_questions": [
-  "128203 ตอน 001 (88 คน) ต้องย้ายออกจาก 27 ต.ค. 12:00-15:00 — เทียบ 4 ทางเลือกในไฟล์เปรียบเทียบ",
+  "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา"
  ],
  "scenarios": {
@@ -203,19 +203,173 @@
    "drop_sections": []
   },
   "D": {
-   "name": "D · 126101 ตอน 701-702 ไปสอบนอกคณะ",
-   "note": "128203 อยู่ 27 ต.ค. เที่ยงตามที่อาจารย์กรอก แต่ตัด 2 ตอนของ 126101 ออกจากภาระของคณะ",
+   "name": "D · 126101 ตอน 701-702 ไปสอบที่ตึกคณะเศรษฐศาสตร์",
+   "note": "ยังเป็นภาระของคณะ ต้องส่งคนไปคุมและส่งคนไปจ่ายข้อสอบที่ตึกนั้นแยกอีกชุด",
    "slot_moves": [],
-   "drop_sections": [
+   "drop_sections": [],
+   "zone_locks": [
     {
      "Section_Key": "1/2569-FINAL|126101|701|000",
-     "Reason": "นำไปสอบนอกคณะ ไม่ใช้ห้องและคนของคณะ"
+     "Zone": "EC",
+     "Reason": "ย้ายออกจาก 27 ต.ค. ที่ตึกเราเต็ม — ไปใช้ห้องที่ยืมจากคณะเศรษฐศาสตร์"
     },
     {
      "Section_Key": "1/2569-FINAL|126101|702|000",
-     "Reason": "นำไปสอบนอกคณะ ไม่ใช้ห้องและคนของคณะ"
+     "Zone": "EC",
+     "Reason": "ย้ายออกจาก 27 ต.ค. ที่ตึกเราเต็ม — ไปใช้ห้องที่ยืมจากคณะเศรษฐศาสตร์"
     }
    ]
   }
- }
+ },
+ "rooms": [
+  {
+   "code": "PSB1101",
+   "seats": 150,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1201",
+   "seats": 50,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1204",
+   "seats": 40,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1205",
+   "seats": 44,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1206",
+   "seats": 44,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1207",
+   "seats": 25,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1208",
+   "seats": 25,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1301",
+   "seats": 33,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": false,
+   "note": "งดใช้เฉพาะรอบนี้ ยืนยันโดยผู้ดูแล"
+  },
+  {
+   "code": "PSB1302",
+   "seats": 55,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1303",
+   "seats": 10,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1306",
+   "seats": 10,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1307",
+   "seats": 32,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1308",
+   "seats": 44,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1309",
+   "seats": 44,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1310",
+   "seats": 54,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1311",
+   "seats": 25,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1312",
+   "seats": 25,
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "AUD50",
+   "seats": 175,
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "active": true
+  }
+ ],
+ "borrowed_rooms": [
+  {
+   "code": "ECON-A",
+   "seats": 80,
+   "zone": "EC",
+   "building": "อาคารคณะเศรษฐศาสตร์",
+   "owner_faculty": "เศรษฐศาสตร์",
+   "borrowed": true,
+   "active": true,
+   "note": "ยืมสำหรับ 126101 ตอน 701 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริงกับคณะเศรษฐศาสตร์"
+  },
+  {
+   "code": "ECON-B",
+   "seats": 90,
+   "zone": "EC",
+   "building": "อาคารคณะเศรษฐศาสตร์",
+   "owner_faculty": "เศรษฐศาสตร์",
+   "borrowed": true,
+   "active": true,
+   "note": "ยืมสำหรับ 126101 ตอน 702 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริง"
+  }
+ ]
 }

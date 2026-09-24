@@ -273,8 +273,26 @@ asg.duties.filter(d => d.role !== 'อาจารย์คุมวิชาต
 const vals = Object.values(cnt);
 console.log('  คนที่ได้เวร ' + vals.length + ' คน · น้อยสุด ' + Math.min(...vals) +
   ' · มากสุด ' + Math.max(...vals));
-check(Math.max(...vals) - Math.min(...vals) <= 2,
-  'ภาระต่อคนห่างกันไม่เกิน 2 ใบ (ห่าง ' + (Math.max(...vals) - Math.min(...vals)) + ')');
+/* เพดานนี้เคยเป็น 2 — ขยายเป็น 3 ตอนเพิ่มโควตาวันหยุดต่อคน (WEEKEND_OVER_QUOTA)
+   เป็นการแลกที่ตั้งใจ: กันไม่ให้ใครโดนวันหยุด 3 จาก 4 วัน แลกกับยอดรวมที่อาจห่างขึ้น 1 ใบ
+   เพราะคนที่เต็มโควตาวันหยุดแล้วต้องถอยให้คนอื่น แม้ตัวเองจะเป็นตัวเลือกที่แฟร์ที่สุดก็ตาม
+   ของจริงรอบ 1/2569-FINAL ไม่ได้แย่ลง (2-7 ใบ sd 1.07 → 1.02) */
+check(Math.max(...vals) - Math.min(...vals) <= 3,
+  'ภาระต่อคนห่างกันไม่เกิน 3 ใบ (ห่าง ' + (Math.max(...vals) - Math.min(...vals)) + ')');
+
+/* สิ่งที่ได้มาแลก: ต้องไม่มีใครเกินโควตาวันหยุดของรอบนี้ */
+{
+  const wkDuties = asg.duties.filter(d => d.role !== 'อาจารย์คุมวิชาตนเอง' &&
+                                          weekdayOf_(d.date) >= 6);
+  const perPerson = {};
+  wkDuties.forEach(d => { (perPerson[d.email] = perPerson[d.email] || new Set()).add(d.date); });
+  const eligible = Object.keys(settings)
+    .filter(e => String(settings[e].Invig_Eligible).toUpperCase() === 'TRUE').length;
+  const quota = eligible ? Math.max(1, Math.ceil(wkDuties.length / eligible)) : 0;
+  const over = Object.keys(perPerson).filter(e => perPerson[e].size > quota);
+  check(over.length === 0,
+    'ไม่มีใครได้วันหยุดเกินโควตาของรอบนี้ (' + quota + ' วัน/คน · เกิน ' + over.length + ' คน)');
+}
 
 console.log('\n── D) เวรเปิดห้อง ──');
 const openerDuties = asg.duties.filter(d => d.role === 'เปิดห้อง');
@@ -997,6 +1015,66 @@ console.log('\n── N) รอบเปิดห้อง กับวันห
   const byDate = {};
   rot.forEach(r => { byDate[r.date] = (byDate[r.date] || 0) + 1; });
   check(Object.keys(byDate).every(d => byDate[d] === 1), 'N: วันละ 1 คนพอดี');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   O) ไปสอบที่ตึกคณะอื่น
+   ──────────────────────────────────────────────────────────────
+   ห้องที่ยืมจากคณะอื่นต้องใช้ได้เฉพาะตอนที่ถูกกำหนดมาให้
+   และคนละตึก = คนละโซน = ต้องมีคนเดินจ่ายข้อสอบของตัวเอง
+   ══════════════════════════════════════════════════════════════ */
+console.log('\n── O) ไปสอบที่ตึกคณะอื่น ──');
+{
+  const roomsO = [
+    { code: 'PSB1101', seats: 150, zone: 'PS', active: true },
+    { code: 'PSB1302', seats: 55, zone: 'PS', active: true },
+    { code: 'ECON201', seats: 90, zone: 'EC', active: true, borrowed: true },
+    { code: 'ECON202', seats: 90, zone: 'EC', active: true, borrowed: true },
+  ];
+  const secO = [
+    { Section_Key: 'HOME-1', Course_Code: '111', Sec: '001', Lab: '000',
+      Exam_Date: '2026-10-27', Start_Time: '12:00', End_Time: '15:00',
+      Students: 40, Responsible_Email: '', Include: 'TRUE' },
+    { Section_Key: 'ECON-A', Course_Code: '222', Sec: '701', Lab: '000',
+      Exam_Date: '2026-10-27', Start_Time: '12:00', End_Time: '15:00',
+      Students: 64, Responsible_Email: '', Include: 'TRUE', Room_Zone: 'EC' },
+    { Section_Key: 'ECON-B', Course_Code: '222', Sec: '702', Lab: '000',
+      Exam_Date: '2026-10-27', Start_Time: '12:00', End_Time: '15:00',
+      Students: 79, Responsible_Email: '', Include: 'TRUE', Room_Zone: 'EC' },
+  ];
+  const ctxO = { sections: secO, rooms: roomsO, slotMap: {}, settings: {}, contacts: {},
+                 roster: {}, unavail: {} };
+  const rpO = planRooms_(ctxO);
+  const zoneOf = {};
+  rpO.allocations.forEach(a => { (zoneOf[a.sectionKey] = zoneOf[a.sectionKey] || []).push(a.zone); });
+
+  check(rpO.problems.length === 0, 'O: จัดห้องได้ครบ (' + rpO.problems.map(p => p.code).join(',') + ')');
+  check((zoneOf['HOME-1'] || []).every(z => z === 'PS'),
+    'O: ตอนที่ไม่ได้ระบุโซน ไม่ไหลไปนั่งห้องที่ยืมมาจากคณะอื่น');
+  check((zoneOf['ECON-A'] || []).every(z => z === 'EC') && (zoneOf['ECON-A'] || []).length,
+    'O: ตอนที่กำหนดให้ไปคณะเศรษฐศาสตร์ ได้ห้องในโซน EC จริง');
+  check((zoneOf['ECON-B'] || []).every(z => z === 'EC') && (zoneOf['ECON-B'] || []).length,
+    'O: อีกตอนก็ได้ห้องโซน EC เช่นกัน');
+
+  const slotsO = planDistributors_(rpO.allocations);
+  const kO = '2026-10-27|12:00|15:00';
+  check(slotsO[kO].distributorsNeeded === 2,
+    'O: สองตึก = ต้องมีคนจ่ายข้อสอบ 2 คน คนละตึก (ได้ ' +
+    slotsO[kO].distributorsNeeded + ')');
+  const zones = slotsO[kO].zoneList.map(z => z.zone).sort();
+  check(zones.join(',') === 'EC,PS', 'O: แยกโซนถูกต้อง (' + zones.join(',') + ')');
+  const ecZone = slotsO[kO].zoneList.filter(z => z.zone === 'EC')[0];
+  check(ecZone.rooms.length === 2 && ecZone.canAlsoInvigilate === false,
+    'O: ตึก EC มี 2 ห้อง คนจ่ายข้อสอบจึงคุมสอบแทนไม่ได้ ต้องมีคนคุมแยก');
+
+  // ไม่มีห้องในโซนที่กำหนด ต้องฟ้อง ไม่ใช่เงียบแล้วไปนั่งตึกเรา
+  const ctxNo = Object.assign({}, ctxO, { rooms: roomsO.filter(r => r.zone === 'PS') });
+  const rpNo = planRooms_(ctxNo);
+  check(rpNo.problems.length === 2 &&
+        rpNo.problems.every(p => p.code === 'ROOM_SEATS_SHORT'),
+    'O: ไม่มีห้องในโซนที่กำหนด → ฟ้องเป็นปัญหา ไม่แอบย้ายกลับมาตึกเรา');
+  check(!rpNo.allocations.some(a => a.sectionKey.indexOf('ECON') === 0),
+    'O: และไม่ได้ห้องในตึกเราแทนจริง ๆ');
 }
 
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');

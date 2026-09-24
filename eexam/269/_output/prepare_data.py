@@ -186,6 +186,8 @@ for mv in SC.get('slot_moves', []):
                                           'Reason': '[' + SCENARIO + '] ' + mv.get('Reason', '')}
 scenario_drop = {str(x['Section_Key']): x.get('Reason', '')
                  for x in SC.get('drop_sections', [])}
+# ตอนที่ถูกกำหนดให้ไปสอบที่ตึกคณะอื่น — ใช้ได้เฉพาะห้องในโซนนั้น
+scenario_zone = {str(x['Section_Key']): x for x in SC.get('zone_locks', [])}
 
 
 def parse_slot_text(t):
@@ -376,6 +378,8 @@ for r in responses:
         'Responsible_Email': str(r.get('Responsible_Email') or '').strip().lower(),
         'Include': 'TRUE', '_own_mode': mode or '(ไม่ตอบ)',
         '_assumed': bool(assumed or ovr), '_date_source': src,
+        'Room_Zone': (scenario_zone.get(key) or {}).get('Zone', ''),
+        '_zone_reason': (scenario_zone.get(key) or {}).get('Reason', ''),
     })
 
 # ── ตอนเพิ่ม: เดินเข้าท่อเดียวกับตอนปกติ ไม่ใช่แค่ตัวเลขในชีต ──
@@ -630,6 +634,8 @@ out = {
         'dist_layer_source': 'pdf_stack.json role=จ่ายข้อสอบ (1/2569-MID เท่านั้น)',
         'dist_layer_entries': len(dist_cell_rows),
     },
+    'rooms': ADMIN.get('rooms', []) + ADMIN.get('borrowed_rooms', []),
+    'zone_locks': SC.get('zone_locks', []),
     'sections': sections_out,
     'roster': roster_out,
     'unavail': unavail_out,
