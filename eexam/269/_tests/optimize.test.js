@@ -890,6 +890,36 @@ console.log('\n── M) ลำดับความแรงของโทษ�
   check(w({ consecutiveWeekend: true }) - w({}) === P.CONSECUTIVE_WEEKEND,
     'M: เปิดสุดสัปดาห์ก้อนที่สอง บวกเพิ่ม ' + P.CONSECUTIVE_WEEKEND);
 
+  /* จุดสมดุล: เลี่ยง "เสาร์ชนอาทิตย์" กับ "เสียสองสุดสัปดาห์" พร้อมกันไม่ได้
+     เพราะวันหยุดมีน้อยแต่เวรเยอะ คนจำนวนหนึ่งต้องรับวันหยุด 2 วันแน่นอน
+     โควตา pairsAllowed คือตัวเลื่อนว่าจะให้ 2 วันนั้นอยู่ก้อนเดียวหรือคนละก้อน */
+  const wkFull = { weekday: 7, period: 'P2', isWeekend: true, teamRate: 0 };
+  const sameUnder = pickScore_(base, Object.assign({}, wkFull,
+    { weekendSameBlock: true, pairsUsed: 0, pairsAllowed: 10 }));
+  const sameOver = pickScore_(base, Object.assign({}, wkFull,
+    { weekendSameBlock: true, pairsUsed: 10, pairsAllowed: 10 }));
+  const newBlockSecond = pickScore_(base, Object.assign({}, wkFull,
+    { weekendSameBlock: false, consecutiveWeekend: true, pairsUsed: 10, pairsAllowed: 10 }));
+  check(sameUnder < newBlockSecond,
+    'M: ยังไม่เต็มโควตา → รับต่อในก้อนเดิมถูกกว่าเปิดก้อนที่สอง (' +
+    sameUnder + ' < ' + newBlockSecond + ')');
+  check(sameOver > newBlockSecond,
+    'M: เต็มโควตาแล้ว → พลิกไปกระจายคนละสุดสัปดาห์แทน (' +
+    sameOver + ' > ' + newBlockSecond + ')');
+  check(OPT.WEEKEND_PAIR_CAP_RATIO >= 0 && OPT.WEEKEND_PAIR_CAP_RATIO <= 1,
+    'M: สัดส่วนโควตาอยู่ในช่วง 0-1 (' + OPT.WEEKEND_PAIR_CAP_RATIO + ')');
+
+  /* โควตาวันหยุดต่อคน — กันคนที่โดนวันหยุด 3 จาก 4 วัน ทั้งที่ยังมีคนอื่นว่าง */
+  const overQuota = pickScore_(Object.assign({}, base, { weekendThisRound: 2 }),
+    Object.assign({}, wkFull, { weekendQuota: 2, pairsUsed: 0, pairsAllowed: 10 }));
+  const underQuota = pickScore_(Object.assign({}, base, { weekendThisRound: 1 }),
+    Object.assign({}, wkFull, { weekendQuota: 2, pairsUsed: 0, pairsAllowed: 10 }));
+  check(overQuota - underQuota === OPT.PENALTY.WEEKEND_OVER_QUOTA,
+    'M: เกินโควตาวันหยุดต่อคน บวกโทษ ' + OPT.PENALTY.WEEKEND_OVER_QUOTA);
+  check(OPT.PENALTY.WEEKEND_OVER_QUOTA >
+        OPT.PENALTY.WEEKEND_NEW_BLOCK + OPT.PENALTY.CONSECUTIVE_WEEKEND,
+    'M: โทษเกินโควตาแพงกว่าทุกเคสวันหยุด จึงเป็นทางเลือกสุดท้ายจริง');
+
   // 1 งาน/วัน เป็นกฎแข็งตอน optimize — สองช่วงในวันเดียวกันเกิดไม่ได้อยู่แล้ว
   check(canTakeMoreToday_('staff', 1, true) === false,
     'M: พนักงานรับงานที่สองในวันเดียวกันไม่ได้ตอน optimize (กฎแข็ง ไม่ใช่แค่โทษ)');

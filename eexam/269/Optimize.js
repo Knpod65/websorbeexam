@@ -269,6 +269,7 @@ function assignDuties_(ctx, slots) {
     live[p.email].jobsToday = {};
     live[p.email].round = 0;
     live[p.email].datesWorked = {};   // ใช้เช็กวันติดกัน (CONSECUTIVE_DAY) ตอนให้คะแนน
+    live[p.email].wkPair = false;     // เคยได้เสาร์ชนอาทิตย์ในก้อนเดียวกันแล้วหรือยัง
   });
 
   const keys = Object.keys(slots).sort();
@@ -318,6 +319,34 @@ function assignDuties_(ctx, slots) {
   ctx.distStacks.people.forEach(function (p) { liveDist[p.email] = JSON.parse(JSON.stringify(p)); });
 
   /** เลือกคนที่ควรได้เวรนี้ที่สุด — คืน null ถ้าไม่เหลือใครที่รับได้จริง */
+  /* โควตาคนที่ยอมให้ได้ "เสาร์ชนอาทิตย์" — เลื่อนจุดสมดุลระหว่างสองเรื่องที่เลี่ยงพร้อมกันไม่ได้
+     นับจากคนที่คุมสอบได้จริงในรอบนี้ ไม่ใช่จากจำนวนคนทั้งหมด */
+  const eligibleCount = ctx.stacks.people.filter(function (p) {
+    const st = ctx.settings[p.email];
+    return st && String(st.Invig_Eligible).toUpperCase() === 'TRUE';
+  }).length;
+  const pairsAllowed = Math.round(eligibleCount * OPT.WEEKEND_PAIR_CAP_RATIO);
+
+  /* โควตาวันหยุดต่อคนของรอบนี้ — มาจากของจริง ไม่ใช่ตัวเลขตายตัว
+     เวรวันหยุดที่ต้องใช้ทั้งหมด ÷ คนที่คุมสอบได้ แล้วปัดขึ้น
+     ของรอบนี้ = 48 ใบ ÷ 32 คน → 2 วัน/คน ใครเกินจากนี้แปลว่างานไปกองที่เขาคนเดียว */
+  let weekendNeed = 0;
+  Object.keys(slots).forEach(function (k) {
+    const s2 = slots[k];
+    if (weekdayOf_(s2.date) < 6) return;
+    weekendNeed += s2.distributorsNeeded || 0;
+    (s2.zoneList || []).forEach(function (z) {
+      z.rooms.forEach(function (r) { weekendNeed += r.staffNeeded || 0; });
+    });
+  });
+  const weekendQuota = eligibleCount
+    ? Math.max(1, Math.ceil(weekendNeed / eligibleCount)) : 0;
+  const pairsUsed = function () {
+    let n = 0;
+    Object.keys(live).forEach(function (e) { if (live[e].wkPair) n++; });
+    return n;
+  };
+
   const choose = function (ctxSlot, need) {
     const cands = [];
     Object.keys(live).forEach(function (e) {
@@ -362,6 +391,8 @@ function assignDuties_(ctx, slots) {
           }
         }
         const slotCtxForThis = Object.assign({}, ctxSlot, {
+          pairsUsed: pairsUsed(), pairsAllowed: pairsAllowed,
+          weekendQuota: weekendQuota,
           consecutiveDay: consecutiveDay,
           weekendSameBlock: !!weekendSameBlock,
           consecutiveWeekend: consecutiveWeekend
@@ -399,7 +430,18 @@ function assignDuties_(ctx, slots) {
     p.total += 1;
     p.round += 1;
     p.jobsToday[slot.date] = (p.jobsToday[slot.date] || 0) + 1;
-    if (live[p.email]) live[p.email].datesWorked[slot.date] = true;  // เผื่อ p เป็น liveDist/obj ชั่วคราว
+    if (live[p.email]) {
+      const lw = live[p.email];
+      if (weekdayOf_(slot.date) >= 6 && !lw.datesWorked[slot.date]) {
+        p.weekendThisRound = Number(p.weekendThisRound || 0) + 1;
+        lw.weekendThisRound = p.weekendThisRound;
+      }
+      // เสาร์ชนอาทิตย์เกิดขึ้นจริงเมื่อไหร่ ค่อยตีตรา — ใช้คุมโควตาในรอบถัด ๆ ไป
+      const wdNow = weekdayOf_(slot.date);
+      if (wdNow === 6 && lw.datesWorked[addDays_(slot.date, 1)]) lw.wkPair = true;
+      if (wdNow === 7 && lw.datesWorked[addDays_(slot.date, -1)]) lw.wkPair = true;
+      lw.datesWorked[slot.date] = true;  // เผื่อ p เป็น liveDist/obj ชั่วคราว
+    }
     const wd = weekdayOf_(slot.date);
     const ck = cellKey_(wd, slot.period);
     p.byCell[ck] = (p.byCell[ck] || 0) + 1;

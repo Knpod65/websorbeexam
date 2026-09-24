@@ -92,10 +92,30 @@ const OPT = {
     WEEKEND_SAME_BLOCK: 120,         // อีกวันของสุดสัปดาห์เดิม = เสาร์ชนอาทิตย์
                                      // > CONSECUTIVE_DAY เพราะแย่กว่าวันธรรมดาติดกัน
                                      // < WEEKEND_NEW_BLOCK เพราะต้องกันไม่ให้ไปเปิดก้อนใหม่
+    WEEKEND_SAME_BLOCK_OVER_CAP: 400,// เกินโควตาคนที่ยอมให้ได้เสาร์ชนอาทิตย์แล้ว
+                                     // ต้องแพงกว่า NEW_BLOCK + CONSECUTIVE_WEEKEND (=360)
+                                     // เพื่อให้พลิกไปใช้วิธีกระจายคนละสุดสัปดาห์แทน
+    WEEKEND_OVER_QUOTA: 500,         // เกินโควตาวันหยุดต่อคนของรอบนี้ — แพงกว่าทุกเคส
+                                     // กันคนที่โดนวันหยุด 3 จาก 4 วัน ทั้งที่ยังมีคนอื่นว่างอยู่
     WEEKEND_HEAVY: 40,               // สัดส่วนเสาร์-อาทิตย์ ≥ 40% ของประวัติสะสม
     CONSECUTIVE_WEEKEND: 220         // เปิดสุดสัปดาห์ก้อนที่สอง — บวกทับ WEEKEND_NEW_BLOCK
   },
   WEEKEND_HEAVY_THRESHOLD: 0.40,
+
+  /**
+   * ⭐ จุดสมดุลระหว่าง "เสาร์ชนอาทิตย์" กับ "เสียสองสุดสัปดาห์"
+   *
+   * เลี่ยงทั้งสองอย่างพร้อมกันไม่ได้ เป็นข้อจำกัดเชิงจำนวนล้วน ๆ:
+   * วันหยุดมีไม่กี่วันแต่ต้องใช้เวรเยอะ คนจำนวนหนึ่งต้องรับวันหยุด 2 วันแน่นอน
+   * เหลือแค่ให้เลือกว่า 2 วันนั้นจะอยู่ "ก้อนเดียวกัน" หรือ "คนละก้อน"
+   *
+   * ค่านี้คือสัดส่วนคนที่ยอมให้รับเสาร์ชนอาทิตย์ได้ เทียบกับคนที่คุมสอบได้ทั้งหมด
+   * เกินจากนั้นระบบจะพลิกไปใช้วิธีกระจายคนละสุดสัปดาห์แทน
+   *   0    = ไม่ยอมให้มีเสาร์ชนอาทิตย์เลย → ไปโผล่เป็นเสียสองสุดสัปดาห์แทนหมด
+   *   1    = ยอมได้ทุกคน → เสียสองสุดสัปดาห์เป็น 0 แต่เสาร์ชนอาทิตย์พุ่ง
+   * ปรับค่านี้ค่าเดียวก็เลื่อนจุดสมดุลได้ ไม่ต้องไปยุ่งกับแต้มโทษ
+   */
+  WEEKEND_PAIR_CAP_RATIO: 0.35,
 
   /** คนที่ยังไม่เคยได้ช่วงเช้าเลย ต้องได้ก่อนเสมอจนกว่าจะได้อย่างน้อย 1 ครั้ง */
   MORNING_FIRST_PERIOD: 'P1',
@@ -547,7 +567,8 @@ function capFor_(st, baseCap) {
  *
  * @param {Object} st  สต๊อกที่ผ่าน attachGaps_ มาแล้ว
  * @param {Object} ctx { weekday, period, isWeekend, adjacentSameDay, consecutiveDay,
- *                       weekendSameBlock, consecutiveWeekend, teamRate }
+ *                       weekendSameBlock, consecutiveWeekend, pairsUsed, pairsAllowed,
+ *                       teamRate }
  */
 function pickScore_(st, ctx) {
   const ck = cellKey_(ctx.weekday, ctx.period);
@@ -564,9 +585,19 @@ function pickScore_(st, ctx) {
   let penalty = 0;
   if (ctx.adjacentSameDay) penalty += OPT.PENALTY.ADJACENT_PERIOD_SAME_DAY;
   if (ctx.isWeekend) {
+    // เกินโควตาวันหยุดต่อคนของรอบนี้แล้ว — ถอยไปให้คนอื่นก่อนเสมอ
+    if (ctx.weekendQuota && Number(st.weekendThisRound || 0) >= ctx.weekendQuota) {
+      penalty += OPT.PENALTY.WEEKEND_OVER_QUOTA;
+    }
     // เสียก้อนใหม่ หรือเติมอีกวันในก้อนที่เสียไปแล้ว — อย่างใดอย่างหนึ่งเสมอ
-    penalty += ctx.weekendSameBlock ? OPT.PENALTY.WEEKEND_SAME_BLOCK
-                                    : OPT.PENALTY.WEEKEND_NEW_BLOCK;
+    if (ctx.weekendSameBlock) {
+      // เต็มโควตาคนที่ยอมให้ได้เสาร์ชนอาทิตย์แล้วหรือยัง
+      penalty += (ctx.pairsUsed >= ctx.pairsAllowed)
+        ? OPT.PENALTY.WEEKEND_SAME_BLOCK_OVER_CAP
+        : OPT.PENALTY.WEEKEND_SAME_BLOCK;
+    } else {
+      penalty += OPT.PENALTY.WEEKEND_NEW_BLOCK;
+    }
     if (ctx.consecutiveWeekend) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND;
     // วันติดกันแบบข้ามเข้า/ออกวันหยุด (ศ.→ส. หรือ อา.→จ.) ยังคิดตามปกติ
     // แต่เสาร์ชนอาทิตย์ไม่คิดซ้ำ เพราะคิดไปแล้วที่ WEEKEND_SAME_BLOCK
