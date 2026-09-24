@@ -194,11 +194,14 @@ const SCHEMA = {
           'การจัดร่างใหม่จะไม่ลบของเดิม แต่ตีตรา Status = ยกเลิก และชี้ Superseded_By ไปยังเวรใบใหม่\n' +
           'เพราะการยืนยันของคนและคำขอยกเวรอ้างถึง Duty_ID — ถ้าลบทิ้งทุกอย่างพังหมด',
     headers: ['Duty_ID', 'Session_ID', 'Exam_Date', 'Start_Time', 'End_Time', 'Period', 'Weekday',
-              'Role', 'Section_Key', 'Room_Code', 'Email', 'Status', 'Source',
+              'Role', 'Section_Key', 'Room_Code', 'Zone', 'Email', 'Status', 'Source',
               'Draft_Version', 'Superseded_By', 'Cancel_Reason', 'Updated_At'],
     desc: {
       Duty_ID: 'เช่น DTY-1/2569-FINAL-000123 — ไม่เปลี่ยนตลอดอายุเวร แม้จะแลกมือ',
       Weekday: '1=จันทร์ … 7=อาทิตย์ (ใช้ทำ heatmap 7×3)',
+      Zone: 'ตึกที่ต้องไปทำเวรใบนี้ เช่น PS = ตึกคณะรัฐศาสตร์ฯ · EC = ตึกคณะเศรษฐศาสตร์\n' +
+            'จำเป็นกับเวร "จ่ายข้อสอบ" เป็นพิเศษ เพราะใบนั้นไม่มี Room_Code\n' +
+            'ถ้าไม่มีช่องนี้ จะไม่มีใครรู้ว่าคนจ่ายข้อสอบต้องไปส่งที่ตึกไหน',
       Email: 'เจ้าของเวร "ตอนนี้" — เปลี่ยนได้เมื่อแลกสำเร็จ',
       Source: 'draft = มาจากร่าง / swap = ได้จากการแลก / manual = Admin ใส่เอง',
       Draft_Version: 'รอบที่เท่าไหร่ของการจัดร่าง เริ่มที่ 1 — จัดใหม่ทีก็ +1',

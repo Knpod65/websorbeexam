@@ -470,39 +470,43 @@ df_fairwk = pd.DataFrame(fair_rows).sort_values(
     ['⚠️ สองสุดสัปดาห์ติด', 'เสาร์ชนอาทิตย์', 'วันธรรมดาติดกัน', 'เวรทั้งหมด'],
     ascending=False)
 
-# ── ไปสอบที่ตึกคณะอื่น: ใครต้องไป และตึกนั้นต้องมีคนจ่ายข้อสอบของตัวเอง ──
+# ── ไปสอบที่ตึกคณะอื่น: ใครต้องไป และตึกนั้นมีคนจ่ายข้อสอบของตัวเอง ──
+# ⚠️ เวร "จ่ายข้อสอบ" ไม่มีเลขห้อง จึงต้องอ่านจากคอลัมน์ Zone เท่านั้น
+#    ถ้าเอาคนจ่ายข้อสอบทั้งวันมาแปะรวมกัน จะดูเหมือนทุกคนไปตึกเดียวกัน ซึ่งผิด
 HOME_ZONE = 'PS'
 away = [a for a in out['allocations'] if str(a.get('zone') or '') not in ('', HOME_ZONE)]
-away_rooms = {a['room'] for a in away}
-away_slots = {(a['date'], a['start'], a['end'], a['zone']) for a in away}
+away_zones = {a['zone'] for a in away}
 
 econ = []
 for a in sorted(away, key=lambda x: (x['date'], x['start'], x['room'])):
-    econ.append({'ประเภท': '🏛 ห้องที่ยืม', 'โซน': a['zone'], 'วันเวลา': a['date'] + ' ' + a['start'] + '-' + a['end'],
+    econ.append({'ประเภท': '🏛 ห้องที่ยืม', 'ตึก': a['zone'],
+                 'วันเวลา': a['date'] + ' ' + a['start'] + '-' + a['end'],
                  'ห้อง': a['room'], 'ใคร/อะไร': a['course'] + ' ตอน ' + a['sec'],
                  'รายละเอียด': str(a['students']) + ' คน · ' +
                                ('อาจารย์เจ้าของวิชาอยู่ห้องนี้' if a['hasFaculty'] else 'ไม่มีอาจารย์ในห้อง') +
                                ' · ต้องมีพนักงานคุม ' + str(a['staffNeeded']) + ' คน',
                  'เวรรวมในรอบนี้': ''})
-for d in out['duties']:
-    if d.get('room') in away_rooms:
-        econ.append({'ประเภท': '👤 ' + d['role'], 'โซน': '',
-                     'วันเวลา': d['date'] + ' ' + d.get('start', ''),
-                     'ห้อง': d.get('room', ''), 'ใคร/อะไร': name_of(d['email']),
-                     'รายละเอียด': (contacts.get(d['email'], {}) or {}).get('Unit', ''),
-                     'เวรรวมในรอบนี้': out['perPersonLoad'].get(d['email'], '')})
-# คนจ่ายข้อสอบของตึกนั้น — แยกจากตึกเรา เพราะเดินข้ามคณะไม่ทัน
-for (dt, st_, en_, zn) in sorted(away_slots):
-    same = [d for d in out['duties'] if d['role'] == 'จ่ายข้อสอบ' and d['date'] == dt]
+for d in sorted([x for x in out['duties'] if str(x.get('zone') or '') in away_zones],
+                key=lambda x: (x['date'], x.get('start', ''), x['role'], x.get('room', ''))):
+    econ.append({'ประเภท': '👤 ' + d['role'], 'ตึก': d.get('zone', ''),
+                 'วันเวลา': d['date'] + ' ' + d.get('start', ''),
+                 'ห้อง': d.get('room') or '— (เดินส่งทั้งตึก)',
+                 'ใคร/อะไร': name_of(d['email']),
+                 'รายละเอียด': (contacts.get(d['email'], {}) or {}).get('Unit', ''),
+                 'เวรรวมในรอบนี้': out['perPersonLoad'].get(d['email'], '')})
+
+# เทียบให้เห็นว่าคนจ่ายข้อสอบของแต่ละตึกในช่วงเดียวกัน เป็นคนละคนจริง
+for dt, st_, en_ in sorted({(a['date'], a['start'], a['end']) for a in away}):
+    same = [d for d in out['duties'] if d['role'] == 'จ่ายข้อสอบ' and
+            d['date'] == dt and d.get('start') == st_]
     for d in same:
-        econ.append({'ประเภท': '📦 จ่ายข้อสอบ (ผู้ที่ลงวันนั้น)', 'โซน': zn,
-                     'วันเวลา': d['date'], 'ห้อง': '',
+        econ.append({'ประเภท': '📦 จ่ายข้อสอบ ช่วงเดียวกัน',
+                     'ตึก': d.get('zone') or HOME_ZONE,
+                     'วันเวลา': dt + ' ' + st_ + '-' + en_, 'ห้อง': '',
                      'ใคร/อะไร': name_of(d['email']),
                      'รายละเอียด': 'ช่วงนี้ใช้คนจ่ายข้อสอบ ' + str(len(same)) +
-                                   ' คน เพราะมี ' + str(len({a['zone'] for a in out['allocations']
-                                                             if a['date'] == dt})) + ' ตึก',
+                                   ' คน — ตึกละคน เดินข้ามคณะกลางคาบไม่ทัน',
                      'เวรรวมในรอบนี้': out['perPersonLoad'].get(d['email'], '')})
-    break
 df_econ = pd.DataFrame(econ) if econ else pd.DataFrame(
     [{'ประเภท': 'ไม่มีตอนไหนไปสอบตึกคณะอื่นในรอบนี้'}])
 

@@ -439,7 +439,7 @@ function assignDuties_(ctx, slots) {
   };
 
   /** บันทึกว่าคนนี้ได้เวรนี้ แล้วอัปเดตสต๊อกทันทีเพื่อให้รอบถัดไปเห็นของจริง */
-  const give = function (p, slot, role, alloc) {
+  const give = function (p, slot, role, alloc, zone) {
     p.total += 1;
     p.round += 1;
     p.jobsToday[slot.date] = (p.jobsToday[slot.date] || 0) + 1;
@@ -466,7 +466,9 @@ function assignDuties_(ctx, slots) {
       email: p.email, date: slot.date, start: slot.start, end: slot.end,
       period: slot.period, weekday: wd, role: role,
       sectionKey: alloc ? alloc.sectionKey : '',
-      room: alloc ? alloc.room : (role === 'จ่ายข้อสอบ' ? '' : '')
+      room: alloc ? alloc.room : '',
+      // เวรจ่ายข้อสอบไม่มีห้อง ถ้าไม่บันทึกโซนไว้ จะไม่มีใครรู้ว่าต้องไปส่งตึกไหน
+      zone: zone || (alloc ? (alloc.zone || '') : '')
     });
     // ชั้นที่ 2: จ่ายข้อสอบมีสต๊อกของตัวเองแยกต่างหาก อัปเดตคู่กันทุกครั้งที่จ่ายจริง
     // ไม่แตะ rounds/jobsToday ของชั้นนี้ — แค่ byCell/byWeekday/byPeriod/total ก็พอให้
@@ -488,7 +490,8 @@ function assignDuties_(ctx, slots) {
     const p = live[email];
     const fp = dayFirstSlot[date];
     if (!p || !fp) return;
-    give(p, { date: date, start: fp.start, end: fp.end, period: fp.period, busy: {} }, 'เปิดห้อง', null);
+    give(p, { date: date, start: fp.start, end: fp.end, period: fp.period, busy: {} },
+         'เปิดห้อง', null, fp.zone || '');
   });
 
   keys.forEach(function (k) {
@@ -496,6 +499,12 @@ function assignDuties_(ctx, slots) {
     const wd = weekdayOf_(s.date);
     const slotCtx = {
       date: s.date, period: s.period, weekday: wd, teamRate: teamRate,
+      // ⚠️ ต้องมีเวลาจริงติดมาด้วย ไม่ใช่แค่ป้ายช่วง P1/P2/P3
+      //    เวรคุมสอบและจ่ายข้อสอบถูกสร้างจาก slotCtx ใบนี้โดยตรง
+      //    ถ้าไม่ใส่ เวลาในใบเวรจะว่าง แล้ว dutyWindow_() ฝั่งยกเวรจะถอยไปใช้
+      //    เวลามาตรฐานของช่วงแทน ซึ่งผิดทันทีกับวิชาที่อาจารย์เลือกเวลาเอง
+      //    (เช่น 12:00–13:30 หรือ 13:00–16:00) และจะไม่มี error อะไรขึ้นเลย
+      start: s.start, end: s.end,
       isWeekend: wd >= 6, adjacentSameDay: false, consecutiveDay: false,
       busy: {}
     };
@@ -510,7 +519,7 @@ function assignDuties_(ctx, slots) {
                   ' โซน ' + z.zone });
         return;
       }
-      give(p, slotCtx, 'จ่ายข้อสอบ', null);
+      give(p, slotCtx, 'จ่ายข้อสอบ', null, z.zone);
       z.distributor = p.email;
       // โซนห้องเดียว: คนกระจายคุมห้องนั้นไปด้วย ลดคนคุมที่ต้องหาลง 1
       if (z.canAlsoInvigilate && z.rooms.length === 1) {
@@ -564,7 +573,7 @@ function assignDuties_(ctx, slots) {
         duties.push({
           email: r.facultyEmail, date: s.date, start: s.start, end: s.end,
           period: s.period, weekday: wd, role: 'อาจารย์คุมวิชาตนเอง',
-          sectionKey: r.sectionKey, room: r.room
+          sectionKey: r.sectionKey, room: r.room, zone: r.zone || ''
         });
       }
     });
@@ -630,7 +639,7 @@ function runOptimizer(sessionId) {
       seq++;
       return ['DTY-' + session + '-' + ('000000' + seq).slice(-6), session,
               d.date, d.start, d.end, d.period, d.weekday, d.role,
-              d.sectionKey, d.room, d.email, 'รอยืนยัน', 'draft',
+              d.sectionKey, d.room, d.zone || '', d.email, 'รอยืนยัน', 'draft',
               version, '', '', stamp];
     });
     if (dutyRows.length) {

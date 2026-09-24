@@ -266,6 +266,21 @@ const badInvig = invig.filter(d => settings[d.email].Invig_Eligible === 'FALSE')
 const badDist = dist.filter(d => settings[d.email].Distributor_Pool !== 'TRUE');
 check(badInvig.length === 0 && badDist.length === 0, 'สิทธิ์ถูกต้องทุกใบ');
 
+/* ⛔ ทุกใบต้องมีเวลาจริง ไม่ใช่แค่ป้ายช่วง
+   ฝั่งยกเวรใช้เวลาจริงตรวจการชนเวลา ถ้าปล่อยว่างมันจะถอยไปใช้เวลามาตรฐานของช่วง
+   แล้วคำนวณผิดเงียบ ๆ กับวิชาที่อาจารย์เลือกเวลาเอง */
+{
+  const noTime = asg.duties.filter(d => !d.start || !d.end);
+  check(noTime.length === 0,
+    'ทุกใบเวรมีเวลาเริ่ม-จบจริง (ขาด ' + noTime.length + ' ใบ)');
+  const byRole = {};
+  asg.duties.forEach(d => {
+    if (!d.start || !d.end) byRole[d.role] = (byRole[d.role] || 0) + 1;
+  });
+  check(Object.keys(byRole).length === 0,
+    'ไม่มีบทบาทไหนที่เวลาหาย (' + JSON.stringify(byRole) + ')');
+}
+
 /* ความเป็นธรรม: ช่วงห่างของจำนวนเวรต่อคน */
 const cnt = {};
 asg.duties.filter(d => d.role !== 'อาจารย์คุมวิชาตนเอง')
@@ -1066,6 +1081,52 @@ console.log('\n── O) ไปสอบที่ตึกคณะอื่น 
   const ecZone = slotsO[kO].zoneList.filter(z => z.zone === 'EC')[0];
   check(ecZone.rooms.length === 2 && ecZone.canAlsoInvigilate === false,
     'O: ตึก EC มี 2 ห้อง คนจ่ายข้อสอบจึงคุมสอบแทนไม่ได้ ต้องมีคนคุมแยก');
+
+  /* ⭐ คนจ่ายข้อสอบของสองตึก ต้องเป็นคนละคน — เดินข้ามคณะกลางคาบไม่ทัน
+     และเวรจ่ายข้อสอบไม่มีเลขห้อง ถ้าไม่ติดโซนไว้ จะไม่มีใครรู้ว่าต้องไปส่งตึกไหน */
+  {
+    const peopleO = ['d1@t', 'd2@t', 'd3@t', 'i1@t', 'i2@t', 'i3@t', 'i4@t', 'i5@t', 'i6@t'];
+    const settingsO = {}, contactsO = {}, stackO = [];
+    peopleO.forEach(e => {
+      settingsO[e] = { Email: e, Active: 'TRUE', Invig_Eligible: 'TRUE',
+                       Distributor_Pool: e.startsWith('d') ? 'TRUE' : 'FALSE',
+                       Opener_Rotation: 'FALSE' };
+      contactsO[e] = { Email: e, Name: e, Type: 'staff' };
+      stackO.push({ email: e, byCell: {}, byWeekday: {}, byPeriod: {},
+                    total: 0, weekend: 0, rounds: 1, gapCell: {}, gapWd: {},
+                    gapPer: {}, gapTotal: 0, weekendRatio: 0 });
+    });
+    const sharesO = supplyShares_([{ weekday: 2, period: 'P2', count: 1 }]);
+    stackO.forEach(p => attachGaps_(p, sharesO, 0));
+    const distStackO = JSON.parse(JSON.stringify(stackO));
+    distStackO.forEach(p => attachGaps_(p, sharesO, 0));
+    const ctxD = { sections: secO, rooms: roomsO, slotMap: {}, settings: settingsO,
+                   contacts: contactsO, roster: {}, unavail: {},
+                   stacks: { people: stackO, teamRate: 0, shares: sharesO },
+                   distStacks: { people: distStackO, teamRate: 0, shares: sharesO } };
+    const rpD = planRooms_(ctxD);
+    const slotsD = planDistributors_(rpD.allocations);
+    const asgD = assignDuties_(ctxD, slotsD);
+
+    const dist = asgD.duties.filter(d => d.role === 'จ่ายข้อสอบ');
+    check(dist.length === 2, 'O: สองตึก → จ่ายเวรจ่ายข้อสอบ 2 ใบ (ได้ ' + dist.length + ')');
+    check(new Set(dist.map(d => d.email)).size === 2,
+      'O: คนจ่ายข้อสอบสองตึกต้องเป็นคนละคน — เดินข้ามคณะกลางคาบไม่ทัน');
+    check(dist.every(d => d.zone),
+      'O: เวรจ่ายข้อสอบทุกใบติดโซนไว้ (ใบนี้ไม่มีเลขห้อง ถ้าไม่มีโซนจะไม่รู้ว่าไปตึกไหน)');
+    check(new Set(dist.map(d => d.zone)).size === 2 &&
+          dist.map(d => d.zone).sort().join(',') === 'EC,PS',
+      'O: โซนของสองใบต่างกันจริง (' + dist.map(d => d.zone).sort().join(',') + ')');
+
+    const invEC = asgD.duties.filter(d => d.role === 'คุมสอบ' && d.zone === 'EC');
+    check(invEC.length > 0 && invEC.every(d => d.room.indexOf('ECON') === 0),
+      'O: เวรคุมสอบที่ตึกอื่นก็ติดโซนและเลขห้องของตึกนั้น');
+    const ecPeople = new Set(invEC.map(d => d.email));
+    const psPeople = new Set(asgD.duties.filter(d => d.role === 'คุมสอบ' && d.zone === 'PS')
+                                        .map(d => d.email));
+    check([...ecPeople].every(e => !psPeople.has(e)),
+      'O: คนที่ไปคุมตึกอื่น ไม่ถูกจัดให้คุมตึกเราในช่วงเดียวกันด้วย');
+  }
 
   // ไม่มีห้องในโซนที่กำหนด ต้องฟ้อง ไม่ใช่เงียบแล้วไปนั่งตึกเรา
   const ctxNo = Object.assign({}, ctxO, { rooms: roomsO.filter(r => r.zone === 'PS') });
