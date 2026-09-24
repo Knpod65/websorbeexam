@@ -366,12 +366,79 @@ for s in out['shortages']:
     prob_rows.append({'ประเภท': 'จ่ายเวร: ' + s['code'], 'รายละเอียด': s['detail']})
 df_problems = pd.DataFrame(prob_rows)
 
+# ── ④ วันเวลาที่ทะเบียนกับที่อาจารย์กรอกไม่ตรงกัน — หน้าตัดสินใจของผู้ดูแล ──
+# ต้องเห็นทั้งสองฝั่งพร้อมกัน ฝั่งที่ไม่ได้ใช้คือคำตอบจริงที่อาจารย์กรอกมา ห้ามซ่อน
+df_slotconf = pd.DataFrame([{
+    'รหัสวิชา': x['course'], 'ตอน': x['sec'], 'ชื่อวิชา': x['title'],
+    'โหมดที่ตอบ': x['mode'], 'อาจารย์กดเลือกว่า': x['confirmed'],
+    'ตารางทะเบียนจัด': x['registrar'], 'ที่อาจารย์กรอก': x['instructor'],
+    'ระบบใช้จริง': x['used'], 'มาจาก': x['used_source'], 'เพราะ': x['why'],
+    'ผู้ดูแลสั่งทับ': x['admin_decision'] or '(ไม่ได้สั่ง — ใช้ตามที่อาจารย์กด)',
+    'เหตุผลของผู้ดูแล': x['admin_reason'],
+    'เข้าสอบกลาง': 'ใช่' if x['include'] else 'ไม่',
+} for x in inp.get('slot_conflict_log', [])])
+
+# ── ⑥ ตอนเพิ่ม / ตอนนอกระบบทะเบียน ──
+extra_rows = []
+for sec in inp['sections']:
+    if sec.get('Is_Extra') != 'TRUE':
+        continue
+    extra_rows.append({
+        'Extra_ID': sec.get('_extra_id', ''), 'ประเภท': sec.get('Extra_Kind', ''),
+        'รหัสวิชา': sec['Course_Code'], 'ตอน': sec['Sec'], 'ชื่อ': sec['Course_Title'],
+        'วันสอบ': sec['Exam_Date'], 'เวลา': sec['Start_Time'] + '-' + sec['End_Time'],
+        'คนนั่ง onsite': sec['Students'],
+        'ต้องมีคนคุม': 'ใช่' if sec.get('Needs_Invigilation') == 'TRUE' else 'ไม่ (กันห้องให้เฉย ๆ)',
+        'อาจารย์': sec.get('_instructor_name') or sec.get('Responsible_Email', ''),
+        'ห้องที่ขอ': sec.get('_room_pref', ''), 'สถานะ': '✅ จัดห้องให้แล้ว',
+        'เหตุผล / ที่มา': sec.get('_reason', ''),
+    })
+for x in inp['meta'].get('extras_blocked', []):
+    extra_rows.append({
+        'Extra_ID': x['key'].replace('EXTRA|', ''), 'ประเภท': '', 'รหัสวิชา': x['course'],
+        'ตอน': x['sec'], 'ชื่อ': '', 'วันสอบ': '', 'เวลา': '', 'คนนั่ง onsite': x['students'],
+        'ต้องมีคนคุม': '', 'อาจารย์': '', 'ห้องที่ขอ': '',
+        'สถานะ': '⛔ ' + x['why'] + ' — ยังจัดห้องให้ไม่ได้', 'เหตุผล / ที่มา': x['reason'],
+    })
+df_extras = pd.DataFrame(extra_rows)
+
+# ── บันทึกสิ่งที่ผู้ดูแลกดเอง — ต้องตามรอยได้ว่าใครตัดสิน เพราะอะไร ──
+AD = inp.get('admin_actions', {})
+log_rows = []
+for x in AD.get('course_choices', []):
+    log_rows.append({'ชนิด': 'เลือกระดับวิชา', 'เป้าหมาย': x['Course_Code'],
+                     'ค่าที่ตั้ง': x['Choice'], 'เหตุผล': x.get('Reason', '')})
+for x in AD.get('section_overrides', []):
+    log_rows.append({'ชนิด': 'เลือกทับรายตอน', 'เป้าหมาย': x['Section_Key'],
+                     'ค่าที่ตั้ง': x['Override'], 'เหตุผล': x.get('Reason', '')})
+for x in AD.get('slot_decisions', []):
+    log_rows.append({'ชนิด': 'ตัดสินวันเวลา', 'เป้าหมาย': x['Section_Key'],
+                     'ค่าที่ตั้ง': x['Decision'] + ' → ' + x.get('Custom_Slot', ''),
+                     'เหตุผล': x.get('Reason', '')})
+for x in AD.get('extra_sections', []):
+    log_rows.append({'ชนิด': 'เพิ่มตอนเอง', 'เป้าหมาย': '%s ตอน %s' % (x['Course_Code'], x['Sec']),
+                     'ค่าที่ตั้ง': '%s · %s คน · %s' % (x['Kind'], x['Students_Onsite'],
+                                                       x.get('Exam_Date') or '(ยังไม่มีวันเวลา)'),
+                     'เหตุผล': x.get('Reason', '')})
+for r in log_rows:
+    r['ผู้ตัดสิน'] = AD.get('actor', '')
+    r['เมื่อ'] = AD.get('decided_at', '')
+df_adminlog = pd.DataFrame(log_rows,
+    columns=['ชนิด', 'เป้าหมาย', 'ค่าที่ตั้ง', 'เหตุผล', 'ผู้ตัดสิน', 'เมื่อ'])
+
+df_open = pd.DataFrame({'เรื่องที่ยังค้าง ต้องมีคนตอบ': inp['meta'].get('open_questions', [])})
+
 with pd.ExcelWriter('ผล_optimize_พรีวิว_1-2569-FINAL.xlsx', engine='openpyxl') as w:
     df_summary.to_excel(w, sheet_name='สรุป', index=False)
     assumptions_note.to_excel(w, sheet_name='สรุป', index=False, startrow=len(df_summary) + 2)
     warn_note.to_excel(w, sheet_name='สรุป', index=False,
                         startrow=len(df_summary) + 2 + len(assumptions_note) + 3)
     personnel_note.to_excel(w, sheet_name='การเปลี่ยนแปลงบุคลากร', index=False)
+    df_adminlog.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False)
+    df_open.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False,
+                     startrow=len(df_adminlog) + 3)
+    df_slotconf.to_excel(w, sheet_name='วันเวลาที่ไม่ตรงกัน', index=False)
+    df_extras.to_excel(w, sheet_name='ตอนเพิ่ม-นอกทะเบียน', index=False)
     df_override.to_excel(w, sheet_name='วิชาที่ถูกเพิ่ม(assumption)', index=False)
     df_noschedule.to_excel(w, sheet_name='ตอนที่ยังไม่มีวันสอบ', index=False)
     df_borrowed.to_excel(w, sheet_name='ตอนที่ยืมวันจากพี่น้อง', index=False)

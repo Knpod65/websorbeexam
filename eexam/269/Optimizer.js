@@ -258,7 +258,17 @@ function mergeFacultySections_(sections, rooms) {
       Lab: '000',
       Course_Title: list.map(function (s) { return s.Course_Title; }).join(' + '),
       Exam_Date: list[0].Exam_Date, Start_Time: list[0].Start_Time, End_Time: list[0].End_Time,
-      Students: total, Responsible_Email: list[0].Responsible_Email, Include: 'TRUE'
+      Students: total, Responsible_Email: list[0].Responsible_Email, Include: 'TRUE',
+      // ธงของตอนเพิ่มต้องไม่หายตอนรวม ไม่งั้นตอนที่ "กันห้องให้เฉย ๆ"
+      // จะกลับมากินเวรของคณะเงียบ ๆ
+      // เป็นตอนเพิ่ม ก็ต่อเมื่อทุกตอนที่รวมกันเป็นตอนเพิ่ม
+      Is_Extra: list.every(function (s2) { return String(s2.Is_Extra) === 'TRUE'; }) ? 'TRUE' : '',
+      Extra_Kind: String(list[0].Extra_Kind || ''),
+      // ต้องมีคนคุม ถ้ามีตอนใดตอนหนึ่งต้องการ — ฝั่งที่ปลอดภัยกว่าคือไม่ตัดเวรทิ้ง
+      Needs_Invigilation: list.some(function (s2) {
+        return String(s2.Is_Extra) !== 'TRUE' ||
+               String(s2.Needs_Invigilation).toUpperCase() === 'TRUE';
+      }) ? 'TRUE' : 'FALSE'
     });
     mergeMap[mergedKey] = list.map(function (s) { return String(s.Section_Key); });
   });

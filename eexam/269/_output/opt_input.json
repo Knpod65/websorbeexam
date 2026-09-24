@@ -6,17 +6,48 @@
    "126101",
    "127101",
    "127207",
-   "127717",
+   "128307",
+   "128429",
+   "128481",
+   "140106",
+   "127303",
    "127759",
    "128101",
    "128403",
    "127716",
    "127711"
   ],
-  "assumption_1_added_sections": 31,
+  "assumption_1_added_sections": 12,
+  "admin_actions_file": "admin_actions.json",
+  "admin_choices": 13,
+  "admin_overrides": 1,
+  "admin_slot_decisions": 1,
+  "extras_used": 1,
+  "extras_blocked": [
+   {
+    "key": "EXTRA|EXT-9002",
+    "course": "213362",
+    "sec": "701",
+    "students": 19,
+    "why": "ยังไม่มีวันเวลาสอบ",
+    "reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302)"
+   },
+   {
+    "key": "EXTRA|EXT-9003",
+    "course": "213362",
+    "sec": "702",
+    "students": 35,
+    "why": "ยังไม่มีวันเวลาสอบ",
+    "reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701"
+   }
+  ],
+  "open_questions": [
+   "213362 ทั้งสองตอนยังไม่มีวันเวลาสอบ — เป็นวิชาของคณะอื่น ตารางไม่ได้ส่งมาถึงเรา ต้องถามเจ้าของวิชา",
+   "140104 ตอน onsite ใช้ 20 ต.ค. ตามช่องสอบของวิชา (ที่แจ้งมาเขียน 20/09/69 แต่ทุกตอนของ 140104 อยู่ 20 ต.ค. 12:00-15:00)"
+  ],
   "assumption_2_ketdao_removed_from_pool": true,
-  "sections_total_responses": 176,
-  "sections_included": 83,
+  "sections_total_responses": 178,
+  "sections_included": 88,
   "skipped_no_schedule": [],
   "skipped_no_students": [],
   "missing_pool_contacts": [],
@@ -28,22 +59,22 @@
    "rapattra.h@cmu.ac.th"
   ],
   "no_exam_duty_settings": {
-   "kraipol.p@cmu.ac.th": {
-    "Email": "kraipol.p@cmu.ac.th",
-    "Active": "TRUE",
-    "Invig_Eligible": "FALSE",
-    "Distributor_Pool": "FALSE",
-    "Opener_Rotation": "FALSE"
-   },
-   "paweena.t@cmu.ac.th": {
-    "Email": "paweena.t@cmu.ac.th",
-    "Active": "TRUE",
-    "Invig_Eligible": "FALSE",
-    "Distributor_Pool": "FALSE",
-    "Opener_Rotation": "FALSE"
-   },
    "rapattra.h@cmu.ac.th": {
     "Email": "rapattra.h@cmu.ac.th",
+    "Active": "TRUE",
+    "Invig_Eligible": "FALSE",
+    "Distributor_Pool": "FALSE",
+    "Opener_Rotation": "FALSE"
+   },
+   "napaporn.ph@cmu.ac.th": {
+    "Email": "napaporn.ph@cmu.ac.th",
+    "Active": "TRUE",
+    "Invig_Eligible": "FALSE",
+    "Distributor_Pool": "FALSE",
+    "Opener_Rotation": "FALSE"
+   },
+   "kraipol.p@cmu.ac.th": {
+    "Email": "kraipol.p@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -56,8 +87,8 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "napaporn.ph@cmu.ac.th": {
-    "Email": "napaporn.ph@cmu.ac.th",
+   "paweena.t@cmu.ac.th": {
+    "Email": "paweena.t@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -91,7 +122,8 @@
    "Responsible_Email": "paruedee.ngui@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "(ไม่ตอบ)",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|127101|003|000",
@@ -106,7 +138,8 @@
    "Responsible_Email": "nisanee.c@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "(ไม่ตอบ)",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|127101|701|000",
@@ -121,7 +154,8 @@
    "Responsible_Email": "nisanee.c@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "(ไม่ตอบ)",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|127207|002|000",
@@ -136,7 +170,24 @@
    "Responsible_Email": "pinsuda.w@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "(ไม่ตอบ)",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "ช่องสอบของวิชาเดียวกัน"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127316|001|000",
+   "Course_Code": "127316",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Politics and Government in Southeast Asia",
+   "Exam_Date": "2026-10-26",
+   "Start_Time": "08:00",
+   "End_Time": "11:00",
+   "Students": 97,
+   "Responsible_Email": "nattapon.t@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127717|001|000",
@@ -150,8 +201,73 @@
    "Students": 4,
    "Responsible_Email": "nattapon.t@cmu.ac.th",
    "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|128307|002|000",
+   "Course_Code": "128307",
+   "Sec": "002",
+   "Lab": "000",
+   "Course_Title": "Strategic Management Techniques",
+   "Exam_Date": "2026-10-25",
+   "Start_Time": "15:30",
+   "End_Time": "18:30",
+   "Students": 36,
+   "Responsible_Email": "raweewan.patsamarn@cmu.ac.th",
+   "Include": "TRUE",
    "_own_mode": "(ไม่ตอบ)",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "Regular_Exam_Schedule"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|128429|001|000",
+   "Course_Code": "128429",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Recruitment and Selection of Human Resource",
+   "Exam_Date": "2026-10-25",
+   "Start_Time": "15:30",
+   "End_Time": "18:30",
+   "Students": 13,
+   "Responsible_Email": "alongkorn.k@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "(ไม่ตอบ)",
+   "_assumed": true,
+   "_date_source": "Regular_Exam_Schedule"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|128481|001|000",
+   "Course_Code": "128481",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Seminar in Human Resource Management",
+   "Exam_Date": "2026-11-02",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 11,
+   "Responsible_Email": "alongkorn.k@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "(ไม่ตอบ)",
+   "_assumed": true,
+   "_date_source": "Regular_Exam_Schedule"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|140106|001|000",
+   "Course_Code": "140106",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Sustainable Development Goals",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 10,
+   "Responsible_Email": "paruedee.ngui@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "(ไม่ตอบ)",
+   "_assumed": true,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127101|001|000",
@@ -166,7 +282,8 @@
    "Responsible_Email": "",
    "Include": "TRUE",
    "_own_mode": "(ไม่ตอบ)",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128204|001|000",
@@ -181,7 +298,8 @@
    "Responsible_Email": "thanyawat.r@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128401|001|000",
@@ -196,7 +314,8 @@
    "Responsible_Email": "thanyawat.r@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126321|001|000",
@@ -211,7 +330,8 @@
    "Responsible_Email": "wannapa.l@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128202|002|000",
@@ -226,7 +346,8 @@
    "Responsible_Email": "sasipatch.c@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|131204|701|000",
@@ -234,14 +355,15 @@
    "Sec": "701",
    "Lab": "000",
    "Course_Title": "Sustainable Transformation Management",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
    "Students": 34,
    "Responsible_Email": "witchuda.s@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|702|000",
@@ -256,22 +378,8 @@
    "Responsible_Email": "kiancheng.lee@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
-  },
-  {
-   "Section_Key": "1/2569-FINAL|126218|001|000",
-   "Course_Code": "126218",
-   "Sec": "001",
-   "Lab": "000",
-   "Course_Title": "Intermediate Academic English Writing in International Relations",
-   "Exam_Date": "2026-11-01",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
-   "Students": 70,
-   "Responsible_Email": "kiancheng.lee@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|127202|001|000",
@@ -286,7 +394,8 @@
    "Responsible_Email": "wanpat.young@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127432|001|000",
@@ -301,7 +410,8 @@
    "Responsible_Email": "wanpat.young@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126324|001|000",
@@ -316,7 +426,8 @@
    "Responsible_Email": "kanyanattha.i@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|006|000",
@@ -331,7 +442,24 @@
    "Responsible_Email": "kanyanattha.i@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127303|001|000",
+   "Course_Code": "127303",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Research Methodology in Political Science",
+   "Exam_Date": "2026-10-21",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 82,
+   "Responsible_Email": "pailin.phu@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "(ไม่ตอบ)",
+   "_assumed": true,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127100|001|000",
@@ -341,12 +469,13 @@
    "Course_Title": "Politics in Everyday Life",
    "Exam_Date": "2026-10-24",
    "Start_Time": "12:00",
-   "End_Time": "15:00",
+   "End_Time": "13:30",
    "Students": 135,
    "Responsible_Email": "pornchanok.rueng@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|127416|001|000",
@@ -361,7 +490,8 @@
    "Responsible_Email": "pornchanok.rueng@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128202|001|000",
@@ -376,7 +506,8 @@
    "Responsible_Email": "patamawadee.j@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|001|000",
@@ -391,7 +522,8 @@
    "Responsible_Email": "pran.jin@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|126212|001|000",
@@ -406,7 +538,8 @@
    "Responsible_Email": "pran.jin@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126216|004|000",
@@ -421,7 +554,8 @@
    "Responsible_Email": "pran.jin@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126338|001|000",
@@ -436,7 +570,8 @@
    "Responsible_Email": "benjamas.n@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126427|001|000",
@@ -451,7 +586,8 @@
    "Responsible_Email": "benjamas.n@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|131201|701|000",
@@ -466,7 +602,8 @@
    "Responsible_Email": "benjamas.n@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128203|001|000",
@@ -474,14 +611,15 @@
    "Sec": "001",
    "Lab": "000",
    "Course_Title": "Human Resource Management",
-   "Exam_Date": "2026-11-01",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
+   "Exam_Date": "2026-10-27",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
    "Students": 88,
    "Responsible_Email": "natthapong.pak@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|127338|001|000",
@@ -496,7 +634,8 @@
    "Responsible_Email": "manita.n@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126331|001|000",
@@ -511,7 +650,8 @@
    "Responsible_Email": "achara.b@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|002|000",
@@ -526,7 +666,8 @@
    "Responsible_Email": "achara.b@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128354|001|000",
@@ -541,7 +682,8 @@
    "Responsible_Email": "worrapong.t@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128431|001|000",
@@ -556,67 +698,24 @@
    "Responsible_Email": "worrapong.t@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
-   "Section_Key": "1/2569-FINAL|127101|002|000",
-   "Course_Code": "127101",
-   "Sec": "002",
+   "Section_Key": "1/2569-FINAL|131101|701|000",
+   "Course_Code": "131101",
+   "Sec": "701",
    "Lab": "000",
-   "Course_Title": "Introduction to Political Science",
-   "Exam_Date": "2026-10-24",
+   "Course_Title": "Introduction to Sustainability",
+   "Exam_Date": "2026-10-20",
    "Start_Time": "15:30",
    "End_Time": "18:30",
-   "Students": 161,
-   "Responsible_Email": "ram.joti@cmu.ac.th",
+   "Students": 56,
+   "Responsible_Email": "chanintorn.p@cmu.ac.th",
    "Include": "TRUE",
-   "_own_mode": "central",
-   "_assumed": true
-  },
-  {
-   "Section_Key": "1/2569-FINAL|127417|001|000",
-   "Course_Code": "127417",
-   "Sec": "001",
-   "Lab": "000",
-   "Course_Title": "Politics and Government in Indo-Pacific",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
-   "Students": 67,
-   "Responsible_Email": "ram.joti@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "central",
-   "_assumed": false
-  },
-  {
-   "Section_Key": "1/2569-FINAL|127759|001|000",
-   "Course_Code": "127759",
-   "Sec": "001",
-   "Lab": "000",
-   "Course_Title": "Politics of Environment and Natural Management",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "08:00",
-   "End_Time": "11:00",
-   "Students": 4,
-   "Responsible_Email": "thannapat.j@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "central",
-   "_assumed": true
-  },
-  {
-   "Section_Key": "1/2569-FINAL|127759|801|000",
-   "Course_Code": "127759",
-   "Sec": "801",
-   "Lab": "000",
-   "Course_Title": "Politics of Environment and Natural Management",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "08:00",
-   "End_Time": "11:00",
-   "Students": 16,
-   "Responsible_Email": "thannapat.j@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "self_arranged",
-   "_assumed": true
+   "_own_mode": "other",
+   "_assumed": true,
+   "_date_source": "ผู้ดูแลกำหนดเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|127207|001|000",
@@ -631,7 +730,8 @@
    "Responsible_Email": "supitcha.pu@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|126216|003|000",
@@ -646,7 +746,8 @@
    "Responsible_Email": "kamonphorn.k@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126336|001|000",
@@ -661,7 +762,8 @@
    "Responsible_Email": "kamonphorn.k@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126460|001|000",
@@ -676,7 +778,8 @@
    "Responsible_Email": "kamonphorn.k@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127327|001|000",
@@ -691,7 +794,8 @@
    "Responsible_Email": "supitcha.pu@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128427|001|000",
@@ -699,14 +803,15 @@
    "Sec": "001",
    "Lab": "000",
    "Course_Title": "Reward Management",
-   "Exam_Date": "2026-10-25",
+   "Exam_Date": "2026-10-27",
    "Start_Time": "08:00",
    "End_Time": "11:00",
    "Students": 29,
    "Responsible_Email": "natthapong.pak@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|127426|001|000",
@@ -721,7 +826,8 @@
    "Responsible_Email": "supitcha.pu@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128324|001|000",
@@ -729,14 +835,15 @@
    "Sec": "001",
    "Lab": "000",
    "Course_Title": "Managing Employee Well-Being at Work",
-   "Exam_Date": "2026-10-31",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
+   "Exam_Date": "2026-10-30",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
    "Students": 22,
    "Responsible_Email": "natthapong.pak@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|128101|003|000",
@@ -751,7 +858,8 @@
    "Responsible_Email": "pikul.i@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128401|002|000",
@@ -766,7 +874,8 @@
    "Responsible_Email": "pikul.i@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128101|002|000",
@@ -781,7 +890,8 @@
    "Responsible_Email": "raweewan.patsamarn@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "self_arranged",
-   "_assumed": true
+   "_assumed": true,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128434|001|000",
@@ -796,7 +906,8 @@
    "Responsible_Email": "kraiwuth.j@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126339|001|000",
@@ -811,22 +922,8 @@
    "Responsible_Email": "atchareeya.s@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
-  },
-  {
-   "Section_Key": "1/2569-FINAL|128403|001|000",
-   "Course_Code": "128403",
-   "Sec": "001",
-   "Lab": "000",
-   "Course_Title": "Project Management",
-   "Exam_Date": "2026-11-01",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
-   "Students": 38,
-   "Responsible_Email": "raweewan.patsamarn@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "self_arranged",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128334|001|000",
@@ -834,14 +931,15 @@
    "Sec": "001",
    "Lab": "000",
    "Course_Title": "Public Choice",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "08:00",
-   "End_Time": "11:00",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
    "Students": 12,
    "Responsible_Email": "kraiwuth.j@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|005|000",
@@ -856,7 +954,8 @@
    "Responsible_Email": "atchareeya.s@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|126216|002|000",
@@ -871,37 +970,8 @@
    "Responsible_Email": "atchareeya.s@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
-  },
-  {
-   "Section_Key": "1/2569-FINAL|128403|002|000",
-   "Course_Code": "128403",
-   "Sec": "002",
-   "Lab": "000",
-   "Course_Title": "Project Management",
-   "Exam_Date": "2026-11-01",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
-   "Students": 34,
-   "Responsible_Email": "udomchoke.a@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "central",
-   "_assumed": true
-  },
-  {
-   "Section_Key": "1/2569-FINAL|127716|801|000",
-   "Course_Code": "127716",
-   "Sec": "801",
-   "Lab": "000",
-   "Course_Title": "Politics and Government of Thailand and Foreign Lessons",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "08:00",
-   "End_Time": "11:00",
-   "Students": 16,
-   "Responsible_Email": "supitcha.pu@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "no_exam",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127207|003|000",
@@ -916,7 +986,8 @@
    "Responsible_Email": "manita.n@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|128101|001|000",
@@ -931,7 +1002,8 @@
    "Responsible_Email": "siripong.lad@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128425|001|000",
@@ -946,7 +1018,8 @@
    "Responsible_Email": "siripong.lad@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|003|000",
@@ -961,7 +1034,8 @@
    "Responsible_Email": "pichaarpa.p@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128204|002|000",
@@ -976,7 +1050,8 @@
    "Responsible_Email": "panom.gunawong@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128355|001|000",
@@ -991,7 +1066,8 @@
    "Responsible_Email": "panom.gunawong@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127337|001|000",
@@ -1006,7 +1082,8 @@
    "Responsible_Email": "panuwat.p@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127411|001|000",
@@ -1021,7 +1098,8 @@
    "Responsible_Email": "panuwat.p@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128101|004|000",
@@ -1036,7 +1114,8 @@
    "Responsible_Email": "orachorn.s@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|128357|001|000",
@@ -1051,7 +1130,8 @@
    "Responsible_Email": "thitiwut.boonya@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|128462|001|000",
@@ -1066,7 +1146,8 @@
    "Responsible_Email": "thitiwut.boonya@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127717|801|000",
@@ -1081,7 +1162,8 @@
    "Responsible_Email": "panuwat.p@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|126328|001|000",
@@ -1096,7 +1178,8 @@
    "Responsible_Email": "pichaarpa.p@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126346|001|000",
@@ -1111,7 +1194,8 @@
    "Responsible_Email": "pichaarpa.p@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127101|004|000",
@@ -1126,7 +1210,8 @@
    "Responsible_Email": "nuttakorn.vit@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|127317|001|000",
@@ -1141,22 +1226,8 @@
    "Responsible_Email": "nuttakorn.vit@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
-  },
-  {
-   "Section_Key": "1/2569-FINAL|127716|001|000",
-   "Course_Code": "127716",
-   "Sec": "001",
-   "Lab": "000",
-   "Course_Title": "Politics and Government of Thailand and Foreign Lessons",
-   "Exam_Date": "2026-10-26",
-   "Start_Time": "08:00",
-   "End_Time": "11:00",
-   "Students": 4,
-   "Responsible_Email": "thannapat.j@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|007|000",
@@ -1171,7 +1242,8 @@
    "Responsible_Email": "sirada.khe@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|126341|001|000",
@@ -1186,7 +1258,8 @@
    "Responsible_Email": "sirada.khe@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126433|001|000",
@@ -1201,7 +1274,8 @@
    "Responsible_Email": "sirada.khe@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127312|001|000",
@@ -1216,7 +1290,8 @@
    "Responsible_Email": "malinee.k@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127428|001|000",
@@ -1231,7 +1306,8 @@
    "Responsible_Email": "malinee.k@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|127711|001|000",
@@ -1246,22 +1322,8 @@
    "Responsible_Email": "malinee.k@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
-  },
-  {
-   "Section_Key": "1/2569-FINAL|127711|801|000",
-   "Course_Code": "127711",
-   "Sec": "801",
-   "Lab": "000",
-   "Course_Title": "Social Sciences Philosophy and Methodology",
-   "Exam_Date": "2026-10-22",
-   "Start_Time": "12:00",
-   "End_Time": "15:00",
-   "Students": 16,
-   "Responsible_Email": "malinee.k@cmu.ac.th",
-   "Include": "TRUE",
-   "_own_mode": "no_exam",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
   },
   {
    "Section_Key": "1/2569-FINAL|126348|701|000",
@@ -1276,7 +1338,8 @@
    "Responsible_Email": "matthew.r@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126101|701|000",
@@ -1291,7 +1354,8 @@
    "Responsible_Email": "matthew.r@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": true
+   "_assumed": false,
+   "_date_source": "Schedules"
   },
   {
    "Section_Key": "1/2569-FINAL|126348|001|000",
@@ -1306,7 +1370,8 @@
    "Responsible_Email": "matthew.r@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
   },
   {
    "Section_Key": "1/2569-FINAL|126216|001|000",
@@ -1321,7 +1386,143 @@
    "Responsible_Email": "matthew.r@cmu.ac.th",
    "Include": "TRUE",
    "_own_mode": "central",
-   "_assumed": false
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127759|001|000",
+   "Course_Code": "127759",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Politics of Environment and Natural Management",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "13:00",
+   "End_Time": "16:00",
+   "Students": 4,
+   "Responsible_Email": "thannapat.j@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127716|001|000",
+   "Course_Code": "127716",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Politics and Government of Thailand and Foreign Lessons",
+   "Exam_Date": "2026-10-19",
+   "Start_Time": "13:00",
+   "End_Time": "16:00",
+   "Students": 4,
+   "Responsible_Email": "thannapat.j@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|128307|001|000",
+   "Course_Code": "128307",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Strategic Management Techniques",
+   "Exam_Date": "2026-10-25",
+   "Start_Time": "15:30",
+   "End_Time": "18:30",
+   "Students": 40,
+   "Responsible_Email": "pojjana.p@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127417|001|000",
+   "Course_Code": "127417",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Politics and Government in Indo-Pacific",
+   "Exam_Date": "2026-10-26",
+   "Start_Time": "15:30",
+   "End_Time": "18:30",
+   "Students": 67,
+   "Responsible_Email": "ram.joti@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "Regular_Exam_Schedule"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127101|002|000",
+   "Course_Code": "127101",
+   "Sec": "002",
+   "Lab": "000",
+   "Course_Title": "Introduction to Political Science",
+   "Exam_Date": "2026-10-24",
+   "Start_Time": "15:30",
+   "End_Time": "18:30",
+   "Students": 161,
+   "Responsible_Email": "ram.joti@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "Schedules"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|128403|002|000",
+   "Course_Code": "128403",
+   "Sec": "002",
+   "Lab": "000",
+   "Course_Title": "Project Management",
+   "Exam_Date": "2026-10-29",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 34,
+   "Responsible_Email": "udomchoke.a@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
+  },
+  {
+   "Section_Key": "1/2569-FINAL|126218|001|000",
+   "Course_Code": "126218",
+   "Sec": "001",
+   "Lab": "000",
+   "Course_Title": "Intermediate Academic English Writing in International Relations",
+   "Exam_Date": "2026-11-01",
+   "Start_Time": "15:30",
+   "End_Time": "18:30",
+   "Students": 70,
+   "Responsible_Email": "kiancheng.lee@cmu.ac.th",
+   "Include": "TRUE",
+   "_own_mode": "central",
+   "_assumed": false,
+   "_date_source": "อาจารย์กรอกเอง"
+  },
+  {
+   "Section_Key": "EXTRA|EXT-9001",
+   "Course_Code": "140104",
+   "Sec": "014",
+   "Lab": "000",
+   "Course_Title": "Citizenship (ที่นั่ง onsite)",
+   "Exam_Date": "2026-10-20",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 50,
+   "Responsible_Email": "chanintorn.p@cmu.ac.th",
+   "Include": "TRUE",
+   "Is_Extra": "TRUE",
+   "Extra_Kind": "ที่นั่ง onsite เพิ่ม",
+   "Needs_Invigilation": "TRUE",
+   "_own_mode": "(ตอนเพิ่ม)",
+   "_assumed": false,
+   "_date_source": "ผู้ดูแลกำหนดเอง",
+   "_extra_id": "EXT-9001",
+   "_reason": "อาจารย์เขียนว่า 'ปกติเราสอบออนไลน์ แต่อยากให้จองห้อง 1 ห้องขนาดใหญ่ เผื่อน้อง ๆ ลงทะเบียนสอบออนไซต์' — จำนวน 50 คนผู้ดูแลกำหนด ไม่มีในทะเบียน",
+   "_instructor_name": "",
+   "_room_pref": "ห้องประชุมใหญ่ อาคาร 50 ปี"
   }
  ],
  "roster": {
@@ -1937,6 +2138,396 @@
     "name": "อธิชา"
    }
   ],
+  "1/2569-FINAL|127316|001|000": [
+   {
+    "id": "671910046",
+    "name": "ปภาวรินทร์"
+   },
+   {
+    "id": "671910055",
+    "name": "พิมพ์มาดา"
+   },
+   {
+    "id": "671910062",
+    "name": "ภูดิศ"
+   },
+   {
+    "id": "671910013",
+    "name": "ชมนาด"
+   },
+   {
+    "id": "671910088",
+    "name": "อัญชิสา"
+   },
+   {
+    "id": "671910057",
+    "name": "พุฒิสรรค์"
+   },
+   {
+    "id": "671910015",
+    "name": "ชาญชลิต"
+   },
+   {
+    "id": "671910071",
+    "name": "วงศ์ทนง"
+   },
+   {
+    "id": "671910082",
+    "name": "สิรภพ"
+   },
+   {
+    "id": "671910060",
+    "name": "ภานุพงศ์"
+   },
+   {
+    "id": "671910070",
+    "name": "รุ่งรักขณา"
+   },
+   {
+    "id": "671910051",
+    "name": "พชรพล"
+   },
+   {
+    "id": "671910085",
+    "name": "เสาวรัตน์"
+   },
+   {
+    "id": "671910069",
+    "name": "รินรดี"
+   },
+   {
+    "id": "671910087",
+    "name": "อภิชญา"
+   },
+   {
+    "id": "671910084",
+    "name": "สุภาวิดา"
+   },
+   {
+    "id": "671910072",
+    "name": "วราวุฒิ"
+   },
+   {
+    "id": "671910036",
+    "name": "นฤภร"
+   },
+   {
+    "id": "671910007",
+    "name": "จักรกฤษณ์"
+   },
+   {
+    "id": "671910019",
+    "name": "ฐิติรัตน์"
+   },
+   {
+    "id": "671910034",
+    "name": "นภิศ"
+   },
+   {
+    "id": "671910065",
+    "name": "มลธิดา"
+   },
+   {
+    "id": "671910035",
+    "name": "นริสรา"
+   },
+   {
+    "id": "671910056",
+    "name": "พีรกฤตย์"
+   },
+   {
+    "id": "671910008",
+    "name": "จิรโชติ"
+   },
+   {
+    "id": "671910031",
+    "name": "ธาดาพงษ์"
+   },
+   {
+    "id": "671910079",
+    "name": "สรชัช"
+   },
+   {
+    "id": "671910043",
+    "name": "บุญยานุช"
+   },
+   {
+    "id": "671910024",
+    "name": "ทวีทรัพย์"
+   },
+   {
+    "id": "671910005",
+    "name": "กิตตินนท์"
+   },
+   {
+    "id": "671910050",
+    "name": "ปุณยนุช"
+   },
+   {
+    "id": "671910040",
+    "name": "น้ำฝน"
+   },
+   {
+    "id": "671910075",
+    "name": "ศราวุฒิ"
+   },
+   {
+    "id": "671910037",
+    "name": "นฤภร"
+   },
+   {
+    "id": "671910045",
+    "name": "ปภาดา"
+   },
+   {
+    "id": "671910081",
+    "name": "สหัสา"
+   },
+   {
+    "id": "671910003",
+    "name": "ก้องเกียรติ"
+   },
+   {
+    "id": "671910016",
+    "name": "ชินานาง"
+   },
+   {
+    "id": "671910042",
+    "name": "นิรภาดา"
+   },
+   {
+    "id": "671910027",
+    "name": "ธนพัฒน์"
+   },
+   {
+    "id": "671910033",
+    "name": "ธีราพร"
+   },
+   {
+    "id": "671910067",
+    "name": "เมธาพร"
+   },
+   {
+    "id": "671910052",
+    "name": "พรทิพย์"
+   },
+   {
+    "id": "671910039",
+    "name": "นาถชนก"
+   },
+   {
+    "id": "671910038",
+    "name": "นันทัชพร"
+   },
+   {
+    "id": "671910004",
+    "name": "กัญญาณัฐ"
+   },
+   {
+    "id": "671910014",
+    "name": "ชัชรัณ"
+   },
+   {
+    "id": "671910064",
+    "name": "ภูวสิษฏ์"
+   },
+   {
+    "id": "671910059",
+    "name": "ภัทรศิณีย์"
+   },
+   {
+    "id": "671910028",
+    "name": "ธมนวรรณ"
+   },
+   {
+    "id": "671910044",
+    "name": "ปพิชญา"
+   },
+   {
+    "id": "671910068",
+    "name": "รินทร์นภา"
+   },
+   {
+    "id": "671910002",
+    "name": "กษิดิ์เดช"
+   },
+   {
+    "id": "671910001",
+    "name": "กฤติธี"
+   },
+   {
+    "id": "671910076",
+    "name": "ศิรชัช"
+   },
+   {
+    "id": "671910083",
+    "name": "สุธีรศักดิ์"
+   },
+   {
+    "id": "671910010",
+    "name": "ฉัตรชาฎา"
+   },
+   {
+    "id": "671910074",
+    "name": "ศราวิน"
+   },
+   {
+    "id": "671910012",
+    "name": "ชนันธร"
+   },
+   {
+    "id": "671910086",
+    "name": "อนันต์เทพ"
+   },
+   {
+    "id": "671910030",
+    "name": "ธันย์ชนก"
+   },
+   {
+    "id": "671910011",
+    "name": "ชนกนันท์"
+   },
+   {
+    "id": "671910026",
+    "name": "ธนพร"
+   },
+   {
+    "id": "671910021",
+    "name": "ณัฐพงศ์"
+   },
+   {
+    "id": "671910073",
+    "name": "ศดานันท์"
+   },
+   {
+    "id": "671910053",
+    "name": "พสุ"
+   },
+   {
+    "id": "671910018",
+    "name": "ฐิดาภา"
+   },
+   {
+    "id": "671910022",
+    "name": "ณัฐมน"
+   },
+   {
+    "id": "671910006",
+    "name": "นวพรรษ์"
+   },
+   {
+    "id": "671910058",
+    "name": "แพรทอง"
+   },
+   {
+    "id": "671910066",
+    "name": "มิจิโก"
+   },
+   {
+    "id": "671910025",
+    "name": "ทศพร"
+   },
+   {
+    "id": "671910047",
+    "name": "ปวีณ์นุช"
+   },
+   {
+    "id": "671910009",
+    "name": "จิรภัทร"
+   },
+   {
+    "id": "670410227",
+    "name": "นันทิตา"
+   },
+   {
+    "id": "661610399",
+    "name": "สิรภพ"
+   },
+   {
+    "id": "660410092",
+    "name": "กาญติมา"
+   },
+   {
+    "id": "681910246",
+    "name": "นภัสกร"
+   },
+   {
+    "id": "671910276",
+    "name": "กรกนก"
+   },
+   {
+    "id": "671910274",
+    "name": "ภริดา"
+   },
+   {
+    "id": "670410231",
+    "name": "บัณฑิตา"
+   },
+   {
+    "id": "670410263",
+    "name": "อภิญญา"
+   },
+   {
+    "id": "670410202",
+    "name": "กัณฐิกา"
+   },
+   {
+    "id": "670410212",
+    "name": "ณญาดา"
+   },
+   {
+    "id": "670410216",
+    "name": "ณัฐวดี"
+   },
+   {
+    "id": "670410245",
+    "name": "ภัทราวดี"
+   },
+   {
+    "id": "670410237",
+    "name": "พชรพร"
+   },
+   {
+    "id": "670410256",
+    "name": "ศรัณรัตน์"
+   },
+   {
+    "id": "670410235",
+    "name": "ปิลันธ์"
+   },
+   {
+    "id": "670410254",
+    "name": "วริศรา"
+   },
+   {
+    "id": "670410220",
+    "name": "ธภัสธร"
+   },
+   {
+    "id": "671910275",
+    "name": "นราวิชญ์"
+   },
+   {
+    "id": "651910004",
+    "name": "กิตติภพ"
+   },
+   {
+    "id": "671910077",
+    "name": "ศิริรัตน์"
+   },
+   {
+    "id": "671910080",
+    "name": "สโรชา"
+   },
+   {
+    "id": "671910017",
+    "name": "ฐปกร"
+   },
+   {
+    "id": "681910035",
+    "name": "ธีรภัทร"
+   }
+  ],
   "1/2569-FINAL|127717|001|000": [
    {
     "id": "691931002",
@@ -1953,6 +2544,294 @@
    {
     "id": "691931004",
     "name": "จิรัชญา"
+   }
+  ],
+  "1/2569-FINAL|128307|002|000": [
+   {
+    "id": "671910124",
+    "name": "ธนาวา"
+   },
+   {
+    "id": "671910142",
+    "name": "พีรพัฒน์"
+   },
+   {
+    "id": "671910161",
+    "name": "สรายุทธ"
+   },
+   {
+    "id": "671910150",
+    "name": "รัตติกร"
+   },
+   {
+    "id": "671910152",
+    "name": "วรากร"
+   },
+   {
+    "id": "671910120",
+    "name": "ธนัชพร"
+   },
+   {
+    "id": "671910131",
+    "name": "บุญรักษา"
+   },
+   {
+    "id": "671910101",
+    "name": "เกียรติศักดิ์"
+   },
+   {
+    "id": "671910154",
+    "name": "วัลภา"
+   },
+   {
+    "id": "691910105",
+    "name": "ธนากร"
+   },
+   {
+    "id": "671910273",
+    "name": "ศดานันท์"
+   },
+   {
+    "id": "671910272",
+    "name": "จีรทัศน์"
+   },
+   {
+    "id": "671910098",
+    "name": "กิตติมา"
+   },
+   {
+    "id": "671910100",
+    "name": "กุลธวัช"
+   },
+   {
+    "id": "671910099",
+    "name": "กีรพัชร์"
+   },
+   {
+    "id": "671910113",
+    "name": "ฐานิตา"
+   },
+   {
+    "id": "671910102",
+    "name": "ขวัญศิริ"
+   },
+   {
+    "id": "671910121",
+    "name": "ธนัญชนก"
+   },
+   {
+    "id": "671910153",
+    "name": "วรินทร์ณิชา"
+   },
+   {
+    "id": "671910163",
+    "name": "สลิตา"
+   },
+   {
+    "id": "671910158",
+    "name": "วีรินทร์"
+   },
+   {
+    "id": "671910097",
+    "name": "กิตติพันธ์"
+   },
+   {
+    "id": "671910114",
+    "name": "ณิรชา"
+   },
+   {
+    "id": "671910160",
+    "name": "ศิวกร"
+   },
+   {
+    "id": "671910110",
+    "name": "ชัยวัฒน์"
+   },
+   {
+    "id": "671910164",
+    "name": "สารัตดิสุข"
+   },
+   {
+    "id": "671910139",
+    "name": "พรนภัส"
+   },
+   {
+    "id": "671910107",
+    "name": "ชนมน"
+   },
+   {
+    "id": "671910165",
+    "name": "สินมหัต"
+   },
+   {
+    "id": "671910105",
+    "name": "จิณณิชวรัชญ์"
+   },
+   {
+    "id": "671910167",
+    "name": "สิริภูรี"
+   },
+   {
+    "id": "671910115",
+    "name": "ต่อลาภ"
+   },
+   {
+    "id": "671910166",
+    "name": "สิรดนัย"
+   },
+   {
+    "id": "671910094",
+    "name": "กัญญาพัชร"
+   },
+   {
+    "id": "671910156",
+    "name": "วิลาวรรณ"
+   },
+   {
+    "id": "671910109",
+    "name": "ช่อแก้ว"
+   }
+  ],
+  "1/2569-FINAL|128429|001|000": [
+   {
+    "id": "661910152",
+    "name": "สิรภพ"
+   },
+   {
+    "id": "661910155",
+    "name": "สุนิสา"
+   },
+   {
+    "id": "661910074",
+    "name": "กัญญารัตน์"
+   },
+   {
+    "id": "661910076",
+    "name": "กานต์ธีรา"
+   },
+   {
+    "id": "661910090",
+    "name": "ฐิตารัตน์"
+   },
+   {
+    "id": "661910115",
+    "name": "นันทพงศ์"
+   },
+   {
+    "id": "661910108",
+    "name": "ธีปกร"
+   },
+   {
+    "id": "661910128",
+    "name": "พร้อมไพลิน"
+   },
+   {
+    "id": "661910132",
+    "name": "พิชญาภา"
+   },
+   {
+    "id": "661910147",
+    "name": "ศิริพัฒน์"
+   },
+   {
+    "id": "661910149",
+    "name": "สัณห์สินี"
+   },
+   {
+    "id": "661910162",
+    "name": "อริญลดา"
+   },
+   {
+    "id": "641910099",
+    "name": "ธรากร"
+   }
+  ],
+  "1/2569-FINAL|128481|001|000": [
+   {
+    "id": "661910152",
+    "name": "สิรภพ"
+   },
+   {
+    "id": "661910251",
+    "name": "ชนกานต์"
+   },
+   {
+    "id": "661910074",
+    "name": "กัญญารัตน์"
+   },
+   {
+    "id": "661910090",
+    "name": "ฐิตารัตน์"
+   },
+   {
+    "id": "661910108",
+    "name": "ธีปกร"
+   },
+   {
+    "id": "661910128",
+    "name": "พร้อมไพลิน"
+   },
+   {
+    "id": "661910132",
+    "name": "พิชญาภา"
+   },
+   {
+    "id": "661910147",
+    "name": "ศิริพัฒน์"
+   },
+   {
+    "id": "661910149",
+    "name": "สัณห์สินี"
+   },
+   {
+    "id": "661910150",
+    "name": "สายไหม"
+   },
+   {
+    "id": "661910162",
+    "name": "อริญลดา"
+   }
+  ],
+  "1/2569-FINAL|140106|001|000": [
+   {
+    "id": "680210389",
+    "name": "ญาณากร"
+   },
+   {
+    "id": "680210407",
+    "name": "พงษ์ศิริ"
+   },
+   {
+    "id": "680210416",
+    "name": "สุพิชฌาย์"
+   },
+   {
+    "id": "680210392",
+    "name": "ฑัลก์หิรัญ"
+   },
+   {
+    "id": "680210394",
+    "name": "ณัฐดนัย"
+   },
+   {
+    "id": "680210397",
+    "name": "ณัฐพงษ์"
+   },
+   {
+    "id": "680210401",
+    "name": "ธิติณัฏฐ์"
+   },
+   {
+    "id": "680210406",
+    "name": "ปุญญวัฒน์"
+   },
+   {
+    "id": "680210408",
+    "name": "พรประทาน"
+   },
+   {
+    "id": "680210419",
+    "name": "อรอุมา"
    }
   ],
   "1/2569-FINAL|127101|001|000": [
@@ -3585,288 +4464,6 @@
     "name": "ชนิดาภา"
    }
   ],
-  "1/2569-FINAL|126218|001|000": [
-   {
-    "id": "681910230",
-    "name": "วิมพ์วิภา"
-   },
-   {
-    "id": "681910187",
-    "name": "ณภัทร"
-   },
-   {
-    "id": "681910191",
-    "name": "ณิชกานต์"
-   },
-   {
-    "id": "681910168",
-    "name": "กนกกานต์"
-   },
-   {
-    "id": "681910209",
-    "name": "ปุณิกา"
-   },
-   {
-    "id": "681910177",
-    "name": "จิรวรรน์"
-   },
-   {
-    "id": "681910207",
-    "name": "ปิยะฉัตร"
-   },
-   {
-    "id": "681910211",
-    "name": "พรปวีณ์"
-   },
-   {
-    "id": "671910220",
-    "name": "ปรารถนา"
-   },
-   {
-    "id": "681910169",
-    "name": "กนกพร"
-   },
-   {
-    "id": "681910174",
-    "name": "เขมจิรา"
-   },
-   {
-    "id": "681910175",
-    "name": "เขมินทรา"
-   },
-   {
-    "id": "681910176",
-    "name": "จันทร์ศิริ"
-   },
-   {
-    "id": "681910190",
-    "name": "ณัฐนรี"
-   },
-   {
-    "id": "681910193",
-    "name": "ทิพย์รัตน์"
-   },
-   {
-    "id": "681910196",
-    "name": "ธนภูมิ"
-   },
-   {
-    "id": "681910204",
-    "name": "ปภาวรินท์"
-   },
-   {
-    "id": "681910212",
-    "name": "พรฟ้า"
-   },
-   {
-    "id": "681910218",
-    "name": "เพชรชมพู"
-   },
-   {
-    "id": "681910223",
-    "name": "มณีรินทร์"
-   },
-   {
-    "id": "681910224",
-    "name": "รินรดา"
-   },
-   {
-    "id": "681910226",
-    "name": "วชิรญาณ์"
-   },
-   {
-    "id": "681910227",
-    "name": "วรนิพิฐ"
-   },
-   {
-    "id": "681910228",
-    "name": "วรรณวนัช"
-   },
-   {
-    "id": "681910231",
-    "name": "วิสิฐ"
-   },
-   {
-    "id": "681910234",
-    "name": "สุกัญญา"
-   },
-   {
-    "id": "681910237",
-    "name": "สุลดา"
-   },
-   {
-    "id": "681910238",
-    "name": "สุวภัทร"
-   },
-   {
-    "id": "681910189",
-    "name": "ณัฏฐพัชร"
-   },
-   {
-    "id": "681910167",
-    "name": "กนกกรณ์"
-   },
-   {
-    "id": "681910171",
-    "name": "กมลพรรณ"
-   },
-   {
-    "id": "681910172",
-    "name": "กอบกาญจน์"
-   },
-   {
-    "id": "681910179",
-    "name": "ชนิกานต์"
-   },
-   {
-    "id": "681910180",
-    "name": "ชลันธร"
-   },
-   {
-    "id": "681910181",
-    "name": "ชัญญานุช"
-   },
-   {
-    "id": "681910182",
-    "name": "ชัยพฤก"
-   },
-   {
-    "id": "681910185",
-    "name": "ฐิติชญา"
-   },
-   {
-    "id": "681910186",
-    "name": "ฐิติวรดา"
-   },
-   {
-    "id": "681910188",
-    "name": "ณัฏฐกันย์"
-   },
-   {
-    "id": "681910197",
-    "name": "ธัญชะนก"
-   },
-   {
-    "id": "681910198",
-    "name": "ธิณัชชา"
-   },
-   {
-    "id": "681910203",
-    "name": "ปภาวรินท์"
-   },
-   {
-    "id": "681910205",
-    "name": "ปัทมา"
-   },
-   {
-    "id": "681910214",
-    "name": "พิชญ์สินี"
-   },
-   {
-    "id": "681910216",
-    "name": "พิมพ์ชนก"
-   },
-   {
-    "id": "681910217",
-    "name": "พิมพ์ญาดา"
-   },
-   {
-    "id": "681910219",
-    "name": "เพ็ชรณดา"
-   },
-   {
-    "id": "681910220",
-    "name": "เพชรรินทร์"
-   },
-   {
-    "id": "681910229",
-    "name": "วรัญญากร"
-   },
-   {
-    "id": "681910240",
-    "name": "อทิตยา"
-   },
-   {
-    "id": "681910241",
-    "name": "อภินันท์"
-   },
-   {
-    "id": "681910244",
-    "name": "อัชราพร"
-   },
-   {
-    "id": "681910245",
-    "name": "อัฑฒ์ภูวิศ"
-   },
-   {
-    "id": "681910173",
-    "name": "กัญจน์ชญา"
-   },
-   {
-    "id": "681910183",
-    "name": "ชัยรัตน์"
-   },
-   {
-    "id": "681910192",
-    "name": "ณิชานันท์"
-   },
-   {
-    "id": "681910199",
-    "name": "นเรศ"
-   },
-   {
-    "id": "681910201",
-    "name": "บุณยานุช"
-   },
-   {
-    "id": "681910202",
-    "name": "บุษกร"
-   },
-   {
-    "id": "681910222",
-    "name": "ภัค"
-   },
-   {
-    "id": "681910225",
-    "name": "ลักษิญา"
-   },
-   {
-    "id": "681910242",
-    "name": "อรุณ"
-   },
-   {
-    "id": "681910170",
-    "name": "กนกวรรณ"
-   },
-   {
-    "id": "681910184",
-    "name": "ชุติกาญจน์"
-   },
-   {
-    "id": "681910194",
-    "name": "ธณพร"
-   },
-   {
-    "id": "681910195",
-    "name": "ธนภัทร"
-   },
-   {
-    "id": "681910208",
-    "name": "ปุณณภา"
-   },
-   {
-    "id": "681910210",
-    "name": "พชรมณ"
-   },
-   {
-    "id": "681910232",
-    "name": "เวธกา"
-   },
-   {
-    "id": "681910233",
-    "name": "ศิวะวงศ์"
-   }
-  ],
   "1/2569-FINAL|127202|001|000": [
    {
     "id": "681910072",
@@ -4749,6 +5346,336 @@
    {
     "id": "690410267",
     "name": "อิทธิพัทธ์"
+   }
+  ],
+  "1/2569-FINAL|127303|001|000": [
+   {
+    "id": "671910046",
+    "name": "ปภาวรินทร์"
+   },
+   {
+    "id": "671910055",
+    "name": "พิมพ์มาดา"
+   },
+   {
+    "id": "671910062",
+    "name": "ภูดิศ"
+   },
+   {
+    "id": "671910013",
+    "name": "ชมนาด"
+   },
+   {
+    "id": "671910088",
+    "name": "อัญชิสา"
+   },
+   {
+    "id": "671910057",
+    "name": "พุฒิสรรค์"
+   },
+   {
+    "id": "671910015",
+    "name": "ชาญชลิต"
+   },
+   {
+    "id": "671910071",
+    "name": "วงศ์ทนง"
+   },
+   {
+    "id": "671910082",
+    "name": "สิรภพ"
+   },
+   {
+    "id": "671910060",
+    "name": "ภานุพงศ์"
+   },
+   {
+    "id": "671910070",
+    "name": "รุ่งรักขณา"
+   },
+   {
+    "id": "671910051",
+    "name": "พชรพล"
+   },
+   {
+    "id": "671910085",
+    "name": "เสาวรัตน์"
+   },
+   {
+    "id": "671910069",
+    "name": "รินรดี"
+   },
+   {
+    "id": "671910087",
+    "name": "อภิชญา"
+   },
+   {
+    "id": "671910084",
+    "name": "สุภาวิดา"
+   },
+   {
+    "id": "671910072",
+    "name": "วราวุฒิ"
+   },
+   {
+    "id": "671910036",
+    "name": "นฤภร"
+   },
+   {
+    "id": "671910007",
+    "name": "จักรกฤษณ์"
+   },
+   {
+    "id": "671910019",
+    "name": "ฐิติรัตน์"
+   },
+   {
+    "id": "671910034",
+    "name": "นภิศ"
+   },
+   {
+    "id": "671910065",
+    "name": "มลธิดา"
+   },
+   {
+    "id": "671910035",
+    "name": "นริสรา"
+   },
+   {
+    "id": "671910056",
+    "name": "พีรกฤตย์"
+   },
+   {
+    "id": "671910008",
+    "name": "จิรโชติ"
+   },
+   {
+    "id": "671910031",
+    "name": "ธาดาพงษ์"
+   },
+   {
+    "id": "671910079",
+    "name": "สรชัช"
+   },
+   {
+    "id": "671910043",
+    "name": "บุญยานุช"
+   },
+   {
+    "id": "671910024",
+    "name": "ทวีทรัพย์"
+   },
+   {
+    "id": "671910005",
+    "name": "กิตตินนท์"
+   },
+   {
+    "id": "671910050",
+    "name": "ปุณยนุช"
+   },
+   {
+    "id": "671910040",
+    "name": "น้ำฝน"
+   },
+   {
+    "id": "671910075",
+    "name": "ศราวุฒิ"
+   },
+   {
+    "id": "671910037",
+    "name": "นฤภร"
+   },
+   {
+    "id": "671910045",
+    "name": "ปภาดา"
+   },
+   {
+    "id": "671910081",
+    "name": "สหัสา"
+   },
+   {
+    "id": "671910003",
+    "name": "ก้องเกียรติ"
+   },
+   {
+    "id": "671910016",
+    "name": "ชินานาง"
+   },
+   {
+    "id": "671910042",
+    "name": "นิรภาดา"
+   },
+   {
+    "id": "671910027",
+    "name": "ธนพัฒน์"
+   },
+   {
+    "id": "671910033",
+    "name": "ธีราพร"
+   },
+   {
+    "id": "671910067",
+    "name": "เมธาพร"
+   },
+   {
+    "id": "671910052",
+    "name": "พรทิพย์"
+   },
+   {
+    "id": "671910039",
+    "name": "นาถชนก"
+   },
+   {
+    "id": "671910038",
+    "name": "นันทัชพร"
+   },
+   {
+    "id": "671910004",
+    "name": "กัญญาณัฐ"
+   },
+   {
+    "id": "671910014",
+    "name": "ชัชรัณ"
+   },
+   {
+    "id": "671910064",
+    "name": "ภูวสิษฏ์"
+   },
+   {
+    "id": "671910059",
+    "name": "ภัทรศิณีย์"
+   },
+   {
+    "id": "671910028",
+    "name": "ธมนวรรณ"
+   },
+   {
+    "id": "671910044",
+    "name": "ปพิชญา"
+   },
+   {
+    "id": "671910068",
+    "name": "รินทร์นภา"
+   },
+   {
+    "id": "671910002",
+    "name": "กษิดิ์เดช"
+   },
+   {
+    "id": "671910001",
+    "name": "กฤติธี"
+   },
+   {
+    "id": "671910032",
+    "name": "ธีรพงศ์"
+   },
+   {
+    "id": "671910076",
+    "name": "ศิรชัช"
+   },
+   {
+    "id": "671910083",
+    "name": "สุธีรศักดิ์"
+   },
+   {
+    "id": "671910010",
+    "name": "ฉัตรชาฎา"
+   },
+   {
+    "id": "671910074",
+    "name": "ศราวิน"
+   },
+   {
+    "id": "671910012",
+    "name": "ชนันธร"
+   },
+   {
+    "id": "671910030",
+    "name": "ธันย์ชนก"
+   },
+   {
+    "id": "671910011",
+    "name": "ชนกนันท์"
+   },
+   {
+    "id": "671910026",
+    "name": "ธนพร"
+   },
+   {
+    "id": "671910021",
+    "name": "ณัฐพงศ์"
+   },
+   {
+    "id": "671910073",
+    "name": "ศดานันท์"
+   },
+   {
+    "id": "671910053",
+    "name": "พสุ"
+   },
+   {
+    "id": "671910018",
+    "name": "ฐิดาภา"
+   },
+   {
+    "id": "671910022",
+    "name": "ณัฐมน"
+   },
+   {
+    "id": "671910006",
+    "name": "นวพรรษ์"
+   },
+   {
+    "id": "671910058",
+    "name": "แพรทอง"
+   },
+   {
+    "id": "671910066",
+    "name": "มิจิโก"
+   },
+   {
+    "id": "671910025",
+    "name": "ทศพร"
+   },
+   {
+    "id": "671910047",
+    "name": "ปวีณ์นุช"
+   },
+   {
+    "id": "671910009",
+    "name": "จิรภัทร"
+   },
+   {
+    "id": "671910276",
+    "name": "กรกนก"
+   },
+   {
+    "id": "671910275",
+    "name": "นราวิชญ์"
+   },
+   {
+    "id": "651910004",
+    "name": "กิตติภพ"
+   },
+   {
+    "id": "661910043",
+    "name": "พลกฤษ"
+   },
+   {
+    "id": "671910077",
+    "name": "ศิริรัตน์"
+   },
+   {
+    "id": "671910080",
+    "name": "สโรชา"
+   },
+   {
+    "id": "671910017",
+    "name": "ฐปกร"
+   },
+   {
+    "id": "681910035",
+    "name": "ธีรภัทร"
    }
   ],
   "1/2569-FINAL|127100|001|000": [
@@ -7973,1004 +8900,230 @@
     "name": "ธรากร"
    }
   ],
-  "1/2569-FINAL|127101|002|000": [
+  "1/2569-FINAL|131101|701|000": [
    {
-    "id": "691910081",
-    "name": "กฤชา"
+    "id": "691915016",
+    "name": "ถิรศักดิ์"
    },
    {
-    "id": "691910082",
-    "name": "กฤฏิ์"
-   },
-   {
-    "id": "691910083",
-    "name": "กัญธินันท์"
-   },
-   {
-    "id": "691910084",
-    "name": "คชภัค"
-   },
-   {
-    "id": "691910085",
-    "name": "ฆนรุจ"
-   },
-   {
-    "id": "691910086",
-    "name": "จุฑาทิพย์"
-   },
-   {
-    "id": "691910087",
-    "name": "ชนากานต์"
-   },
-   {
-    "id": "691910088",
-    "name": "ชยณัฐ"
-   },
-   {
-    "id": "691910089",
-    "name": "ชรินทร์ทิพย์"
-   },
-   {
-    "id": "691910090",
-    "name": "ชัยธวัฒน์"
-   },
-   {
-    "id": "691910091",
-    "name": "ชัยมงคล"
-   },
-   {
-    "id": "691910092",
-    "name": "โชติกา"
-   },
-   {
-    "id": "691910093",
-    "name": "ฐวิศว์"
-   },
-   {
-    "id": "691910094",
-    "name": "ณฐวัฒน์"
-   },
-   {
-    "id": "691910096",
-    "name": "ณัฐนันท์"
-   },
-   {
-    "id": "691910097",
-    "name": "ณัฐยศ"
-   },
-   {
-    "id": "691910098",
-    "name": "ณัฐวุฒิ"
-   },
-   {
-    "id": "691910099",
-    "name": "ณิชา"
-   },
-   {
-    "id": "691910100",
-    "name": "ณิชารีย์"
-   },
-   {
-    "id": "691910101",
-    "name": "ถิรสิน"
-   },
-   {
-    "id": "691910102",
-    "name": "ทวีวิทย์"
-   },
-   {
-    "id": "691910103",
+    "id": "691915017",
     "name": "ธนกฤต"
    },
    {
-    "id": "691910104",
-    "name": "ธนวรรธน์"
-   },
-   {
-    "id": "691910108",
-    "name": "ธัญทิวา"
-   },
-   {
-    "id": "691910109",
-    "name": "ธัญลักษ์"
-   },
-   {
-    "id": "691910110",
-    "name": "ธาราตะวัน"
-   },
-   {
-    "id": "691910111",
-    "name": "ธิดารัตน์"
-   },
-   {
-    "id": "691910113",
-    "name": "นฤดม"
-   },
-   {
-    "id": "691910114",
-    "name": "นวกิจ"
-   },
-   {
-    "id": "691910115",
-    "name": "นาฏวดี"
-   },
-   {
-    "id": "691910116",
-    "name": "นาราภัทร"
-   },
-   {
-    "id": "691910117",
-    "name": "บัณฑิตา"
-   },
-   {
-    "id": "691910118",
-    "name": "บัณฑิตา"
-   },
-   {
-    "id": "691910119",
-    "name": "บุณยาพร"
-   },
-   {
-    "id": "691910120",
-    "name": "ปณิตา"
-   },
-   {
-    "id": "691910123",
-    "name": "ปิยาภรณ์"
-   },
-   {
-    "id": "691910125",
-    "name": "ปุญยวีร์"
-   },
-   {
-    "id": "691910126",
-    "name": "ปุณณวิช"
-   },
-   {
-    "id": "691910127",
-    "name": "พิชญาพร"
-   },
-   {
-    "id": "691910128",
-    "name": "พิชดา"
-   },
-   {
-    "id": "691910129",
-    "name": "พิมพกานต์"
-   },
-   {
-    "id": "691910130",
-    "name": "พิมพ์ชนก"
-   },
-   {
-    "id": "691910131",
-    "name": "เพ็ญพิชชา"
-   },
-   {
-    "id": "691910132",
-    "name": "ภัครมาศ"
-   },
-   {
-    "id": "691910133",
-    "name": "ภิญญาพัชญ์"
-   },
-   {
-    "id": "691910134",
-    "name": "ภูริภัทร"
-   },
-   {
-    "id": "691910135",
-    "name": "ภูวเนศวร์"
-   },
-   {
-    "id": "691910136",
-    "name": "มนัสนันท์"
-   },
-   {
-    "id": "691910137",
-    "name": "เมทัต"
-   },
-   {
-    "id": "691910138",
-    "name": "รักษยา"
-   },
-   {
-    "id": "691910139",
-    "name": "รินลดา"
-   },
-   {
-    "id": "691910140",
-    "name": "รุจิรา"
-   },
-   {
-    "id": "691910141",
-    "name": "วรรณภา"
-   },
-   {
-    "id": "691910142",
-    "name": "วรวิชญ์"
-   },
-   {
-    "id": "691910143",
-    "name": "วรัชยา"
-   },
-   {
-    "id": "691910146",
-    "name": "วะริยา"
-   },
-   {
-    "id": "691910147",
-    "name": "วินทกร"
-   },
-   {
-    "id": "691910148",
-    "name": "ศุภวดี"
-   },
-   {
-    "id": "691910149",
-    "name": "สาวิตรี"
-   },
-   {
-    "id": "691910150",
-    "name": "สิรวิชญ์"
-   },
-   {
-    "id": "691910151",
-    "name": "อชิรญา"
-   },
-   {
-    "id": "691910153",
-    "name": "อนันตญา"
-   },
-   {
-    "id": "691910154",
-    "name": "อภินัทธ์"
-   },
-   {
-    "id": "691910156",
-    "name": "อัจฉรา"
-   },
-   {
-    "id": "691910157",
-    "name": "อาทิตยา"
-   },
-   {
-    "id": "691910158",
-    "name": "อินทิพร"
-   },
-   {
-    "id": "691910159",
-    "name": "เอกนภัทร"
-   },
-   {
-    "id": "691910160",
-    "name": "กนกนิภา"
-   },
-   {
-    "id": "691910161",
-    "name": "กนกรดา"
-   },
-   {
-    "id": "691910162",
-    "name": "กรณ์สรัช"
-   },
-   {
-    "id": "691910163",
-    "name": "กรวิชญ์"
-   },
-   {
-    "id": "691910164",
-    "name": "กฤชนันท์"
-   },
-   {
-    "id": "691910165",
-    "name": "การีม๊ะ"
-   },
-   {
-    "id": "691910166",
-    "name": "กุลพัทธ์"
-   },
-   {
-    "id": "691910167",
-    "name": "ขวัญข้าว"
-   },
-   {
-    "id": "691910168",
-    "name": "จารุพร"
-   },
-   {
-    "id": "691910169",
-    "name": "จิรกาล"
-   },
-   {
-    "id": "691910172",
-    "name": "จีระสุ"
-   },
-   {
-    "id": "691910173",
-    "name": "ฉัตรฐริกา"
-   },
-   {
-    "id": "691910170",
-    "name": "จิรบุณยากรณ์"
-   },
-   {
-    "id": "691910174",
-    "name": "ชนัญชิดา"
-   },
-   {
-    "id": "691910175",
-    "name": "ชนัญญ์ชิดา"
-   },
-   {
-    "id": "691910176",
-    "name": "ชนิสรา"
-   },
-   {
-    "id": "691910177",
-    "name": "ชมพิสุทธิ์"
-   },
-   {
-    "id": "691910178",
-    "name": "ชลลดา"
-   },
-   {
-    "id": "691910179",
-    "name": "ชลิดา"
-   },
-   {
-    "id": "691910171",
-    "name": "จิรัชยา"
-   },
-   {
-    "id": "691910181",
-    "name": "ชุติญา"
-   },
-   {
-    "id": "691910182",
-    "name": "โชติกา"
-   },
-   {
-    "id": "691910183",
-    "name": "ฌริศมา"
-   },
-   {
-    "id": "691910185",
-    "name": "ฐิดาภา"
-   },
-   {
-    "id": "691910186",
-    "name": "ฐิตารีย์"
-   },
-   {
-    "id": "691910187",
-    "name": "ณัชชา"
-   },
-   {
-    "id": "691910188",
-    "name": "ณัชชา"
-   },
-   {
-    "id": "691910189",
-    "name": "ณัฐกมล"
-   },
-   {
-    "id": "691910190",
-    "name": "ณัฐกรณ์"
-   },
-   {
-    "id": "691910191",
-    "name": "ณัฐชา"
-   },
-   {
-    "id": "691910192",
-    "name": "ณัฐพล"
-   },
-   {
-    "id": "691910193",
-    "name": "ณัฐภัทร"
-   },
-   {
-    "id": "691910194",
-    "name": "ณัฐภูมิ"
-   },
-   {
-    "id": "691910195",
-    "name": "ณิชธร"
-   },
-   {
-    "id": "691910196",
-    "name": "ดลพร"
-   },
-   {
-    "id": "691910197",
-    "name": "ทักษ์ดนัย"
-   },
-   {
-    "id": "691910198",
-    "name": "ธัญชนก"
-   },
-   {
-    "id": "691910199",
-    "name": "ธันยธรณ์"
-   },
-   {
-    "id": "691910200",
-    "name": "ธานินทร์"
-   },
-   {
-    "id": "691910201",
-    "name": "ธาวิน"
-   },
-   {
-    "id": "691910202",
-    "name": "นลินธารา"
-   },
-   {
-    "id": "691910204",
-    "name": "นารีมาน"
-   },
-   {
-    "id": "691910205",
-    "name": "นิชาภัทร"
-   },
-   {
-    "id": "691910206",
-    "name": "นิชาภา"
-   },
-   {
-    "id": "691910207",
-    "name": "ประดุจดาว"
-   },
-   {
-    "id": "691910208",
-    "name": "ประทุมวดี"
-   },
-   {
-    "id": "691910209",
-    "name": "ปริชญา"
-   },
-   {
-    "id": "691910210",
-    "name": "ปวริศา"
-   },
-   {
-    "id": "691910211",
-    "name": "ปวริศา"
-   },
-   {
-    "id": "691910212",
-    "name": "ปารมี"
-   },
-   {
-    "id": "691910213",
-    "name": "ปาริฉัตร"
-   },
-   {
-    "id": "691910214",
-    "name": "ปิยพัทธ์"
-   },
-   {
-    "id": "691910215",
-    "name": "ปุญชรัสมิ์"
-   },
-   {
-    "id": "691910216",
-    "name": "เปรมลญา"
-   },
-   {
-    "id": "691910219",
-    "name": "พัชราภา"
-   },
-   {
-    "id": "691910217",
-    "name": "พนิตพิชา"
-   },
-   {
-    "id": "691910220",
-    "name": "พิมพ์ชนก"
-   },
-   {
-    "id": "691910218",
-    "name": "พัชรสุดา"
-   },
-   {
-    "id": "691910221",
-    "name": "พิมพ์ญาดา"
-   },
-   {
-    "id": "691910222",
-    "name": "พิมพ์ดาว"
-   },
-   {
-    "id": "691910223",
-    "name": "ภัทรสุพิชชา"
-   },
-   {
-    "id": "691910224",
-    "name": "ภัสร์ชนกพร"
-   },
-   {
-    "id": "691910225",
-    "name": "ภูมิฐิติรัตน์"
-   },
-   {
-    "id": "691910226",
-    "name": "มิตรสินี"
-   },
-   {
-    "id": "691910227",
-    "name": "มูฮำหมัดซัฟฟาน"
-   },
-   {
-    "id": "691910228",
-    "name": "ยศกร"
-   },
-   {
-    "id": "691910229",
-    "name": "ยุติวิชญ์"
-   },
-   {
-    "id": "691910230",
-    "name": "ยูรี่"
-   },
-   {
-    "id": "691910231",
-    "name": "รชต"
-   },
-   {
-    "id": "691910232",
-    "name": "รสิตา"
-   },
-   {
-    "id": "691910233",
-    "name": "ลลนา"
-   },
-   {
-    "id": "691910234",
-    "name": "ลักษณาวีย์"
-   },
-   {
-    "id": "691910235",
-    "name": "วรัชยา"
-   },
-   {
-    "id": "691910236",
-    "name": "วฤณธร"
-   },
-   {
-    "id": "691910237",
-    "name": "วาทิตยา"
-   },
-   {
-    "id": "691910238",
-    "name": "ศิวัช"
-   },
-   {
-    "id": "691910239",
-    "name": "สุกัญญา"
-   },
-   {
-    "id": "691910240",
-    "name": "สุจิรา"
-   },
-   {
-    "id": "691910241",
-    "name": "สุพิชชา"
-   },
-   {
-    "id": "691910242",
-    "name": "สุมินทรา"
-   },
-   {
-    "id": "691910243",
-    "name": "สุวพิชญ์"
-   },
-   {
-    "id": "691910244",
-    "name": "อิลฮามีย์"
-   },
-   {
-    "id": "691910184",
-    "name": "ญาณิศา"
-   },
-   {
-    "id": "691910180",
-    "name": "ชัญญภัตน์"
-   },
-   {
-    "id": "691910124",
-    "name": "ปุญโญทัย"
-   },
-   {
-    "id": "691910155",
-    "name": "อรวรา"
-   },
-   {
-    "id": "691910095",
-    "name": "ณัฎฐธิดา"
-   },
-   {
-    "id": "691910144",
-    "name": "วรินทร"
-   },
-   {
-    "id": "691910122",
-    "name": "ปัญญ์นภัส"
-   },
-   {
-    "id": "691910152",
-    "name": "อนัญญา"
-   },
-   {
-    "id": "691910121",
-    "name": "ปริยาภัทร"
-   },
-   {
-    "id": "691910107",
-    "name": "ธเนตร"
-   },
-   {
-    "id": "691910145",
-    "name": "วรินยุพา"
-   },
-   {
-    "id": "691910112",
-    "name": "ธีรเดช"
-   }
-  ],
-  "1/2569-FINAL|127417|001|000": [
-   {
-    "id": "671910057",
-    "name": "พุฒิสรรค์"
-   },
-   {
-    "id": "671910060",
-    "name": "ภานุพงศ์"
-   },
-   {
-    "id": "671910087",
-    "name": "อภิชญา"
-   },
-   {
-    "id": "671910072",
-    "name": "วราวุฒิ"
-   },
-   {
-    "id": "671910056",
-    "name": "พีรกฤตย์"
-   },
-   {
-    "id": "671910067",
-    "name": "เมธาพร"
-   },
-   {
-    "id": "671910086",
-    "name": "อนันต์เทพ"
-   },
-   {
-    "id": "671910053",
-    "name": "พสุ"
-   },
-   {
-    "id": "671910025",
-    "name": "ทศพร"
-   },
-   {
-    "id": "651910052",
-    "name": "ภูผา"
-   },
-   {
-    "id": "651910039",
-    "name": "ทิชากร"
-   },
-   {
-    "id": "661910001",
-    "name": "กนกกานต์"
-   },
-   {
-    "id": "661910002",
-    "name": "กมลพรรณ"
-   },
-   {
-    "id": "661910003",
-    "name": "กรกนก"
-   },
-   {
-    "id": "661910004",
-    "name": "กรกริน"
-   },
-   {
-    "id": "661910005",
-    "name": "กรณ์ดนัย"
-   },
-   {
-    "id": "661910006",
-    "name": "กฤตภาส"
-   },
-   {
-    "id": "661910007",
-    "name": "ก่อพงศ์"
-   },
-   {
-    "id": "661910008",
-    "name": "กัญญาณัฐ"
-   },
-   {
-    "id": "661910014",
-    "name": "จิรภัทร"
-   },
-   {
-    "id": "661910010",
-    "name": "เกียรติกุล"
-   },
-   {
-    "id": "661910012",
-    "name": "จลิลดา"
-   },
-   {
-    "id": "661910013",
-    "name": "จิดาภา"
-   },
-   {
-    "id": "661910016",
-    "name": "ฉัตรสิริ"
-   },
-   {
-    "id": "661910017",
-    "name": "ชญาดา"
-   },
-   {
-    "id": "661910018",
-    "name": "ชฎาพร"
-   },
-   {
-    "id": "661910019",
-    "name": "ชุติพันธุ์"
-   },
-   {
-    "id": "661910020",
-    "name": "ญาณิศา"
-   },
-   {
-    "id": "661910021",
-    "name": "ฐิชาภัสร์"
-   },
-   {
-    "id": "661910022",
-    "name": "ณวัสน์"
-   },
-   {
-    "id": "661910023",
-    "name": "ณัฐณิชา"
-   },
-   {
-    "id": "661910024",
-    "name": "ณิชกานต์"
-   },
-   {
-    "id": "661910026",
+    "id": "691915018",
     "name": "ธนภัทร"
    },
    {
-    "id": "661910028",
+    "id": "691915019",
+    "name": "ธนัฐดา"
+   },
+   {
+    "id": "691915020",
+    "name": "ธราพร"
+   },
+   {
+    "id": "691915021",
     "name": "ธฤต"
    },
    {
-    "id": "661910027",
-    "name": "ธนาธิป"
+    "id": "691915022",
+    "name": "ธวัชชัย"
    },
    {
-    "id": "661910030",
-    "name": "ธันวา"
+    "id": "691915023",
+    "name": "ธีร์ธวัช"
    },
    {
-    "id": "661910031",
-    "name": "นันทกานต์"
+    "id": "691915024",
+    "name": "ธีระเดช"
    },
    {
-    "id": "661910033",
-    "name": "เนตรสกาว"
+    "id": "691915025",
+    "name": "บวรลักษณ์"
    },
    {
-    "id": "661910034",
-    "name": "บัณฑิตา"
+    "id": "691915026",
+    "name": "บัญฑิตา"
    },
    {
-    "id": "661910035",
-    "name": "บาริณี"
+    "id": "691915027",
+    "name": "ปฏิญญา"
    },
    {
-    "id": "661910036",
-    "name": "ปภินวิทย์"
+    "id": "691915041",
+    "name": "ภูมิพัฒน์"
    },
    {
-    "id": "661910037",
-    "name": "ประมาณ"
+    "id": "691915042",
+    "name": "ลักษิกา"
    },
    {
-    "id": "661910039",
-    "name": "ปิยจิต"
+    "id": "691915043",
+    "name": "วสรัตต์"
    },
    {
-    "id": "661910040",
-    "name": "ปุญญิศา"
+    "id": "691915044",
+    "name": "วีดังสระไมรัง"
    },
    {
-    "id": "661910043",
-    "name": "พลกฤษ"
+    "id": "691915045",
+    "name": "ศิรสิทธิ์"
    },
    {
-    "id": "661910045",
+    "id": "691915046",
+    "name": "ศุภาวรรณ"
+   },
+   {
+    "id": "691915047",
+    "name": "ศุภิสรา"
+   },
+   {
+    "id": "691915048",
+    "name": "สรวิศ"
+   },
+   {
+    "id": "691915049",
+    "name": "สุชานันท์"
+   },
+   {
+    "id": "691915050",
+    "name": "หนึ่งฤทัย"
+   },
+   {
+    "id": "691915051",
+    "name": "อนันตญา"
+   },
+   {
+    "id": "691915052",
+    "name": "อภิสรา"
+   },
+   {
+    "id": "691915502",
+    "name": "QING"
+   },
+   {
+    "id": "691915504",
+    "name": "YUESHUYA"
+   },
+   {
+    "id": "691915054",
+    "name": "อัซมี่"
+   },
+   {
+    "id": "691915505",
+    "name": "KAUNG SU LABT"
+   },
+   {
+    "id": "691915028",
+    "name": "ปริญสิริ"
+   },
+   {
+    "id": "691915029",
+    "name": "ปิยธิดา"
+   },
+   {
+    "id": "691915030",
+    "name": "ปุญญธิดา"
+   },
+   {
+    "id": "691915031",
+    "name": "พงศ์ธยศ"
+   },
+   {
+    "id": "691915032",
+    "name": "พงศธร"
+   },
+   {
+    "id": "691915034",
+    "name": "พลอยขวัญ"
+   },
+   {
+    "id": "691915035",
+    "name": "พลอยลดา"
+   },
+   {
+    "id": "691915036",
+    "name": "พาขวัญ"
+   },
+   {
+    "id": "691915037",
+    "name": "พิชญุตม์"
+   },
+   {
+    "id": "691915038",
     "name": "พิมพ์ชนก"
    },
    {
-    "id": "661910046",
-    "name": "พีรณัฐ"
+    "id": "691915040",
+    "name": "ภิรัญญา"
    },
    {
-    "id": "661910047",
-    "name": "พีรดนย์"
+    "id": "691915002",
+    "name": "กฤตภาส"
    },
    {
-    "id": "661910049",
-    "name": "มนัสนันท์"
+    "id": "691915003",
+    "name": "กันต์ญฉัตร"
    },
    {
-    "id": "661910050",
-    "name": "มายา"
+    "id": "691915004",
+    "name": "กิตติพศ"
    },
    {
-    "id": "661910051",
-    "name": "เมืองไทย"
+    "id": "691915005",
+    "name": "จีรนันท์"
    },
    {
-    "id": "661910052",
-    "name": "รักธิฌา"
+    "id": "691915006",
+    "name": "เจชฎาพันธ์"
    },
    {
-    "id": "661910053",
-    "name": "ลิมปพัฒน์"
+    "id": "691915007",
+    "name": "ชฎาธาร"
    },
    {
-    "id": "661910054",
-    "name": "วชิราภรณ์"
+    "id": "691915008",
+    "name": "ชยุตา"
    },
    {
-    "id": "661910055",
-    "name": "วรัมพร"
-   },
-   {
-    "id": "661910056",
-    "name": "ศุภกฤต"
-   },
-   {
-    "id": "661910057",
-    "name": "ศุภชัย"
-   },
-   {
-    "id": "661910058",
-    "name": "ศุภวิชญ์"
-   },
-   {
-    "id": "661910060",
-    "name": "สหภพ"
-   },
-   {
-    "id": "661910061",
-    "name": "สิทธิชัย"
-   },
-   {
-    "id": "661910062",
-    "name": "สิรดนัย"
-   },
-   {
-    "id": "661910064",
-    "name": "สุทัศณี"
-   },
-   {
-    "id": "661910065",
-    "name": "สุธี"
-   },
-   {
-    "id": "661910068",
-    "name": "ไหล่ฟ้ง"
-   },
-   {
-    "id": "661910069",
-    "name": "อริยธิดา"
-   },
-   {
-    "id": "661910070",
-    "name": "เอกวัฒน์"
-   },
-   {
-    "id": "661910066",
-    "name": "สุปรียา"
-   }
-  ],
-  "1/2569-FINAL|127759|001|000": [
-   {
-    "id": "691931002",
-    "name": "ณฐกานต์ภู"
-   },
-   {
-    "id": "691931003",
-    "name": "เทวชาติ"
-   },
-   {
-    "id": "691931001",
-    "name": "การุณศีล"
-   },
-   {
-    "id": "691931004",
-    "name": "จิรัชญา"
-   }
-  ],
-  "1/2569-FINAL|127759|801|000": [
-   {
-    "id": "691932029",
+    "id": "691915009",
     "name": "ชัชนันท์"
    },
    {
-    "id": "691932030",
-    "name": "ณัฏฐา"
+    "id": "691915010",
+    "name": "ชินาธิป"
    },
    {
-    "id": "691932032",
-    "name": "สถิตคุณ"
+    "id": "691915011",
+    "name": "ฐานวัฒน์"
    },
    {
-    "id": "691932026",
-    "name": "กมลภพ"
+    "id": "691915012",
+    "name": "ณิชภูมิ"
    },
    {
-    "id": "691932028",
-    "name": "จิรายุทธ"
+    "id": "691915013",
+    "name": "ณิชาพร"
    },
    {
-    "id": "691932045",
-    "name": "ณภัทร"
+    "id": "691915014",
+    "name": "ดารารัตน์"
    },
    {
-    "id": "691932044",
-    "name": "ชัชชญานุช"
+    "id": "691915015",
+    "name": "ต่อเขตต์"
    },
    {
-    "id": "691932047",
-    "name": "พงศ์ปณต"
+    "id": "680415504",
+    "name": "KHUN MAIN KHAM"
    },
    {
-    "id": "691932048",
-    "name": "ภูมินทร์"
+    "id": "680415514",
+    "name": "PHYO ZAW AYE"
    },
    {
-    "id": "691932072",
-    "name": "สิรินดา"
-   },
-   {
-    "id": "691932063",
-    "name": "เชวงศักดิ์"
-   },
-   {
-    "id": "691932065",
-    "name": "ณัชร์ฐพงศ์"
-   },
-   {
-    "id": "691932066",
-    "name": "ธีรวัฒน์"
-   },
-   {
-    "id": "691932069",
-    "name": "ภูดิศ"
-   },
-   {
-    "id": "691932071",
-    "name": "ศศิวิมล"
-   },
-   {
-    "id": "691932073",
-    "name": "อมรา"
+    "id": "680415529",
+    "name": "ZIN BO OO"
    }
   ],
   "1/2569-FINAL|127207|001|000": [
@@ -10743,160 +10896,6 @@
     "name": "กันต์กมล"
    }
   ],
-  "1/2569-FINAL|128403|001|000": [
-   {
-    "id": "671910117",
-    "name": "ทักษ์ดนัย"
-   },
-   {
-    "id": "671910148",
-    "name": "ยุทธการ"
-   },
-   {
-    "id": "671910171",
-    "name": "อนุทธัต"
-   },
-   {
-    "id": "671910124",
-    "name": "ธนาวา"
-   },
-   {
-    "id": "671910128",
-    "name": "นฤบดินทร์"
-   },
-   {
-    "id": "671910142",
-    "name": "พีรพัฒน์"
-   },
-   {
-    "id": "671910161",
-    "name": "สรายุทธ"
-   },
-   {
-    "id": "671910152",
-    "name": "วรากร"
-   },
-   {
-    "id": "671910136",
-    "name": "ปิติ"
-   },
-   {
-    "id": "671910120",
-    "name": "ธนัชพร"
-   },
-   {
-    "id": "671910111",
-    "name": "ชัยวิชญ์"
-   },
-   {
-    "id": "671910101",
-    "name": "เกียรติศักดิ์"
-   },
-   {
-    "id": "671910146",
-    "name": "มโนทัศ"
-   },
-   {
-    "id": "671910098",
-    "name": "กิตติมา"
-   },
-   {
-    "id": "671910099",
-    "name": "กีรพัชร์"
-   },
-   {
-    "id": "671910113",
-    "name": "ฐานิตา"
-   },
-   {
-    "id": "671910121",
-    "name": "ธนัญชนก"
-   },
-   {
-    "id": "671910153",
-    "name": "วรินทร์ณิชา"
-   },
-   {
-    "id": "671910145",
-    "name": "ภัทราพร"
-   },
-   {
-    "id": "671910163",
-    "name": "สลิตา"
-   },
-   {
-    "id": "671910097",
-    "name": "กิตติพันธ์"
-   },
-   {
-    "id": "671910114",
-    "name": "ณิรชา"
-   },
-   {
-    "id": "671910110",
-    "name": "ชัยวัฒน์"
-   },
-   {
-    "id": "671910149",
-    "name": "รสรินทร์"
-   },
-   {
-    "id": "671910135",
-    "name": "ปัณณวิชญ์"
-   },
-   {
-    "id": "671910143",
-    "name": "แพรวพราว"
-   },
-   {
-    "id": "671910129",
-    "name": "นฤภัททร์"
-   },
-   {
-    "id": "671910168",
-    "name": "สิริยากร"
-   },
-   {
-    "id": "671910139",
-    "name": "พรนภัส"
-   },
-   {
-    "id": "671910091",
-    "name": "กนกนาฎ"
-   },
-   {
-    "id": "671910116",
-    "name": "ถิรวิทย์"
-   },
-   {
-    "id": "671910115",
-    "name": "ต่อลาภ"
-   },
-   {
-    "id": "671910118",
-    "name": "ทัณฑธร"
-   },
-   {
-    "id": "671910166",
-    "name": "สิรดนัย"
-   },
-   {
-    "id": "671910094",
-    "name": "กัญญาพัชร"
-   },
-   {
-    "id": "671910156",
-    "name": "วิลาวรรณ"
-   },
-   {
-    "id": "671910151",
-    "name": "วรรณิษา"
-   },
-   {
-    "id": "671910130",
-    "name": "บัณทิตา"
-   }
-  ],
   "1/2569-FINAL|128334|001|000": [
    {
     "id": "671910093",
@@ -11353,210 +11352,6 @@
    {
     "id": "691910184",
     "name": "ญาณิศา"
-   }
-  ],
-  "1/2569-FINAL|128403|002|000": [
-   {
-    "id": "671910162",
-    "name": "สรินทิพย์"
-   },
-   {
-    "id": "671910093",
-    "name": "กรัณฑ์กนิษฐ์"
-   },
-   {
-    "id": "671910138",
-    "name": "พนิตพิชา"
-   },
-   {
-    "id": "671910119",
-    "name": "ธนพล"
-   },
-   {
-    "id": "671910112",
-    "name": "ชัยศรัณย์"
-   },
-   {
-    "id": "671910150",
-    "name": "รัตติกร"
-   },
-   {
-    "id": "671910092",
-    "name": "กมลลักษณ์"
-   },
-   {
-    "id": "671910144",
-    "name": "แพรววา"
-   },
-   {
-    "id": "671910131",
-    "name": "บุญรักษา"
-   },
-   {
-    "id": "671910154",
-    "name": "วัลภา"
-   },
-   {
-    "id": "671910126",
-    "name": "ธัญญารัตน์"
-   },
-   {
-    "id": "671910155",
-    "name": "วิชยา"
-   },
-   {
-    "id": "671910102",
-    "name": "ขวัญศิริ"
-   },
-   {
-    "id": "671910122",
-    "name": "ธนากร"
-   },
-   {
-    "id": "671910133",
-    "name": "เบญจมาภรณ์"
-   },
-   {
-    "id": "671910134",
-    "name": "ประวีร์"
-   },
-   {
-    "id": "671910137",
-    "name": "ปิยะฉัตร"
-   },
-   {
-    "id": "671910158",
-    "name": "วีรินทร์"
-   },
-   {
-    "id": "671910160",
-    "name": "ศิวกร"
-   },
-   {
-    "id": "671910164",
-    "name": "สารัตดิสุข"
-   },
-   {
-    "id": "671910095",
-    "name": "กันย์ชิสา"
-   },
-   {
-    "id": "671910141",
-    "name": "พิมพ์พิพัฒน์"
-   },
-   {
-    "id": "671910147",
-    "name": "ม่านแก้ว"
-   },
-   {
-    "id": "671910106",
-    "name": "จินตกัญญา"
-   },
-   {
-    "id": "671910104",
-    "name": "คมกริช"
-   },
-   {
-    "id": "671910107",
-    "name": "ชนมน"
-   },
-   {
-    "id": "671910165",
-    "name": "สินมหัต"
-   },
-   {
-    "id": "671910105",
-    "name": "จิณณิชวรัชญ์"
-   },
-   {
-    "id": "671910096",
-    "name": "อรณัชชา"
-   },
-   {
-    "id": "671910167",
-    "name": "สิริภูรี"
-   },
-   {
-    "id": "671910123",
-    "name": "ธนาธิป"
-   },
-   {
-    "id": "671910109",
-    "name": "ช่อแก้ว"
-   },
-   {
-    "id": "671910127",
-    "name": "ธีวากร"
-   },
-   {
-    "id": "671910140",
-    "name": "พรพิมล"
-   }
-  ],
-  "1/2569-FINAL|127716|801|000": [
-   {
-    "id": "691932029",
-    "name": "ชัชนันท์"
-   },
-   {
-    "id": "691932030",
-    "name": "ณัฏฐา"
-   },
-   {
-    "id": "691932032",
-    "name": "สถิตคุณ"
-   },
-   {
-    "id": "691932026",
-    "name": "กมลภพ"
-   },
-   {
-    "id": "691932028",
-    "name": "จิรายุทธ"
-   },
-   {
-    "id": "691932045",
-    "name": "ณภัทร"
-   },
-   {
-    "id": "691932044",
-    "name": "ชัชชญานุช"
-   },
-   {
-    "id": "691932047",
-    "name": "พงศ์ปณต"
-   },
-   {
-    "id": "691932048",
-    "name": "ภูมินทร์"
-   },
-   {
-    "id": "691932072",
-    "name": "สิรินดา"
-   },
-   {
-    "id": "691932063",
-    "name": "เชวงศักดิ์"
-   },
-   {
-    "id": "691932065",
-    "name": "ณัชร์ฐพงศ์"
-   },
-   {
-    "id": "691932066",
-    "name": "ธีรวัฒน์"
-   },
-   {
-    "id": "691932069",
-    "name": "ภูดิศ"
-   },
-   {
-    "id": "691932071",
-    "name": "ศศิวิมล"
-   },
-   {
-    "id": "691932073",
-    "name": "อมรา"
    }
   ],
   "1/2569-FINAL|127207|003|000": [
@@ -15231,24 +15026,6 @@
     "name": "ธีรภัทร"
    }
   ],
-  "1/2569-FINAL|127716|001|000": [
-   {
-    "id": "691931002",
-    "name": "ณฐกานต์ภู"
-   },
-   {
-    "id": "691931003",
-    "name": "เทวชาติ"
-   },
-   {
-    "id": "691931001",
-    "name": "การุณศีล"
-   },
-   {
-    "id": "691931004",
-    "name": "จิรัชญา"
-   }
-  ],
   "1/2569-FINAL|126101|007|000": [
    {
     "id": "661610463",
@@ -16477,72 +16254,6 @@
     "name": "จิรัชญา"
    }
   ],
-  "1/2569-FINAL|127711|801|000": [
-   {
-    "id": "691932029",
-    "name": "ชัชนันท์"
-   },
-   {
-    "id": "691932030",
-    "name": "ณัฏฐา"
-   },
-   {
-    "id": "691932032",
-    "name": "สถิตคุณ"
-   },
-   {
-    "id": "691932026",
-    "name": "กมลภพ"
-   },
-   {
-    "id": "691932028",
-    "name": "จิรายุทธ"
-   },
-   {
-    "id": "691932045",
-    "name": "ณภัทร"
-   },
-   {
-    "id": "691932044",
-    "name": "ชัชชญานุช"
-   },
-   {
-    "id": "691932047",
-    "name": "พงศ์ปณต"
-   },
-   {
-    "id": "691932048",
-    "name": "ภูมินทร์"
-   },
-   {
-    "id": "691932072",
-    "name": "สิรินดา"
-   },
-   {
-    "id": "691932063",
-    "name": "เชวงศักดิ์"
-   },
-   {
-    "id": "691932065",
-    "name": "ณัชร์ฐพงศ์"
-   },
-   {
-    "id": "691932066",
-    "name": "ธีรวัฒน์"
-   },
-   {
-    "id": "691932069",
-    "name": "ภูดิศ"
-   },
-   {
-    "id": "691932071",
-    "name": "ศศิวิมล"
-   },
-   {
-    "id": "691932073",
-    "name": "อมรา"
-   }
-  ],
   "1/2569-FINAL|126348|701|000": [
    {
     "id": "680115545",
@@ -16958,7 +16669,1542 @@
     "id": "691910180",
     "name": "ชัญญภัตน์"
    }
-  ]
+  ],
+  "1/2569-FINAL|127759|001|000": [
+   {
+    "id": "691931002",
+    "name": "ณฐกานต์ภู"
+   },
+   {
+    "id": "691931003",
+    "name": "เทวชาติ"
+   },
+   {
+    "id": "691931001",
+    "name": "การุณศีล"
+   },
+   {
+    "id": "691931004",
+    "name": "จิรัชญา"
+   }
+  ],
+  "1/2569-FINAL|127716|001|000": [
+   {
+    "id": "691931002",
+    "name": "ณฐกานต์ภู"
+   },
+   {
+    "id": "691931003",
+    "name": "เทวชาติ"
+   },
+   {
+    "id": "691931001",
+    "name": "การุณศีล"
+   },
+   {
+    "id": "691931004",
+    "name": "จิรัชญา"
+   }
+  ],
+  "1/2569-FINAL|128307|001|000": [
+   {
+    "id": "671910162",
+    "name": "สรินทิพย์"
+   },
+   {
+    "id": "671910117",
+    "name": "ทักษ์ดนัย"
+   },
+   {
+    "id": "671910093",
+    "name": "กรัณฑ์กนิษฐ์"
+   },
+   {
+    "id": "671910138",
+    "name": "พนิตพิชา"
+   },
+   {
+    "id": "671910148",
+    "name": "ยุทธการ"
+   },
+   {
+    "id": "671910171",
+    "name": "อนุทธัต"
+   },
+   {
+    "id": "671910128",
+    "name": "นฤบดินทร์"
+   },
+   {
+    "id": "671910119",
+    "name": "ธนพล"
+   },
+   {
+    "id": "671910112",
+    "name": "ชัยศรัณย์"
+   },
+   {
+    "id": "671910136",
+    "name": "ปิติ"
+   },
+   {
+    "id": "671910092",
+    "name": "กมลลักษณ์"
+   },
+   {
+    "id": "671910144",
+    "name": "แพรววา"
+   },
+   {
+    "id": "671910111",
+    "name": "ชัยวิชญ์"
+   },
+   {
+    "id": "671910146",
+    "name": "มโนทัศ"
+   },
+   {
+    "id": "671910126",
+    "name": "ธัญญารัตน์"
+   },
+   {
+    "id": "671910155",
+    "name": "วิชยา"
+   },
+   {
+    "id": "671910122",
+    "name": "ธนากร"
+   },
+   {
+    "id": "671910145",
+    "name": "ภัทราพร"
+   },
+   {
+    "id": "671910133",
+    "name": "เบญจมาภรณ์"
+   },
+   {
+    "id": "671910134",
+    "name": "ประวีร์"
+   },
+   {
+    "id": "671910137",
+    "name": "ปิยะฉัตร"
+   },
+   {
+    "id": "671910149",
+    "name": "รสรินทร์"
+   },
+   {
+    "id": "671910095",
+    "name": "กันย์ชิสา"
+   },
+   {
+    "id": "671910141",
+    "name": "พิมพ์พิพัฒน์"
+   },
+   {
+    "id": "671910147",
+    "name": "ม่านแก้ว"
+   },
+   {
+    "id": "671910135",
+    "name": "ปัณณวิชญ์"
+   },
+   {
+    "id": "671910143",
+    "name": "แพรวพราว"
+   },
+   {
+    "id": "671910129",
+    "name": "นฤภัททร์"
+   },
+   {
+    "id": "671910168",
+    "name": "สิริยากร"
+   },
+   {
+    "id": "671910106",
+    "name": "จินตกัญญา"
+   },
+   {
+    "id": "671910104",
+    "name": "คมกริช"
+   },
+   {
+    "id": "671910091",
+    "name": "กนกนาฎ"
+   },
+   {
+    "id": "671910116",
+    "name": "ถิรวิทย์"
+   },
+   {
+    "id": "671910096",
+    "name": "อรณัชชา"
+   },
+   {
+    "id": "671910123",
+    "name": "ธนาธิป"
+   },
+   {
+    "id": "671910118",
+    "name": "ทัณฑธร"
+   },
+   {
+    "id": "671910127",
+    "name": "ธีวากร"
+   },
+   {
+    "id": "671910151",
+    "name": "วรรณิษา"
+   },
+   {
+    "id": "671910130",
+    "name": "บัณทิตา"
+   },
+   {
+    "id": "671910140",
+    "name": "พรพิมล"
+   }
+  ],
+  "1/2569-FINAL|127417|001|000": [
+   {
+    "id": "671910057",
+    "name": "พุฒิสรรค์"
+   },
+   {
+    "id": "671910060",
+    "name": "ภานุพงศ์"
+   },
+   {
+    "id": "671910087",
+    "name": "อภิชญา"
+   },
+   {
+    "id": "671910072",
+    "name": "วราวุฒิ"
+   },
+   {
+    "id": "671910056",
+    "name": "พีรกฤตย์"
+   },
+   {
+    "id": "671910067",
+    "name": "เมธาพร"
+   },
+   {
+    "id": "671910086",
+    "name": "อนันต์เทพ"
+   },
+   {
+    "id": "671910053",
+    "name": "พสุ"
+   },
+   {
+    "id": "671910025",
+    "name": "ทศพร"
+   },
+   {
+    "id": "651910052",
+    "name": "ภูผา"
+   },
+   {
+    "id": "651910039",
+    "name": "ทิชากร"
+   },
+   {
+    "id": "661910001",
+    "name": "กนกกานต์"
+   },
+   {
+    "id": "661910002",
+    "name": "กมลพรรณ"
+   },
+   {
+    "id": "661910003",
+    "name": "กรกนก"
+   },
+   {
+    "id": "661910004",
+    "name": "กรกริน"
+   },
+   {
+    "id": "661910005",
+    "name": "กรณ์ดนัย"
+   },
+   {
+    "id": "661910006",
+    "name": "กฤตภาส"
+   },
+   {
+    "id": "661910007",
+    "name": "ก่อพงศ์"
+   },
+   {
+    "id": "661910008",
+    "name": "กัญญาณัฐ"
+   },
+   {
+    "id": "661910014",
+    "name": "จิรภัทร"
+   },
+   {
+    "id": "661910010",
+    "name": "เกียรติกุล"
+   },
+   {
+    "id": "661910012",
+    "name": "จลิลดา"
+   },
+   {
+    "id": "661910013",
+    "name": "จิดาภา"
+   },
+   {
+    "id": "661910016",
+    "name": "ฉัตรสิริ"
+   },
+   {
+    "id": "661910017",
+    "name": "ชญาดา"
+   },
+   {
+    "id": "661910018",
+    "name": "ชฎาพร"
+   },
+   {
+    "id": "661910019",
+    "name": "ชุติพันธุ์"
+   },
+   {
+    "id": "661910020",
+    "name": "ญาณิศา"
+   },
+   {
+    "id": "661910021",
+    "name": "ฐิชาภัสร์"
+   },
+   {
+    "id": "661910022",
+    "name": "ณวัสน์"
+   },
+   {
+    "id": "661910023",
+    "name": "ณัฐณิชา"
+   },
+   {
+    "id": "661910024",
+    "name": "ณิชกานต์"
+   },
+   {
+    "id": "661910026",
+    "name": "ธนภัทร"
+   },
+   {
+    "id": "661910028",
+    "name": "ธฤต"
+   },
+   {
+    "id": "661910027",
+    "name": "ธนาธิป"
+   },
+   {
+    "id": "661910030",
+    "name": "ธันวา"
+   },
+   {
+    "id": "661910031",
+    "name": "นันทกานต์"
+   },
+   {
+    "id": "661910033",
+    "name": "เนตรสกาว"
+   },
+   {
+    "id": "661910034",
+    "name": "บัณฑิตา"
+   },
+   {
+    "id": "661910035",
+    "name": "บาริณี"
+   },
+   {
+    "id": "661910036",
+    "name": "ปภินวิทย์"
+   },
+   {
+    "id": "661910037",
+    "name": "ประมาณ"
+   },
+   {
+    "id": "661910039",
+    "name": "ปิยจิต"
+   },
+   {
+    "id": "661910040",
+    "name": "ปุญญิศา"
+   },
+   {
+    "id": "661910043",
+    "name": "พลกฤษ"
+   },
+   {
+    "id": "661910045",
+    "name": "พิมพ์ชนก"
+   },
+   {
+    "id": "661910046",
+    "name": "พีรณัฐ"
+   },
+   {
+    "id": "661910047",
+    "name": "พีรดนย์"
+   },
+   {
+    "id": "661910049",
+    "name": "มนัสนันท์"
+   },
+   {
+    "id": "661910050",
+    "name": "มายา"
+   },
+   {
+    "id": "661910051",
+    "name": "เมืองไทย"
+   },
+   {
+    "id": "661910052",
+    "name": "รักธิฌา"
+   },
+   {
+    "id": "661910053",
+    "name": "ลิมปพัฒน์"
+   },
+   {
+    "id": "661910054",
+    "name": "วชิราภรณ์"
+   },
+   {
+    "id": "661910055",
+    "name": "วรัมพร"
+   },
+   {
+    "id": "661910056",
+    "name": "ศุภกฤต"
+   },
+   {
+    "id": "661910057",
+    "name": "ศุภชัย"
+   },
+   {
+    "id": "661910058",
+    "name": "ศุภวิชญ์"
+   },
+   {
+    "id": "661910060",
+    "name": "สหภพ"
+   },
+   {
+    "id": "661910061",
+    "name": "สิทธิชัย"
+   },
+   {
+    "id": "661910062",
+    "name": "สิรดนัย"
+   },
+   {
+    "id": "661910064",
+    "name": "สุทัศณี"
+   },
+   {
+    "id": "661910065",
+    "name": "สุธี"
+   },
+   {
+    "id": "661910068",
+    "name": "ไหล่ฟ้ง"
+   },
+   {
+    "id": "661910069",
+    "name": "อริยธิดา"
+   },
+   {
+    "id": "661910070",
+    "name": "เอกวัฒน์"
+   },
+   {
+    "id": "661910066",
+    "name": "สุปรียา"
+   }
+  ],
+  "1/2569-FINAL|127101|002|000": [
+   {
+    "id": "691910081",
+    "name": "กฤชา"
+   },
+   {
+    "id": "691910082",
+    "name": "กฤฏิ์"
+   },
+   {
+    "id": "691910083",
+    "name": "กัญธินันท์"
+   },
+   {
+    "id": "691910084",
+    "name": "คชภัค"
+   },
+   {
+    "id": "691910085",
+    "name": "ฆนรุจ"
+   },
+   {
+    "id": "691910086",
+    "name": "จุฑาทิพย์"
+   },
+   {
+    "id": "691910087",
+    "name": "ชนากานต์"
+   },
+   {
+    "id": "691910088",
+    "name": "ชยณัฐ"
+   },
+   {
+    "id": "691910089",
+    "name": "ชรินทร์ทิพย์"
+   },
+   {
+    "id": "691910090",
+    "name": "ชัยธวัฒน์"
+   },
+   {
+    "id": "691910091",
+    "name": "ชัยมงคล"
+   },
+   {
+    "id": "691910092",
+    "name": "โชติกา"
+   },
+   {
+    "id": "691910093",
+    "name": "ฐวิศว์"
+   },
+   {
+    "id": "691910094",
+    "name": "ณฐวัฒน์"
+   },
+   {
+    "id": "691910096",
+    "name": "ณัฐนันท์"
+   },
+   {
+    "id": "691910097",
+    "name": "ณัฐยศ"
+   },
+   {
+    "id": "691910098",
+    "name": "ณัฐวุฒิ"
+   },
+   {
+    "id": "691910099",
+    "name": "ณิชา"
+   },
+   {
+    "id": "691910100",
+    "name": "ณิชารีย์"
+   },
+   {
+    "id": "691910101",
+    "name": "ถิรสิน"
+   },
+   {
+    "id": "691910102",
+    "name": "ทวีวิทย์"
+   },
+   {
+    "id": "691910103",
+    "name": "ธนกฤต"
+   },
+   {
+    "id": "691910104",
+    "name": "ธนวรรธน์"
+   },
+   {
+    "id": "691910108",
+    "name": "ธัญทิวา"
+   },
+   {
+    "id": "691910109",
+    "name": "ธัญลักษ์"
+   },
+   {
+    "id": "691910110",
+    "name": "ธาราตะวัน"
+   },
+   {
+    "id": "691910111",
+    "name": "ธิดารัตน์"
+   },
+   {
+    "id": "691910113",
+    "name": "นฤดม"
+   },
+   {
+    "id": "691910114",
+    "name": "นวกิจ"
+   },
+   {
+    "id": "691910115",
+    "name": "นาฏวดี"
+   },
+   {
+    "id": "691910116",
+    "name": "นาราภัทร"
+   },
+   {
+    "id": "691910117",
+    "name": "บัณฑิตา"
+   },
+   {
+    "id": "691910118",
+    "name": "บัณฑิตา"
+   },
+   {
+    "id": "691910119",
+    "name": "บุณยาพร"
+   },
+   {
+    "id": "691910120",
+    "name": "ปณิตา"
+   },
+   {
+    "id": "691910123",
+    "name": "ปิยาภรณ์"
+   },
+   {
+    "id": "691910125",
+    "name": "ปุญยวีร์"
+   },
+   {
+    "id": "691910126",
+    "name": "ปุณณวิช"
+   },
+   {
+    "id": "691910127",
+    "name": "พิชญาพร"
+   },
+   {
+    "id": "691910128",
+    "name": "พิชดา"
+   },
+   {
+    "id": "691910129",
+    "name": "พิมพกานต์"
+   },
+   {
+    "id": "691910130",
+    "name": "พิมพ์ชนก"
+   },
+   {
+    "id": "691910131",
+    "name": "เพ็ญพิชชา"
+   },
+   {
+    "id": "691910132",
+    "name": "ภัครมาศ"
+   },
+   {
+    "id": "691910133",
+    "name": "ภิญญาพัชญ์"
+   },
+   {
+    "id": "691910134",
+    "name": "ภูริภัทร"
+   },
+   {
+    "id": "691910135",
+    "name": "ภูวเนศวร์"
+   },
+   {
+    "id": "691910136",
+    "name": "มนัสนันท์"
+   },
+   {
+    "id": "691910137",
+    "name": "เมทัต"
+   },
+   {
+    "id": "691910138",
+    "name": "รักษยา"
+   },
+   {
+    "id": "691910139",
+    "name": "รินลดา"
+   },
+   {
+    "id": "691910140",
+    "name": "รุจิรา"
+   },
+   {
+    "id": "691910141",
+    "name": "วรรณภา"
+   },
+   {
+    "id": "691910142",
+    "name": "วรวิชญ์"
+   },
+   {
+    "id": "691910143",
+    "name": "วรัชยา"
+   },
+   {
+    "id": "691910146",
+    "name": "วะริยา"
+   },
+   {
+    "id": "691910147",
+    "name": "วินทกร"
+   },
+   {
+    "id": "691910148",
+    "name": "ศุภวดี"
+   },
+   {
+    "id": "691910149",
+    "name": "สาวิตรี"
+   },
+   {
+    "id": "691910150",
+    "name": "สิรวิชญ์"
+   },
+   {
+    "id": "691910151",
+    "name": "อชิรญา"
+   },
+   {
+    "id": "691910153",
+    "name": "อนันตญา"
+   },
+   {
+    "id": "691910154",
+    "name": "อภินัทธ์"
+   },
+   {
+    "id": "691910156",
+    "name": "อัจฉรา"
+   },
+   {
+    "id": "691910157",
+    "name": "อาทิตยา"
+   },
+   {
+    "id": "691910158",
+    "name": "อินทิพร"
+   },
+   {
+    "id": "691910159",
+    "name": "เอกนภัทร"
+   },
+   {
+    "id": "691910160",
+    "name": "กนกนิภา"
+   },
+   {
+    "id": "691910161",
+    "name": "กนกรดา"
+   },
+   {
+    "id": "691910162",
+    "name": "กรณ์สรัช"
+   },
+   {
+    "id": "691910163",
+    "name": "กรวิชญ์"
+   },
+   {
+    "id": "691910164",
+    "name": "กฤชนันท์"
+   },
+   {
+    "id": "691910165",
+    "name": "การีม๊ะ"
+   },
+   {
+    "id": "691910166",
+    "name": "กุลพัทธ์"
+   },
+   {
+    "id": "691910167",
+    "name": "ขวัญข้าว"
+   },
+   {
+    "id": "691910168",
+    "name": "จารุพร"
+   },
+   {
+    "id": "691910169",
+    "name": "จิรกาล"
+   },
+   {
+    "id": "691910172",
+    "name": "จีระสุ"
+   },
+   {
+    "id": "691910173",
+    "name": "ฉัตรฐริกา"
+   },
+   {
+    "id": "691910170",
+    "name": "จิรบุณยากรณ์"
+   },
+   {
+    "id": "691910174",
+    "name": "ชนัญชิดา"
+   },
+   {
+    "id": "691910175",
+    "name": "ชนัญญ์ชิดา"
+   },
+   {
+    "id": "691910176",
+    "name": "ชนิสรา"
+   },
+   {
+    "id": "691910177",
+    "name": "ชมพิสุทธิ์"
+   },
+   {
+    "id": "691910178",
+    "name": "ชลลดา"
+   },
+   {
+    "id": "691910179",
+    "name": "ชลิดา"
+   },
+   {
+    "id": "691910171",
+    "name": "จิรัชยา"
+   },
+   {
+    "id": "691910181",
+    "name": "ชุติญา"
+   },
+   {
+    "id": "691910182",
+    "name": "โชติกา"
+   },
+   {
+    "id": "691910183",
+    "name": "ฌริศมา"
+   },
+   {
+    "id": "691910185",
+    "name": "ฐิดาภา"
+   },
+   {
+    "id": "691910186",
+    "name": "ฐิตารีย์"
+   },
+   {
+    "id": "691910187",
+    "name": "ณัชชา"
+   },
+   {
+    "id": "691910188",
+    "name": "ณัชชา"
+   },
+   {
+    "id": "691910189",
+    "name": "ณัฐกมล"
+   },
+   {
+    "id": "691910190",
+    "name": "ณัฐกรณ์"
+   },
+   {
+    "id": "691910191",
+    "name": "ณัฐชา"
+   },
+   {
+    "id": "691910192",
+    "name": "ณัฐพล"
+   },
+   {
+    "id": "691910193",
+    "name": "ณัฐภัทร"
+   },
+   {
+    "id": "691910194",
+    "name": "ณัฐภูมิ"
+   },
+   {
+    "id": "691910195",
+    "name": "ณิชธร"
+   },
+   {
+    "id": "691910196",
+    "name": "ดลพร"
+   },
+   {
+    "id": "691910197",
+    "name": "ทักษ์ดนัย"
+   },
+   {
+    "id": "691910198",
+    "name": "ธัญชนก"
+   },
+   {
+    "id": "691910199",
+    "name": "ธันยธรณ์"
+   },
+   {
+    "id": "691910200",
+    "name": "ธานินทร์"
+   },
+   {
+    "id": "691910201",
+    "name": "ธาวิน"
+   },
+   {
+    "id": "691910202",
+    "name": "นลินธารา"
+   },
+   {
+    "id": "691910204",
+    "name": "นารีมาน"
+   },
+   {
+    "id": "691910205",
+    "name": "นิชาภัทร"
+   },
+   {
+    "id": "691910206",
+    "name": "นิชาภา"
+   },
+   {
+    "id": "691910207",
+    "name": "ประดุจดาว"
+   },
+   {
+    "id": "691910208",
+    "name": "ประทุมวดี"
+   },
+   {
+    "id": "691910209",
+    "name": "ปริชญา"
+   },
+   {
+    "id": "691910210",
+    "name": "ปวริศา"
+   },
+   {
+    "id": "691910211",
+    "name": "ปวริศา"
+   },
+   {
+    "id": "691910212",
+    "name": "ปารมี"
+   },
+   {
+    "id": "691910213",
+    "name": "ปาริฉัตร"
+   },
+   {
+    "id": "691910214",
+    "name": "ปิยพัทธ์"
+   },
+   {
+    "id": "691910215",
+    "name": "ปุญชรัสมิ์"
+   },
+   {
+    "id": "691910216",
+    "name": "เปรมลญา"
+   },
+   {
+    "id": "691910219",
+    "name": "พัชราภา"
+   },
+   {
+    "id": "691910217",
+    "name": "พนิตพิชา"
+   },
+   {
+    "id": "691910220",
+    "name": "พิมพ์ชนก"
+   },
+   {
+    "id": "691910218",
+    "name": "พัชรสุดา"
+   },
+   {
+    "id": "691910221",
+    "name": "พิมพ์ญาดา"
+   },
+   {
+    "id": "691910222",
+    "name": "พิมพ์ดาว"
+   },
+   {
+    "id": "691910223",
+    "name": "ภัทรสุพิชชา"
+   },
+   {
+    "id": "691910224",
+    "name": "ภัสร์ชนกพร"
+   },
+   {
+    "id": "691910225",
+    "name": "ภูมิฐิติรัตน์"
+   },
+   {
+    "id": "691910226",
+    "name": "มิตรสินี"
+   },
+   {
+    "id": "691910227",
+    "name": "มูฮำหมัดซัฟฟาน"
+   },
+   {
+    "id": "691910228",
+    "name": "ยศกร"
+   },
+   {
+    "id": "691910229",
+    "name": "ยุติวิชญ์"
+   },
+   {
+    "id": "691910230",
+    "name": "ยูรี่"
+   },
+   {
+    "id": "691910231",
+    "name": "รชต"
+   },
+   {
+    "id": "691910232",
+    "name": "รสิตา"
+   },
+   {
+    "id": "691910233",
+    "name": "ลลนา"
+   },
+   {
+    "id": "691910234",
+    "name": "ลักษณาวีย์"
+   },
+   {
+    "id": "691910235",
+    "name": "วรัชยา"
+   },
+   {
+    "id": "691910236",
+    "name": "วฤณธร"
+   },
+   {
+    "id": "691910237",
+    "name": "วาทิตยา"
+   },
+   {
+    "id": "691910238",
+    "name": "ศิวัช"
+   },
+   {
+    "id": "691910239",
+    "name": "สุกัญญา"
+   },
+   {
+    "id": "691910240",
+    "name": "สุจิรา"
+   },
+   {
+    "id": "691910241",
+    "name": "สุพิชชา"
+   },
+   {
+    "id": "691910242",
+    "name": "สุมินทรา"
+   },
+   {
+    "id": "691910243",
+    "name": "สุวพิชญ์"
+   },
+   {
+    "id": "691910244",
+    "name": "อิลฮามีย์"
+   },
+   {
+    "id": "691910184",
+    "name": "ญาณิศา"
+   },
+   {
+    "id": "691910180",
+    "name": "ชัญญภัตน์"
+   },
+   {
+    "id": "691910124",
+    "name": "ปุญโญทัย"
+   },
+   {
+    "id": "691910155",
+    "name": "อรวรา"
+   },
+   {
+    "id": "691910095",
+    "name": "ณัฎฐธิดา"
+   },
+   {
+    "id": "691910144",
+    "name": "วรินทร"
+   },
+   {
+    "id": "691910122",
+    "name": "ปัญญ์นภัส"
+   },
+   {
+    "id": "691910152",
+    "name": "อนัญญา"
+   },
+   {
+    "id": "691910121",
+    "name": "ปริยาภัทร"
+   },
+   {
+    "id": "691910107",
+    "name": "ธเนตร"
+   },
+   {
+    "id": "691910145",
+    "name": "วรินยุพา"
+   },
+   {
+    "id": "691910112",
+    "name": "ธีรเดช"
+   }
+  ],
+  "1/2569-FINAL|128403|002|000": [
+   {
+    "id": "671910162",
+    "name": "สรินทิพย์"
+   },
+   {
+    "id": "671910093",
+    "name": "กรัณฑ์กนิษฐ์"
+   },
+   {
+    "id": "671910138",
+    "name": "พนิตพิชา"
+   },
+   {
+    "id": "671910119",
+    "name": "ธนพล"
+   },
+   {
+    "id": "671910112",
+    "name": "ชัยศรัณย์"
+   },
+   {
+    "id": "671910150",
+    "name": "รัตติกร"
+   },
+   {
+    "id": "671910092",
+    "name": "กมลลักษณ์"
+   },
+   {
+    "id": "671910144",
+    "name": "แพรววา"
+   },
+   {
+    "id": "671910131",
+    "name": "บุญรักษา"
+   },
+   {
+    "id": "671910154",
+    "name": "วัลภา"
+   },
+   {
+    "id": "671910126",
+    "name": "ธัญญารัตน์"
+   },
+   {
+    "id": "671910155",
+    "name": "วิชยา"
+   },
+   {
+    "id": "671910102",
+    "name": "ขวัญศิริ"
+   },
+   {
+    "id": "671910122",
+    "name": "ธนากร"
+   },
+   {
+    "id": "671910133",
+    "name": "เบญจมาภรณ์"
+   },
+   {
+    "id": "671910134",
+    "name": "ประวีร์"
+   },
+   {
+    "id": "671910137",
+    "name": "ปิยะฉัตร"
+   },
+   {
+    "id": "671910158",
+    "name": "วีรินทร์"
+   },
+   {
+    "id": "671910160",
+    "name": "ศิวกร"
+   },
+   {
+    "id": "671910164",
+    "name": "สารัตดิสุข"
+   },
+   {
+    "id": "671910095",
+    "name": "กันย์ชิสา"
+   },
+   {
+    "id": "671910141",
+    "name": "พิมพ์พิพัฒน์"
+   },
+   {
+    "id": "671910147",
+    "name": "ม่านแก้ว"
+   },
+   {
+    "id": "671910106",
+    "name": "จินตกัญญา"
+   },
+   {
+    "id": "671910104",
+    "name": "คมกริช"
+   },
+   {
+    "id": "671910107",
+    "name": "ชนมน"
+   },
+   {
+    "id": "671910165",
+    "name": "สินมหัต"
+   },
+   {
+    "id": "671910105",
+    "name": "จิณณิชวรัชญ์"
+   },
+   {
+    "id": "671910096",
+    "name": "อรณัชชา"
+   },
+   {
+    "id": "671910167",
+    "name": "สิริภูรี"
+   },
+   {
+    "id": "671910123",
+    "name": "ธนาธิป"
+   },
+   {
+    "id": "671910109",
+    "name": "ช่อแก้ว"
+   },
+   {
+    "id": "671910127",
+    "name": "ธีวากร"
+   },
+   {
+    "id": "671910140",
+    "name": "พรพิมล"
+   }
+  ],
+  "1/2569-FINAL|126218|001|000": [
+   {
+    "id": "681910230",
+    "name": "วิมพ์วิภา"
+   },
+   {
+    "id": "681910187",
+    "name": "ณภัทร"
+   },
+   {
+    "id": "681910191",
+    "name": "ณิชกานต์"
+   },
+   {
+    "id": "681910168",
+    "name": "กนกกานต์"
+   },
+   {
+    "id": "681910209",
+    "name": "ปุณิกา"
+   },
+   {
+    "id": "681910177",
+    "name": "จิรวรรน์"
+   },
+   {
+    "id": "681910207",
+    "name": "ปิยะฉัตร"
+   },
+   {
+    "id": "681910211",
+    "name": "พรปวีณ์"
+   },
+   {
+    "id": "671910220",
+    "name": "ปรารถนา"
+   },
+   {
+    "id": "681910169",
+    "name": "กนกพร"
+   },
+   {
+    "id": "681910174",
+    "name": "เขมจิรา"
+   },
+   {
+    "id": "681910175",
+    "name": "เขมินทรา"
+   },
+   {
+    "id": "681910176",
+    "name": "จันทร์ศิริ"
+   },
+   {
+    "id": "681910190",
+    "name": "ณัฐนรี"
+   },
+   {
+    "id": "681910193",
+    "name": "ทิพย์รัตน์"
+   },
+   {
+    "id": "681910196",
+    "name": "ธนภูมิ"
+   },
+   {
+    "id": "681910204",
+    "name": "ปภาวรินท์"
+   },
+   {
+    "id": "681910212",
+    "name": "พรฟ้า"
+   },
+   {
+    "id": "681910218",
+    "name": "เพชรชมพู"
+   },
+   {
+    "id": "681910223",
+    "name": "มณีรินทร์"
+   },
+   {
+    "id": "681910224",
+    "name": "รินรดา"
+   },
+   {
+    "id": "681910226",
+    "name": "วชิรญาณ์"
+   },
+   {
+    "id": "681910227",
+    "name": "วรนิพิฐ"
+   },
+   {
+    "id": "681910228",
+    "name": "วรรณวนัช"
+   },
+   {
+    "id": "681910231",
+    "name": "วิสิฐ"
+   },
+   {
+    "id": "681910234",
+    "name": "สุกัญญา"
+   },
+   {
+    "id": "681910237",
+    "name": "สุลดา"
+   },
+   {
+    "id": "681910238",
+    "name": "สุวภัทร"
+   },
+   {
+    "id": "681910189",
+    "name": "ณัฏฐพัชร"
+   },
+   {
+    "id": "681910167",
+    "name": "กนกกรณ์"
+   },
+   {
+    "id": "681910171",
+    "name": "กมลพรรณ"
+   },
+   {
+    "id": "681910172",
+    "name": "กอบกาญจน์"
+   },
+   {
+    "id": "681910179",
+    "name": "ชนิกานต์"
+   },
+   {
+    "id": "681910180",
+    "name": "ชลันธร"
+   },
+   {
+    "id": "681910181",
+    "name": "ชัญญานุช"
+   },
+   {
+    "id": "681910182",
+    "name": "ชัยพฤก"
+   },
+   {
+    "id": "681910185",
+    "name": "ฐิติชญา"
+   },
+   {
+    "id": "681910186",
+    "name": "ฐิติวรดา"
+   },
+   {
+    "id": "681910188",
+    "name": "ณัฏฐกันย์"
+   },
+   {
+    "id": "681910197",
+    "name": "ธัญชะนก"
+   },
+   {
+    "id": "681910198",
+    "name": "ธิณัชชา"
+   },
+   {
+    "id": "681910203",
+    "name": "ปภาวรินท์"
+   },
+   {
+    "id": "681910205",
+    "name": "ปัทมา"
+   },
+   {
+    "id": "681910214",
+    "name": "พิชญ์สินี"
+   },
+   {
+    "id": "681910216",
+    "name": "พิมพ์ชนก"
+   },
+   {
+    "id": "681910217",
+    "name": "พิมพ์ญาดา"
+   },
+   {
+    "id": "681910219",
+    "name": "เพ็ชรณดา"
+   },
+   {
+    "id": "681910220",
+    "name": "เพชรรินทร์"
+   },
+   {
+    "id": "681910229",
+    "name": "วรัญญากร"
+   },
+   {
+    "id": "681910240",
+    "name": "อทิตยา"
+   },
+   {
+    "id": "681910241",
+    "name": "อภินันท์"
+   },
+   {
+    "id": "681910244",
+    "name": "อัชราพร"
+   },
+   {
+    "id": "681910245",
+    "name": "อัฑฒ์ภูวิศ"
+   },
+   {
+    "id": "681910173",
+    "name": "กัญจน์ชญา"
+   },
+   {
+    "id": "681910183",
+    "name": "ชัยรัตน์"
+   },
+   {
+    "id": "681910192",
+    "name": "ณิชานันท์"
+   },
+   {
+    "id": "681910199",
+    "name": "นเรศ"
+   },
+   {
+    "id": "681910201",
+    "name": "บุณยานุช"
+   },
+   {
+    "id": "681910202",
+    "name": "บุษกร"
+   },
+   {
+    "id": "681910222",
+    "name": "ภัค"
+   },
+   {
+    "id": "681910225",
+    "name": "ลักษิญา"
+   },
+   {
+    "id": "681910242",
+    "name": "อรุณ"
+   },
+   {
+    "id": "681910170",
+    "name": "กนกวรรณ"
+   },
+   {
+    "id": "681910184",
+    "name": "ชุติกาญจน์"
+   },
+   {
+    "id": "681910194",
+    "name": "ธณพร"
+   },
+   {
+    "id": "681910195",
+    "name": "ธนภัทร"
+   },
+   {
+    "id": "681910208",
+    "name": "ปุณณภา"
+   },
+   {
+    "id": "681910210",
+    "name": "พชรมณ"
+   },
+   {
+    "id": "681910232",
+    "name": "เวธกา"
+   },
+   {
+    "id": "681910233",
+    "name": "ศิวะวงศ์"
+   }
+  ],
+  "EXTRA|EXT-9001": []
  },
  "unavail": {
   "thanapat.p@cmu.ac.th|2026-10-24": [
@@ -21094,7 +22340,8 @@
    "sec": "004",
    "lab": "000",
    "own_mode": "(ไม่ตอบ)",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
+   "why": "เสียงส่วนใหญ่",
+   "course_verdict": "central=8 ทะเบียน=0 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=1"
   },
   {
    "course": "127101",
@@ -21103,7 +22350,8 @@
    "sec": "003",
    "lab": "000",
    "own_mode": "(ไม่ตอบ)",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=3"
+   "why": "เสียงส่วนใหญ่",
+   "course_verdict": "central=2 ทะเบียน=0 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=3"
   },
   {
    "course": "127101",
@@ -21112,7 +22360,8 @@
    "sec": "701",
    "lab": "000",
    "own_mode": "(ไม่ตอบ)",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=3"
+   "why": "เสียงส่วนใหญ่",
+   "course_verdict": "central=2 ทะเบียน=0 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=3"
   },
   {
    "course": "127207",
@@ -21121,16 +22370,48 @@
    "sec": "002",
    "lab": "000",
    "own_mode": "(ไม่ตอบ)",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=1"
+   "why": "เสียงส่วนใหญ่",
+   "course_verdict": "central=2 ทะเบียน=0 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=1"
   },
   {
-   "course": "127717",
-   "title": "Concepts and Theories of Contemporary Comparative Politics",
-   "section_key": "1/2569-FINAL|127717|001|000",
+   "course": "128307",
+   "title": "Strategic Management Techniques",
+   "section_key": "1/2569-FINAL|128307|002|000",
+   "sec": "002",
+   "lab": "000",
+   "own_mode": "(ไม่ตอบ)",
+   "why": "ตารางทะเบียน",
+   "course_verdict": "central=1 ทะเบียน=1 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=0"
+  },
+  {
+   "course": "128429",
+   "title": "Recruitment and Selection of Human Resource",
+   "section_key": "1/2569-FINAL|128429|001|000",
    "sec": "001",
    "lab": "000",
    "own_mode": "(ไม่ตอบ)",
-   "course_verdict": "nCentral=1 nOther=0 nBlank=1"
+   "why": "ตารางทะเบียน",
+   "course_verdict": "central=0 ทะเบียน=1 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=0"
+  },
+  {
+   "course": "128481",
+   "title": "Seminar in Human Resource Management",
+   "section_key": "1/2569-FINAL|128481|001|000",
+   "sec": "001",
+   "lab": "000",
+   "own_mode": "(ไม่ตอบ)",
+   "why": "ตารางทะเบียน",
+   "course_verdict": "central=0 ทะเบียน=1 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=0"
+  },
+  {
+   "course": "140106",
+   "title": "Sustainable Development Goals",
+   "section_key": "1/2569-FINAL|140106|001|000",
+   "sec": "001",
+   "lab": "000",
+   "own_mode": "(ไม่ตอบ)",
+   "why": "ตารางทะเบียน",
+   "course_verdict": "central=0 ทะเบียน=1 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=0"
   },
   {
    "course": "127101",
@@ -21139,88 +22420,28 @@
    "sec": "001",
    "lab": "000",
    "own_mode": "(ไม่ตอบ)",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=3"
+   "why": "เสียงส่วนใหญ่",
+   "course_verdict": "central=2 ทะเบียน=0 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=3"
   },
   {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|702|000",
-   "sec": "702",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
-  },
-  {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|006|000",
-   "sec": "006",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
-  },
-  {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|001|000",
+   "course": "127303",
+   "title": "Research Methodology in Political Science",
+   "section_key": "1/2569-FINAL|127303|001|000",
    "sec": "001",
    "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
+   "own_mode": "(ไม่ตอบ)",
+   "why": "ตารางทะเบียน",
+   "course_verdict": "central=0 ทะเบียน=1 ช่องเดียวกัน=0 อื่น=0 ไม่ตอบ=0"
   },
   {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|002|000",
-   "sec": "002",
+   "course": "131101",
+   "title": "Introduction to Sustainability",
+   "section_key": "1/2569-FINAL|131101|701|000",
+   "sec": "701",
    "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
-  },
-  {
-   "course": "127101",
-   "title": "Introduction to Political Science",
-   "section_key": "1/2569-FINAL|127101|002|000",
-   "sec": "002",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=3"
-  },
-  {
-   "course": "127759",
-   "title": "Politics of Environment and Natural Management",
-   "section_key": "1/2569-FINAL|127759|001|000",
-   "sec": "001",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "127759",
-   "title": "Politics of Environment and Natural Management",
-   "section_key": "1/2569-FINAL|127759|801|000",
-   "sec": "801",
-   "lab": "000",
-   "own_mode": "self_arranged",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "127207",
-   "title": "Reading and Writing in Political Science",
-   "section_key": "1/2569-FINAL|127207|001|000",
-   "sec": "001",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=1"
-  },
-  {
-   "course": "128101",
-   "title": "Introduction to Public Administration",
-   "section_key": "1/2569-FINAL|128101|003|000",
-   "sec": "003",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=3 nOther=1 nBlank=0"
+   "own_mode": "other",
+   "why": "เอาเข้า",
+   "course_verdict": "central=0 ทะเบียน=0 ช่องเดียวกัน=0 อื่น=1 ไม่ตอบ=0"
   },
   {
    "course": "128101",
@@ -21229,181 +22450,360 @@
    "sec": "002",
    "lab": "000",
    "own_mode": "self_arranged",
-   "course_verdict": "nCentral=3 nOther=1 nBlank=0"
-  },
-  {
-   "course": "128403",
-   "title": "Project Management",
-   "section_key": "1/2569-FINAL|128403|001|000",
-   "sec": "001",
-   "lab": "000",
-   "own_mode": "self_arranged",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|005|000",
-   "sec": "005",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
-  },
-  {
-   "course": "128403",
-   "title": "Project Management",
-   "section_key": "1/2569-FINAL|128403|002|000",
-   "sec": "002",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "127716",
-   "title": "Politics and Government of Thailand and Foreign Lessons",
-   "section_key": "1/2569-FINAL|127716|801|000",
-   "sec": "801",
-   "lab": "000",
-   "own_mode": "no_exam",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "127207",
-   "title": "Reading and Writing in Political Science",
-   "section_key": "1/2569-FINAL|127207|003|000",
-   "sec": "003",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=1"
-  },
-  {
-   "course": "128101",
-   "title": "Introduction to Public Administration",
-   "section_key": "1/2569-FINAL|128101|001|000",
-   "sec": "001",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=3 nOther=1 nBlank=0"
-  },
-  {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|003|000",
-   "sec": "003",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
-  },
-  {
-   "course": "128101",
-   "title": "Introduction to Public Administration",
-   "section_key": "1/2569-FINAL|128101|004|000",
-   "sec": "004",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=3 nOther=1 nBlank=0"
-  },
-  {
-   "course": "127717",
-   "title": "Concepts and Theories of Contemporary Comparative Politics",
-   "section_key": "1/2569-FINAL|127717|801|000",
-   "sec": "801",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=1 nOther=0 nBlank=1"
-  },
-  {
-   "course": "127101",
-   "title": "Introduction to Political Science",
-   "section_key": "1/2569-FINAL|127101|004|000",
-   "sec": "004",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=2 nOther=0 nBlank=3"
-  },
-  {
-   "course": "127716",
-   "title": "Politics and Government of Thailand and Foreign Lessons",
-   "section_key": "1/2569-FINAL|127716|001|000",
-   "sec": "001",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|007|000",
-   "sec": "007",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
-  },
-  {
-   "course": "127711",
-   "title": "Social Sciences Philosophy and Methodology",
-   "section_key": "1/2569-FINAL|127711|001|000",
-   "sec": "001",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "127711",
-   "title": "Social Sciences Philosophy and Methodology",
-   "section_key": "1/2569-FINAL|127711|801|000",
-   "sec": "801",
-   "lab": "000",
-   "own_mode": "no_exam",
-   "course_verdict": "nCentral=1 nOther=1 nBlank=0"
-  },
-  {
-   "course": "126101",
-   "title": "Introduction to International Relations",
-   "section_key": "1/2569-FINAL|126101|701|000",
-   "sec": "701",
-   "lab": "000",
-   "own_mode": "central",
-   "course_verdict": "nCentral=8 nOther=0 nBlank=1"
+   "why": "ช่องเดียวกับวิชา",
+   "course_verdict": "central=3 ทะเบียน=0 ช่องเดียวกัน=1 อื่น=0 ไม่ตอบ=0"
   }
  ],
  "borrowed_schedule_log": [
   {
    "section_key": "1/2569-FINAL|127207|002|000",
    "course": "127207",
+   "was": "(ไม่มีตาราง)",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00"
-  },
-  {
-   "section_key": "1/2569-FINAL|127717|001|000",
-   "course": "127717",
-   "date": "2026-10-25",
-   "start": "12:00",
-   "end": "15:00"
-  },
-  {
-   "section_key": "1/2569-FINAL|127759|801|000",
-   "course": "127759",
-   "date": "2026-10-26",
-   "start": "08:00",
-   "end": "11:00"
-  },
-  {
-   "section_key": "1/2569-FINAL|127716|801|000",
-   "course": "127716",
-   "date": "2026-10-26",
-   "start": "08:00",
-   "end": "11:00"
-  },
-  {
-   "section_key": "1/2569-FINAL|127711|801|000",
-   "course": "127711",
-   "date": "2026-10-22",
-   "start": "12:00",
-   "end": "15:00"
   }
  ],
+ "slot_conflict_log": [
+  {
+   "section_key": "1/2569-FINAL|127207|002|000",
+   "course": "127207",
+   "sec": "002",
+   "title": "Reading and Writing in Political Science",
+   "mode": "(ไม่ตอบ)",
+   "confirmed": "(ไม่ได้เลือก)",
+   "registrar": "(ไม่มี)",
+   "instructor": "(ไม่มี)",
+   "used": "2026-11-02 08:00-11:00",
+   "used_source": "ช่องสอบของวิชาเดียวกัน",
+   "why": "ถูกดึงเข้าสอบกลาง จึงใช้ช่องของวิชา",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|131204|701|000",
+   "course": "131204",
+   "sec": "701",
+   "title": "Sustainable Transformation Management",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-26 15:30-18:30",
+   "instructor": "2026-10-22 12:00-15:00",
+   "used": "2026-10-22 12:00-15:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|127100|001|000",
+   "course": "127100",
+   "sec": "001",
+   "title": "Politics in Everyday Life",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-24 12:00-15:00",
+   "instructor": "2026-10-24 12:00-13:30",
+   "used": "2026-10-24 12:00-13:30",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|128203|001|000",
+   "course": "128203",
+   "sec": "001",
+   "title": "Human Resource Management",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-11-01 15:30-18:30",
+   "instructor": "2026-10-27 12:00-15:00",
+   "used": "2026-10-27 12:00-15:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|131101|701|000",
+   "course": "131101",
+   "sec": "701",
+   "title": "Introduction to Sustainability",
+   "mode": "other",
+   "confirmed": "(ไม่ได้เลือก)",
+   "registrar": "2026-10-25 08:00-11:00",
+   "instructor": "(ไม่มี)",
+   "used": "2026-10-20 15:30-18:30",
+   "used_source": "ผู้ดูแลกำหนดเอง",
+   "why": "ผู้ดูแลตัดสินทับ",
+   "admin_decision": "ผู้ดูแลกำหนดเอง",
+   "admin_reason": "อาจารย์เขียนมาเป็นข้อความว่า 'ต้องการจัดสอบวันที่ 20 ตุลาคม เวลา 15.30-18.30 น.' ระบบอ่านเองไม่ได้",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|128427|001|000",
+   "course": "128427",
+   "sec": "001",
+   "title": "Reward Management",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-25 08:00-11:00",
+   "instructor": "2026-10-27 08:00-11:00",
+   "used": "2026-10-27 08:00-11:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|128324|001|000",
+   "course": "128324",
+   "sec": "001",
+   "title": "Managing Employee Well-Being at Work",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-31 15:30-18:30",
+   "instructor": "2026-10-30 12:00-15:00",
+   "used": "2026-10-30 12:00-15:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|128334|001|000",
+   "course": "128334",
+   "sec": "001",
+   "title": "Public Choice",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-26 08:00-11:00",
+   "instructor": "2026-10-22 12:00-15:00",
+   "used": "2026-10-22 12:00-15:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|127759|001|000",
+   "course": "127759",
+   "sec": "001",
+   "title": "Politics of Environment and Natural Management",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-26 08:00-11:00",
+   "instructor": "2026-10-22 13:00-16:00",
+   "used": "2026-10-22 13:00-16:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|127716|001|000",
+   "course": "127716",
+   "sec": "001",
+   "title": "Politics and Government of Thailand and Foreign Lessons",
+   "mode": "central",
+   "confirmed": "เลือกวัน/เวลาเอง",
+   "registrar": "2026-10-26 08:00-11:00",
+   "instructor": "2026-10-19 13:00-16:00",
+   "used": "2026-10-19 13:00-16:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|128403|002|000",
+   "course": "128403",
+   "sec": "002",
+   "title": "Project Management",
+   "mode": "central",
+   "confirmed": "ตามที่อาจารย์กรอก",
+   "registrar": "2026-11-01 15:30-18:30",
+   "instructor": "2026-10-29 12:00-15:00",
+   "used": "2026-10-29 12:00-15:00",
+   "used_source": "อาจารย์กรอกเอง",
+   "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  }
+ ],
+ "admin_actions": {
+  "_readme": [
+   "สิ่งที่ผู้ดูแลกดในระบบจริง เก็บเป็นข้อมูล ไม่ใช่เงื่อนไขในโค้ด",
+   "แต่ละรายการตรงกับชีตจริง 1 ชีต และมีร่องรอยครบว่าใครตัดสิน เมื่อไหร่ เพราะอะไร",
+   "  course_choices    -> ETL_Course_Decisions.Choice        (ปุ่ม 'เข้าสอบกลาง N ตอน')",
+   "  section_overrides -> ETL_Sections.Override              (ปุ่ม 'เอาเข้า' / 'ไม่เอา' รายตอน)",
+   "  slot_decisions    -> ETL_Slot_Conflicts.Decision        (การ์ด 'วันเวลาไม่ตรงกัน')",
+   "  extra_sections    -> ETL_Extra_Sections                 (ฟอร์ม 'เพิ่มตอนเอง')",
+   "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง"
+  ],
+  "session": "1/2569-FINAL",
+  "actor": "pungpoundpound@gmail.com",
+  "decided_at": "2026-09-24 23:50:00",
+  "course_choices": [
+   {
+    "Course_Code": "126101",
+    "Choice": "central",
+    "Reason": "8 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
+   },
+   {
+    "Course_Code": "127101",
+    "Choice": "central",
+    "Reason": "2 ตอนตอบว่าสอบกลาง อีก 3 ตอนไม่ตอบ ไม่มีใครค้าน"
+   },
+   {
+    "Course_Code": "127207",
+    "Choice": "central",
+    "Reason": "2 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
+   },
+   {
+    "Course_Code": "127303",
+    "Choice": "central",
+    "Reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
+   },
+   {
+    "Course_Code": "127711",
+    "Choice": "central",
+    "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
+   },
+   {
+    "Course_Code": "127716",
+    "Choice": "central",
+    "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
+   },
+   {
+    "Course_Code": "127759",
+    "Choice": "central",
+    "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
+   },
+   {
+    "Course_Code": "128101",
+    "Choice": "central",
+    "Reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
+   },
+   {
+    "Course_Code": "128307",
+    "Choice": "central",
+    "Reason": "สอบในตารางทุกตอน — อีกตอนทะเบียนจัดลงช่องมาตรฐานแล้ว"
+   },
+   {
+    "Course_Code": "128403",
+    "Choice": "central",
+    "Reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
+   },
+   {
+    "Course_Code": "128429",
+    "Choice": "central",
+    "Reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
+   },
+   {
+    "Course_Code": "128481",
+    "Choice": "central",
+    "Reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
+   },
+   {
+    "Course_Code": "140106",
+    "Choice": "central",
+    "Reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
+   }
+  ],
+  "section_overrides": [
+   {
+    "Section_Key": "1/2569-FINAL|131101|701|000",
+    "Override": "เอาเข้า",
+    "Reason": "ตอบ other แต่เขียนมาว่า 'ขอรบกวนจัดห้องสอบ' — อาจารย์ในคณะ มีรายชื่อนักศึกษาครบ 56 คน"
+   }
+  ],
+  "slot_decisions": [
+   {
+    "Section_Key": "1/2569-FINAL|131101|701|000",
+    "Decision": "ผู้ดูแลกำหนดเอง",
+    "Custom_Slot": "2026-10-20 15:30-18:30",
+    "Reason": "อาจารย์เขียนมาเป็นข้อความว่า 'ต้องการจัดสอบวันที่ 20 ตุลาคม เวลา 15.30-18.30 น.' ระบบอ่านเองไม่ได้"
+   }
+  ],
+  "extra_sections": [
+   {
+    "Extra_ID": "EXT-9001",
+    "Kind": "ที่นั่ง onsite เพิ่ม",
+    "Course_Code": "140104",
+    "Sec": "014",
+    "Lab": "000",
+    "Course_Title": "Citizenship (ที่นั่ง onsite)",
+    "Exam_Date": "2026-10-20",
+    "Start_Time": "12:00",
+    "End_Time": "15:00",
+    "Students_Onsite": 50,
+    "Room_Type": "normal",
+    "Room_Preference": "ห้องประชุมใหญ่ อาคาร 50 ปี",
+    "Counts_As_Central": true,
+    "Responsible_Email": "chanintorn.p@cmu.ac.th",
+    "Instructor_Name": "",
+    "Source_Section_Key": "1/2569-FINAL|140104|014|000",
+    "Active": true,
+    "Reason": "อาจารย์เขียนว่า 'ปกติเราสอบออนไลน์ แต่อยากให้จองห้อง 1 ห้องขนาดใหญ่ เผื่อน้อง ๆ ลงทะเบียนสอบออนไซต์' — จำนวน 50 คนผู้ดูแลกำหนด ไม่มีในทะเบียน"
+   },
+   {
+    "Extra_ID": "EXT-9002",
+    "Kind": "ตอนสร้างใหม่",
+    "Course_Code": "213362",
+    "Sec": "701",
+    "Lab": "000",
+    "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 701)",
+    "Exam_Date": "",
+    "Start_Time": "",
+    "End_Time": "",
+    "Students_Onsite": 19,
+    "Room_Type": "normal",
+    "Room_Preference": "",
+    "Counts_As_Central": true,
+    "Responsible_Email": "",
+    "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
+    "Source_Section_Key": "",
+    "Active": true,
+    "Reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302)"
+   },
+   {
+    "Extra_ID": "EXT-9003",
+    "Kind": "ตอนสร้างใหม่",
+    "Course_Code": "213362",
+    "Sec": "702",
+    "Lab": "000",
+    "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 702)",
+    "Exam_Date": "",
+    "Start_Time": "",
+    "End_Time": "",
+    "Students_Onsite": 35,
+    "Room_Type": "normal",
+    "Room_Preference": "",
+    "Counts_As_Central": true,
+    "Responsible_Email": "",
+    "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
+    "Source_Section_Key": "",
+    "Active": true,
+    "Reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701"
+   }
+  ],
+  "open_questions": [
+   "213362 ทั้งสองตอนยังไม่มีวันเวลาสอบ — เป็นวิชาของคณะอื่น ตารางไม่ได้ส่งมาถึงเรา ต้องถามเจ้าของวิชา",
+   "140104 ตอน onsite ใช้ 20 ต.ค. ตามช่องสอบของวิชา (ที่แจ้งมาเขียน 20/09/69 แต่ทุกตอนของ 140104 อยู่ 20 ต.ค. 12:00-15:00)"
+  ]
+ },
  "decision_table": {
   "126101": {
    "course": "126101",
@@ -21412,9 +22812,19 @@
    "nCentral": 8,
    "nOther": 0,
    "nBlank": 1,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-27",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "8 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
   },
   "126359": {
    "course": "126359",
@@ -21423,9 +22833,15 @@
    "nCentral": 0,
    "nOther": 4,
    "nBlank": 2,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126491": {
    "course": "126491",
@@ -21434,9 +22850,15 @@
    "nCentral": 0,
    "nOther": 0,
    "nBlank": 1,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127101": {
    "course": "127101",
@@ -21445,9 +22867,19 @@
    "nCentral": 2,
    "nOther": 0,
    "nBlank": 3,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-24",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "2 ตอนตอบว่าสอบกลาง อีก 3 ตอนไม่ตอบ ไม่มีใครค้าน"
   },
   "127207": {
    "course": "127207",
@@ -21456,20 +22888,40 @@
    "nCentral": 2,
    "nOther": 0,
    "nBlank": 1,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-02",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "2 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
   },
   "127316": {
    "course": "127316",
    "title": "Politics and Government in Southeast Asia",
    "sections": 1,
-   "nCentral": 0,
+   "nCentral": 1,
    "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
-   "allCentral": false,
-   "needsChoice": false
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "08:00",
+    "11:00"
+   ],
+   "hasCentral": true,
+   "allCentral": true,
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127400": {
    "course": "127400",
@@ -21478,31 +22930,57 @@
    "nCentral": 0,
    "nOther": 6,
    "nBlank": 4,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "127717": {
    "course": "127717",
    "title": "Concepts and Theories of Contemporary Comparative Politics",
    "sections": 2,
-   "nCentral": 1,
+   "nCentral": 2,
    "nOther": 0,
-   "nBlank": 1,
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
-   "allCentral": false,
-   "needsChoice": true
+   "allCentral": true,
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128307": {
    "course": "128307",
    "title": "Strategic Management Techniques",
    "sections": 2,
-   "nCentral": 0,
+   "nCentral": 1,
    "nOther": 0,
-   "nBlank": 2,
-   "hasCentral": false,
+   "nBlank": 0,
+   "nRegular": 1,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "15:30",
+    "18:30"
+   ],
+   "hasCentral": true,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "สอบในตารางทุกตอน — อีกตอนทะเบียนจัดลงช่องมาตรฐานแล้ว"
   },
   "128429": {
    "course": "128429",
@@ -21510,10 +22988,20 @@
    "sections": 1,
    "nCentral": 0,
    "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
+   "nBlank": 0,
+   "nRegular": 1,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "15:30",
+    "18:30"
+   ],
+   "hasCentral": true,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
   },
   "128481": {
    "course": "128481",
@@ -21521,43 +23009,20 @@
    "sections": 1,
    "nCentral": 0,
    "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
+   "nBlank": 0,
+   "nRegular": 1,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-02",
+    "12:00",
+    "15:00"
+   ],
+   "hasCentral": true,
    "allCentral": false,
-   "needsChoice": false
-  },
-  "128491": {
-   "course": "128491",
-   "title": "Professional Experience in Central Public Administration",
-   "sections": 1,
-   "nCentral": 0,
-   "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
-   "allCentral": false,
-   "needsChoice": false
-  },
-  "128492": {
-   "course": "128492",
-   "title": "Professional Experience in Regional Public Administration",
-   "sections": 1,
-   "nCentral": 0,
-   "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
-   "allCentral": false,
-   "needsChoice": false
-  },
-  "128493": {
-   "course": "128493",
-   "title": "Professional Experience in Local Public Administration",
-   "sections": 1,
-   "nCentral": 0,
-   "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
-   "allCentral": false,
-   "needsChoice": false
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
   },
   "128730": {
    "course": "128730",
@@ -21566,20 +23031,32 @@
    "nCentral": 0,
    "nOther": 0,
    "nBlank": 1,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128798": {
    "course": "128798",
    "title": "Independent Study",
    "sections": 11,
    "nCentral": 0,
-   "nOther": 5,
-   "nBlank": 6,
+   "nOther": 6,
+   "nBlank": 5,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "140101": {
    "course": "140101",
@@ -21588,9 +23065,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 5,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "140102": {
    "course": "140102",
@@ -21599,9 +23082,15 @@
    "nCentral": 0,
    "nOther": 0,
    "nBlank": 1,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "140104": {
    "course": "140104",
@@ -21610,9 +23099,15 @@
    "nCentral": 0,
    "nOther": 10,
    "nBlank": 8,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "140106": {
    "course": "140106",
@@ -21620,10 +23115,20 @@
    "sections": 1,
    "nCentral": 0,
    "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
+   "nBlank": 0,
+   "nRegular": 1,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
+   "hasCentral": true,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
   },
   "128204": {
    "course": "128204",
@@ -21632,9 +23137,19 @@
    "nCentral": 2,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128401": {
    "course": "128401",
@@ -21643,9 +23158,19 @@
    "nCentral": 2,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-01",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126321": {
    "course": "126321",
@@ -21654,9 +23179,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "131205": {
    "course": "131205",
@@ -21665,9 +23200,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128331": {
    "course": "128331",
@@ -21676,9 +23217,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128202": {
    "course": "128202",
@@ -21687,9 +23234,19 @@
    "nCentral": 2,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-21",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127431": {
    "course": "127431",
@@ -21698,9 +23255,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "131204": {
    "course": "131204",
@@ -21709,20 +23272,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
-  },
-  "126218": {
-   "course": "126218",
-   "title": "Intermediate Academic English Writing in International Relations",
-   "sections": 1,
-   "nCentral": 1,
-   "nOther": 0,
-   "nBlank": 0,
-   "hasCentral": true,
-   "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127202": {
    "course": "127202",
@@ -21731,9 +23293,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127432": {
    "course": "127432",
@@ -21742,9 +23314,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-31",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126324": {
    "course": "126324",
@@ -21753,9 +23335,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127303": {
    "course": "127303",
@@ -21763,10 +23355,20 @@
    "sections": 1,
    "nCentral": 0,
    "nOther": 0,
-   "nBlank": 1,
-   "hasCentral": false,
+   "nBlank": 0,
+   "nRegular": 1,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-21",
+    "12:00",
+    "15:00"
+   ],
+   "hasCentral": true,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ไม่ได้ตอบ แต่ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว"
   },
   "127204": {
    "course": "127204",
@@ -21775,9 +23377,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "127100": {
    "course": "127100",
@@ -21786,9 +23394,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-24",
+    "12:00",
+    "13:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127416": {
    "course": "127416",
@@ -21797,9 +23415,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128484": {
    "course": "128484",
@@ -21808,9 +23436,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128710": {
    "course": "128710",
@@ -21819,20 +23453,32 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128789": {
    "course": "128789",
    "title": "Selected Topics in Public Administration",
-   "sections": 4,
+   "sections": 5,
    "nCentral": 0,
-   "nOther": 4,
+   "nOther": 5,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126212": {
    "course": "126212",
@@ -21841,9 +23487,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-21",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126216": {
    "course": "126216",
@@ -21852,9 +23508,19 @@
    "nCentral": 4,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126338": {
    "course": "126338",
@@ -21863,9 +23529,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126427": {
    "course": "126427",
@@ -21874,9 +23550,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-28",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "131201": {
    "course": "131201",
@@ -21885,9 +23571,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128203": {
    "course": "128203",
@@ -21896,9 +23592,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-27",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127338": {
    "course": "127338",
@@ -21907,9 +23613,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-31",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126331": {
    "course": "126331",
@@ -21918,9 +23634,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-31",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128354": {
    "course": "128354",
@@ -21929,9 +23655,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128431": {
    "course": "128431",
@@ -21940,9 +23676,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "131101": {
    "course": "131101",
@@ -21951,20 +23697,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
-  },
-  "127417": {
-   "course": "127417",
-   "title": "Politics and Government in Indo-Pacific",
-   "sections": 1,
-   "nCentral": 1,
-   "nOther": 0,
-   "nBlank": 0,
-   "hasCentral": true,
-   "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "127759": {
    "course": "127759",
@@ -21973,9 +23714,19 @@
    "nCentral": 1,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "13:00",
+    "16:00"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
   },
   "140103": {
    "course": "140103",
@@ -21984,9 +23735,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126333": {
    "course": "126333",
@@ -21995,9 +23752,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126438": {
    "course": "126438",
@@ -22006,9 +23769,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126336": {
    "course": "126336",
@@ -22017,9 +23786,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-01",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126460": {
    "course": "126460",
@@ -22028,9 +23807,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-28",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127327": {
    "course": "127327",
@@ -22039,9 +23828,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128427": {
    "course": "128427",
@@ -22050,9 +23849,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-27",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127426": {
    "course": "127426",
@@ -22061,9 +23870,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-01",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128324": {
    "course": "128324",
@@ -22072,20 +23891,40 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-30",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128101": {
    "course": "128101",
    "title": "Introduction to Public Administration",
    "sections": 4,
    "nCentral": 3,
-   "nOther": 1,
+   "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 1,
+   "centralSlot": [
+    "2026-10-28",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
   },
   "128100": {
    "course": "128100",
@@ -22094,9 +23933,15 @@
    "nCentral": 0,
    "nOther": 2,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128434": {
    "course": "128434",
@@ -22105,9 +23950,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-21",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128443": {
    "course": "128443",
@@ -22116,9 +23971,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126339": {
    "course": "126339",
@@ -22127,9 +23988,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128403": {
    "course": "128403",
@@ -22138,9 +24009,19 @@
    "nCentral": 1,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-29",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
   },
   "128334": {
    "course": "128334",
@@ -22149,9 +24030,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128740": {
    "course": "128740",
@@ -22160,20 +24051,32 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128762": {
    "course": "128762",
    "title": "Seminar in Public Administration",
-   "sections": 4,
+   "sections": 5,
    "nCentral": 0,
-   "nOther": 4,
+   "nOther": 5,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "127716": {
    "course": "127716",
@@ -22182,9 +24085,19 @@
    "nCentral": 1,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-19",
+    "13:00",
+    "16:00"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
   },
   "128751": {
    "course": "128751",
@@ -22193,9 +24106,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128471": {
    "course": "128471",
@@ -22204,9 +24123,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128425": {
    "course": "128425",
@@ -22215,9 +24140,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128701": {
    "course": "128701",
@@ -22226,9 +24161,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128355": {
    "course": "128355",
@@ -22237,9 +24178,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-28",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127337": {
    "course": "127337",
@@ -22248,9 +24199,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-01",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127411": {
    "course": "127411",
@@ -22259,9 +24220,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128357": {
    "course": "128357",
@@ -22270,9 +24241,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-25",
+    "08:00",
+    "11:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128356": {
    "course": "128356",
@@ -22281,9 +24262,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "128462": {
    "course": "128462",
@@ -22292,9 +24279,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-28",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "128309": {
    "course": "128309",
@@ -22303,9 +24300,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126328": {
    "course": "126328",
@@ -22314,9 +24317,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-21",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126346": {
    "course": "126346",
@@ -22325,9 +24338,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127317": {
    "course": "127317",
@@ -22336,9 +24359,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-29",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126341": {
    "course": "126341",
@@ -22347,9 +24380,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "126433": {
    "course": "126433",
@@ -22358,9 +24401,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-01",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127719": {
    "course": "127719",
@@ -22369,9 +24422,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "127312": {
    "course": "127312",
@@ -22380,9 +24439,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127428": {
    "course": "127428",
@@ -22391,9 +24460,19 @@
    "nCentral": 1,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-21",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   },
   "127711": {
    "course": "127711",
@@ -22402,9 +24481,19 @@
    "nCentral": 1,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-22",
+    "12:00",
+    "15:00"
+   ],
    "hasCentral": true,
    "allCentral": false,
-   "needsChoice": true
+   "needsChoice": true,
+   "majority": "central",
+   "choice": "central",
+   "choice_reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
   },
   "127789": {
    "course": "127789",
@@ -22413,9 +24502,15 @@
    "nCentral": 0,
    "nOther": 1,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
    "hasCentral": false,
    "allCentral": false,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
   },
   "126348": {
    "course": "126348",
@@ -22424,9 +24519,112 @@
    "nCentral": 2,
    "nOther": 0,
    "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "15:30",
+    "18:30"
+   ],
    "hasCentral": true,
    "allCentral": true,
-   "needsChoice": false
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
+  },
+  "128491": {
+   "course": "128491",
+   "title": "Professional Experience in Central Public Administration",
+   "sections": 1,
+   "nCentral": 0,
+   "nOther": 1,
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
+   "hasCentral": false,
+   "allCentral": false,
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
+  },
+  "128492": {
+   "course": "128492",
+   "title": "Professional Experience in Regional Public Administration",
+   "sections": 1,
+   "nCentral": 0,
+   "nOther": 1,
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
+   "hasCentral": false,
+   "allCentral": false,
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
+  },
+  "128493": {
+   "course": "128493",
+   "title": "Professional Experience in Local Public Administration",
+   "sections": 1,
+   "nCentral": 0,
+   "nOther": 1,
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": null,
+   "hasCentral": false,
+   "allCentral": false,
+   "needsChoice": false,
+   "majority": "other",
+   "choice": "",
+   "choice_reason": ""
+  },
+  "127417": {
+   "course": "127417",
+   "title": "Politics and Government in Indo-Pacific",
+   "sections": 1,
+   "nCentral": 1,
+   "nOther": 0,
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-10-26",
+    "15:30",
+    "18:30"
+   ],
+   "hasCentral": true,
+   "allCentral": true,
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
+  },
+  "126218": {
+   "course": "126218",
+   "title": "Intermediate Academic English Writing in International Relations",
+   "sections": 1,
+   "nCentral": 1,
+   "nOther": 0,
+   "nBlank": 0,
+   "nRegular": 0,
+   "nSameSlot": 0,
+   "centralSlot": [
+    "2026-11-01",
+    "15:30",
+    "18:30"
+   ],
+   "hasCentral": true,
+   "allCentral": true,
+   "needsChoice": false,
+   "majority": "central",
+   "choice": "",
+   "choice_reason": ""
   }
  }
 }

@@ -805,6 +805,31 @@ console.log('\n── L) ตอนเพิ่ม (Extra Sections) ──');
   check(new Set(used).size === used.length,
     'L: ตอนเพิ่มจองห้องจริง ห้องเดียวกันไม่ถูกใช้ซ้อนในช่วงเดียวกัน');
 
+  // รวมตอนของอาจารย์คนเดียวกัน (เคส 2 ตอนสอบห้องเดียวกัน) ต้องไม่ทำธงหาย
+  const mergeL = mergeFacultySections_([
+    { Section_Key: 'EXTRA|EXT-0011', Course_Code: '444444', Sec: '701', Lab: '000',
+      Exam_Date: '2026-10-20', Start_Time: '12:00', End_Time: '15:00',
+      Students: 30, Responsible_Email: 'out@x.ac.th', Include: 'TRUE',
+      Is_Extra: 'TRUE', Extra_Kind: 'จัดห้องไม่นับสอบกลาง', Needs_Invigilation: 'FALSE' },
+    { Section_Key: 'EXTRA|EXT-0012', Course_Code: '444444', Sec: '702', Lab: '000',
+      Exam_Date: '2026-10-20', Start_Time: '12:00', End_Time: '15:00',
+      Students: 23, Responsible_Email: 'out@x.ac.th', Include: 'TRUE',
+      Is_Extra: 'TRUE', Extra_Kind: 'จัดห้องไม่นับสอบกลาง', Needs_Invigilation: 'FALSE' },
+  ], roomsL);
+  const mL = mergeL.sections.filter(x => String(x.Section_Key).indexOf('+') >= 0)[0];
+  check(!!mL && mL.Students === 53, 'L: 2 ตอนของอาจารย์คนเดียวกัน รวมเป็นตอนเดียว 53 คน (นั่งห้องเดียวกัน)');
+  check(!!mL && String(mL.Is_Extra) === 'TRUE' && String(mL.Needs_Invigilation) === 'FALSE',
+    'L: ตอนที่รวมแล้วยังเป็นตอนเพิ่มที่ไม่กินเวรของคณะ — ธงไม่หายตอนรวม');
+  const mixL = mergeFacultySections_([
+    { Section_Key: 'N1', Course_Code: '5', Sec: '001', Lab: '000', Exam_Date: '2026-10-20',
+      Start_Time: '12:00', End_Time: '15:00', Students: 10, Responsible_Email: 'p@x', Include: 'TRUE' },
+    { Section_Key: 'EXTRA|EXT-0013', Course_Code: '6', Sec: '001', Lab: '000', Exam_Date: '2026-10-20',
+      Start_Time: '12:00', End_Time: '15:00', Students: 10, Responsible_Email: 'p@x', Include: 'TRUE',
+      Is_Extra: 'TRUE', Needs_Invigilation: 'FALSE' },
+  ], roomsL).sections.filter(x => String(x.Section_Key).indexOf('+') >= 0)[0];
+  check(!!mixL && String(mixL.Needs_Invigilation) === 'TRUE',
+    'L: รวมตอนปกติเข้ากับตอนเพิ่ม → ยังต้องมีคนคุม ไม่ตัดเวรทิ้งเงียบ ๆ');
+
   const slotsL = planDistributors_(rpL.allocations);
   const kL = '2026-10-20|12:00|15:00';
   const distRooms = [];

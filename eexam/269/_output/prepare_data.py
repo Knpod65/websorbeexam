@@ -107,57 +107,172 @@ for r in rows('Section_Exclusions'):
 
 contacts_rows = rows('Contacts')
 
+# ── กฎตัดสินชุดเดียวกับ Etl.js (พอร์ตมาตรง ๆ ไม่ใช่กฎเฉพาะรันนี้) ──
+# ทุกอย่างในบล็อกนี้มีคู่แฝดอยู่ใน ../Etl.js — ถ้าแก้ที่นั่นต้องแก้ที่นี่ด้วย
+# ไม่มีรหัสวิชาอยู่ในเงื่อนไขไหนเลย ของที่เป็นการตัดสินใจของคนอยู่ใน admin_actions.json
+
+regular_slots = set()
+for r in rows('Regular_Exam_Schedule'):
+    if str(r.get('Term_ID', '')).strip() != TERM:
+        continue
+    k = ymd_(r.get('Exam_Date')) + '|' + hm_(r.get('Start_Time')) + '|' + hm_(r.get('End_Time'))
+    if len(k) > 2:
+        regular_slots.add(k)
+
+
+def on_regular_grid(key):
+    """ตอนนี้ถูกจัดลงช่องมาตรฐานของทะเบียนไหม (ต้องตรงทั้งวัน+เริ่ม+จบ)"""
+    sc = schedules.get(key)
+    if not sc or not sc.get('Exam_Date'):
+        return False
+    return (ymd_(sc['Exam_Date']) + '|' + hm_(sc.get('Start_Time')) + '|' +
+            hm_(sc.get('End_Time'))) in regular_slots
+
+
+SLOT_OWNER = {'ตามตารางทะเบียน': 'registrar', 'เลือกวัน/เวลาเอง': 'instructor',
+              'ตามที่อาจารย์กรอก': 'instructor', 'ตามวิชา': 'course'}
+SLOT_PICK_REG, SLOT_PICK_INS, SLOT_PICK_OWN = 'ตามตารางทะเบียน', 'ตามที่อาจารย์กรอก', 'ผู้ดูแลกำหนดเอง'
+
+
+def pick_slot(confirmed, reg, req, pick, own=None):
+    """เจ้าของวันเวลาคือคนที่อาจารย์กดเลือกไว้เอง — ไม่ลากทุกตอนไปลงตารางทะเบียน"""
+    owner = SLOT_OWNER.get(str(confirmed or '').strip(), '')
+    differs = bool(reg and req) and reg != req
+    if pick == SLOT_PICK_OWN and own:
+        return own, 'admin', owner, differs
+    if pick == SLOT_PICK_REG and reg:
+        return reg, 'registrar', owner, differs
+    if pick == SLOT_PICK_INS and req:
+        return req, 'instructor', owner, differs
+    if owner == 'instructor' and req:
+        return req, 'instructor', owner, differs
+    if owner == 'registrar' and reg:
+        return reg, 'registrar', owner, differs
+    if reg:
+        return reg, 'registrar', owner, differs
+    if req:
+        return req, 'instructor', owner, differs
+    return None, '', owner, False
+
+
+def slot_of(r, pick='', own=None):
+    key = str(r.get('Section_Key')).strip()
+    sc = schedules.get(key)
+    reg = ((ymd_(sc['Exam_Date']), hm_(sc.get('Start_Time')), hm_(sc.get('End_Time')))
+           if sc and sc.get('Exam_Date') else None)
+    req = ((ymd_(r.get('Requested_Exam_Date')), hm_(r.get('Requested_Start_Time')),
+            hm_(r.get('Requested_End_Time'))) if r.get('Requested_Exam_Date') else None)
+    use, frm, owner, differs = pick_slot(r.get('Schedule_Confirmed'), reg, req, pick, own)
+    src = {'admin': 'ผู้ดูแลกำหนดเอง', 'instructor': 'อาจารย์กรอกเอง'}.get(
+        frm, ('Regular_Exam_Schedule' if on_regular_grid(key) else 'Schedules') if frm else '')
+    return {'use': use, 'src': src, 'owner': owner, 'reg': reg, 'req': req, 'differs': differs}
+
+
+# ── สิ่งที่ผู้ดูแลกดเอง (เก็บเป็นข้อมูล มี log ครบ ไม่ใช่เงื่อนไขในโค้ด) ──
+with open('admin_actions.json', encoding='utf-8') as f:
+    ADMIN = json.load(f)
+admin_choice = {str(x['Course_Code']): x for x in ADMIN.get('course_choices', [])}
+admin_override = {str(x['Section_Key']): x for x in ADMIN.get('section_overrides', [])}
+admin_slot = {str(x['Section_Key']): x for x in ADMIN.get('slot_decisions', [])}
+
+
+def parse_slot_text(t):
+    import re
+    m = re.match(r'^(\d{4}-\d{2}-\d{2})\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$', str(t or '').strip())
+    return (m.group(1), hm_(m.group(2)), hm_(m.group(3))) if m else None
+
+
 # ── รอบที่ 1: สรุปคำตอบรายวิชา ──
 by_course = {}
 for r in responses:
-    c = code_(r.get('Course_Code'))
-    by_course.setdefault(c, []).append(r)
+    by_course.setdefault(code_(r.get('Course_Code')), []).append(r)
 
 decision = {}
 for c, secs in by_course.items():
-    nCentral = nOther = nBlank = 0
-    for s in secs:
-        m = str(s.get('Exam_Mode') or '').strip()
+    nCentral = nOther = nBlank = nRegular = nSameSlot = 0
+    for sx in secs:
+        m = str(sx.get('Exam_Mode') or '').strip()
         if m == CENTRAL:
             nCentral += 1
         elif m:
             nOther += 1
+    # หลักฐาน "ทะเบียนจัดช่องให้" ใช้ได้เฉพาะเมื่อไม่มีใครในวิชาเดียวกันตอบค้าน
+    trust_grid = (nOther == 0)
+    for sx in secs:
+        if str(sx.get('Exam_Mode') or '').strip():
+            continue
+        if trust_grid and on_regular_grid(str(sx.get('Section_Key')).strip()):
+            nRegular += 1
         else:
             nBlank += 1
-    hasCentral = nCentral > 0
-    allCentral = hasCentral and nOther == 0 and nBlank == 0
-    needsChoice = hasCentral and (nOther > 0 or nBlank > 0)
+
+    # ช่องสอบของวิชา — ใช้ "ช่องที่ตอนนั้นใช้จริง" ไม่ใช่แถวทะเบียนอย่างเดียว
+    central_slot, slot_conflict = None, False
+    for sx in secs:
+        m = str(sx.get('Exam_Mode') or '').strip()
+        k = str(sx.get('Section_Key')).strip()
+        if not (m == CENTRAL or (not m and trust_grid and on_regular_grid(k))):
+            continue
+        use = slot_of(sx)['use']
+        if not use:
+            continue
+        if central_slot is None:
+            central_slot = use
+        elif central_slot != use:
+            slot_conflict = True
+    if slot_conflict:
+        central_slot = None
+
+    # ตอบว่าจัดสอบเอง แต่ทะเบียนจัดช่องเดียวกับตอนที่สอบกลางเป๊ะ -> ร่วมสอบด้วย
+    # ⛔ ยกเว้น no_exam เด็ดขาด — "ไม่มีสอบ" หักล้างด้วยตารางไม่ได้
+    if central_slot:
+        for sx in secs:
+            m = str(sx.get('Exam_Mode') or '').strip()
+            if not m or m == CENTRAL or m == 'no_exam':
+                continue
+            sc = schedules.get(str(sx.get('Section_Key')).strip())
+            if not sc or not sc.get('Exam_Date'):
+                continue
+            if (ymd_(sc['Exam_Date']), hm_(sc.get('Start_Time')), hm_(sc.get('End_Time'))) != central_slot:
+                continue
+            nSameSlot += 1
+            nOther -= 1
+
+    central_side = nCentral + nRegular + nSameSlot
+    hasCentral = central_side > 0
+    allCentral = hasCentral and nOther == 0 and nBlank == 0 and nRegular == 0 and nSameSlot == 0
+    needsChoice = hasCentral and (nOther > 0 or nBlank > 0 or nRegular > 0 or nSameSlot > 0)
     decision[c] = {
-        'course': c, 'title': secs[0].get('Course_Title'),
-        'sections': len(secs), 'nCentral': nCentral, 'nOther': nOther, 'nBlank': nBlank,
+        'course': c, 'title': secs[0].get('Course_Title'), 'sections': len(secs),
+        'nCentral': nCentral, 'nOther': nOther, 'nBlank': nBlank,
+        'nRegular': nRegular, 'nSameSlot': nSameSlot,
+        'centralSlot': list(central_slot) if central_slot else None,
         'hasCentral': hasCentral, 'allCentral': allCentral, 'needsChoice': needsChoice,
+        'majority': CENTRAL if central_side >= nOther else 'other',
+        'choice': (admin_choice.get(c) or {}).get('Choice', ''),
+        'choice_reason': (admin_choice.get(c) or {}).get('Reason', ''),
     }
 
-overridden_courses = [c for c, d in decision.items() if d['needsChoice']]
 
-# ── ตอนที่ไม่มีวันสอบของตัวเอง แต่ตอนอื่นในวิชาเดียวกันมี -> ยืมวัน/เวลาจากตอนพี่น้องมาใช้ ──
-# ตามคำขอเฉพาะ 5 ตอนนี้เท่านั้น (ไม่ใช่กฎทั่วไป) เพราะพี่น้องตอนเดียวกันสอบพร้อมกันจริง
-BORROW_SCHEDULE_FROM_SIBLING = {
-    '1/2569-FINAL|127207|002|000', '1/2569-FINAL|127717|001|000',
-    '1/2569-FINAL|127759|801|000', '1/2569-FINAL|127716|801|000',
-    '1/2569-FINAL|127711|801|000',
-}
-course_schedule_ref = {}
-for r in responses:
-    c0 = code_(r.get('Course_Code'))
-    if c0 in course_schedule_ref:
-        continue
-    key0 = str(r.get('Section_Key')).strip()
-    s0 = schedules.get(key0)
-    if s0 and s0.get('Exam_Date'):
-        course_schedule_ref[c0] = (ymd_(s0.get('Exam_Date')), hm_(s0.get('Start_Time')), hm_(s0.get('End_Time')))
-    elif r.get('Requested_Exam_Date'):  # เหมือน fallback ในลูปหลัก — บางตอนไม่มีใน Schedules แต่มีที่อาจารย์ขอเอง
-        course_schedule_ref[c0] = (ymd_(r.get('Requested_Exam_Date')), hm_(r.get('Requested_Start_Time')),
-                                    hm_(r.get('Requested_End_Time')))
+def cluster_of(mode, dec, key):
+    if mode == CENTRAL:
+        return CENTRAL, False, ''
+    if mode:
+        if mode != 'no_exam' and dec['centralSlot']:
+            sc = schedules.get(key)
+            if sc and sc.get('Exam_Date') and \
+               [ymd_(sc['Exam_Date']), hm_(sc.get('Start_Time')), hm_(sc.get('End_Time'))] == dec['centralSlot']:
+                return CENTRAL, True, 'ช่องเดียวกับวิชา'
+        return 'other', False, ''
+    if dec['nOther'] == 0 and on_regular_grid(key):
+        return CENTRAL, True, 'ตารางทะเบียน'
+    return dec['majority'], True, 'เสียงส่วนใหญ่'
+
 
 # ── รอบที่ 2: แตกเป็นรายตอน + ตัดสิน Include ──
 sections_out = []
-override_log = []  # เก็บไว้ให้รายงาน — ตอนไหนถูก include เพราะ assumption นี้
+override_log = []
+slot_conflict_log = []
 skipped_no_schedule = []
 skipped_no_students = []
 borrowed_schedule_log = []
@@ -165,48 +280,73 @@ borrowed_schedule_log = []
 for r in responses:
     key = str(r.get('Section_Key')).strip()
     c = code_(r.get('Course_Code'))
-    sec = pad3_(r.get('Sec'))
-    lab = pad3_(r.get('Lab'))
+    sec, lab = pad3_(r.get('Sec')), pad3_(r.get('Lab'))
     dec = decision[c]
     mode = str(r.get('Exam_Mode') or '').strip()
-
     if excluded.get(key):
         continue
 
-    # เดิม (ไม่มี assumption): include ก็ต่อเมื่อ dec.allCentral เท่านั้น (needsChoice ยังไม่มีคนเลือก)
-    baseline_include = dec['allCentral']
-    # ASSUMPTION ของรันนี้: needsChoice ทั้งก้อน -> ถือเป็น "สอบในตาราง" ทั้งวิชา
-    assumed_include = dec['needsChoice']
-    include = baseline_include or assumed_include
-    if not include:
-        continue
+    ad = admin_slot.get(key) or {}
+    pick = ad.get('Decision', '')
+    own = parse_slot_text(ad.get('Custom_Slot'))
+    sl = slot_of(r, pick, own)
+    date = st = en = ''
+    src = ''
+    if sl['use']:
+        date, st, en = sl['use']
+        src = sl['src']
 
-    if assumed_include and not baseline_include:
-        override_log.append({
-            'course': c, 'title': dec['title'], 'section_key': key, 'sec': sec, 'lab': lab,
-            'own_mode': mode or '(ไม่ตอบ)',
-            'course_verdict': ('nCentral=%d nOther=%d nBlank=%d' %
-                                (dec['nCentral'], dec['nOther'], dec['nBlank'])),
+    cl, assumed, why = cluster_of(mode, dec, key)
+    ovr = (admin_override.get(key) or {}).get('Override', '')
+    include = (ovr == 'เอาเข้า') if ovr else (
+        cl == CENTRAL and (dec['allCentral'] or (dec['needsChoice'] and dec['choice'] == CENTRAL)))
+
+    # ช่องของวิชา: ตอนที่ถูกดึงเข้ามา หรือตอบ central แต่ไม่มีวันเลย
+    inherited = ''
+    cs = dec['centralSlot']
+    if cs:
+        pulled = (ovr == 'เอาเข้า') or (not mode and dec['choice'] == CENTRAL) or \
+                 (not mode and dec['allCentral']) or (cl == CENTRAL and why == 'ช่องเดียวกับวิชา')
+        pinned = pick in (SLOT_PICK_INS, SLOT_PICK_OWN)
+        if mode == CENTRAL and not date:
+            inherited = '(ไม่มีตาราง)'
+            date, st, en, src = cs[0], cs[1], cs[2], 'ช่องสอบของวิชาเดียวกัน'
+        elif mode != CENTRAL and pulled and not pinned and (not date or [date, st, en] != cs):
+            inherited = (date + ' ' + st + '-' + en) if date else '(ไม่มีตาราง)'
+            date, st, en, src = cs[0], cs[1], cs[2], 'ช่องสอบของวิชาเดียวกัน'
+    if inherited:
+        borrowed_schedule_log.append({'section_key': key, 'course': c, 'was': inherited,
+                                      'date': date, 'start': st, 'end': en})
+
+    if sl['differs'] or inherited or pick:
+        slot_conflict_log.append({
+            'section_key': key, 'course': c, 'sec': sec, 'title': str(r.get('Course_Title') or ''),
+            'mode': mode or '(ไม่ตอบ)', 'confirmed': str(r.get('Schedule_Confirmed') or '(ไม่ได้เลือก)'),
+            'registrar': ' '.join([sl['reg'][0], sl['reg'][1] + '-' + sl['reg'][2]]) if sl['reg'] else '(ไม่มี)',
+            'instructor': ' '.join([sl['req'][0], sl['req'][1] + '-' + sl['req'][2]]) if sl['req'] else '(ไม่มี)',
+            'used': (date + ' ' + st + '-' + en) if date else '(ไม่มี)', 'used_source': src,
+            'why': ('ผู้ดูแลตัดสินทับ' if pick else
+                    ('ถูกดึงเข้าสอบกลาง จึงใช้ช่องของวิชา' if inherited else
+                     ('อาจารย์เลือกวัน/เวลาเอง' if sl['owner'] == 'instructor'
+                      else ('อาจารย์ให้ยึดตารางทะเบียน' if sl['owner'] == 'registrar'
+                            else 'ไม่ได้เลือกไว้ — ใช้ลำดับสำรอง')))),
+            'admin_decision': pick, 'admin_reason': ad.get('Reason', ''), 'include': include,
         })
 
-    s = schedules.get(key)
-    date = st = en = ''
-    if s and s.get('Exam_Date'):
-        date, st, en = ymd_(s.get('Exam_Date')), hm_(s.get('Start_Time')), hm_(s.get('End_Time'))
-    elif r.get('Requested_Exam_Date'):
-        date = ymd_(r.get('Requested_Exam_Date'))
-        st = hm_(r.get('Requested_Start_Time'))
-        en = hm_(r.get('Requested_End_Time'))
-    if not date and key in BORROW_SCHEDULE_FROM_SIBLING and c in course_schedule_ref:
-        date, st, en = course_schedule_ref[c]
-        borrowed_schedule_log.append({'section_key': key, 'course': c, 'date': date, 'start': st, 'end': en})
+    if not include:
+        continue
+    if assumed or ovr:
+        override_log.append({
+            'course': c, 'title': dec['title'], 'section_key': key, 'sec': sec, 'lab': lab,
+            'own_mode': mode or '(ไม่ตอบ)', 'why': ovr or why,
+            'course_verdict': 'central=%d ทะเบียน=%d ช่องเดียวกัน=%d อื่น=%d ไม่ตอบ=%d' % (
+                dec['nCentral'], dec['nRegular'], dec['nSameSlot'], dec['nOther'], dec['nBlank']),
+        })
 
     short_key = c + '|' + sec + '|' + lab
     ci = courses_by_key.get(short_key) or {}
     roster = roster_by_key.get(short_key) or []
-    n_course = int(ci.get('Students') or 0)
-    n_roster = len(roster)
-    n_use = n_course or n_roster
+    n_use = int(ci.get('Students') or 0) or len(roster)
 
     if not date or not st or not en:
         skipped_no_schedule.append(key)
@@ -218,18 +358,50 @@ for r in responses:
     sections_out.append({
         'Section_Key': key, 'Course_Code': c, 'Sec': sec, 'Lab': lab,
         'Course_Title': str(r.get('Course_Title') or ''),
-        'Exam_Date': date, 'Start_Time': st, 'End_Time': en,
-        'Students': n_use,
+        'Exam_Date': date, 'Start_Time': st, 'End_Time': en, 'Students': n_use,
         'Responsible_Email': str(r.get('Responsible_Email') or '').strip().lower(),
-        'Include': 'TRUE',
-        '_own_mode': mode or '(ไม่ตอบ)',
-        '_assumed': assumed_include and not baseline_include,
+        'Include': 'TRUE', '_own_mode': mode or '(ไม่ตอบ)',
+        '_assumed': bool(assumed or ovr), '_date_source': src,
     })
+
+# ── ตอนเพิ่ม: เดินเข้าท่อเดียวกับตอนปกติ ไม่ใช่แค่ตัวเลขในชีต ──
+extras_out, extras_blocked = [], []
+for x in ADMIN.get('extra_sections', []):
+    if not x.get('Active', True):
+        continue
+    ekey = 'EXTRA|' + str(x['Extra_ID'])
+    row = {
+        'Section_Key': ekey, 'Course_Code': code_(x['Course_Code']),
+        'Sec': pad3_(x['Sec']), 'Lab': pad3_(x.get('Lab') or '000'),
+        'Course_Title': str(x.get('Course_Title') or ''),
+        'Exam_Date': ymd_(x.get('Exam_Date')), 'Start_Time': hm_(x.get('Start_Time')),
+        'End_Time': hm_(x.get('End_Time')), 'Students': int(x.get('Students_Onsite') or 0),
+        'Responsible_Email': str(x.get('Responsible_Email') or '').strip().lower(),
+        'Include': 'TRUE', 'Is_Extra': 'TRUE', 'Extra_Kind': str(x.get('Kind') or ''),
+        'Needs_Invigilation': 'TRUE' if x.get('Counts_As_Central') else 'FALSE',
+        '_own_mode': '(ตอนเพิ่ม)', '_assumed': False, '_date_source': 'ผู้ดูแลกำหนดเอง',
+        '_extra_id': str(x['Extra_ID']), '_reason': str(x.get('Reason') or ''),
+        '_instructor_name': str(x.get('Instructor_Name') or ''),
+        '_room_pref': str(x.get('Room_Preference') or ''),
+    }
+    if not (row['Exam_Date'] and row['Start_Time'] and row['End_Time']) or not row['Students']:
+        row['_blocked'] = ('ยังไม่มีวันเวลาสอบ' if not row['Exam_Date'] else 'ยังไม่ได้กรอกจำนวนคน')
+        extras_blocked.append(row)
+        continue
+    extras_out.append(row)
+sections_out.extend(extras_out)
 
 roster_out = {}
 for s in sections_out:
-    short_key = s['Course_Code'] + '|' + s['Sec'] + '|' + s['Lab']
-    roster_out[s['Section_Key']] = roster_by_key.get(short_key) or []
+    if s.get('Is_Extra') == 'TRUE':
+        # ⛔ ตอน onsite ไม่แนบรายชื่อ — รู้แค่ว่ามากี่คน ไม่รู้ว่าใครมา
+        #    การแปะรายชื่อจะได้ผังที่นั่งที่ดูน่าเชื่อถือแต่ผิด
+        roster_out[s['Section_Key']] = []
+        continue
+    roster_out[s['Section_Key']] = roster_by_key.get(
+        s['Course_Code'] + '|' + s['Sec'] + '|' + s['Lab']) or []
+
+overridden_courses = [c for c, d in decision.items() if d['needsChoice']]
 
 # ── วันไม่ว่าง: ธนภัทร + โศศิษฐา เรียน ป.โท รอบนี้ -> ไม่ว่างทุกวันเสาร์-อาทิตย์ของรอบนี้ ──
 # กฎแข็ง (เหมือนใครแจ้งไม่ว่างในระบบจริง) เฉพาะรอบนี้ — ไม่ใช่ policy ถาวรแบบ NO_EXAM_DUTY
@@ -418,6 +590,15 @@ out = {
         'session': SESSION, 'term': TERM,
         'assumption_1_needsChoice_courses': overridden_courses,
         'assumption_1_added_sections': len(override_log),
+        'admin_actions_file': 'admin_actions.json',
+        'admin_choices': len(admin_choice),
+        'admin_overrides': len(admin_override),
+        'admin_slot_decisions': len(admin_slot),
+        'extras_used': len(extras_out),
+        'extras_blocked': [{'key': x['Section_Key'], 'course': x['Course_Code'],
+                            'sec': x['Sec'], 'students': x['Students'],
+                            'why': x['_blocked'], 'reason': x['_reason']} for x in extras_blocked],
+        'open_questions': ADMIN.get('open_questions', []),
         'assumption_2_ketdao_removed_from_pool': True,
         'sections_total_responses': len(responses),
         'sections_included': len(sections_out),
@@ -442,13 +623,18 @@ out = {
     'dist_stack_cell_rows': dist_cell_rows,
     'override_log': override_log,
     'borrowed_schedule_log': borrowed_schedule_log,
+    'slot_conflict_log': slot_conflict_log,
+    'admin_actions': ADMIN,
     'decision_table': decision,
 }
 
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 
-print('sections included:', len(sections_out))
+print('sections included:', len(sections_out), '(ในนั้นเป็นตอนเพิ่ม', len(extras_out), ')')
+print('วันเวลาที่สองฝั่งไม่ตรงกัน / ถูกตัดสิน:', len(slot_conflict_log))
+print('ตอนที่ยืมช่องของวิชา:', len(borrowed_schedule_log))
+print('ตอนเพิ่มที่ยังกรอกไม่ครบ:', [(x['Course_Code'], x['Sec'], x['_blocked']) for x in extras_blocked])
 print('needsChoice courses (overridden to central):', overridden_courses)
 print('sections added by override:', len(override_log))
 print('skipped (no schedule):', len(skipped_no_schedule), skipped_no_schedule[:5])

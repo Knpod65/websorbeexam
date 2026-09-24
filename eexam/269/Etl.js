@@ -537,11 +537,16 @@ function runExamEtl(sessionId) {
     let centralSlot = null, slotConflict = false;
     secs.forEach(function (sx) {
       const m = String(sx.Exam_Mode || '').trim();
-      const sc = schedules[String(sx.Section_Key).trim()];
-      const onGrid = onRegularGrid_(String(sx.Section_Key).trim());
+      const k = String(sx.Section_Key).trim();
+      const onGrid = onRegularGrid_(k);
       if (!(m === CENTRAL || (!m && trustGrid && onGrid))) return;
-      if (!sc || !sc.Exam_Date) return;
-      const slot = { date: ymd_(sc.Exam_Date), start: hm_(sc.Start_Time), end: hm_(sc.End_Time) };
+      /* ⚠️ ต้องใช้ "ช่องที่ตอนนั้นใช้จริง" ไม่ใช่แถวของทะเบียนอย่างเดียว
+         มีวิชาที่ทุกตอนเลือกวันเองและไม่มีแถวใน Schedules เลย (เช่นวิชาบัณฑิตศึกษา)
+         ถ้าดูแต่ทะเบียน วิชาแบบนั้นจะไม่มีช่องของวิชา แล้วตอนที่ไม่ได้กรอกวัน
+         ก็จะไม่มีวันสอบตลอดไป ทั้งที่พี่น้องตอนเดียวกันบอกวันไว้ชัดเจน */
+      const use = (slotOf_(sx, k, '') || {}).use;
+      if (!use || !use.date) return;
+      const slot = { date: use.date, start: use.start, end: use.end };
       if (!centralSlot) { centralSlot = slot; return; }
       if (centralSlot.date !== slot.date || centralSlot.start !== slot.start ||
           centralSlot.end !== slot.end) slotConflict = true;
@@ -679,6 +684,14 @@ function runExamEtl(sessionId) {
     const cl = clusterOf_(mode, dec, key);
 
     let slotInherited = '';
+    /* ตอนที่ตอบ central เองแต่ไม่มีวันเวลาเลย ก็ต้องได้ช่องของวิชาเหมือนกัน
+       ไม่งั้นจะค้างเป็น "ไม่มีตารางสอบ" ทั้งที่พี่น้องตอนเดียวกันมีวันชัดเจน */
+    if (mode === CENTRAL && !date && dec && dec.centralSlot) {
+      const cs0 = dec.centralSlot;
+      slotInherited = '(ไม่มีตาราง)';
+      date = cs0.date; st = cs0.start; en = cs0.end;
+      schedStatus = 'inherited'; dateSrc = 'ช่องสอบของวิชาเดียวกัน';
+    }
     if (mode !== CENTRAL && dec && dec.centralSlot) {
       const cs = dec.centralSlot;
       const pulledIn = (prevOverride[key] === 'เอาเข้า') ||
