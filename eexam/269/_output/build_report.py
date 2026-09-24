@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 import json
 import pandas as pd
+import collections
+import datetime
 
 import sys
 SCENARIO = (sys.argv[1] if len(sys.argv) > 1 else '').strip().upper()
@@ -433,6 +435,88 @@ df_adminlog = pd.DataFrame(log_rows,
 
 df_open = pd.DataFrame({'เรื่องที่ยังค้าง ต้องมีคนตอบ': inp['meta'].get('open_questions', [])})
 
+# ── ความเป็นธรรมเรื่องวันหยุด: วันติดกัน · เสาร์ชนอาทิตย์ · สองสุดสัปดาห์ติด ──
+def _wkid(iso):
+    d = datetime.date.fromisoformat(iso)
+    if d.isoweekday() == 6: return d.isoformat()
+    if d.isoweekday() == 7: return (d - datetime.timedelta(days=1)).isoformat()
+    return None
+
+_staff = [d for d in out['duties'] if d['role'] in ('คุมสอบ', 'จ่ายข้อสอบ', 'เปิดห้อง')]
+_byp = collections.defaultdict(list)
+for d in _staff:
+    _byp[d['email']].append(d)
+
+fair_rows = []
+for e, ds in _byp.items():
+    days = sorted({x['date'] for x in ds})
+    dd = [datetime.date.fromisoformat(x) for x in days]
+    allp = [(dd[i - 1], dd[i]) for i in range(1, len(dd)) if (dd[i] - dd[i - 1]).days == 1]
+    ss = [p for p in allp if p[0].isoweekday() == 6 and p[1].isoweekday() == 7]
+    wkd = [p for p in allp if p not in ss]
+    wks = sorted({_wkid(x) for x in days if _wkid(x)})
+    two = sum(1 for i in range(1, len(wks))
+              if (datetime.date.fromisoformat(wks[i]) -
+                  datetime.date.fromisoformat(wks[i - 1])).days <= 7)
+    fair_rows.append({
+        'ชื่อ': name_of(e), 'อีเมล': e, 'เวรทั้งหมด': len(ds),
+        'วันที่ทำงาน': ', '.join(days),
+        'วันธรรมดาติดกัน': len(wkd),
+        'เสาร์ชนอาทิตย์': len(ss),
+        '⚠️ สองสุดสัปดาห์ติด': two,
+        'วันหยุดที่ทำ': sum(1 for x in dd if x.isoweekday() >= 6),
+    })
+df_fairwk = pd.DataFrame(fair_rows).sort_values(
+    ['⚠️ สองสุดสัปดาห์ติด', 'เสาร์ชนอาทิตย์', 'วันธรรมดาติดกัน', 'เวรทั้งหมด'],
+    ascending=False)
+
+# ── ใครส่งไป ECON ได้บ้าง (วันที่ 126101 ตอน 701-702 ย้ายออกไป) ──
+ECON_DATE = '2026-10-27'
+_prev = (datetime.date.fromisoformat(ECON_DATE) - datetime.timedelta(days=1)).isoformat()
+_next = (datetime.date.fromisoformat(ECON_DATE) + datetime.timedelta(days=1)).isoformat()
+econ = []
+for e, st in settings.items():
+    if str(st.get('Active', 'TRUE')).upper() == 'FALSE':
+        continue
+    mine = _byp.get(e, [])
+    days = {d['date'] for d in mine}
+    block = []
+    if str(st.get('Invig_Eligible')).upper() != 'TRUE':
+        block.append('คุมสอบไม่ได้')
+    if ECON_DATE in days:
+        block.append('มีเวรวันนั้นแล้ว (' +
+                     '/'.join(sorted({d['role'] for d in mine if d['date'] == ECON_DATE})) + ')')
+    adj = sorted(days & {_prev, _next})
+    econ.append({'ส่งไปได้ไหม': '✅ ได้' if not block else '—',
+                 'ชื่อ': name_of(e), 'อีเมล': e,
+                 'เวรในรอบนี้': len(mine),
+                 'ทำงานวันก่อน/หลัง': ', '.join(adj) if adj else '— ไม่ติดวันไหน',
+                 'วันหยุดที่ทำไปแล้ว': sum(1 for d in days
+                                           if datetime.date.fromisoformat(d).isoweekday() >= 6),
+                 'ติดอะไร': ' · '.join(block)})
+df_econ = pd.DataFrame(econ).sort_values(
+    ['ส่งไปได้ไหม', 'เวรในรอบนี้', 'ชื่อ'], ascending=[False, True, True])
+
+# ── คนคุมสอบที่ยังว่างแต่ละวัน — ใช้ต่อรองวันกับคณะอื่นได้ ──
+_elig = [e for e, st in settings.items()
+         if str(st.get('Invig_Eligible')).upper() == 'TRUE'
+         and str(st.get('Active', 'TRUE')).upper() != 'FALSE']
+_busy = collections.defaultdict(set)
+for d in _staff:
+    _busy[d['date']].add(d['email'])
+WDT = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.']
+free_rows = []
+for d in sorted({x['Exam_Date'] for x in inp['sections']}):
+    wd = datetime.date.fromisoformat(d).isoweekday()
+    used = len(_busy[d] & set(_elig))
+    free_rows.append({'วันสอบ': d, 'วัน': WDT[wd - 1],
+                      'วันหยุด': 'ใช่' if wd >= 6 else '',
+                      'คนคุมสอบที่ใช้ไป': used,
+                      'ยังว่าง': len(_elig) - used,
+                      'ว่างเป็นใครบ้าง': ', '.join(sorted(name_of(e) for e in _elig
+                                                          if e not in _busy[d]))[:900]})
+df_free = pd.DataFrame(free_rows)
+
 XLSX = 'ผล_optimize_1-2569-FINAL%s.xlsx' % (('_' + SCENARIO) if SCENARIO else '_ปัจจุบัน')
 with pd.ExcelWriter(XLSX, engine='openpyxl') as w:
     df_summary.to_excel(w, sheet_name='สรุป', index=False)
@@ -440,6 +524,9 @@ with pd.ExcelWriter(XLSX, engine='openpyxl') as w:
     warn_note.to_excel(w, sheet_name='สรุป', index=False,
                         startrow=len(df_summary) + 2 + len(assumptions_note) + 3)
     personnel_note.to_excel(w, sheet_name='การเปลี่ยนแปลงบุคลากร', index=False)
+    df_econ.to_excel(w, sheet_name='ส่งใครไป ECON ดี', index=False)
+    df_free.to_excel(w, sheet_name='คนว่างรายวัน', index=False)
+    df_fairwk.to_excel(w, sheet_name='ความเป็นธรรมวันหยุด', index=False)
     df_adminlog.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False)
     df_open.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False,
                      startrow=len(df_adminlog) + 3)

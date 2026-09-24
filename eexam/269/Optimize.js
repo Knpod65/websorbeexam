@@ -337,16 +337,34 @@ function assignDuties_(ctx, slots) {
       const scoreOf = function (email, stockForScore) {
         const worked = live[email].datesWorked;
         const consecutiveDay = !!(worked[prevDate] || worked[nextDate]);
-        // เสาร์/อาทิตย์นี้ กับเสาร์/อาทิตย์ที่แล้ว (มองย้อน 6 วัน หาวันหยุดที่เคยได้เวร) ได้ทั้งคู่ไหม
+
+        /* เสาร์ชนอาทิตย์ = วันติดกันที่อยู่ในสุดสัปดาห์ก้อนเดียวกัน
+           ต้องแยกออกจากวันติดกันแบบธรรมดา เพราะคนละเรื่องกันในสายตาคนทำงาน */
+        const consecutiveWeekendDay = ctxSlot.isWeekend && (
+          (weekdayOf_(ctxSlot.date) === 7 && worked[prevDate] && weekdayOf_(prevDate) === 6) ||
+          (weekdayOf_(ctxSlot.date) === 6 && worked[nextDate] && weekdayOf_(nextDate) === 7));
+
+        /* เสียสุดสัปดาห์สองสัปดาห์ติด — มองย้อนหาวันหยุดที่เคยได้เวร
+           ⚠️ ต้องข้ามวันหยุดของ "ก้อนเดียวกัน" (เสาร์คู่กับอาทิตย์ถัดไป)
+              ไม่งั้นเสาร์ชนอาทิตย์จะถูกนับเป็นสองสุดสัปดาห์ไปด้วย ซึ่งไม่จริง */
         let consecutiveWeekend = false;
         if (ctxSlot.isWeekend) {
-          for (let back = 1; back <= 6; back++) {
+          const wdNow = weekdayOf_(ctxSlot.date);
+          // จุดเริ่มของสุดสัปดาห์ก้อนนี้: ถ้าวันนี้เป็นอาทิตย์ ก้อนเริ่มตั้งแต่เสาร์เมื่อวาน
+          // ต้องย้อนให้ถึงทั้งเสาร์และอาทิตย์ของสุดสัปดาห์ก่อนหน้า
+          //   เสาร์นี้  → เสาร์ที่แล้ว -7, อาทิตย์ที่แล้ว -6
+          //   อาทิตย์นี้ → เสาร์ที่แล้ว -8, อาทิตย์ที่แล้ว -7 (ข้ามเสาร์เมื่อวานซึ่งเป็นก้อนเดียวกัน)
+          const skip = wdNow === 7 ? 1 : 0;
+          for (let back = skip + 1; back <= skip + 7; back++) {
             const d = addDays_(ctxSlot.date, -back);
             if (worked[d] && weekdayOf_(d) >= 6) { consecutiveWeekend = true; break; }
           }
         }
-        const slotCtxForThis = Object.assign({}, ctxSlot,
-          { consecutiveDay: consecutiveDay, consecutiveWeekend: consecutiveWeekend });
+        const slotCtxForThis = Object.assign({}, ctxSlot, {
+          consecutiveDay: consecutiveDay,
+          consecutiveWeekendDay: !!consecutiveWeekendDay,
+          consecutiveWeekend: consecutiveWeekend
+        });
         return pickScore_(stockForScore, slotCtxForThis);
       };
       if (need === 'dist') {

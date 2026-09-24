@@ -840,5 +840,103 @@ console.log('\n── L) ตอนเพิ่ม (Extra Sections) ──');
     'L: ห้อง onsite ที่ยังเป็นภาระของคณะ ยังต้องมีคนจ่ายข้อสอบตามปกติ');
 }
 
+/* ══════════════════════════════════════════════════════════════
+   M) ลำดับความแรงของโทษวันหยุด
+   ──────────────────────────────────────────────────────────────
+   สิ่งที่คนบ่นจริงเรียงจากหนักไปเบา:
+     เสียสุดสัปดาห์ 2 สัปดาห์ติด  >  วันธรรมดาติดกัน  >  เสาร์ชนอาทิตย์ก้อนเดียว
+   ของเดิมกลับหัว (เสาร์ชนอาทิตย์แพงกว่าสองสุดสัปดาห์) ตัวจัดร่างเลยไล่คน
+   ออกจากการทำรวดเดียวจบ ไปโปะเป็นคนละสุดสัปดาห์แทน ซึ่งแย่กว่าในสายตาคนทำงาน
+   ══════════════════════════════════════════════════════════════ */
+console.log('\n── M) ลำดับความแรงของโทษวันหยุด ──');
+{
+  const P = OPT.PENALTY;
+  check(P.CONSECUTIVE_WEEKEND > P.CONSECUTIVE_DAY,
+    'M: เสียสองสุดสัปดาห์ติด แพงกว่าวันธรรมดาติดกัน (' +
+    P.CONSECUTIVE_WEEKEND + ' > ' + P.CONSECUTIVE_DAY + ')');
+  check(P.CONSECUTIVE_DAY > P.CONSECUTIVE_WEEKEND_DAY,
+    'M: วันธรรมดาติดกัน แพงกว่าเสาร์ชนอาทิตย์ในก้อนเดียว (' +
+    P.CONSECUTIVE_DAY + ' > ' + P.CONSECUTIVE_WEEKEND_DAY + ')');
+
+  const base = { gapCell: {}, gapWd: {}, gapPer: {}, gapTotal: 0, weekendRatio: 0 };
+  const ctx0 = { weekday: 6, period: 'P2', isWeekend: true, teamRate: 0 };
+  const at = o => pickScore_(base, Object.assign({}, ctx0, o));
+
+  check(at({ consecutiveWeekendDay: true, consecutiveDay: true }) - at({}) === P.CONSECUTIVE_WEEKEND_DAY,
+    'M: เสาร์ชนอาทิตย์คิดแทนวันติดกัน ไม่บวกซ้อน (ได้ ' +
+    (at({ consecutiveWeekendDay: true, consecutiveDay: true }) - at({})) + ')');
+  check(at({ consecutiveDay: true }) - at({}) === P.CONSECUTIVE_DAY,
+    'M: วันติดกันธรรมดายังคิดเต็ม ' + P.CONSECUTIVE_DAY);
+  check(at({ consecutiveWeekend: true }) - at({}) === P.CONSECUTIVE_WEEKEND,
+    'M: สองสุดสัปดาห์ติดคิดเต็ม ' + P.CONSECUTIVE_WEEKEND);
+
+  // เสาร์+อาทิตย์รวดเดียว ต้องถูกกว่าโดนแยกคนละสุดสัปดาห์เสมอ
+  const rolled = at({ consecutiveWeekendDay: true });
+  const spread = at({ consecutiveWeekend: true });
+  check(rolled < spread,
+    'M: รวบให้จบในสุดสัปดาห์เดียว ถูกกว่าโดนกระจายสองสุดสัปดาห์ (' + rolled + ' < ' + spread + ')');
+
+  // 1 งาน/วัน เป็นกฎแข็งตอน optimize — สองช่วงในวันเดียวกันเกิดไม่ได้อยู่แล้ว
+  check(canTakeMoreToday_('staff', 1, true) === false,
+    'M: พนักงานรับงานที่สองในวันเดียวกันไม่ได้ตอน optimize (กฎแข็ง ไม่ใช่แค่โทษ)');
+  check(canTakeMoreToday_('staff', 0, true) === true, 'M: งานแรกของวันรับได้ปกติ');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   N) รอบเปิดห้องต้องรู้เรื่องวันหยุดด้วย
+   ──────────────────────────────────────────────────────────────
+   เดิมหมุนตามลำดับวันเฉย ๆ คนที่บังเอิญตรงกับเสาร์สัปดาห์นี้
+   และอาทิตย์สัปดาห์หน้า จะเสียวันหยุดทั้งสองสัปดาห์โดยไม่มีใครตั้งใจ
+   ══════════════════════════════════════════════════════════════ */
+console.log('\n── N) รอบเปิดห้อง กับวันหยุดสองสัปดาห์ติด ──');
+{
+  // 24-25 ต.ค. และ 31 ต.ค.-1 พ.ย. 2026 คือสองสุดสัปดาห์ของรอบสอบจริง
+  const DATES = ['2026-10-21', '2026-10-22', '2026-10-24', '2026-10-25', '2026-10-26',
+                 '2026-10-27', '2026-10-28', '2026-10-29', '2026-10-30', '2026-10-31',
+                 '2026-11-01', '2026-11-02'];
+  const OPEN = ['o1@t', 'o2@t', 'o3@t', 'o4@t', 'o5@t'];
+  const rot = proposeOpenerRotation_(DATES, OPEN);
+
+  check(rot.length === DATES.length, 'N: ได้คนเปิดห้องครบทุกวัน (' + rot.length + '/' + DATES.length + ')');
+  check(rot.every((r, i) => i === 0 || rot[i - 1].date <= r.date), 'N: ผลเรียงตามวันที่');
+
+  const wkOf = d => (weekdayOf_(d) === 7 ? addDays_(d, -1) : d);
+  const weekends = {};
+  rot.forEach(r => {
+    if (weekdayOf_(r.date) < 6) return;
+    (weekends[r.email] = weekends[r.email] || new Set()).add(wkOf(r.date));
+  });
+  const twoWeekends = Object.keys(weekends).filter(e => weekends[e].size > 1);
+  check(twoWeekends.length === 0,
+    'N: ไม่มีใครถูกจัดเปิดห้องสองสุดสัปดาห์ติดกัน (เจอ ' + twoWeekends.length + ' คน)');
+
+  const perPerson = {};
+  rot.forEach(r => { perPerson[r.email] = (perPerson[r.email] || 0) + 1; });
+  const counts = OPEN.map(e => perPerson[e] || 0);
+  check(Math.max(...counts) - Math.min(...counts) <= 1,
+    'N: จำนวนวันที่เปิดห้องยังกระจายเท่า ๆ กัน (' + counts.join(',') + ')');
+
+  // เคสจริงของคณะ: มีคนหมุนเปิดห้องแค่ 2 คน แต่มีวันหยุด 4 วัน
+  // เลี่ยงไม่ได้ที่ใครสักคนต้องได้วันหยุดหลายวัน — ต้องเลือกให้ "จบในก้อนเดียว"
+  {
+    const two = proposeOpenerRotation_(DATES, ['a@t', 'b@t']);
+    const wk2 = {};
+    two.forEach(r => {
+      if (weekdayOf_(r.date) < 6) return;
+      (wk2[r.email] = wk2[r.email] || new Set()).add(wkOf(r.date));
+    });
+    check(Object.keys(wk2).every(e => wk2[e].size === 1),
+      'N: มีคนหมุนแค่ 2 คน · 4 วันหยุด → ยังไม่มีใครเสียสองสุดสัปดาห์ (รวบให้จบก้อนเดียว)');
+    check(Object.keys(wk2).length === 2, 'N: วันหยุดถูกแบ่งกันคนละก้อน ไม่กองที่คนเดียว');
+  }
+
+  // ของเดิม: คนเดียวกันซ้ำวันเดียวกันไม่ได้ และยังคืน [] เมื่อมีคนหมุนไม่ถึง 2
+  check(proposeOpenerRotation_(DATES, ['only@t']).length === 0,
+    'N: มีคนหมุนคนเดียว ยังคืนค่าว่างเหมือนเดิม');
+  const byDate = {};
+  rot.forEach(r => { byDate[r.date] = (byDate[r.date] || 0) + 1; });
+  check(Object.keys(byDate).every(d => byDate[d] === 1), 'N: วันละ 1 คนพอดี');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

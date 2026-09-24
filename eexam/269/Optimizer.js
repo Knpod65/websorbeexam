@@ -67,12 +67,27 @@ const OPT = {
    */
   MAX_DUTIES_PER_DAY_SWAP: 3,
 
-  /** ระยะห่างของงาน — soft ทั้งคู่ ยกเว้นได้เมื่อไม่เหลือใครจริง ๆ */
+  /**
+   * ระยะห่างของงาน — soft ทั้งหมด ยกเว้นได้เมื่อไม่เหลือใครจริง ๆ
+   *
+   * หน่วยเทียบกับ FAIR_WEIGHT.cell = 40 (= ความเหลื่อม 1 ใบในช่องเดียวกัน)
+   * ตัวเลขจึงอ่านได้ว่า "ยอมให้เขาได้เวรเกินโควตากี่ใบ เพื่อเลี่ยงเรื่องนี้"
+   *
+   * ⚠️ ลำดับความแรงมาจากสิ่งที่คนบ่นจริง ไม่ใช่จากความสมมาตรของตัวเลข
+   *    เสียสุดสัปดาห์ 2 สัปดาห์ติด > เสาร์ชนอาทิตย์ในสัปดาห์เดียว
+   *    เพราะแบบหลังยังเหลืออีกสุดสัปดาห์ให้พักเต็ม ๆ ส่วนแบบแรกไม่เหลืออะไรเลย
+   *    ของเดิมกลับกัน (เสาร์ชนอาทิตย์ 60 > สองสุดสัปดาห์ 50) ตัวจัดร่างจึงไล่คน
+   *    ออกจากการทำเสาร์+อาทิตย์รวด แล้วไปโปะเป็นคนละสุดสัปดาห์แทน ซึ่งแย่กว่า
+   */
   PENALTY: {
-    ADJACENT_PERIOD_SAME_DAY: 100,   // P2 → P3 ติดกัน
-    CONSECUTIVE_DAY: 60,             // ทำงานสองวันติด
+    ADJACENT_PERIOD_SAME_DAY: 100,   // สองช่วงในวันเดียวกัน (ตอน optimize เป็นกฎแข็งอยู่แล้ว
+                                     // ที่ MAX_DUTIES_PER_DAY_OPTIMIZE=1 ค่านี้จึงมีผลกับการยกเวร)
+    CONSECUTIVE_DAY: 80,             // ทำงานสองวันติด (วันธรรมดา)
+    CONSECUTIVE_WEEKEND_DAY: 40,     // เสาร์ชนอาทิตย์ในสุดสัปดาห์เดียวกัน — ใช้ "แทน" CONSECUTIVE_DAY
+                                     // เบากว่าวันธรรมดาโดยตั้งใจ: รวบให้จบในสุดสัปดาห์เดียว
+                                     // แล้วเหลืออีกสุดสัปดาห์ว่างสนิท ดีกว่าโดนกระจายสองสัปดาห์
     WEEKEND_HEAVY: 40,               // สัดส่วนเสาร์-อาทิตย์ ≥ 40% ของประวัติสะสม
-    CONSECUTIVE_WEEKEND: 50          // เสาร์/อาทิตย์นี้ กับเสาร์/อาทิตย์ที่แล้ว (ภายใน 6 วันก่อนหน้า) ได้ทั้งคู่
+    CONSECUTIVE_WEEKEND: 200         // ได้เวรทั้งสุดสัปดาห์นี้และสุดสัปดาห์ที่แล้ว — หนักสุด
   },
   WEEKEND_HEAVY_THRESHOLD: 0.40,
 
@@ -525,7 +540,8 @@ function capFor_(st, baseCap) {
  *   ช่องอย่างเดียว   → คนที่ยอดรวมสูงมากจะยังได้เวรอีก ถ้าบังเอิญมีช่องที่เขาว่าง
  *
  * @param {Object} st  สต๊อกที่ผ่าน attachGaps_ มาแล้ว
- * @param {Object} ctx { weekday, period, isWeekend, adjacentSameDay, consecutiveDay, teamRate }
+ * @param {Object} ctx { weekday, period, isWeekend, adjacentSameDay, consecutiveDay,
+ *                       consecutiveWeekendDay, consecutiveWeekend, teamRate }
  */
 function pickScore_(st, ctx) {
   const ck = cellKey_(ctx.weekday, ctx.period);
@@ -541,7 +557,9 @@ function pickScore_(st, ctx) {
 
   let penalty = 0;
   if (ctx.adjacentSameDay) penalty += OPT.PENALTY.ADJACENT_PERIOD_SAME_DAY;
-  if (ctx.consecutiveDay) penalty += OPT.PENALTY.CONSECUTIVE_DAY;
+  // เสาร์ชนอาทิตย์คิดแทนวันติดกันแบบธรรมดา ไม่บวกซ้อนกัน
+  if (ctx.consecutiveWeekendDay) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND_DAY;
+  else if (ctx.consecutiveDay) penalty += OPT.PENALTY.CONSECUTIVE_DAY;
   if (ctx.consecutiveWeekend) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND;
   if (ctx.isWeekend && Number(st.weekendRatio || 0) >= OPT.WEEKEND_HEAVY_THRESHOLD) {
     penalty += OPT.PENALTY.WEEKEND_HEAVY;
@@ -642,9 +660,60 @@ function buildStacks_(session, roleFilter) {
  */
 function proposeOpenerRotation_(examDates, openerEmails) {
   if (!openerEmails || openerEmails.length < 2) return [];
-  return examDates.map(function (d, i) {
-    return { date: d, email: openerEmails[i % openerEmails.length] };
-  });
+  const dates = (examDates || []).slice().sort();
+
+  /* วันหยุดเลือกก่อน แล้วค่อยหมุนวันธรรมดา
+     เพราะวันหยุดมีน้อยและเป็นวันที่คนหวงที่สุด ถ้าปล่อยให้หมุนตามลำดับวันเฉย ๆ
+     คนที่บังเอิญตรงกับเสาร์ของสัปดาห์นี้และอาทิตย์ของสัปดาห์หน้าจะเสียวันหยุดทั้งสองสัปดาห์
+     โดยไม่มีใครตั้งใจ — รอบเปิดห้องเดิมไม่เคยรู้เรื่องกฎวันหยุดเลย */
+  const isWeekend = function (d) { return weekdayOf_(d) >= 6; };
+  /* เสาร์กับอาทิตย์ถัดไปคือสุดสัปดาห์ก้อนเดียวกัน ใช้วันเสาร์เป็นชื่อก้อน */
+  const weekendKey = function (d) {
+    return weekdayOf_(d) === 7 ? addDays_(d, -1) : d;
+  };
+
+  const out = [];
+  const opened = {};        // email → จำนวนวันที่เปิดไปแล้ว
+  const weekendsOf = {};    // email → { ชื่อก้อนสุดสัปดาห์: true }
+  openerEmails.forEach(function (e) { opened[e] = 0; weekendsOf[e] = {}; });
+
+  /**
+   * ความเสียหายเพิ่มถ้าให้คนนี้เปิดห้องวันหยุดวันนี้
+   *   เคยเปิดสุดสัปดาห์ก้อนอื่นแล้ว → +3  เสียวันหยุดสัปดาห์ที่สองด้วย (แย่สุด)
+   *   ยังไม่เคยเปิดก้อนนี้          → +1  เสียวันหยุดก้อนนี้ไป 1 ก้อน
+   *   เปิดก้อนนี้ไปแล้ว            → +0  ก้อนนี้เสียไปแล้ว เพิ่มอีกวันไม่ได้เสียก้อนใหม่
+   *
+   * ผลคือระบบจะ "รวบให้จบในสุดสัปดาห์เดียว" แทนที่จะโปะคนละสัปดาห์
+   * ซึ่งตรงกับสิ่งที่คนทำงานบ่นจริง — เสียสองสุดสัปดาห์หนักกว่าเสาร์ชนอาทิตย์
+   */
+  const weekendHarm = function (email, wk) {
+    const mine = Object.keys(weekendsOf[email]);
+    const other = mine.some(function (k) { return k !== wk; }) ? 3 : 0;
+    return other + (weekendsOf[email][wk] ? 0 : 1);
+  };
+
+  const order = function (d, isWknd) {
+    const wk = isWknd ? weekendKey(d) : '';
+    return openerEmails.slice().sort(function (a, b) {
+      if (isWknd) {
+        const ha = weekendHarm(a, wk), hb = weekendHarm(b, wk);
+        if (ha !== hb) return ha - hb;
+      }
+      if (opened[a] !== opened[b]) return opened[a] - opened[b];
+      return openerEmails.indexOf(a) - openerEmails.indexOf(b);   // เสมอกัน = ลำดับเดิม คงความคาดเดาได้
+    });
+  };
+
+  const take = function (d, avoid) {
+    const e = order(d, avoid)[0];
+    opened[e]++;
+    if (isWeekend(d)) weekendsOf[e][weekendKey(d)] = true;
+    out.push({ date: d, email: e });
+  };
+
+  dates.filter(isWeekend).forEach(function (d) { take(d, true); });
+  dates.filter(function (d) { return !isWeekend(d); }).forEach(function (d) { take(d, false); });
+  return out.sort(function (a, b) { return a.date.localeCompare(b.date); });
 }
 
 
