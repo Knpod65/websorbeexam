@@ -338,11 +338,12 @@ function assignDuties_(ctx, slots) {
         const worked = live[email].datesWorked;
         const consecutiveDay = !!(worked[prevDate] || worked[nextDate]);
 
-        /* เสาร์ชนอาทิตย์ = วันติดกันที่อยู่ในสุดสัปดาห์ก้อนเดียวกัน
-           ต้องแยกออกจากวันติดกันแบบธรรมดา เพราะคนละเรื่องกันในสายตาคนทำงาน */
-        const consecutiveWeekendDay = ctxSlot.isWeekend && (
-          (weekdayOf_(ctxSlot.date) === 7 && worked[prevDate] && weekdayOf_(prevDate) === 6) ||
-          (weekdayOf_(ctxSlot.date) === 6 && worked[nextDate] && weekdayOf_(nextDate) === 7));
+        /* เคยเสียสุดสัปดาห์ "ก้อนนี้" ไปแล้วหรือยัง
+           ก้อน = เสาร์ + อาทิตย์ถัดไป ถ้าเสียไปแล้วการมาอีกวันไม่ได้เสียก้อนใหม่
+           (แต่แลกมาด้วยเสาร์ชนอาทิตย์ ซึ่งคิดราคาไว้ต่างหาก) */
+        const weekendSameBlock = ctxSlot.isWeekend && (
+          (weekdayOf_(ctxSlot.date) === 7 && !!worked[prevDate] && weekdayOf_(prevDate) === 6) ||
+          (weekdayOf_(ctxSlot.date) === 6 && !!worked[nextDate] && weekdayOf_(nextDate) === 7));
 
         /* เสียสุดสัปดาห์สองสัปดาห์ติด — มองย้อนหาวันหยุดที่เคยได้เวร
            ⚠️ ต้องข้ามวันหยุดของ "ก้อนเดียวกัน" (เสาร์คู่กับอาทิตย์ถัดไป)
@@ -362,7 +363,7 @@ function assignDuties_(ctx, slots) {
         }
         const slotCtxForThis = Object.assign({}, ctxSlot, {
           consecutiveDay: consecutiveDay,
-          consecutiveWeekendDay: !!consecutiveWeekendDay,
+          weekendSameBlock: !!weekendSameBlock,
           consecutiveWeekend: consecutiveWeekend
         });
         return pickScore_(stockForScore, slotCtxForThis);

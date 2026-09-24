@@ -71,23 +71,29 @@ const OPT = {
    * ระยะห่างของงาน — soft ทั้งหมด ยกเว้นได้เมื่อไม่เหลือใครจริง ๆ
    *
    * หน่วยเทียบกับ FAIR_WEIGHT.cell = 40 (= ความเหลื่อม 1 ใบในช่องเดียวกัน)
-   * ตัวเลขจึงอ่านได้ว่า "ยอมให้เขาได้เวรเกินโควตากี่ใบ เพื่อเลี่ยงเรื่องนี้"
    *
-   * ⚠️ ลำดับความแรงมาจากสิ่งที่คนบ่นจริง ไม่ใช่จากความสมมาตรของตัวเลข
-   *    เสียสุดสัปดาห์ 2 สัปดาห์ติด > เสาร์ชนอาทิตย์ในสัปดาห์เดียว
-   *    เพราะแบบหลังยังเหลืออีกสุดสัปดาห์ให้พักเต็ม ๆ ส่วนแบบแรกไม่เหลืออะไรเลย
-   *    ของเดิมกลับกัน (เสาร์ชนอาทิตย์ 60 > สองสุดสัปดาห์ 50) ตัวจัดร่างจึงไล่คน
-   *    ออกจากการทำเสาร์+อาทิตย์รวด แล้วไปโปะเป็นคนละสุดสัปดาห์แทน ซึ่งแย่กว่า
+   * ลำดับที่ต้องการ เรียงจากแย่สุด:
+   *   1. เสียวันหยุดสองสุดสัปดาห์      140 + 220 = 360
+   *   2. เสาร์ชนอาทิตย์ในก้อนเดียวกัน  140 + 100 = 240 (วันที่สองคิดเพิ่ม 100)
+   *   3. วันธรรมดาติดกัน                          80
+   *
+   * ⚠️ ทำไมวันที่สองของสุดสัปดาห์เดิมถึง "ถูกกว่า" วันแรกของสุดสัปดาห์ใหม่ (100 < 140)
+   *    ทั้งที่ข้อ 2 แย่กว่าในภาพรวม — เพราะตัวจ่ายเวรตัดสินทีละช่อง ไม่มองอนาคต
+   *    ถ้าวันอาทิตย์เลือกคนที่ยังไม่เคยแตะวันหยุด (ถูกกว่าในตอนนั้น) ทุกคนจะโดน
+   *    คนละ 1 วันหยุดจนหมดโควตา พอถึงสุดสัปดาห์ที่สองก็ไม่เหลือใครที่ยังว่างทั้งก้อน
+   *    ทุกคนเลยตกไปอยู่เคสที่ 1 ซึ่งแย่ที่สุด — วัดจริงแล้วได้ 12 คนจาก 33
+   *    ตั้งให้ "รับต่อให้จบก้อน" ถูกกว่า "เปิดก้อนใหม่" จึงเป็นการกันเคสที่ 1 ตั้งแต่ต้น
    */
   PENALTY: {
-    ADJACENT_PERIOD_SAME_DAY: 100,   // สองช่วงในวันเดียวกัน (ตอน optimize เป็นกฎแข็งอยู่แล้ว
-                                     // ที่ MAX_DUTIES_PER_DAY_OPTIMIZE=1 ค่านี้จึงมีผลกับการยกเวร)
-    CONSECUTIVE_DAY: 80,             // ทำงานสองวันติด (วันธรรมดา)
-    CONSECUTIVE_WEEKEND_DAY: 40,     // เสาร์ชนอาทิตย์ในสุดสัปดาห์เดียวกัน — ใช้ "แทน" CONSECUTIVE_DAY
-                                     // เบากว่าวันธรรมดาโดยตั้งใจ: รวบให้จบในสุดสัปดาห์เดียว
-                                     // แล้วเหลืออีกสุดสัปดาห์ว่างสนิท ดีกว่าโดนกระจายสองสัปดาห์
+    ADJACENT_PERIOD_SAME_DAY: 100,   // สองช่วงในวันเดียวกัน — ตอน optimize เป็นกฎแข็งอยู่แล้ว
+                                     // ที่ MAX_DUTIES_PER_DAY_OPTIMIZE = 1 ค่านี้จึงมีผลกับการยกเวร
+    CONSECUTIVE_DAY: 80,             // ทำงานสองวันติด (วันธรรมดา หรือ ศ.→ส. / อา.→จ.)
+    WEEKEND_NEW_BLOCK: 140,          // วันแรกของสุดสัปดาห์ที่ยังไม่เคยเสีย
+    WEEKEND_SAME_BLOCK: 120,         // อีกวันของสุดสัปดาห์เดิม = เสาร์ชนอาทิตย์
+                                     // > CONSECUTIVE_DAY เพราะแย่กว่าวันธรรมดาติดกัน
+                                     // < WEEKEND_NEW_BLOCK เพราะต้องกันไม่ให้ไปเปิดก้อนใหม่
     WEEKEND_HEAVY: 40,               // สัดส่วนเสาร์-อาทิตย์ ≥ 40% ของประวัติสะสม
-    CONSECUTIVE_WEEKEND: 200         // ได้เวรทั้งสุดสัปดาห์นี้และสุดสัปดาห์ที่แล้ว — หนักสุด
+    CONSECUTIVE_WEEKEND: 220         // เปิดสุดสัปดาห์ก้อนที่สอง — บวกทับ WEEKEND_NEW_BLOCK
   },
   WEEKEND_HEAVY_THRESHOLD: 0.40,
 
@@ -541,7 +547,7 @@ function capFor_(st, baseCap) {
  *
  * @param {Object} st  สต๊อกที่ผ่าน attachGaps_ มาแล้ว
  * @param {Object} ctx { weekday, period, isWeekend, adjacentSameDay, consecutiveDay,
- *                       consecutiveWeekendDay, consecutiveWeekend, teamRate }
+ *                       weekendSameBlock, consecutiveWeekend, teamRate }
  */
 function pickScore_(st, ctx) {
   const ck = cellKey_(ctx.weekday, ctx.period);
@@ -557,10 +563,17 @@ function pickScore_(st, ctx) {
 
   let penalty = 0;
   if (ctx.adjacentSameDay) penalty += OPT.PENALTY.ADJACENT_PERIOD_SAME_DAY;
-  // เสาร์ชนอาทิตย์คิดแทนวันติดกันแบบธรรมดา ไม่บวกซ้อนกัน
-  if (ctx.consecutiveWeekendDay) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND_DAY;
-  else if (ctx.consecutiveDay) penalty += OPT.PENALTY.CONSECUTIVE_DAY;
-  if (ctx.consecutiveWeekend) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND;
+  if (ctx.isWeekend) {
+    // เสียก้อนใหม่ หรือเติมอีกวันในก้อนที่เสียไปแล้ว — อย่างใดอย่างหนึ่งเสมอ
+    penalty += ctx.weekendSameBlock ? OPT.PENALTY.WEEKEND_SAME_BLOCK
+                                    : OPT.PENALTY.WEEKEND_NEW_BLOCK;
+    if (ctx.consecutiveWeekend) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND;
+    // วันติดกันแบบข้ามเข้า/ออกวันหยุด (ศ.→ส. หรือ อา.→จ.) ยังคิดตามปกติ
+    // แต่เสาร์ชนอาทิตย์ไม่คิดซ้ำ เพราะคิดไปแล้วที่ WEEKEND_SAME_BLOCK
+    if (ctx.consecutiveDay && !ctx.weekendSameBlock) penalty += OPT.PENALTY.CONSECUTIVE_DAY;
+  } else if (ctx.consecutiveDay) {
+    penalty += OPT.PENALTY.CONSECUTIVE_DAY;
+  }
   if (ctx.isWeekend && Number(st.weekendRatio || 0) >= OPT.WEEKEND_HEAVY_THRESHOLD) {
     penalty += OPT.PENALTY.WEEKEND_HEAVY;
   }
@@ -662,60 +675,62 @@ function proposeOpenerRotation_(examDates, openerEmails) {
   if (!openerEmails || openerEmails.length < 2) return [];
   const dates = (examDates || []).slice().sort();
 
-  /* วันหยุดเลือกก่อน แล้วค่อยหมุนวันธรรมดา
-     เพราะวันหยุดมีน้อยและเป็นวันที่คนหวงที่สุด ถ้าปล่อยให้หมุนตามลำดับวันเฉย ๆ
-     คนที่บังเอิญตรงกับเสาร์ของสัปดาห์นี้และอาทิตย์ของสัปดาห์หน้าจะเสียวันหยุดทั้งสองสัปดาห์
-     โดยไม่มีใครตั้งใจ — รอบเปิดห้องเดิมไม่เคยรู้เรื่องกฎวันหยุดเลย */
   const isWeekend = function (d) { return weekdayOf_(d) >= 6; };
   /* เสาร์กับอาทิตย์ถัดไปคือสุดสัปดาห์ก้อนเดียวกัน ใช้วันเสาร์เป็นชื่อก้อน */
-  const weekendKey = function (d) {
-    return weekdayOf_(d) === 7 ? addDays_(d, -1) : d;
-  };
+  const weekendKey = function (d) { return weekdayOf_(d) === 7 ? addDays_(d, -1) : d; };
 
-  const out = [];
+  const wkDays = dates.filter(isWeekend);
+  const plainDays = dates.filter(function (d) { return !isWeekend(d); });
+
   const opened = {};        // email → จำนวนวันที่เปิดไปแล้ว
-  const weekendsOf = {};    // email → { ชื่อก้อนสุดสัปดาห์: true }
-  openerEmails.forEach(function (e) { opened[e] = 0; weekendsOf[e] = {}; });
+  const wkDaysOf = {};      // email → จำนวนวันหยุดที่เปิดไปแล้ว
+  const blockOf = {};       // email → { ชื่อก้อนสุดสัปดาห์: true }
+  openerEmails.forEach(function (e) { opened[e] = 0; wkDaysOf[e] = 0; blockOf[e] = {}; });
 
   /**
-   * ความเสียหายเพิ่มถ้าให้คนนี้เปิดห้องวันหยุดวันนี้
-   *   เคยเปิดสุดสัปดาห์ก้อนอื่นแล้ว → +3  เสียวันหยุดสัปดาห์ที่สองด้วย (แย่สุด)
-   *   ยังไม่เคยเปิดก้อนนี้          → +1  เสียวันหยุดก้อนนี้ไป 1 ก้อน
-   *   เปิดก้อนนี้ไปแล้ว            → +0  ก้อนนี้เสียไปแล้ว เพิ่มอีกวันไม่ได้เสียก้อนใหม่
+   * ⭐ จัดวันหยุดก่อนเสมอ เพราะเป็นวันที่คนหวงที่สุดและมีน้อย
    *
-   * ผลคือระบบจะ "รวบให้จบในสุดสัปดาห์เดียว" แทนที่จะโปะคนละสัปดาห์
-   * ซึ่งตรงกับสิ่งที่คนทำงานบ่นจริง — เสียสองสุดสัปดาห์หนักกว่าเสาร์ชนอาทิตย์
+   * เพดานวันหยุดต่อคน = เฉลี่ยขึ้น ถ้าคนพอ ทุกคนได้ไม่เกิน 1 วัน
+   * แปลว่าไม่มีทั้งเสาร์ชนอาทิตย์และไม่มีใครเสียสองสุดสัปดาห์
+   *
+   * ถ้าคนไม่พอ (ของจริงคณะมีคนหมุนเปิดห้องแค่ 2 คน กับวันหยุด 4 วัน)
+   * บางคนต้องรับ 2 วันแน่ ๆ — ตอนนั้นให้ "อยู่ก้อนเดียวกัน" ดีกว่าคนละก้อน
+   * เพราะเสียสุดสัปดาห์เดียวจบ ยังเหลืออีกสุดสัปดาห์ว่างสนิท
    */
-  const weekendHarm = function (email, wk) {
-    const mine = Object.keys(weekendsOf[email]);
-    const other = mine.some(function (k) { return k !== wk; }) ? 3 : 0;
-    return other + (weekendsOf[email][wk] ? 0 : 1);
-  };
+  const capPerPerson = Math.max(1, Math.ceil(wkDays.length / openerEmails.length));
 
-  const order = function (d, isWknd) {
-    const wk = isWknd ? weekendKey(d) : '';
-    return openerEmails.slice().sort(function (a, b) {
-      if (isWknd) {
-        const ha = weekendHarm(a, wk), hb = weekendHarm(b, wk);
-        if (ha !== hb) return ha - hb;
-      }
-      if (opened[a] !== opened[b]) return opened[a] - opened[b];
-      return openerEmails.indexOf(a) - openerEmails.indexOf(b);   // เสมอกัน = ลำดับเดิม คงความคาดเดาได้
+  const out = [];
+  wkDays.forEach(function (d) {
+    const wk = weekendKey(d);
+    const pick = openerEmails.slice().filter(function (e) {
+      return wkDaysOf[e] < capPerPerson;
+    }).sort(function (a2, b2) {
+      // 1) คนที่อยู่ก้อนนี้อยู่แล้วและยังมีโควตาเหลือ — รับต่อให้จบก้อน
+      const ia = blockOf[a2][wk] ? 0 : 1, ib = blockOf[b2][wk] ? 0 : 1;
+      if (ia !== ib) return ia - ib;
+      // 2) คนที่ยังไม่เคยแตะวันหยุดเลย มาก่อนคนที่เคยแตะก้อนอื่น
+      const ta = Object.keys(blockOf[a2]).length, tb = Object.keys(blockOf[b2]).length;
+      if (ta !== tb) return ta - tb;
+      if (opened[a2] !== opened[b2]) return opened[a2] - opened[b2];
+      return openerEmails.indexOf(a2) - openerEmails.indexOf(b2);
     });
-  };
-
-  const take = function (d, avoid) {
-    const e = order(d, avoid)[0];
-    opened[e]++;
-    if (isWeekend(d)) weekendsOf[e][weekendKey(d)] = true;
+    const e = pick.length ? pick[0] : openerEmails[0];
+    opened[e]++; wkDaysOf[e]++; blockOf[e][wk] = true;
     out.push({ date: d, email: e });
-  };
+  });
 
-  dates.filter(isWeekend).forEach(function (d) { take(d, true); });
-  dates.filter(function (d) { return !isWeekend(d); }).forEach(function (d) { take(d, false); });
-  return out.sort(function (a, b) { return a.date.localeCompare(b.date); });
+  // วันธรรมดา: หมุนตามคนที่เปิดไปน้อยที่สุด เพื่อให้ยอดรวมทั้งรอบยังเท่า ๆ กัน
+  plainDays.forEach(function (d) {
+    const e = openerEmails.slice().sort(function (a2, b2) {
+      if (opened[a2] !== opened[b2]) return opened[a2] - opened[b2];
+      return openerEmails.indexOf(a2) - openerEmails.indexOf(b2);
+    })[0];
+    opened[e]++;
+    out.push({ date: d, email: e });
+  });
+
+  return out.sort(function (a2, b2) { return a2.date.localeCompare(b2.date); });
 }
-
 
 /* ══════════════════════════════════════════════════════════════
    F) การนับ "งาน" ต่อคนต่อวัน

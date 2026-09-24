@@ -851,30 +851,44 @@ console.log('\n── L) ตอนเพิ่ม (Extra Sections) ──');
 console.log('\n── M) ลำดับความแรงของโทษวันหยุด ──');
 {
   const P = OPT.PENALTY;
-  check(P.CONSECUTIVE_WEEKEND > P.CONSECUTIVE_DAY,
-    'M: เสียสองสุดสัปดาห์ติด แพงกว่าวันธรรมดาติดกัน (' +
-    P.CONSECUTIVE_WEEKEND + ' > ' + P.CONSECUTIVE_DAY + ')');
-  check(P.CONSECUTIVE_DAY > P.CONSECUTIVE_WEEKEND_DAY,
-    'M: วันธรรมดาติดกัน แพงกว่าเสาร์ชนอาทิตย์ในก้อนเดียว (' +
-    P.CONSECUTIVE_DAY + ' > ' + P.CONSECUTIVE_WEEKEND_DAY + ')');
-
   const base = { gapCell: {}, gapWd: {}, gapPer: {}, gapTotal: 0, weekendRatio: 0 };
-  const ctx0 = { weekday: 6, period: 'P2', isWeekend: true, teamRate: 0 };
-  const at = o => pickScore_(base, Object.assign({}, ctx0, o));
+  const wkCtx = { weekday: 7, period: 'P2', isWeekend: true, teamRate: 0 };
+  const dayCtx = { weekday: 3, period: 'P2', isWeekend: false, teamRate: 0 };
+  const w = o => pickScore_(base, Object.assign({}, wkCtx, o));
+  const d = o => pickScore_(base, Object.assign({}, dayCtx, o));
 
-  check(at({ consecutiveWeekendDay: true, consecutiveDay: true }) - at({}) === P.CONSECUTIVE_WEEKEND_DAY,
-    'M: เสาร์ชนอาทิตย์คิดแทนวันติดกัน ไม่บวกซ้อน (ได้ ' +
-    (at({ consecutiveWeekendDay: true, consecutiveDay: true }) - at({})) + ')');
-  check(at({ consecutiveDay: true }) - at({}) === P.CONSECUTIVE_DAY,
-    'M: วันติดกันธรรมดายังคิดเต็ม ' + P.CONSECUTIVE_DAY);
-  check(at({ consecutiveWeekend: true }) - at({}) === P.CONSECUTIVE_WEEKEND,
-    'M: สองสุดสัปดาห์ติดคิดเต็ม ' + P.CONSECUTIVE_WEEKEND);
+  // ราคารวมของแต่ละสถานการณ์ เทียบกับ "วันธรรมดาเดี่ยว ๆ"
+  const plain       = d({});
+  const weekdayPair = d({ consecutiveDay: true }) - plain;
+  const satSunPair  = (w({}) - plain) + (w({ weekendSameBlock: true, consecutiveDay: true }) - plain);
+  const twoWeekends = (w({}) - plain) +
+                      (w({ consecutiveWeekend: true }) - plain);
 
-  // เสาร์+อาทิตย์รวดเดียว ต้องถูกกว่าโดนแยกคนละสุดสัปดาห์เสมอ
-  const rolled = at({ consecutiveWeekendDay: true });
-  const spread = at({ consecutiveWeekend: true });
-  check(rolled < spread,
-    'M: รวบให้จบในสุดสัปดาห์เดียว ถูกกว่าโดนกระจายสองสุดสัปดาห์ (' + rolled + ' < ' + spread + ')');
+  check(twoWeekends > satSunPair,
+    'M: เสียสองสุดสัปดาห์ติด แย่กว่าเสาร์ชนอาทิตย์ (' + twoWeekends + ' > ' + satSunPair + ')');
+  check(satSunPair > weekdayPair,
+    'M: เสาร์ชนอาทิตย์ แย่กว่าวันธรรมดาติดกัน — ไม่มีใครแฮปปี้ที่ได้ทั้งคู่ (' +
+    satSunPair + ' > ' + weekdayPair + ')');
+
+  // ตัวจ่ายเวรตัดสินทีละช่อง จึงต้องให้ "รับต่อให้จบก้อน" ถูกกว่า "เปิดก้อนใหม่"
+  // ไม่งั้นทุกคนจะโดนคนละ 1 วันหยุด แล้วสุดสัปดาห์ที่สองไม่เหลือใครที่ยังว่างทั้งก้อน
+  check(P.WEEKEND_SAME_BLOCK < P.WEEKEND_NEW_BLOCK,
+    'M: เติมวันในก้อนเดิม ถูกกว่าเปิดก้อนใหม่ (' +
+    P.WEEKEND_SAME_BLOCK + ' < ' + P.WEEKEND_NEW_BLOCK + ') — กันไม่ให้ทุกคนเสียคนละก้อน');
+  check(P.WEEKEND_SAME_BLOCK > P.CONSECUTIVE_DAY,
+    'M: แต่ยังแพงกว่าวันธรรมดาติดกัน (' +
+    P.WEEKEND_SAME_BLOCK + ' > ' + P.CONSECUTIVE_DAY + ')');
+
+  // เสาร์ชนอาทิตย์คิดครั้งเดียว ไม่บวกซ้ำกับวันติดกันธรรมดา
+  check(w({ weekendSameBlock: true, consecutiveDay: true }) ===
+        w({ weekendSameBlock: true }),
+    'M: เสาร์ชนอาทิตย์คิดแทนวันติดกัน ไม่บวกซ้อน');
+  // แต่ ศ.→ส. หรือ อา.→จ. ยังคิดวันติดกันตามปกติ
+  check(w({ consecutiveDay: true }) - w({}) === P.CONSECUTIVE_DAY,
+    'M: ศ.→ส. / อา.→จ. ยังคิดโทษวันติดกันเต็ม ' + P.CONSECUTIVE_DAY);
+
+  check(w({ consecutiveWeekend: true }) - w({}) === P.CONSECUTIVE_WEEKEND,
+    'M: เปิดสุดสัปดาห์ก้อนที่สอง บวกเพิ่ม ' + P.CONSECUTIVE_WEEKEND);
 
   // 1 งาน/วัน เป็นกฎแข็งตอน optimize — สองช่วงในวันเดียวกันเกิดไม่ได้อยู่แล้ว
   check(canTakeMoreToday_('staff', 1, true) === false,
@@ -901,6 +915,8 @@ console.log('\n── N) รอบเปิดห้อง กับวันห
   check(rot.every((r, i) => i === 0 || rot[i - 1].date <= r.date), 'N: ผลเรียงตามวันที่');
 
   const wkOf = d => (weekdayOf_(d) === 7 ? addDays_(d, -1) : d);
+  const datesDiff = (a, b) =>
+    Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000);
   const weekends = {};
   rot.forEach(r => {
     if (weekdayOf_(r.date) < 6) return;
@@ -909,6 +925,21 @@ console.log('\n── N) รอบเปิดห้อง กับวันห
   const twoWeekends = Object.keys(weekends).filter(e => weekends[e].size > 1);
   check(twoWeekends.length === 0,
     'N: ไม่มีใครถูกจัดเปิดห้องสองสุดสัปดาห์ติดกัน (เจอ ' + twoWeekends.length + ' คน)');
+
+  // คนพอ (5 คน ต่อวันหยุด 4 วัน) → ต้องไม่มีใครได้เสาร์ชนอาทิตย์เลย
+  const wkPairs = [];
+  Object.keys(weekends).forEach(e => {
+    const mine = rot.filter(r => r.email === e && weekdayOf_(r.date) >= 6)
+                    .map(r => r.date).sort();
+    for (let i = 1; i < mine.length; i++) {
+      const a = datesDiff(mine[i - 1], mine[i]);
+      if (a === 1) wkPairs.push(e);
+    }
+  });
+  check(wkPairs.length === 0,
+    'N: คนพอ → ไม่มีใครได้เสาร์ชนอาทิตย์ (เจอ ' + wkPairs.length + ' คน)');
+  check(Object.keys(weekends).length === 4,
+    'N: วันหยุด 4 วันกระจายให้ 4 คนคนละวัน (ได้ ' + Object.keys(weekends).length + ' คน)');
 
   const perPerson = {};
   rot.forEach(r => { perPerson[r.email] = (perPerson[r.email] || 0) + 1; });
