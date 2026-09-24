@@ -1,0 +1,682 @@
+/**
+ * Optimize.js — ตัวสั่งงาน ที่เรียกกฎทั้งหมดใน Optimizer.js มาทำงานจริง
+ * ────────────────────────────────────────────────────────────────────────
+ * Optimizer.js เก็บ "กฎ" เป็นฟังก์ชันบริสุทธิ์ ไม่แตะชีตเลย
+ * ไฟล์นี้คือคนที่อ่านชีต เรียกกฎตามลำดับ แล้วเขียนผลกลับลงชีต
+ *
+ * ลำดับงาน
+ *   A. จัดห้อง      แต่ละตอน → เลือกห้องแบบพอดีที่สุดในโซนเดียวกัน → แบ่งช่วงรหัส นศ.
+ *   B. กระจายข้อสอบ  แต่ละช่วงสอบ นับโซนที่มีห้อง → 1 โซน = 1 คนกระจาย
+ *   C. จ่ายเวรคุมสอบ  เรียงคนด้วยกฎความเป็นธรรม 4 แกน แล้วจ่ายทีละที่นั่ง
+ *   D. เปิดห้อง      สลับวันตามรอบหมุนเวียน
+ *   E. เขียนผล      ไม่ลบของเดิม ตีตราแทนที่ แล้วออกใบใหม่
+ *
+ * ⛔ กฎเหล็กที่ต้องไม่พังไม่ว่าอะไรจะเกิดขึ้น
+ *   • ห้ามลบแถวใน Duties — จัดร่างใหม่ = supersedeDuties_() ตีตราของเดิมว่ายกเลิก
+ *   • ห้ามจ่ายเวรทับช่วงที่คนแจ้งไม่ว่างไว้ (hard constraint)
+ *   • ห้ามจ่ายเวรให้อาจารย์นอกจากวิชาของตัวเอง — optimize ไม่เพิ่มงานให้อาจารย์
+ *   • จัดคนไม่ครบ ต้องขึ้นเป็นปัญหาในทะเบียน ไม่ใช่เงียบแล้วปล่อยผ่าน
+ */
+
+/** อ่านทุกอย่างที่ต้องใช้จัดร่าง ครั้งเดียว — Apps Script ช้าที่สุดตรงการอ่านชีตซ้ำ */
+function optimizeContext_(session) {
+  const db = getDb_();
+  const dst = ssById_('DEST_SCHEDULE_ID', DEST.SCHEDULE);
+
+  const sections = readSheet_(dst, 'ETL_Sections').filter(function (r) {
+    return String(r.Session_ID).trim() === session &&
+           String(r.Include).toUpperCase() === 'TRUE';
+  // ตอนเพิ่มต้องเดินเข้าท่อเดียวกับตอนปกติ ไม่งั้น "ขอให้จัดห้องให้ด้วย"
+  // จะจบลงที่ชีตอย่างเดียวและไม่มีใครได้ห้องจริง
+  }).concat(extraSections_(dst, session));
+
+  let rooms = sessionRooms_(session).filter(function (r) { return r.active !== false; });
+  const slotMap = roomSlotMap_(session);
+
+  // อาจารย์คนเดียวกันสอบหลายวิชาพร้อมกัน + ห้องพอรวม -> รวมเป็นตอนเดียว กันขาดคนคุมห้องที่สอง
+  const facMerge = mergeFacultySections_(sections, rooms);
+  const mergedSections = facMerge.sections;
+  const facultyMergeMap = facMerge.mergeMap;
+
+  const settings = {};
+  readSheet_(db, 'People_Settings').forEach(function (r) {
+    if (String(r.Active).toUpperCase() === 'FALSE') return;
+    settings[String(r.Email).toLowerCase()] = r;
+  });
+  const contacts = {};
+  readSheet_(db, 'Contacts').forEach(function (r) {
+    contacts[String(r.Email).toLowerCase()] = r;
+  });
+
+  const unavail = {};
+  readSheet_(db, 'Unavailability').forEach(function (r) {
+    if (String(r.Session_ID).trim() !== session) return;
+    const k = String(r.Email).toLowerCase() + '|' + ymd_(r.Exam_Date);
+    (unavail[k] = unavail[k] || []).push(String(r.Period || ''));
+  });
+
+  // รายชื่อนักศึกษาจริงรายตอน — ใช้แบ่งช่วงรหัสเข้าห้อง (เรียงตามรหัสจากน้อยไปมาก)
+  const roster = {};
+  readSheet_(dst, 'ETL_Students').forEach(function (r) {
+    if (String(r.Session_ID).trim() !== session) return;
+    const k = String(r.Section_Key);
+    (roster[k] = roster[k] || []).push({
+      id: String(r.Student_ID), name: String(r.Name || ''), sname: String(r.SName || '')
+    });
+  });
+  // ตอนที่ถูกรวมเพราะอาจารย์คนเดียวกัน — รวมรายชื่อนักศึกษาของทุกตอนย่อยเข้าด้วยกันด้วย
+  Object.keys(facultyMergeMap).forEach(function (mergedKey) {
+    const combined = [];
+    facultyMergeMap[mergedKey].forEach(function (origKey) {
+      (roster[origKey] || []).forEach(function (st) { combined.push(st); });
+    });
+    if (combined.length) roster[mergedKey] = combined;
+  });
+
+  const stacks = buildStacks_(session);
+  // สต๊อก "ชั้นที่ 2" เฉพาะบทบาทจ่ายข้อสอบ — กันไม่ให้คนจ่ายข้อสอบได้ช่องเดิมซ้ำ ๆ
+  // แยกจากภาพรวม แต่ยังพับกลับเข้าสต๊อกภาพรวมทุกครั้งที่จ่าย (ดู assignDuties_)
+  const distStacks = buildStacks_(session, 'จ่ายข้อสอบ');
+  const byEmail = {};
+  stacks.people.forEach(function (p) { byEmail[p.email] = p; });
+
+  return { db: db, dst: dst, session: session, sections: mergedSections, rooms: rooms,
+           slotMap: slotMap, settings: settings, contacts: contacts,
+           unavail: unavail, roster: roster, stacks: stacks, distStacks: distStacks,
+           facultyMergeMap: facultyMergeMap,
+           stackOf: byEmail };
+}
+
+/** ห้องนี้ว่างตลอดช่วงเวลาจริงของการสอบไหม — ครึ่งชั่วโมงเดียวไม่ว่างก็ใช้ไม่ได้ */
+function roomFreeFor_(ctx, roomCode, date, start, end) {
+  const rec = ctx.slotMap[roomCode + '|' + date];
+  if (!rec) return true;                 // ยังไม่เคยตั้งตารางห้อง = ถือว่าว่างทั้งวัน
+  const idx = slotsCovering_(start, end);
+  if (!idx.length) return true;
+  for (let i = 0; i < idx.length; i++) {
+    if (rec.bits.charAt(idx[i]) !== '1') return false;
+  }
+  return true;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   A) จัดห้อง
+   ══════════════════════════════════════════════════════════════ */
+/**
+ * แต่ละตอนได้ห้องอะไรบ้าง และเด็กรหัสไหนอยู่ห้องไหน
+ * ห้องถูกจองแบบกันชนกัน — ห้องที่ถูกใช้ในช่วงเวลาที่ทับกันแล้ว จะไม่ถูกเลือกซ้ำ
+ */
+function planRooms_(ctx) {
+  const out = [], problems = [];
+  const busy = {};   // roomCode|date → [{from,to}] ช่วงที่ถูกจองไปแล้ว
+
+  const taken = function (code, date, w) {
+    const list = busy[code + '|' + date] || [];
+    for (let i = 0; i < list.length; i++) {
+      if (timeOverlap_(w.from, w.to, list[i].from, list[i].to)) return true;
+    }
+    return false;
+  };
+
+  // ตอนที่นักศึกษาเยอะกว่าได้เลือกห้องก่อน ไม่งั้นตอนใหญ่จะหาห้องพอดีไม่ได้
+  const ordered = ctx.sections.slice().sort(function (a, b) {
+    return Number(b.Students || 0) - Number(a.Students || 0);
+  });
+
+  ordered.forEach(function (sec) {
+    const date = ymd_(sec.Exam_Date);
+    const start = hm_(sec.Start_Time), end = hm_(sec.End_Time);
+    const w = { from: mins_(start), to: mins_(end) };
+    const students = Number(sec.Students || 0);
+    const key = String(sec.Section_Key);
+
+    if (!date || !start || !end) {
+      problems.push({ code: 'ETL_NO_SCHEDULE', key: key,
+        detail: 'ตอน ' + key + ' ยังไม่มีวันหรือเวลาสอบ จึงจัดห้องให้ไม่ได้' });
+      return;
+    }
+    if (!students) {
+      problems.push({ code: 'ETL_STUDENTS_MISSING', key: key,
+        detail: (String(sec.Is_Extra) === 'TRUE'
+          ? 'ตอนเพิ่ม ' + key + ' ยังไม่ได้กรอกจำนวนคนที่นั่ง onsite'
+          : 'ตอน ' + key + ' ไม่มีจำนวนนักศึกษา จึงคำนวณห้องและคนคุมไม่ได้') });
+      return;
+    }
+
+    const free = ctx.rooms.filter(function (r) {
+      return roomFreeFor_(ctx, r.code, date, start, end) && !taken(r.code, date, w);
+    });
+    const picked = pickRooms_(students, free);
+
+    if (!picked || !picked.length) {
+      problems.push({ code: 'ROOM_SEATS_SHORT', key: key,
+        detail: 'ตอน ' + key + ' (' + students + ' คน) ' + date + ' ' + start + '–' + end +
+                ' หาห้องที่นั่งพอในโซนเดียวกันไม่ได้' });
+      return;
+    }
+
+    // splitStudents_ ต้องการ "รายชื่อ" ไม่ใช่ "จำนวน"
+    // ถ้ายังไม่มีรายชื่อจริง (ทะเบียนยังไม่ส่งมา) ใช้ตัวแทนเพื่อให้จำนวนต่อห้องถูกต้อง
+    // แต่จะไม่มีช่วงรหัสจริงให้แสดง ซึ่งดีกว่าเดาเลขรหัสขึ้นมาเอง
+    const list = (ctx.roster && ctx.roster[key]) ? ctx.roster[key] : null;
+    const hasRealIds = !!(list && list.length >= students);
+    const roll = hasRealIds ? list.slice(0, students) : [];
+    if (!hasRealIds) for (let i = 0; i < students; i++) roll.push({ id: '', placeholder: true });
+
+    const split = splitStudents_(roll, picked);
+    const facIdx = facultyRoomIndex_(split);
+    const owner = String(sec.Responsible_Email || '').toLowerCase();
+    const ownerIsFaculty = owner &&
+      String((ctx.contacts[owner] || {}).Type || '') === 'faculty';
+
+    picked.forEach(function (room, i) {
+      const n = (split[i] && split[i].students) ? split[i].students.length : 0;
+      if (!n) return;               // ห้องที่ไม่มีคนนั่ง ไม่ต้องจองและไม่ต้องหาคนคุม
+      busy[room.code + '|' + date] = (busy[room.code + '|' + date] || []).concat([w]);
+      const seatList = (split[i] && split[i].students) ? split[i].students : [];
+      const inRoom = seatList.length;
+      const hasFaculty = ownerIsFaculty && i === facIdx;
+      // จองห้องให้ แต่ไม่นับเป็นภาระคุมสอบของคณะ (อาจารย์ภายนอก/อาจารย์ชั่วคราว)
+      const noDuty = String(sec.Is_Extra) === 'TRUE' &&
+                     String(sec.Needs_Invigilation).toUpperCase() !== 'TRUE';
+      out.push({
+        sectionKey: key, course: String(sec.Course_Code), sec: String(sec.Sec || ''),
+        lab: String(sec.Lab || ''), room: room.code, zone: room.zone || room.building || '',
+        seq: i + 1, date: date, start: start, end: end, window: w,
+        period: periodOfStart_(start),
+        students: inRoom,
+        idFrom: hasRealIds && seatList.length ? String(seatList[0].id) : '',
+        idTo: hasRealIds && seatList.length ? String(seatList[seatList.length - 1].id) : '',
+        seats: seatList,
+        hasFaculty: hasFaculty, facultyEmail: hasFaculty ? owner : '',
+        hasRealIds: hasRealIds,
+        isExtra: String(sec.Is_Extra) === 'TRUE',
+        extraKind: String(sec.Extra_Kind || ''),
+        noDuty: noDuty,
+        // อาจารย์เจ้าของวิชานับเป็นคนคุม 1 คนในห้องที่เขาอยู่
+        staffNeeded: noDuty ? 0 : staffNeeded_(inRoom, hasFaculty ? 1 : 0, 0)
+      });
+    });
+  });
+
+  return { allocations: out, problems: problems };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   B) กระจายข้อสอบ
+   ══════════════════════════════════════════════════════════════ */
+/**
+ * แต่ละช่วงสอบต้องมีคนกระจายข้อสอบกี่คน — 1 โซนที่มีห้อง = 1 คน
+ * ถ้าโซนนั้นมีห้องเดียว คนกระจายคุมสอบห้องนั้นไปด้วยได้ นับเป็นงานเดียว
+ */
+function planDistributors_(allocations) {
+  const slots = {};
+  allocations.forEach(function (a) {
+    // ห้องที่กันไว้ให้แต่ไม่นับเป็นภาระของคณะ ไม่ต้องมีคนเดินจ่ายข้อสอบให้
+    if (a.noDuty) return;
+    const k = a.date + '|' + a.start + '|' + a.end;
+    if (!slots[k]) slots[k] = { date: a.date, start: a.start, end: a.end,
+                                period: a.period, window: a.window, zones: {} };
+    const z = a.zone || '(ไม่ระบุโซน)';
+    (slots[k].zones[z] = slots[k].zones[z] || []).push(a);
+  });
+
+  Object.keys(slots).forEach(function (k) {
+    const s = slots[k];
+    const counts = {};
+    Object.keys(s.zones).forEach(function (z) { counts[z] = s.zones[z].length; });
+    s.distributorsNeeded = distributorsNeeded_(counts);
+    s.zoneList = Object.keys(s.zones).map(function (z) {
+      return { zone: z, rooms: s.zones[z],
+               // โซนที่มีห้องเดียว คนกระจายคุมห้องนั้นได้เลย
+               canAlsoInvigilate: distCanInvigilate_(s.zones[z].length) };
+    });
+  });
+  return slots;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   C) จ่ายเวร
+   ══════════════════════════════════════════════════════════════ */
+/** คนนี้แจ้งไม่ว่างวันนี้ช่วงนี้ไว้ไหม — เป็นกฎแข็ง ห้ามฝ่าฝืนทุกกรณี */
+function isBlocked_(ctx, email, date, period) {
+  const rows = ctx.unavail[email + '|' + date];
+  if (!rows) return false;
+  for (let i = 0; i < rows.length; i++) {
+    if (!rows[i] || rows[i] === period) return true;
+  }
+  return false;
+}
+
+/**
+ * จ่ายเวรทั้งรอบ
+ * โครงคิด: ไล่ทีละช่วงสอบ · คนกระจายข้อสอบก่อน (ตัวเลือกน้อยกว่า) แล้วค่อยคนคุมสอบ
+ * ทุกครั้งที่จ่าย จะอัปเดตสต๊อกของคนนั้นทันที รอบถัดไปจึงเห็นภาระล่าสุดเสมอ
+ */
+function assignDuties_(ctx, slots) {
+  const teamRate = ctx.stacks.teamRate;
+  const shares = ctx.stacks.shares;
+
+  // ผู้เล่น: เฉพาะพนักงานเท่านั้น — optimize ไม่เพิ่มงานให้อาจารย์
+  const pool = ctx.stacks.people.filter(function (p) {
+    const st = ctx.settings[p.email];
+    if (!st) return false;
+    return String((ctx.contacts[p.email] || {}).Type || 'support') !== 'faculty';
+  });
+  const live = {};
+  pool.forEach(function (p) {
+    live[p.email] = JSON.parse(JSON.stringify(p));
+    live[p.email].jobsToday = {};
+    live[p.email].round = 0;
+    live[p.email].datesWorked = {};   // ใช้เช็กวันติดกัน (CONSECUTIVE_DAY) ตอนให้คะแนน
+  });
+
+  const keys = Object.keys(slots).sort();
+  let totalNeed = 0;
+  keys.forEach(function (k) {
+    const s = slots[k];
+    s.zoneList.forEach(function (z) {
+      z.rooms.forEach(function (r) { totalNeed += r.staffNeeded; });
+    });
+    totalNeed += s.distributorsNeeded;
+  });
+  const baseCap = perPersonCap_(totalNeed, pool.length);
+
+  const duties = [], shortages = [];
+
+  /**
+   * เวรเปิดห้อง — คนละเรื่องกับคุมสอบ/จ่ายข้อสอบ แต่ต้องนับเข้าสต๊อกเดียวกัน
+   * เพื่อให้ความเป็นธรรมของรอบนี้และรอบถัดไปเห็นภาระของผู้เปิดห้องด้วย
+   *   • 1 วัน = 1 เวร ไม่ว่าจะมีกี่ช่วงสอบในวันนั้น
+   *   • ลงความถี่ (ช่อง วัน×ช่วง) ด้วยเวลา "เริ่มของรอบแรกของวันนั้น" เท่านั้น
+   *   • คนเปิดห้อง (ถ้า Invig_Eligible=TRUE) รับคุมสอบเพิ่มได้เฉพาะตอนขาดคนจริง ๆ
+   *     — ดู fallback ใน choose() ด้านล่าง คนที่คุมสอบไม่ได้ (Invig_Eligible=FALSE)
+   *     จะไม่มีทางถูกเลือกเป็น fallback เลย แม้จะเป็นผู้เปิดห้องวันนั้นก็ตาม
+   */
+  const dayFirstSlot = {};
+  Object.keys(slots).forEach(function (k) {
+    const s = slots[k];
+    const cur = dayFirstSlot[s.date];
+    if (!cur || mins_(s.start) < mins_(cur.start)) {
+      dayFirstSlot[s.date] = { start: s.start, end: s.end, period: s.period };
+    }
+  });
+  const openerPlan = planOpeners_(ctx, slots);
+  const openerOfDay = {};
+  openerPlan.forEach(function (o) { openerOfDay[o.date] = o.email; });
+
+  /**
+   * สต๊อก "ชั้นที่ 2" เฉพาะบทบาทจ่ายข้อสอบ — แยกจากภาพรวมโดยสิ้นเชิง
+   * เหตุผล: pool จ่ายข้อสอบมีคนน้อย (7-8 คน) ถ้าใช้สต๊อกภาพรวมปนกับคุมสอบ
+   * คนที่คุมสอบน้อยพอดีจะโดนดันมาจ่ายข้อสอบซ้ำช่องเดิม ๆ เพราะคะแนนภาพรวมต่ำอยู่แล้ว
+   * ชั้นนี้จึงมีสัดส่วนงาน (distShares) และค่ากลางทีม (distTeamRate) ของตัวเอง
+   * เลือกคนจ่ายข้อสอบด้วยชั้นนี้ก่อน แล้วค่อยพับผลกลับเข้าสต๊อกภาพรวม (live) ตามปกติใน give()
+   * เพื่อให้ชั้นคุมสอบที่ทำงานทีหลัง เห็นภาระรวมล่าสุดของทุกคนเหมือนเดิม
+   */
+  const distShares = ctx.distStacks.shares, distTeamRate = ctx.distStacks.teamRate;
+  const liveDist = {};
+  ctx.distStacks.people.forEach(function (p) { liveDist[p.email] = JSON.parse(JSON.stringify(p)); });
+
+  /** เลือกคนที่ควรได้เวรนี้ที่สุด — คืน null ถ้าไม่เหลือใครที่รับได้จริง */
+  const choose = function (ctxSlot, need) {
+    const cands = [];
+    Object.keys(live).forEach(function (e) {
+      const p = live[e], st = ctx.settings[e];
+      if (need === 'invig' && String(st.Invig_Eligible).toUpperCase() === 'FALSE') return;
+      if (need === 'dist' && String(st.Distributor_Pool).toUpperCase() !== 'TRUE') return;
+      if (isBlocked_(ctx, e, ctxSlot.date, ctxSlot.period)) return;     // กฎแข็ง
+      if (ctxSlot.busy[e]) return;                                      // ชนเวลาจริงในช่วงนี้
+      if (!canTakeMoreToday_('support', p.jobsToday[ctxSlot.date] || 0, true)) return;
+      if (p.round >= capFor_(p, baseCap)) return;
+      cands.push(p);
+    });
+    if (cands.length) {
+      // เวรวันติดกัน (เมื่อวาน/พรุ่งนี้เขามีเวรอยู่แล้วไหม) เป็นคุณสมบัติของ "คนคนนั้น" ไม่ใช่ของช่วงเวลา
+      // เลยต้องคำนวณแยกทีละผู้สมัคร ไม่ใช่ค่าเดียวใช้ร่วมกันทั้งช่วงแบบ adjacentSameDay/isWeekend
+      const prevDate = addDays_(ctxSlot.date, -1), nextDate = addDays_(ctxSlot.date, 1);
+      const scoreOf = function (email, stockForScore) {
+        const worked = live[email].datesWorked;
+        const consecutiveDay = !!(worked[prevDate] || worked[nextDate]);
+        // เสาร์/อาทิตย์นี้ กับเสาร์/อาทิตย์ที่แล้ว (มองย้อน 6 วัน หาวันหยุดที่เคยได้เวร) ได้ทั้งคู่ไหม
+        let consecutiveWeekend = false;
+        if (ctxSlot.isWeekend) {
+          for (let back = 1; back <= 6; back++) {
+            const d = addDays_(ctxSlot.date, -back);
+            if (worked[d] && weekdayOf_(d) >= 6) { consecutiveWeekend = true; break; }
+          }
+        }
+        const slotCtxForThis = Object.assign({}, ctxSlot,
+          { consecutiveDay: consecutiveDay, consecutiveWeekend: consecutiveWeekend });
+        return pickScore_(stockForScore, slotCtxForThis);
+      };
+      if (need === 'dist') {
+        // ให้คะแนนด้วยสต๊อกชั้นจ่ายข้อสอบโดยเฉพาะ ไม่ใช่ภาพรวม — กันได้ช่องเดิมซ้ำ ๆ
+        cands.sort(function (a, b) {
+          return scoreOf(a.email, liveDist[a.email]) - scoreOf(b.email, liveDist[b.email]);
+        });
+      } else {
+        cands.sort(function (a, b) {
+          return scoreOf(a.email, a) - scoreOf(b.email, b);
+        });
+      }
+      return cands[0];
+    }
+    // ไม่เหลือใครเลยจริง ๆ — ทางสำรองเฉพาะคุมสอบ: ผู้เปิดห้องของวันนั้น ถ้าคุมสอบได้
+    // (Invig_Eligible=FALSE ตัดสิทธิ์ทันทีที่เงื่อนไขด้านบน คนที่คุมสอบไม่ได้จึงไม่มีทางถูกเลือกตรงนี้)
+    // ข้ามเพดาน 1 งาน/วันเฉพาะกรณีนี้ เพราะเป็นทางสำรองจริง ๆ ไม่ใช่ตัวเลือกปกติ
+    if (need === 'invig') {
+      const oe = openerOfDay[ctxSlot.date];
+      const op = oe && live[oe], ost = oe && ctx.settings[oe];
+      if (op && ost && String(ost.Invig_Eligible).toUpperCase() === 'TRUE' &&
+          !isBlocked_(ctx, oe, ctxSlot.date, ctxSlot.period) && !ctxSlot.busy[oe]) {
+        return op;
+      }
+    }
+    return null;
+  };
+
+  /** บันทึกว่าคนนี้ได้เวรนี้ แล้วอัปเดตสต๊อกทันทีเพื่อให้รอบถัดไปเห็นของจริง */
+  const give = function (p, slot, role, alloc) {
+    p.total += 1;
+    p.round += 1;
+    p.jobsToday[slot.date] = (p.jobsToday[slot.date] || 0) + 1;
+    if (live[p.email]) live[p.email].datesWorked[slot.date] = true;  // เผื่อ p เป็น liveDist/obj ชั่วคราว
+    const wd = weekdayOf_(slot.date);
+    const ck = cellKey_(wd, slot.period);
+    p.byCell[ck] = (p.byCell[ck] || 0) + 1;
+    p.byWeekday[wd] = (p.byWeekday[wd] || 0) + 1;
+    p.byPeriod[slot.period] = (p.byPeriod[slot.period] || 0) + 1;
+    attachGaps_(p, shares, teamRate);
+    slot.busy[p.email] = true;
+    duties.push({
+      email: p.email, date: slot.date, start: slot.start, end: slot.end,
+      period: slot.period, weekday: wd, role: role,
+      sectionKey: alloc ? alloc.sectionKey : '',
+      room: alloc ? alloc.room : (role === 'จ่ายข้อสอบ' ? '' : '')
+    });
+    // ชั้นที่ 2: จ่ายข้อสอบมีสต๊อกของตัวเองแยกต่างหาก อัปเดตคู่กันทุกครั้งที่จ่ายจริง
+    // ไม่แตะ rounds/jobsToday ของชั้นนี้ — แค่ byCell/byWeekday/byPeriod/total ก็พอให้
+    // gapCell/gapTotal ของเขาสูงขึ้นทันที ทำให้รอบจ่ายข้อสอบถัดไปในรอบเดียวกันเลือกคนอื่นก่อน
+    if (role === 'จ่ายข้อสอบ' && liveDist[p.email]) {
+      const dp = liveDist[p.email];
+      dp.byCell[ck] = (dp.byCell[ck] || 0) + 1;
+      dp.byWeekday[wd] = (dp.byWeekday[wd] || 0) + 1;
+      dp.byPeriod[slot.period] = (dp.byPeriod[slot.period] || 0) + 1;
+      dp.total += 1;
+      attachGaps_(dp, distShares, distTeamRate);
+    }
+  };
+
+  // เวรเปิดห้องมาก่อนเวรอื่นของวันนั้นเสมอ — ให้ jobsToday ของผู้เปิดห้องถูกนับไว้ก่อน
+  // แล้ว canTakeMoreToday_ จะกันไม่ให้เขาถูกเลือกซ้ำแบบปกติในวันเดียวกันเองโดยไม่ต้องเขียนกฎเพิ่ม
+  Object.keys(openerOfDay).forEach(function (date) {
+    const email = openerOfDay[date];
+    const p = live[email];
+    const fp = dayFirstSlot[date];
+    if (!p || !fp) return;
+    give(p, { date: date, start: fp.start, end: fp.end, period: fp.period, busy: {} }, 'เปิดห้อง', null);
+  });
+
+  keys.forEach(function (k) {
+    const s = slots[k];
+    const wd = weekdayOf_(s.date);
+    const slotCtx = {
+      date: s.date, period: s.period, weekday: wd, teamRate: teamRate,
+      isWeekend: wd >= 6, adjacentSameDay: false, consecutiveDay: false,
+      busy: {}
+    };
+
+    // ── C1) คนกระจายข้อสอบ — โซนละ 1 คน ──
+    s.zoneList.forEach(function (z) {
+      const p = choose(slotCtx, 'dist');
+      if (!p) {
+        shortages.push({ code: 'DIST_POOL_SHORT',
+          key: s.date + ' ' + s.start + ' โซน ' + z.zone,
+          detail: 'ไม่มีคนในกลุ่มจ่ายข้อสอบที่ว่าง ' + s.date + ' ' + s.start + '–' + s.end +
+                  ' โซน ' + z.zone });
+        return;
+      }
+      give(p, slotCtx, 'จ่ายข้อสอบ', null);
+      z.distributor = p.email;
+      // โซนห้องเดียว: คนกระจายคุมห้องนั้นไปด้วย ลดคนคุมที่ต้องหาลง 1
+      if (z.canAlsoInvigilate && z.rooms.length === 1) {
+        z.rooms[0].staffNeeded = staffNeeded_(
+          z.rooms[0].students, z.rooms[0].hasFaculty ? 1 : 0, 1);
+        z.rooms[0].distHelps = p.email;
+      }
+    });
+
+    // ── C2) คนคุมสอบ ──
+    const allRooms = [];
+    s.zoneList.forEach(function (z) {
+      z.rooms.forEach(function (r) { allRooms.push(r); });
+    });
+
+    // อาจารย์คนหนึ่งอยู่ได้ห้องเดียวต่อช่วง แม้จะเป็นเจ้าของหลายตอนที่สอบพร้อมกัน
+    // ห้องที่เหลือของเขาต้องเปลี่ยนเป็นให้พนักงานคุมแทน ไม่ใช่นับว่ามีอาจารย์อยู่
+    const facSeen = {};
+    allRooms.forEach(function (r) {
+      if (!r.hasFaculty || !r.facultyEmail) return;
+      if (facSeen[r.facultyEmail]) {
+        r.hasFaculty = false;
+        r.staffNeeded = staffNeeded_(r.students, 0, r.distHelps ? 1 : 0);
+        shortages.push({ code: 'FACULTY_DOUBLE_BOOKED', key: r.facultyEmail + '@' + s.date,
+          detail: r.facultyEmail + ' เป็นเจ้าของหลายตอนที่สอบพร้อมกัน ' +
+                  s.date + ' ' + s.start + '–' + s.end + ' · ห้อง ' + r.room +
+                  ' (' + r.sectionKey + ') จึงต้องใช้พนักงานคุมแทน' });
+        return;
+      }
+      facSeen[r.facultyEmail] = true;
+    });
+
+    // ห้องที่ต้องการคนมากกว่าได้เลือกก่อน (คำนวณใหม่แล้วหลังปรับเรื่องอาจารย์)
+    allRooms.sort(function (a, b) { return b.staffNeeded - a.staffNeeded; });
+
+    allRooms.forEach(function (r) {
+      for (let i = 0; i < r.staffNeeded; i++) {
+        const p = choose(slotCtx, 'invig');
+        if (!p) {
+          shortages.push({ code: 'STAFF_SHORT',
+            key: r.sectionKey + '@' + r.room,
+            detail: 'คนคุมสอบไม่พอ ' + s.date + ' ' + s.start + '–' + s.end +
+                    ' ห้อง ' + r.room + ' (' + r.sectionKey + ') ขาดอีก ' +
+                    (r.staffNeeded - i) + ' คน' });
+          break;
+        }
+        give(p, slotCtx, 'คุมสอบ', r);
+      }
+      // อาจารย์เจ้าของวิชาได้เวรของตัวเอง — ไม่ผ่าน optimizer และไม่นับเป็นภาระที่จัดให้
+      if (r.hasFaculty && r.facultyEmail) {
+        duties.push({
+          email: r.facultyEmail, date: s.date, start: s.start, end: s.end,
+          period: s.period, weekday: wd, role: 'อาจารย์คุมวิชาตนเอง',
+          sectionKey: r.sectionKey, room: r.room
+        });
+      }
+    });
+  });
+
+  return { duties: duties, shortages: shortages, baseCap: baseCap, totalNeed: totalNeed };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   D+E) เปิดห้อง และเขียนผล
+   ══════════════════════════════════════════════════════════════ */
+function planOpeners_(ctx, slots) {
+  const dates = {};
+  Object.keys(slots).forEach(function (k) { dates[slots[k].date] = 1; });
+  const openers = Object.keys(ctx.settings).filter(function (e) {
+    return String(ctx.settings[e].Opener_Rotation).toUpperCase() === 'TRUE';
+  }).sort();
+  return proposeOpenerRotation_(Object.keys(dates).sort(), openers);
+}
+
+/**
+ * จัดร่างตารางเวรทั้งรอบ
+ * ปลอดภัยที่จะกดซ้ำ — ของเดิมไม่ถูกลบ แต่ถูกตีตราว่าถูกแทนที่ด้วยร่างรุ่นใหม่
+ */
+function runOptimizer(sessionId) {
+  const session = sessionId || DEFAULT_SESSION;
+  const who = Session.getActiveUser().getEmail() || 'web';
+  const lock = LockService.getScriptLock();
+  lock.waitLock(60000);
+  try {
+    const db = getDb_();
+    const sess = readSheet_(db, 'Sessions').filter(function (r) {
+      return String(r.Session_ID).trim() === session;
+    })[0];
+    if (!sess) throw new Error('ไม่พบรอบสอบ ' + session);
+    const status = String(sess.Status || '');
+    if (['Locked', 'Swap', 'Final', 'Closed'].indexOf(status) >= 0)
+      throw new Error('รอบนี้ล็อกร่างไปแล้ว (สถานะ ' + status + ') จัดร่างใหม่ไม่ได้\n\n' +
+                      'ถ้าต้องแก้จริง ต้องปลดล็อกก่อน ซึ่งจะทำให้ stack ของรอบนี้ถูกคำนวณใหม่');
+
+    // ปัญหาระดับห้ามไปต่อ ต้องเคลียร์ก่อนเสมอ ไม่งั้นร่างที่ได้จะอิงข้อมูลผิด
+    assertNoBlockers_(session);
+
+    const ctx = optimizeContext_(session);
+    if (!ctx.sections.length) throw new Error('ยังไม่มีตอนที่เข้าสอบกลางในรอบนี้ — ต้องผ่านด่านแรกก่อน');
+    if (!ctx.rooms.length) throw new Error('รอบนี้ยังไม่มีห้องสอบ — ไปตั้งที่หน้าจัดการห้องก่อน');
+
+    const roomPlan = planRooms_(ctx);
+    const slots = planDistributors_(roomPlan.allocations);
+    const assign = assignDuties_(ctx, slots);
+    const openers = planOpeners_(ctx, slots);
+
+    // ── เขียนผล ──
+    const version = currentDraftVersion_(session) + 1;
+    const old = readSheet_(db, 'Duties').filter(function (r) {
+      return String(r.Session_ID).trim() === session && String(r.Status) !== 'ยกเลิก';
+    }).map(function (r) { return String(r.Duty_ID); });
+    if (old.length) supersedeDuties_(session, old, 'จัดร่างใหม่ รุ่นที่ ' + version, {});
+
+    const stamp = now_();
+    let seq = 0;
+    const dutyRows = assign.duties.map(function (d) {
+      seq++;
+      return ['DTY-' + session + '-' + ('000000' + seq).slice(-6), session,
+              d.date, d.start, d.end, d.period, d.weekday, d.role,
+              d.sectionKey, d.room, d.email, 'รอยืนยัน', 'draft',
+              version, '', '', stamp];
+    });
+    if (dutyRows.length) {
+      const sh = db.getSheetByName('Duties');
+      sh.getRange(sh.getLastRow() + 1, 1, dutyRows.length, dutyRows[0].length)
+        .setValues(dutyRows);
+    }
+
+    writeSessionSheet_(db, 'Room_Assignments', SCHEMA.Room_Assignments.headers,
+      roomPlan.allocations.map(function (a) {
+        return [session, a.sectionKey, a.course, a.sec, a.lab, a.room, a.zone,
+                a.seq, a.date, a.start, a.end, a.students, a.idFrom, a.idTo,
+                a.hasFaculty ? 'TRUE' : 'FALSE', a.staffNeeded, who, stamp];
+      }), session, ['Student_ID_From', 'Student_ID_To', 'Start_Time', 'End_Time']);
+
+    // ── ผังที่นั่งรายคน ──
+    // เรียงรหัสนักศึกษาจากน้อยไปมากภายในตอน แล้วตัดเข้าห้องตามลำดับที่ splitStudents_ แบ่งไว้
+    // (ห้องเรียงตามชั้น→รหัสห้อง เด็กรหัสติดกันจึงได้อยู่ห้องใกล้กัน)
+    // เขียนเฉพาะตอนที่มีรายชื่อจริงจากทะเบียน — ตอนที่ใช้ตัวแทนจะข้าม ไม่เดาเลขรหัส
+    const seatRows = [];
+    let noRoster = 0;
+    roomPlan.allocations.forEach(function (a) {
+      if (!a.hasRealIds) { noRoster++; return; }
+      a.seats.forEach(function (st, i) {
+        seatRows.push([session, a.sectionKey, a.course, a.sec, a.room, i + 1,
+                       String(st.id), String(st.name || ''), String(st.sname || ''),
+                       a.date, a.start, stamp]);
+      });
+    });
+    writeSessionSheet_(db, 'Seat_Assignments', SCHEMA.Seat_Assignments.headers,
+      seatRows, session, ['Section_Key', 'Course_Code', 'Sec', 'Room_Code',
+                          'Student_ID', 'Exam_Date', 'Start_Time']);
+
+    writeSessionSheet_(db, 'Room_Openers', SCHEMA.Room_Openers.headers,
+      openers.map(function (o) {
+        return [session, o.date, weekdayOf_(o.date), o.email, '', 'สลับวันอัตโนมัติ', who, stamp];
+      }), session, []);
+
+    // ── ปัญหาที่เจอ ต้องขึ้นทะเบียน ไม่ใช่เงียบ ──
+    // ปิดปัญหาเดิมของขั้นนี้ก่อน แล้วค่อยยกของรอบใหม่ขึ้น ไม่งั้นจะค้างสะสม
+    // ใช้รหัสกลางที่ทะเบียนปัญหารู้จักอยู่แล้ว ไม่ตั้งรหัสใหม่เอง
+    ['ROOM_SEATS_SHORT', 'STAFF_SHORT', 'DIST_POOL_SHORT', 'ETL_NO_SCHEDULE',
+     'ETL_STUDENTS_MISSING', 'FACULTY_DOUBLE_BOOKED'].forEach(function (c) {
+      try { resolveIssues_(session, c); } catch (e) { Logger.log('resolve ' + c + ': ' + e.message); }
+    });
+    const ENTITY = { ROOM_SEATS_SHORT: 'slot', STAFF_SHORT: 'slot',
+                     DIST_POOL_SHORT: 'slot', ETL_NO_SCHEDULE: 'section',
+                     ETL_STUDENTS_MISSING: 'section', FACULTY_DOUBLE_BOOKED: 'person' };
+    roomPlan.problems.concat(assign.shortages).forEach(function (p) {
+      try { raiseIssue_(session, p.code, ENTITY[p.code] || 'section', p.key, p.detail); }
+      catch (e) { Logger.log('raiseIssue skipped ' + p.code + ': ' + e.message); }
+    });
+
+    bumpLiveStamp_('runOptimizer ' + session);
+    audit_(who, 'runOptimizer', session, '',
+           'ร่างรุ่นที่ ' + version + ' · เวร ' + dutyRows.length + ' ใบ · ห้อง ' +
+           roomPlan.allocations.length + ' รายการ · ที่นั่ง ' + seatRows.length +
+           ' คน · ปัญหา ' +
+           (roomPlan.problems.length + assign.shortages.length) + ' เรื่อง');
+
+    return {
+      session: session, version: version,
+      duties: dutyRows.length,
+      allocations: roomPlan.allocations.length,
+      seats: seatRows.length,
+      seatsSkipped: noRoster,
+      slots: Object.keys(slots).length,
+      openers: openers.length,
+      staffNeeded: assign.totalNeed,
+      perPersonCap: assign.baseCap,
+      problems: roomPlan.problems.concat(assign.shortages),
+      supersededOld: old.length
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** ปุ่มจัดร่างในหน้าเว็บ */
+function apiRunOptimizer(viewAs, sessionId) {
+  return guardCap_('etl', function () {
+    assertCanAct_(viewAs, 'runOptimizer');
+    return runOptimizer(sessionId);
+  });
+}
+
+/** ดูผลก่อนกดจริง — คำนวณเหมือนกันทุกอย่าง แต่ไม่เขียนอะไรลงชีตเลย */
+function apiPreviewOptimizer(viewAs, sessionId) {
+  return guardCap_('etl', function () {
+    requireUser_();
+    const session = sessionId || DEFAULT_SESSION;
+    const ctx = optimizeContext_(session);
+    const roomPlan = planRooms_(ctx);
+    const slots = planDistributors_(roomPlan.allocations);
+    const assign = assignDuties_(ctx, slots);
+
+    const byPerson = {};
+    assign.duties.forEach(function (d) {
+      if (d.role === 'อาจารย์คุมวิชาตนเอง') return;
+      byPerson[d.email] = (byPerson[d.email] || 0) + 1;
+    });
+    const counts = Object.keys(byPerson).map(function (e) { return byPerson[e]; });
+
+    let seatCount = 0, seatSkipped = 0;
+    roomPlan.allocations.forEach(function (a) {
+      if (a.hasRealIds) seatCount += a.seats.length; else seatSkipped++;
+    });
+
+    return {
+      session: session, dryRun: true,
+      slots: Object.keys(slots).length,
+      allocations: roomPlan.allocations.length,
+      seats: seatCount, seatsSkipped: seatSkipped,
+      duties: assign.duties.length,
+      staffNeeded: assign.totalNeed,
+      perPersonCap: assign.baseCap,
+      peopleUsed: Object.keys(byPerson).length,
+      minPerPerson: counts.length ? Math.min.apply(null, counts) : 0,
+      maxPerPerson: counts.length ? Math.max.apply(null, counts) : 0,
+      problems: roomPlan.problems.concat(assign.shortages)
+    };
+  });
+}

@@ -1,0 +1,2573 @@
+<script>
+/* ══════════════════════════════════════════════════════════════
+   สถานะฝั่ง browser — โหลดข้อมูลรอบเดียวต่อหน้า แล้วคำนวณเองทั้งหมด
+   ══════════════════════════════════════════════════════════════ */
+var ME=null;            // {actor, subject, impersonating}
+var VIEWAS='';          // อีเมลที่กำลังดูแทน ('' = เป็นตัวเอง)
+var ROUTE='home';
+var SESSION=null;   // รอบสอบที่กำลังดูอยู่ — null = ใช้ค่า default ฝั่ง server
+var SESSIONS=null;
+var D={};               // cache ต่อ view
+var busy=false, PEOPLE=null;
+var ISSUE_SUM=null;   // สรุปปัญหาคงค้าง — โชว์เป็นแถบบนทุกหน้า
+
+var PERIOD_TIME={P1:'08:00-11:00',P2:'12:00-15:00',P3:'15:30-18:30'};
+/* ป้ายช่วงเวลาที่คนอ่านรู้เรื่อง — ห้ามโชว์ P1/P2/P3 ลอยๆ บนหน้าจอ
+   P ใช้ "นับ stack" เท่านั้น และตัดสินจากเวลาที่สอบ "เริ่ม" */
+var PERIOD_LABEL={P1:{s:'เช้า',t:'08:00–11:00'},P2:{s:'บ่าย',t:'12:00–15:00'},
+                  P3:{s:'เย็น',t:'15:30–18:30'}};
+function cellName(k){
+  if(!k) return '—';
+  var p=String(k).split('|');
+  return (WD[Number(p[0])]||'?')+' × '+pShort(p[1]);
+}
+function pShort(p){return (PERIOD_LABEL[p]||{}).s||p||'';}
+function pTime(p){return (PERIOD_LABEL[p]||{}).t||'';}
+/* เวลาที่แสดงบนการ์ด — ใช้เวลาสอบจริงถ้ามี ไม่งั้นใช้เวลาช่วงตามระเบียบ */
+function dTime(d){
+  if(d&&d.periodText) return d.periodText;
+  if(d&&d.start&&d.end) return pShort(d.period)+' '+d.start+'–'+d.end;
+  return pShort(d&&d.period)+' '+pTime(d&&d.period);
+}
+var WD=['','จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];
+var TH_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+function $(i){return document.getElementById(i);}
+function narrow(){return window.innerWidth<760;}
+var _wasNarrow=narrow();
+window.addEventListener('resize',function(){
+  if(narrow()!==_wasNarrow){_wasNarrow=narrow();render();}
+  else if(ROUTE==='swap'&&typeof drawSwapArrow==='function') drawSwapArrow();
+});
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function n(v){return Number(v||0).toLocaleString('th-TH');}
+function dmy(iso){
+  if(!iso) return '—';
+  var p=String(iso).slice(0,10).split('-');
+  if(p.length!==3) return esc(iso);
+  var d=new Date(p[0]+'-'+p[1]+'-'+p[2]+'T00:00:00+07:00');
+  var w=d.getDay()===0?7:d.getDay();
+  return WD[w]+' '+Number(p[2])+' '+TH_MON[Number(p[1])-1];
+}
+function initials(name){
+  var t=String(name||'').replace(/^(นาย|นาง|นางสาว|ผศ\.|รศ\.|ศ\.|ดร\.|อ\.)+/g,'').trim();
+  return t.slice(0,2)||'??';
+}
+function toast(m,bad){var t=document.createElement('div');t.className='toast'+(bad?' bad':'');
+  t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},bad?5600:2600);}
+
+/* ══════════ เรียก server ══════════ */
+function call(fn,args,onOk,label){
+  if(busy){toast('รออีกคำสั่งให้เสร็จก่อนนะ');return;}
+  busy=true; paintBusy(true);
+  var tmr=setTimeout(function(){if(busy)toast('ยังรออยู่… google.script.run ใช้เวลาสักครู่');},8000);
+  var r=google.script.run
+    .withSuccessHandler(function(res){
+      clearTimeout(tmr);busy=false;paintBusy(false);
+      if(!res){showError('ไม่ได้รับคำตอบจากเซิร์ฟเวอร์');return;}
+      if(!res.ok){toast('❌ '+res.error,true);render();return;}
+      if(label)toast('✅ '+label);
+      onOk(res.data);
+    })
+    .withFailureHandler(function(e){
+      clearTimeout(tmr);busy=false;paintBusy(false);
+      showError(e&&e.message?e.message:String(e));
+    });
+  r[fn].apply(r,args||[]);
+}
+function paintBusy(on){
+  document.querySelectorAll('.btn').forEach(function(b){
+    if(on){b.dataset.t=b.textContent;b.disabled=true;}
+    else if(b.dataset.t){b.disabled=false;b.textContent=b.dataset.t;delete b.dataset.t;}
+  });
+}
+function showError(msg){
+  var e=$('err');e.style.display='block';e.className='errbox';
+  e.innerHTML='<b>เชื่อมต่อไม่ได้</b>'+esc(msg)+
+    ' <button class="btn ghost sm" style="margin-left:8px" onclick="loadRoute()">ลองใหม่</button>';
+  $('skeleton').style.display='none';
+}
+
+/* ══════════ เมนู ══════════ */
+var NAV=[
+ {g:'ของฉัน',items:[
+   {id:'home', ic:'◈', t:'หน้าแรก'},
+   {id:'my',   ic:'▤', t:'เวรของฉัน'},
+   {id:'confirm',ic:'✓',t:'ยืนยันตารางร่าง'},
+   {id:'swap', ic:'→', t:'ยกเวรให้'},
+   {id:'schedule',ic:'◫',t:'ตารางสอบรวม'},
+   {id:'reports',ic:'▦',t:'รายงานของฉัน'},
+   {id:'history',ic:'◷',t:'ประวัติการคุม'}]},
+ {g:'ดูแลห้องสอบ',rooms:true,items:[
+   {id:'rooms',ic:'⌂',t:'จัดการห้อง'}]},
+ {g:'ผู้ดูแลระบบ',admin:true,items:[
+   {id:'board',ic:'▩',t:'ตารางรอบสอบ'},
+   {id:'approvals',ic:'⚖',t:'คำขอยกเวร'},
+   {id:'stack',ic:'◱',t:'Stack ความเป็นธรรม'},
+   {id:'people',ic:'☰',t:'จัดการคน'},
+   {id:'leave',ic:'✎',t:'วันไม่ว่างของคน'},
+   {id:'issues',ic:'⚑',t:'ทะเบียนปัญหา'},
+   {id:'rooms',ic:'⌂',t:'จัดการห้อง'},
+   {id:'etl',ic:'⤓',t:'ด่านแรก · นำเข้าข้อมูล'},
+   {id:'settings',ic:'⚙',t:'ตั้งค่า & บันทึกตรวจสอบ'}]}
+];
+var TITLES={home:['หน้าแรก','ภาพรวมของคุณในรอบสอบนี้'],
+  my:['เวรของฉัน','เวรทั้งหมดที่ได้รับมอบหมาย'],
+  confirm:['ยืนยันตารางร่าง','ตรวจแล้วยืนยันทีละรายการหรือทั้งหมด'],
+  swap:['ยกเวรให้','ยกเวรของคุณให้คนที่ว่างไปทำแทน — ไม่ได้เอาเวรของเขากลับมา'],
+  schedule:['ตารางสอบรวม','ใครคุมอะไร ที่ไหน เมื่อไหร่ — ทุกคนเห็นเหมือนกัน และอัพเดทให้เองเมื่อมีการเปลี่ยนแปลง'],
+  reports:['รายงาน','ตารางที่ได้รับมอบหมาย และตารางปฏิบัติจริง'],
+  history:['ประวัติการคุม','ย้อนหลังจากตารางปฏิบัติจริง'],
+  board:['ตารางรอบสอบ','ที่นั่ง ห้อง และคนคุมต่อช่วงเวลา'],
+  approvals:['คำขอยกเวร','รายการที่ตารางเปลี่ยนมือ — ผู้ดูแลดูเพื่อรู้ว่าอะไรเปลี่ยนไปบ้าง'],
+  stack:['Stack ความเป็นธรรม','นับจากร่างที่ล็อกแล้วเท่านั้น'],
+  rooms:['จัดการห้อง','คลังห้องและห้องของรอบนี้'],
+  people:['จัดการคน','รายชื่อกลางและการตั้งค่ารายคน'],
+  leave:['วันไม่ว่างของคน','ผู้ดูแลกรอกเอง — optimizer ห้ามจัดเวรในช่วงที่ติ๊กไว้เด็ดขาด'],
+  issues:['ทะเบียนปัญหา','ทุกความเสี่ยงของทุกขั้นตอน อยู่ที่เดียวกัน ใช้ภาษาเดียวกัน'],
+  etl:['ด่านแรก · นำเข้าข้อมูล','ดึงข้อมูลจากระบบ e-EXAM แล้วล็อก'],
+  settings:['ตั้งค่า & บันทึกตรวจสอบ','สถานะรอบสอบ และ log การดูแทน']};
+
+function buildNav(){
+  var admin=ME&&ME.actor.isAdmin, canRooms=ME&&ME.actor.canRooms, rail='', mob='';
+  NAV.forEach(function(g){
+    if(g.admin&&!admin) return;
+    if(g.rooms&&(!canRooms||admin)) return;   // Admin เห็นหน้าห้องในกลุ่มผู้ดูแลอยู่แล้ว
+    rail+='<div class="navgrp">'+esc(g.g)+'</div><div class="nav">';
+    g.items.forEach(function(it){
+      rail+='<a class="'+(ROUTE===it.id?'on':'')+'" onclick="go(\''+it.id+'\')">'+
+        '<span class="ic">'+it.ic+'</span>'+esc(it.t)+badge(it.id)+'</a>';
+    });
+    rail+='</div>';
+  });
+  $('railNav').innerHTML=rail;
+
+  var mobItems=[{id:'home',ic:'◈',t:'หน้าแรก'},{id:'my',ic:'▤',t:'เวรของฉัน'},
+                {id:'swap',ic:'→',t:'ยกเวรให้'},{id:'schedule',ic:'◫',t:'ตารางรวม'}];
+  if(admin) mobItems.push({id:'etl',ic:'⤓',t:'นำเข้า'});
+  mobItems.forEach(function(it){
+    mob+='<a class="'+(ROUTE===it.id?'on':'')+'" onclick="go(\''+it.id+'\')">'+
+      '<span class="ic">'+it.ic+'</span>'+esc(it.t)+badge(it.id)+'</a>';
+  });
+  $('mobNav').innerHTML=mob;
+}
+function badge(id){
+  if(!D.my) return '';
+  if(id==='my'||id==='home'){
+    var k=(D.my.incoming||[]).length+(D.my.duties||[]).filter(function(d){return d.status==='รอยืนยัน';}).length;
+    return k?'<span class="cnt">'+k+'</span>':'';
+  }
+  if(id==='swap') return (D.my.incoming||[]).length?'<span class="cnt">'+D.my.incoming.length+'</span>':'';
+  return '';
+}
+
+/* ══════════ router ══════════ */
+function go(v){ ROUTE=v; D={my:D.my,etl:D.etl,admin:D.admin,issues:D.issues,board:D.board}; if(v!=='rooms') R=null; buildNav(); loadRoute(); window.scrollTo(0,0); }
+
+function loadRoute(){
+  $('err').style.display='none';
+  var t=TITLES[ROUTE]||['',''];
+  $('pgTitle').textContent=t[0]; $('pgSub').textContent=t[1];
+  $('skeleton').style.display=''; $('view').style.display='none';
+
+  var personal=['home','my','confirm','swap','reports','history'];
+  if(ROUTE!=='schedule') stopLive();
+  var adminD=['board','approvals','stack','rooms','people','settings','leave','issues'];
+
+  if(ROUTE==='schedule'){
+    call('apiGetExamBoard',[VIEWAS,SESSION],function(d){D.board=d;LIVE.stamp=d.stamp;done();startLive();});
+  }else if(ROUTE==='etl'){
+    call('apiGetState',[SESSION],function(d){D.etl=d;done();});
+  }else if(personal.indexOf(ROUTE)>=0){
+    call('apiGetMyData',[VIEWAS,SESSION],function(d){
+      D.my=d; done();
+      if(ROUTE==='swap'&&SW.board===null) loadSwapBoard();
+    });
+  }else if(ROUTE==='leave'){
+    call('apiGetUnavailability',[VIEWAS,SESSION],function(d){D.leave=d;done();});
+  }else if(ROUTE==='issues'){
+    call('apiGetIssues',[VIEWAS,SESSION,null],function(d){D.issues=d;done();});
+  }else if(adminD.indexOf(ROUTE)>=0){
+    call('apiGetAdminData',[VIEWAS,SESSION],function(d){D.admin=d;done();});
+  }else done();
+
+  function done(){
+    $('skeleton').style.display='none'; $('view').style.display='';
+    buildNav(); render(); maybeTour();
+    if(ROUTE==='issues'&&D.issues){ ISSUE_SUM=D.issues.counts; paintIssueBar(); }
+    else refreshIssueBar();
+  }
+}
+
+/* ══════════ วาดหัว ══════════ */
+function paintHeader(){
+  if(!ME) return;
+  var s=ME.subject, a=ME.actor;
+  $('meBox').innerHTML='<div class="avatar">'+esc(initials(a.name))+'</div>'+
+    '<div class="nm"><b>'+esc(a.name)+'</b><span>'+esc(a.role)+'</span></div>';
+  $('meBox').onclick=function(){ if(a.isAdmin) openPicker(); };
+
+  $('viewasBar').innerHTML = ME.impersonating
+    ? '<div class="viewas"><span>👁 กำลังดูมุมมองของ</span><b>'+esc(s.name)+'</b>'+
+      '<span style="opacity:.85">'+esc(s.unit||s.email)+'</span>'+
+      '<span class="ro">อ่านอย่างเดียว · ทำแอคชันแทนไม่ได้</span>'+
+      '<span class="sp"></span>'+
+      '<button class="out" onclick="endViewAs()">ออกจากโหมดดูแทน</button></div>'
+    : '';
+
+  var ss=D.my?D.my.session:(D.etl?D.etl.session:(D.admin?D.admin.session:''));
+  if(ss&&!SESSION) SESSION=ss;
+  paintSessionPicker(ss);
+  paintIssueBar();
+  paintHero();
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   แถบสถานะรอบสอบ + เส้นตาย — โผล่ทุกหน้า
+   เปิดมาต้องรู้ทันทีว่า "ตอนนี้รอบสอบอยู่ขั้นไหน และเหลือเวลาอีกเท่าไหร่"
+   ══════════════════════════════════════════════════════════════ */
+var LIFE=[
+  {id:'Setup',     t:'เตรียมรอบ',  d:'ตั้งห้องและคน'},
+  {id:'Draft',     t:'ร่าง',       d:'ดึงข้อมูลและจัดเวร'},
+  {id:'Confirming',t:'เปิดยืนยัน', d:'ทุกคนตรวจเวรของตัวเอง'},
+  {id:'Locked',    t:'ล็อกร่าง',   d:'stack ถูกตรึง', ic:'🔒'},
+  {id:'Swap',      t:'เปิดยกเวร',  d:'ยกเวรให้กันได้'},
+  {id:'Final',     t:'ปิดตาราง',   d:'ออกตารางปฏิบัติจริง', ic:'🏁'},
+  {id:'Closed',    t:'สอบเสร็จ',   d:'เก็บเป็นประวัติ'}
+];
+
+/** ตอนนี้ต้องทำอะไร — ประโยคเดียวที่ใหญ่ที่สุดบนหน้าจอ */
+function heroLine(status,m){
+  var pend=m&&m.duties?m.duties.filter(function(d){return d.status==='รอยืนยัน';}).length:0;
+  switch(status){
+    case 'Setup':      return ['กำลังเตรียมรอบสอบ','ตั้งห้องและรายชื่อคนให้ครบก่อน จึงจะจัดเวรได้'];
+    case 'Draft':      return ['ยังไม่เปิดให้ยืนยัน','ผู้ดูแลกำลังจัดร่างตารางเวร'];
+    case 'Confirming': return [pend?'คุณมี '+pend+' เวรที่ยังไม่ยืนยัน':'คุณยืนยันครบแล้ว',
+                               pend?'กดยืนยันให้ครบก่อนเส้นตาย ผู้ดูแลจะได้ล็อกร่างได้':'รอผู้ดูแลล็อกร่าง'];
+    case 'Locked':     return ['ล็อกร่างแล้ว','stack ของรอบนี้ถูกตรึงแล้ว กำลังจะเปิดให้ยกเวร'];
+    case 'Swap':       return ['เปิดให้ยกเวรอยู่','ถ้าไปไม่ได้ ยกเวรให้คนที่ว่างไปทำแทนได้'];
+    case 'Final':      return ['ปิดตารางแล้ว','ตารางนี้คือตารางปฏิบัติจริง แก้ไม่ได้แล้ว'];
+    case 'Closed':     return ['รอบสอบนี้จบแล้ว','ดูย้อนหลังได้ที่หน้าประวัติการคุม'];
+    default:           return ['รอบสอบ '+(m?m.session:''),''];
+  }
+}
+
+/** นับถอยหลังแบบคนอ่านรู้เรื่อง — เลยเวลาแล้วก็ต้องบอกว่าเลยแล้ว */
+function countdown(str){
+  if(!str) return {txt:'—',state:''};
+  var t=String(str).replace(' ','T');
+  var d=new Date(t.length<=10?t+'T00:00:00+07:00':t+'+07:00');
+  if(isNaN(d.getTime())) return {txt:esc(str),state:''};
+  var ms=d.getTime()-Date.now();
+  if(ms<=0) return {txt:'ปิดแล้ว',state:'done',sub:str};
+  var h=Math.floor(ms/3600000), day=Math.floor(h/24);
+  return {txt:day>=1?day+' วัน '+(h%24)+' ชม.':(h>=1?h+' ชม. '+Math.floor(ms%3600000/60000)+' น.'
+           :Math.floor(ms/60000)+' นาที'),
+          state:ms<86400000?'soon':'ok', sub:str};
+}
+
+function paintHero(){
+  var el=$('hero'); if(!el) return;
+  var m=D.my||null, a=D.admin||null;
+  var src=m||a;
+  if(!src||!src.sessionStatus){ el.innerHTML=''; return; }
+
+  var status=src.sessionStatus;
+  var idx=LIFE.map(function(x){return x.id;}).indexOf(status);
+  var line=heroLine(status,m);
+
+  var rail=LIFE.map(function(x,i){
+    var cls=i<idx?'done':(i===idx?'now':'next');
+    return '<div class="lf '+cls+'" title="'+esc(x.d)+'">'+
+      '<span class="lf-dot">'+(i<idx?'✓':(x.ic||(i+1)))+'</span>'+
+      '<span class="lf-t">'+esc(x.t)+'</span></div>';
+  }).join('<span class="lf-line"></span>');
+
+  /* การ์ดเส้นตายต้องพูดตามขั้นของรอบ ไม่ใช่ตามนาฬิกาอย่างเดียว
+     ถ้ารอบเดินผ่านขั้นนั้นไปแล้ว การนับถอยหลังต่อคือการโกหก */
+  var cd=function(label,val,stage){
+    var c, cls;
+    if(idx>stage){ c={txt:'ผ่านขั้นนี้แล้ว',sub:val||''}; cls='done'; }
+    else if(idx<stage){ c={txt:'ยังไม่เปิด',sub:val||''}; cls='done'; }
+    else { c=countdown(val); cls=c.state+' active'; }
+    return '<div class="dl '+cls+'">'+
+      '<div class="dl-l">'+esc(label)+'</div>'+
+      '<div class="dl-v">'+esc(c.txt)+'</div>'+
+      (c.sub?'<div class="dl-s">'+esc(c.sub)+'</div>':'')+'</div>';
+  };
+
+  el.innerHTML='<div class="hero">'+
+    '<div class="hero-main">'+
+      '<div class="hero-sess">รอบ '+esc(src.session||'')+'</div>'+
+      '<h2>'+esc(line[0])+'</h2>'+
+      (line[1]?'<p>'+esc(line[1])+'</p>':'')+
+      '<div class="liferail">'+rail+'</div>'+
+    '</div>'+
+    '<div class="hero-dl">'+
+      cd('ปิดรับยืนยันตาราง',src.confirmDeadline,2)+
+      cd('ปิดรับยกเวร',src.swapDeadline,4)+
+    '</div>'+
+  '</div>';
+
+  /* นับถอยหลังต้องขยับเอง ไม่ใช่ค้างตั้งแต่โหลดหน้า */
+  clearInterval(paintHero._t);
+  if(idx===2||idx===4) paintHero._t=setInterval(function(){
+    if($('hero')) paintHero(); else clearInterval(paintHero._t);
+  },60000);
+}
+
+/** แถบแจ้งเตือนปัญหา — โผล่ทุกหน้าเพื่อไม่ให้มีช่องว่าง */
+function paintIssueBar(){
+  var el=$('issueBar'); if(!el) return;
+  if(!ME||!ME.actor.isAdmin||!ISSUE_SUM||(!ISSUE_SUM.block&&!ISSUE_SUM.warn)){ el.innerHTML=''; return; }
+  var isBlock=ISSUE_SUM.block>0;
+  el.innerHTML='<div class="issuebar '+(isBlock?'block':'warn')+'">'+
+    (isBlock?'⛔ <b>'+ISSUE_SUM.block+' เรื่องที่ทำให้ไปต่อไม่ได้</b>':'⚠️ <b>'+ISSUE_SUM.warn+' เรื่องที่ควรดู</b>')+
+    (isBlock&&ISSUE_SUM.warn?' · อีก '+ISSUE_SUM.warn+' เรื่องที่ควรดู':'')+
+    '<span class="sp" style="flex:1"></span>'+
+    (ROUTE==='issues'?'':'<button class="go" onclick="go(\'issues\')">ดูทะเบียนปัญหา</button>')+
+    '</div>';
+}
+function refreshIssueBar(){
+  if(!ME||!ME.actor.isAdmin) return;
+  google.script.run.withSuccessHandler(function(r){
+    if(r&&r.ok){ ISSUE_SUM=r.data.counts; paintIssueBar(); }
+  }).withFailureHandler(function(){}).apiGetIssues(VIEWAS,SESSION,null);
+}
+
+/** แถบเลือกรอบสอบ — ระบบถือหลายรอบพร้อมกัน เพราะ stack สะสมข้ามรอบ */
+function paintSessionPicker(fallback){
+  var chip=$('sessChip');
+  if(!chip) return;
+  if(!SESSIONS||!SESSIONS.length||!ME||!ME.actor.isAdmin){
+    chip.textContent=(SESSION||fallback||'—')+(D.my&&D.my.sessionStatus?' · '+D.my.sessionStatus:'');
+    return;
+  }
+  var cur=SESSION||fallback||SESSIONS[0].id;
+  /* จัดกลุ่มตามภาคการศึกษา — กลางภาคกับปลายภาคของเทอมเดียวกันใช้
+     รายชื่อวิชา รายชื่อนักศึกษา ห้อง และสต๊อกภาระงานชุดเดียวกัน
+     การเห็นสองรอบอยู่ใต้หัวข้อเดียวกันคือสิ่งที่ทำให้คนไม่สลับรอบผิด */
+  var terms=[], byTerm={};
+  SESSIONS.forEach(function(x){
+    var t=x.term||String(x.id).split('-')[0];
+    if(!byTerm[t]){ byTerm[t]=[]; terms.push(t); }
+    byTerm[t].push(x);
+  });
+  var TYPE={MID:'กลางภาค',FINAL:'ปลายภาค'};
+  chip.innerHTML='<select id="sessSel" style="border:0;background:transparent;color:inherit;'+
+    'font:inherit;font-weight:600;cursor:pointer;max-width:260px">'+
+    terms.map(function(t){
+      return '<optgroup label="ภาคเรียน '+esc(t)+'">'+byTerm[t].map(function(x){
+        var mark = x.imported ? (x.etlStatus==='Locked'?'🔒 ':'• ') : '○ ';
+        var lbl = TYPE[x.type]||x.type||String(x.id).split('-')[1]||x.id;
+        return '<option value="'+esc(x.id)+'"'+(x.id===cur?' selected':'')+'>'+
+          mark+esc(lbl)+(x.included?' · '+x.included+' ตอน':'')+'</option>';
+      }).join('')+'</optgroup>';
+    }).join('')+'</select>';
+  $('sessSel').onchange=function(){
+    SESSION=this.value; R=null; D={}; loadRoute();
+    toast('เปลี่ยนเป็นรอบ '+SESSION);
+  };
+}
+
+/* ══════════ VIEW AS ══════════ */
+function openPicker(){
+  if(PEOPLE) return drawPicker('');
+  call('apiListPeople',[],function(d){PEOPLE=d;drawPicker('');});
+}
+function drawPicker(q){
+  var list=PEOPLE.filter(function(p){
+    if(!q) return true;
+    var s=(p.name+' '+p.email+' '+p.unit).toLowerCase();
+    return s.indexOf(q.toLowerCase())>=0;
+  }).slice(0,80);
+  $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg picker">'+
+    '<h3>ดูมุมมองของผู้ใช้</h3>'+
+    '<p class="hint" style="margin-bottom:12px">ใช้ช่วยตอบคำถามเวลามีคนติดขัด — '+
+    '<b>เป็นการดูอย่างเดียว</b> ทำแอคชันแทนไม่ได้ และทุกครั้งจะถูกบันทึกไว้ใน log เพื่อความโปร่งใส</p>'+
+    '<input id="pq" placeholder="ค้นหาชื่อ อีเมล หรือหน่วยงาน" oninput="drawPickerKeep(this.value)" value="'+esc(q)+'">'+
+    '<div class="plist">'+(list.length?list.map(function(p){
+      return '<div class="prow" onclick="startViewAs(\''+esc(p.email)+'\')">'+
+        '<div class="avatar">'+esc(initials(p.name))+'</div>'+
+        '<div class="nm"><b>'+esc(p.name)+'</b><span>'+esc(p.unit)+' · '+
+        (p.type==='faculty'?'อาจารย์':'พนักงาน')+'</span></div>'+
+        '<span class="st st-wait">ดู</span></div>';
+    }).join(''):'<div class="empty">ไม่พบรายชื่อที่ตรงกับคำค้น</div>')+'</div>'+
+    '<div class="row"><button class="btn ghost" onclick="closeModal()">ปิด</button></div>'+
+    '</div></div>';
+  var el=$('pq'); if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}
+}
+function drawPickerKeep(v){ drawPicker(v); }
+function startViewAs(email){
+  closeModal();
+  call('apiStartViewAs',[email,ROUTE],function(p){
+    VIEWAS=p.email; R=null; PEOPLE=null;
+    call('apiWhoAmI',[VIEWAS],function(w){ME=w;paintHeader();loadRoute();},'กำลังดูมุมมองของ '+p.name);
+  });
+}
+function endViewAs(){
+  var was=VIEWAS; VIEWAS=''; R=null; PEOPLE=null;
+  call('apiEndViewAs',[was,ROUTE],function(){
+    call('apiWhoAmI',[''],function(w){ME=w;paintHeader();loadRoute();},'กลับสู่บัญชีของคุณแล้ว');
+  });
+}
+function closeModal(){ $('modal').innerHTML=''; }
+
+/* ══════════ ตัวช่วย UI ══════════ */
+function box(cls,title,cap,body,id){
+  return '<section class="box '+(cls||'')+'"'+(id?' id="'+id+'"':'')+'>'+
+    (title?'<h3>'+title+'</h3>':'')+(cap?'<div class="cap">'+esc(cap)+'</div>':'')+body+'</section>';
+}
+function stat(v,l,c){return '<div class="stat '+(c||'')+'"><b>'+v+'</b><span>'+esc(l)+'</span></div>';}
+function empty(t,s){return '<div class="empty"><b>'+esc(t)+'</b>'+esc(s||'')+'</div>';}
+function pTag(p){return p?'<span class="tag t-'+esc(p)+'">'+esc(pShort(p))+'</span>':'';}
+function roBlock(){ return ME&&ME.impersonating; }
+function actBtn(label,fn,cls){
+  if(roBlock()) return '<button class="btn '+(cls||'')+'" disabled title="อยู่ในโหมดดูแทน">'+esc(label)+'</button>';
+  return '<button class="btn '+(cls||'')+'" onclick="'+fn+'">'+esc(label)+'</button>';
+}
+/** ป้ายสถานะ: สี + ไอคอน + ข้อความ เสมอ (ห้ามใช้สีอย่างเดียว) */
+function stBadge(status){
+  var map={'รอยืนยัน':['st-act','🟠','รอคุณยืนยัน'],
+    'ยืนยันแล้ว':['st-ok','✅','ยืนยันแล้ว'],
+    'แจ้งติดขัด':['st-bad','⚠️','แจ้งติดขัด'],
+    'ประกาศแลก':['st-wait','⏳','ประกาศแลก รอคนรับ'],
+    'มีคำขอเข้ามา':['st-act','🟠','มีคำขอ รอคุณตอบ'],
+    'รอคู่แลกตอบ':['st-wait','⏳','รอคู่แลกตอบ'],
+    'รอAdminอนุมัติ':['st-wait','⏳','รอผู้ดูแลอนุมัติ'],
+    'แลกสำเร็จ':['st-ok','✅','แลกสำเร็จ'],
+    'รับแทนสำเร็จ':['st-ok','✅','รับแทนสำเร็จ'],
+    'ปฏิเสธ':['st-bad','✕','ถูกปฏิเสธ']};
+  var m=map[status]||['st-wait','•',status||'—'];
+  return '<span class="st '+m[0]+'">'+m[1]+' '+esc(m[2])+'</span>';
+}
+
+/* ══════════════════════════════════════════════════════════════
+   VIEWS
+   ══════════════════════════════════════════════════════════════ */
+function render(){
+  paintHeader();
+  var v=$('view');
+  var fn=({home:vHome,my:vMy,confirm:vConfirm,swap:vSwap,reports:vReports,history:vHistory,
+    schedule:vSchedule,
+    board:vBoard,approvals:vApprovals,stack:vStack,rooms:vRooms,people:vPeople,
+    leave:vLeave,issues:vIssues,
+    etl:vEtl,settings:vSettings})[ROUTE];
+  v.innerHTML=fn?fn():empty('ไม่พบหน้านี้','');
+}
+
+/* ── หน้าแรก: bento ── */
+function vHome(){
+  var m=D.my; if(!m) return '';
+  var pend=m.duties.filter(function(d){return d.status==='รอยืนยัน';}).length;
+  var conf=m.duties.filter(function(d){return d.status==='ยืนยันแล้ว';}).length;
+  var s=m.stack, diff=s.total-s.teamAvg;
+  var who=ME.impersonating?esc(m.subject.name):'คุณ';
+
+  var h='<div class="bento">';
+  h+=box('s8','สวัสดี '+who,'รอบสอบ '+esc(m.session)+(m.sessionStatus?' · สถานะ '+esc(m.sessionStatus):''),
+    '<div class="stats" id="t-home1">'+
+      stat(m.duties.length,'เวรทั้งหมด')+
+      stat(pend,'รอคุณยืนยัน',pend?'warn':'ok')+
+      stat(conf,'ยืนยันแล้ว','ok')+
+      stat(m.incoming.length,'คำขอแลกเข้ามา',m.incoming.length?'warn':'')+
+      stat(m.outgoing.length,'คำขอที่คุณส่ง')+
+    '</div>'+
+    '<div class="row">'+
+      '<button class="btn" onclick="go(\'my\')">ดูเวรของฉัน</button>'+
+      '<button class="btn ghost" onclick="go(\'swap\')">ไปหน้ายกเวรให้</button>'+
+    '</div>');
+
+  h+=box('s4','เส้นตาย','','<div style="display:flex;gap:18px;flex-wrap:wrap">'+
+    '<div><div class="hint">ยืนยันตาราง</div><div class="kpi sm">'+esc(m.confirmDeadline||'—')+'</div></div>'+
+    '<div><div class="hint">ปิดแลกเวร</div><div class="kpi sm">'+esc(m.swapDeadline||'—')+'</div></div>'+
+    '</div>');
+
+  h+=box('s4','Stack ของฉัน','นับจากร่างที่ล็อกแล้วเท่านั้น',
+    '<div class="kpi">'+n(s.total)+'<small>งาน</small></div>'+
+    '<div class="delta">เฉลี่ยทีม '+n(s.teamAvg)+' · '+
+      (diff>0?'สูงกว่า '+n(diff):(diff<0?'ต่ำกว่า '+n(-diff):'เท่าค่าเฉลี่ย'))+'</div>'+
+    '<div class="stats" style="margin-top:12px">'+
+      stat((s.total?Math.round(s.weekend/s.total*100):0)+'%','เสาร์-อาทิตย์')+
+      stat((s.total?Math.round(s.evening/s.total*100):0)+'%','ช่วงเย็น P3')+
+    '</div>','t-home2');
+
+  h+=box('s8','ตารางความถี่ 7 วัน × 3 ช่วง','ตัวเลขมาจาก Stack_Baseline + ร่างที่ล็อก',heat(s.grid));
+
+  if(m.incoming.length){
+    h+=box('s12','🟠 คำขอแลกที่รอคุณตอบ','ถึงคิวคุณแล้ว',
+      m.incoming.map(swapCard).join('')+
+      '<div class="row">'+actBtn('ไปหน้าเทียบตาราง','go(\'swap\')')+'</div>');
+  }
+  h+='</div>';
+  return h;
+}
+function heat(grid){
+  var h='<div class="heat" id="t-heat"><div></div>';
+  for(var w=1;w<=7;w++) h+='<div class="hl" style="text-align:center">'+WD[w]+'</div>';
+  ['P1','P2','P3'].forEach(function(p){
+    h+='<div class="hl">'+p+'</div>';
+    for(var w=1;w<=7;w++){
+      var v=grid[w+'|'+p]||0;
+      var RAMP=['#F4F1E8','#D8DEE9','#9FB0C9','#5D739A','#2C426E','#1B2A4A'];  /* ramp เดียวกับม็อค */
+      var bg=RAMP[Math.min(v,5)];
+      h+='<div class="c" style="background:'+bg+';color:'+(v>=3?'#F4F1E8':(v===0?'#1B2A4A55':'#1B2A4A'))+'">'+(v||'·')+'</div>';
+    }
+  });
+  return h+'</div>';
+}
+function swapCard(r){
+  return '<div class="duty act"><div class="body">'+
+    '<div><b>'+esc(r.kind)+'</b> จาก '+esc(r.from)+'</div>'+
+    (r.dutyA?'<div class="hint">'+dmy(r.dutyA.date)+' '+pTag(r.dutyA.period)+' · '+esc(r.dutyA.section||r.dutyA.role)+'</div>':'')+
+    (r.message?'<div class="hint" style="margin-top:6px">“'+esc(r.message)+'”</div>':'')+
+    '<div class="who">'+stBadge('มีคำขอเข้ามา')+'</div></div></div>';
+}
+
+/* ── 5.1 เวรของฉัน ── */
+var myTab='act';
+function vMy(){
+  var m=D.my;
+  if(!m.duties.length && !m.incoming.length)
+    return empty('ยังไม่มีเวรในรอบนี้',
+      'คุณไม่อยู่ในรายชื่อของรอบ '+m.session+' หรือร่างตารางยังไม่ถูกสร้าง — ติดต่องานบริการการศึกษาถ้าคิดว่าผิดพลาด');
+
+  var act=[],wait=[],done=[];
+  m.duties.forEach(function(d){
+    if(d.status==='รอยืนยัน'||d.status==='มีคำขอเข้ามา'||d.status==='แจ้งติดขัด') act.push(d);
+    else if(d.status==='รอคู่แลกตอบ'||d.status==='รอAdminอนุมัติ'||d.status==='ประกาศแลก') wait.push(d);
+    else done.push(d);
+  });
+  var incoming=m.incoming.length;
+  var g={act:act,wait:wait,done:done,all:m.duties}[myTab]||act;
+
+  var h='<div class="tabs" id="t-tabs">'+
+    tab('act','🟠 ต้องทำ',act.length+incoming)+
+    tab('wait','⏳ รอคนอื่น',wait.length)+
+    tab('done','✅ เรียบร้อย',done.length)+
+    tab('all','ทั้งหมด',m.duties.length)+'</div>';
+
+  if(myTab==='act'&&incoming){
+    h+='<div class="box" style="margin-bottom:12px"><h3>คำขอที่คนอื่นขอให้คุณรับแทน</h3>'+
+      '<div class="cap">การ์ดเหล่านี้ยังไม่ใช่เวรของคุณ จนกว่าคุณจะกดรับ</div>'+
+      m.incoming.map(function(r){
+        return '<div class="duty notmine"><div class="body">'+
+          '<div><b>'+esc(r.kind)+'</b> จาก '+esc(r.from)+'</div>'+
+          (r.dutyA?'<div class="hint">'+dmy(r.dutyA.date)+' '+pTag(r.dutyA.period)+' · '+esc(r.dutyA.section||'')+'</div>':'')+
+          '<div class="who"><span class="st st-wait">ยังไม่ใช่เวรของคุณ</span> '+stBadge('มีคำขอเข้ามา')+'</div>'+
+          '</div></div>';
+      }).join('')+'</div>';
+  }
+
+  h+= g.length? g.map(dutyCard).join('')
+     : empty('ไม่มีรายการในกลุ่มนี้','ลองดูแท็บอื่น');
+  return h;
+}
+function tab(id,label,cnt){
+  return '<button class="'+(myTab===id?'on':'')+'" onclick="myTab=\''+id+'\';render()">'+
+    esc(label)+(cnt?' ('+cnt+')':'')+'</button>';
+}
+function dutyCard(d){
+  var need=d.status==='รอยืนยัน'||d.status==='มีคำขอเข้ามา';
+  var p=String(d.date).slice(0,10).split('-');
+  return '<div class="duty '+(need?'act':'')+'">'+
+    '<div class="d"><b>'+(p[2]?Number(p[2]):'?')+'</b><span>'+(p[1]?TH_MON[Number(p[1])-1]:'')+'</span>'+
+      '<div style="margin-top:4px">'+pTag(d.period)+'</div></div>'+
+    '<div class="body">'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+
+        '<b>'+esc(d.role)+'</b><span class="hint">'+esc(dTime(d))+'</span>'+stBadge(d.status)+
+      '</div>'+
+      (d.section?'<div style="margin-top:3px">'+esc(d.section)+'</div>':'')+
+      '<div class="hint">'+(d.room?esc(d.room):'ยังไม่ระบุห้อง')+'</div>'+
+      '<div class="who">'+esc(d.id)+' · '+(d.source==='swap'?'ได้จากการแลก':'ตามร่าง')+'</div>'+
+    '</div></div>';
+}
+
+/* ── 5.2 ยืนยันร่าง ── */
+function vConfirm(){
+  var m=D.my;
+  var pend=m.duties.filter(function(d){return d.status==='รอยืนยัน';});
+  if(!m.duties.length) return empty('ยังไม่มีตารางร่าง','ร่างตารางของรอบนี้ยังไม่ถูกสร้าง');
+  var done=m.duties.length-pend.length;
+  return '<div class="bento">'+
+    box('s12','STEP 5.2 · ยืนยันตารางร่าง',
+      'ตรวจเวรทั้งหมดของคุณ แล้วยืนยันทีละรายการหรือทั้งหมด — ถ้าแจ้งติดขัด ผู้ดูแลจะใช้ข้อมูลนี้แก้ร่างก่อนล็อก',
+      '<div class="stats">'+stat(done+'/'+m.duties.length,'ยืนยันแล้ว',pend.length?'warn':'ok')+
+        stat(pend.length,'ยังไม่ยืนยัน',pend.length?'warn':'ok')+'</div>'+
+      '<div class="row">'+actBtn('ยืนยันทั้งหมด','confirmAll()')+
+      (roBlock()?'<span class="hint">อยู่ในโหมดดูแทน — เจ้าตัวต้องกดเอง</span>':'')+'</div>')+
+    box('s12','','',pend.length?pend.map(dutyCard).join(''):empty('ยืนยันครบแล้ว','ไม่มีรายการค้าง'))+
+    '</div>';
+}
+function confirmAll(){ toast('ต้องรอให้ร่างตารางถูกสร้างก่อน (ขั้น optimize)',true); }
+
+/* เหมาเป็นสอบกลางทีเดียว — สองแบบ ต่างกันตรงว่าไปทับคำตอบใครหรือเปล่า */
+function askBulkCentral(all){
+  var S=D.etl;
+  var undone=S.choices.filter(function(x){return !x.choice;});
+  var forgot=undone.filter(function(x){return !x.nOther;});   /* รวมกลุ่มตามตารางทะเบียนด้วย */
+  var conflict=undone.filter(function(x){return x.nOther;});
+  var list=all?undone:forgot;
+  var secs=list.reduce(function(a,x){return a+(x.nBlank||0);},0);
+
+  openDialog(all?{
+    kind:'IRREVERSIBLE', title:'เหมาทุกวิชาที่เหลือเป็นสอบกลาง',
+    body:'รวมวิชาที่อาจารย์ตอบมาแล้วว่าจัดสอบเอง — คำตอบเดิมของเขาจะถูกทับ',
+    lines:[['วิชาที่จะตั้งเป็นสอบกลาง',undone.length+' วิชา','danger'],
+           ['ในนั้นมีคนตอบว่าจัดสอบเอง',conflict.length+' วิชา ('+
+             conflict.map(function(x){return x.code;}).join(', ')+')','danger'],
+           ['ตอนที่เว้นว่างและจะถูกดึงเข้า',secs+' ตอน','']],
+    warn:'นี่ไม่ใช่การเติมของที่ลืม แต่คือการเปลี่ยนคำตอบที่อาจารย์ตอบมาแล้ว '+
+         'ระบบจะบันทึกชื่อคุณและเหตุผลไว้ในบันทึกตรวจสอบ',
+    needReason:true, reasonLabel:'เหตุผลที่ต้องทับคำตอบเดิม (บังคับ)',
+    ok:'เหมาทั้งหมด',
+    run:function(reason){
+      call('apiSetChoicesBulk',[VIEWAS,SESSION,'all',reason],function(){
+        closeDialog(); loadRoute();
+      },'ตั้งเป็นสอบกลางแล้ว');
+    }
+  }:{
+    kind:'IRREVERSIBLE', title:'ตั้งเป็นสอบกลางเฉพาะวิชาที่ไม่มีใครค้าน',
+    body:'วิชาเหล่านี้มีบางตอนตอบว่าสอบกลาง ที่เหลือเว้นว่างไว้ — ไม่มีใครตอบค้าน '+
+         'จึงถือว่าตอนที่เว้นว่างคือลืมตอบ',
+    lines:[['วิชาที่จะตั้งเป็นสอบกลาง',forgot.length+' วิชา','ok'],
+           ['ตอนที่เว้นว่างและจะถูกดึงเข้า',secs+' ตอน',''],
+           ['เว้นไว้ให้ตัดสินเอง',conflict.length+' วิชาที่มีคนตอบว่าจัดสอบเอง','']],
+    warn:conflict.length?'อีก '+conflict.length+' วิชาจะไม่ถูกแตะ เพราะมีอาจารย์ตอบมาแล้วว่าจัดสอบเอง':'',
+    ok:'ตั้งเป็นสอบกลาง '+forgot.length+' วิชา',
+    run:function(){
+      call('apiSetChoicesBulk',[VIEWAS,SESSION,'blankOnly',''],function(){
+        closeDialog(); loadRoute();
+      },'ตั้งเป็นสอบกลางแล้ว');
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5.3 ยกเวรให้ — ทางเดียวเท่านั้น
+   "ยกเวรให้คนที่ว่างไปทำแทน ไม่ได้เอาเวรของเขากลับมา"
+   3 ขั้น: เลือกเวรของเรา → เลือกคนที่ว่าง → เทียบตารางแล้วส่ง
+   ══════════════════════════════════════════════════════════════ */
+var SW={dutyId:null,cand:null,pick:null,grid:null,msg:'',board:null};
+
+function vSwap(){
+  var m=D.my; if(!m) return '';
+  if(!m.duties.length)
+    return empty('ยังไม่มีเวรในรอบนี้','ต้องมีตารางร่างก่อน จึงจะยกเวรให้คนอื่นได้');
+
+  var h='<div class="bento">';
+
+  /* กติกาข้อเดียวที่ต้องเห็นตลอด ไม่ให้เข้าใจผิดว่าเป็นการแลกสองทาง */
+  h+='<section class="box s12 oneway">'+
+     '<div class="ow-h"><span class="ow-ar">→</span>'+
+     '<div><b>ยกเวรให้ = ให้คนที่ว่างไปทำแทน</b>'+
+     '<span>คุณไม่ได้เวรของเขากลับมา และไม่ต้องหาเวรมาแลกคืน</span></div></div>'+
+     '<div class="ow-note">'+
+       '<b>stack ร่าง</b> ที่ใช้จัดเวรรอบหน้า <u>ไม่เปลี่ยน</u> ทั้งสองฝ่าย — ยังนับเป็นของคนที่ได้รับมอบหมายเดิม<br>'+
+       '<b>ตารางงานจริง</b> ของผู้รับ +1 และของคุณ −1 เก็บไว้เป็นบันทึกว่าใครทำอะไรจริง'+
+     '</div></section>';
+
+  /* ── ขั้นที่ 1 · เลือกเวรของเรา ── */
+  h+=box('s12',swStep(1,'เลือกเวรที่คุณไปไม่ได้'),
+    'แตะเลือกได้ทีละ 1 ใบ — เวรที่ยืนยันแล้วต้องถอนคำยืนยันก่อน เพราะการยืนยันคือการยอมรับเวรนั้นแล้ว',
+    m.duties.map(swMineCard).join('')||empty('ไม่มีเวร',''),'t-swap1');
+
+  /* ── ขั้นที่ 2 · ใครรับได้บ้าง ── */
+  if(!SW.dutyId){
+    h+=box('s12',swStep(2,'คนที่ว่างช่วงนั้น'),'',
+      empty('เลือกเวรของคุณก่อน','ระบบจะไล่ดูทุกคนในคณะ แล้วบอกทีละคนว่ารับได้หรือไม่ได้ เพราะอะไร'),'t-swap2');
+  }else if(!SW.cand){
+    h+=box('s12',swStep(2,'คนที่ว่างช่วงนั้น'),'','<div class="loadrow">กำลังตรวจว่าใครว่างบ้าง…</div>','t-swap2');
+  }else{
+    h+=box('s12',swStep(2,'คนที่ว่างช่วงนั้น'),
+      'เรียงคนที่รับได้ขึ้นก่อน และเรียงคนที่มีงานวันนั้นน้อยที่สุดขึ้นก่อน',
+      swCandList(),'t-swap2');
+  }
+
+  /* ── ขั้นที่ 3 · เทียบตาราง แล้วส่ง ── */
+  if(SW.pick)
+    h+=box('s12',swStep(3,'เทียบตารางกัน แล้วส่งคำขอ'),
+      'ซ้ายคือตารางของคุณ ขวาคือตารางของเขา — ช่องที่เรืองแสงคือช่องที่เวรใบนี้จะไปอยู่',
+      swCompare(),'t-swap3');
+
+  /* ── กระดานประกาศหาคนรับ ── */
+  h+=box('s12','กระดานประกาศหาคนรับ',
+    'ยกมือรับได้หลายคน แล้วเจ้าของเวรเป็นคนเลือกเอง — ระหว่างนั้นเวรยังเป็นของเจ้าของเดิม',
+    SW.board===null?'<div class="loadrow">กำลังโหลดกระดาน…</div>':swBoard());
+
+  return h+'</div>';
+}
+
+function swStep(n,t){
+  return '<span class="stepn">'+n+'</span> '+esc(t);
+}
+
+/* ── การ์ดเวรของเราในขั้นที่ 1 ── */
+function swMineCard(d){
+  var sel=SW.dutyId===d.id;
+  var st=d.status;
+  var locked=(st==='ยืนยันแล้ว');
+  var busy=(st==='รอคู่แลกตอบ'||st==='ประกาศแลก'||st==='มีคำขอเข้ามา');
+  var gone=(st==='แลกสำเร็จ'||st==='รับแทนสำเร็จ');
+  var p=String(d.date).slice(0,10).split('-');
+
+  var why='',act='';
+  if(locked){
+    why='ยืนยันแล้ว — การยืนยันคือการยอมรับเวรที่ได้รับมอบหมาย จึงยกให้ไม่ได้';
+    act=actBtn('ถอนคำยืนยัน','askUnconfirm(\''+d.id+'\')','ghost sm');
+  }else if(busy){
+    why='มีคำขอค้างอยู่แล้ว รอให้คำขอเดิมจบก่อน';
+  }else if(gone){
+    why='ยกให้คนอื่นไปแล้ว';
+  }
+
+  return '<div class="duty swpick'+(sel?' on':'')+(why?' off':'')+'"'+
+    (why?'':' onclick="swPickDuty(\''+d.id+'\')"')+'>'+
+    '<div class="d"><b>'+(p[2]?Number(p[2]):'?')+'</b>'+
+      '<span>'+(p[1]?TH_MON[Number(p[1])-1]:'')+'</span>'+
+      '<div style="margin-top:4px">'+pTag(d.period)+'</div></div>'+
+    '<div class="body">'+
+      '<div class="dhead"><b>'+esc(d.role)+'</b>'+
+        '<span class="hint">'+esc(dTime(d))+'</span>'+stBadge(st)+'</div>'+
+      (d.section?'<div style="margin-top:3px">'+esc(d.section)+'</div>':'')+
+      '<div class="hint">'+(d.room?esc(d.room):'ยังไม่ระบุห้อง')+'</div>'+
+      (why?'<div class="whynot">⛔ '+esc(why)+(act?' </div><div class="row">'+act:'')+'</div>':'')+
+      (sel?'<div class="picked">✓ เลือกเวรใบนี้อยู่</div>':'')+
+    '</div></div>';
+}
+
+/* ── รายชื่อคนที่รับได้ / รับไม่ได้ ── */
+function swCandList(){
+  var c=SW.cand;
+  if(!c.canOffer)
+    return '<div class="warnbox">⛔ <b>'+esc(c.offerReason)+'</b>'+
+      (c.offerFix?'<div class="fix">ทางแก้ — '+esc(c.offerFix)+'</div>':'')+'</div>';
+
+  var h='<div class="stats">'+
+    stat(c.countOk,'รับได้ทันที','ok')+
+    stat(c.countWarn,'รับได้ แต่มีเรื่องต้องรู้',c.countWarn?'warn':'')+
+    stat(c.countBlock,'รับไม่ได้')+'</div>';
+
+  if(!c.countOk&&!c.countWarn)
+    h+='<div class="warnbox">⛔ <b>ช่วงนี้ไม่มีใครรับเวรใบนี้ได้เลย</b>'+
+       '<div class="fix">ทางแก้ — ลองประกาศไว้บนกระดานเผื่อมีคนว่างทีหลัง หรือแจ้งผู้ดูแลให้ช่วยจัดคนแทน</div></div>';
+
+  h+='<div class="candlist">';
+  c.candidates.forEach(function(x){
+    var cls=x.verdict==='ok'?'v-ok':(x.verdict==='warn'?'v-warn':'v-block');
+    var ic=x.verdict==='ok'?'✅':(x.verdict==='warn'?'⚠️':'⛔');
+    var on=SW.pick&&SW.pick.email===x.email;
+    var clickable=x.verdict!=='block';
+    h+='<div class="cand '+cls+(on?' on':'')+'"'+
+      (clickable?' onclick="swPickPerson(\''+x.email+'\')"':'')+'>'+
+      '<div class="av">'+esc(initials(x.name))+'</div>'+
+      '<div class="cbody">'+
+        '<div class="chead"><b>'+esc(x.name)+'</b>'+
+          '<span class="ptype '+(x.type==='faculty'?'fac':'')+'">'+esc(x.typeLabel)+'</span>'+
+          (x.unit?'<span class="hint">'+esc(x.unit)+'</span>':'')+'</div>'+
+        '<div class="creason">'+ic+' '+esc(x.reason)+'</div>'+
+        (x.fix?'<div class="fix">'+esc(x.fix)+'</div>':'')+
+        '<div class="hint">มีเวรวันนั้นแล้ว '+x.dutiesThatDay+' รายการ</div>'+
+      '</div>'+
+      (clickable?'<div class="pickbtn">'+(on?'✓ เลือกอยู่':'เลือกคนนี้')+'</div>':'')+
+    '</div>';
+  });
+  return h+'</div>';
+}
+
+/* ── ขั้นที่ 3 · ตารางเทียบสองฝั่ง ── */
+function swCompare(){
+  var g=SW.grid, c=SW.cand;
+  if(!g) return '<div class="loadrow">กำลังโหลดตารางของเขา…</div>';
+  var duty=c.duty;
+
+  /* วันที่ทั้งหมดที่ต้องวาด = วันของทั้งสองฝั่ง + วันของเวรใบนี้ */
+  var days={}; days[duty.date]=1;
+  D.my.duties.forEach(function(d){days[d.date]=1;});
+  g.duties.forEach(function(d){days[d.date]=1;});
+  var dl=Object.keys(days).sort();
+
+  var mineBy={},theirBy={};
+  D.my.duties.forEach(function(d){mineBy[d.date+'|'+d.period]=d;});
+  g.duties.forEach(function(d){theirBy[d.date+'|'+d.period]=d;});
+  var leaveBy={};
+  (g.unavailable||[]).forEach(function(u){
+    if(u.period) leaveBy[u.date+'|'+u.period]=u.reason||'ไม่ว่าง';
+    else ['P1','P2','P3'].forEach(function(p){leaveBy[u.date+'|'+p]=u.reason||'ไม่ว่าง';});
+  });
+
+  var tv=g.target||{verdict:'block',reason:'ไม่ทราบผล'};
+  var vcls=tv.verdict==='ok'?'ok':(tv.verdict==='warn'?'warn':'block');
+
+  var h='<div class="cmpwrap" id="cmpwrap">'+
+    '<svg class="cmparrow" id="cmparrow"></svg>'+
+    '<div class="cmpside">'+
+      '<div class="cmphead"><div class="av">'+esc(initials(D.my.subject.name))+'</div>'+
+        '<div><b>ตารางของคุณ</b><span class="hint">'+esc(D.my.subject.name)+'</span></div></div>'+
+      swGrid(dl,mineBy,{},duty,'mine',tv)+
+    '</div>'+
+    '<div class="cmpmid"><div class="giveword">ยกให้</div></div>'+
+    '<div class="cmpside">'+
+      '<div class="cmphead"><div class="av">'+esc(initials(g.name))+'</div>'+
+        '<div><b>ตารางของ '+esc(g.name)+'</b>'+
+        '<span class="hint">'+esc(g.unit||'')+' · '+(g.type==='faculty'?'อาจารย์':'พนักงาน')+'</span></div></div>'+
+      swGrid(dl,theirBy,leaveBy,duty,'theirs',tv)+
+    '</div>'+
+  '</div>';
+
+  h+='<div class="legend">'+
+    '<span><i class="lg ok"></i> ช่องที่เวรของคุณจะไปอยู่ · เขารับได้</span>'+
+    '<span><i class="lg warn"></i> รับได้ แต่มีเรื่องต้องรู้</span>'+
+    '<span><i class="lg block"></i> รับไม่ได้</span>'+
+    '<span><i class="lg has"></i> เวรเดิมของเขา ไม่เกี่ยวกับคำขอนี้</span>'+
+    '<span><i class="lg leave"></i> เขาแจ้งไม่ว่าง</span></div>';
+
+  /* สรุปก่อนส่ง — ต้องเห็นครบว่าอะไรจะเกิดขึ้น */
+  h+='<div class="sendbox '+vcls+'">'+
+    '<div class="sb-v">'+(tv.verdict==='ok'?'✅':(tv.verdict==='warn'?'⚠️':'⛔'))+' '+esc(tv.reason)+'</div>'+
+    (tv.fix?'<div class="fix">'+esc(tv.fix)+'</div>':'')+
+    '<table class="sb-t"><tbody>'+
+      swRow('เวรที่คุณยกให้',dmy(duty.date)+' · '+esc(dTime(duty))+' · '+esc(duty.role)+
+            (duty.section?' '+esc(duty.section):''),'danger')+
+      swRow('ผู้รับ',esc(g.name),'ok')+
+      swRow('คุณได้เวรกลับมา','ไม่มี — เป็นการยกให้ทางเดียว','')+
+      swRow('stack ร่าง (ใช้จัดเวรรอบหน้า)','ไม่เปลี่ยนทั้งสองฝ่าย','')+
+      swRow('ตารางงานจริง','ของคุณ −1 · ของ '+esc(g.name)+' +1','')+
+    '</tbody></table>'+
+    '<textarea id="swmsg" class="ta" rows="2" placeholder="ข้อความถึงผู้รับ (ไม่บังคับ) — เช่น ติดประชุมด่วนครับ"></textarea>'+
+    '<div class="row">'+
+      (tv.verdict==='block'
+        ? '<button class="btn" disabled title="'+esc(tv.reason)+'">ส่งคำขอไม่ได้</button>'
+        : actBtn('ส่งคำขอยกเวรให้','askSendGive()'))+
+      actBtn('ประกาศหาคนรับแทน (ไม่เจาะจงคน)','askAnnounce()','ghost')+
+      '<button class="btn ghost" onclick="swReset()">เริ่มใหม่</button>'+
+    '</div>'+
+    '<div class="hint">ส่งแล้วเวรใบนี้จะติดสถานะ “รอคู่แลกตอบ” และยกให้คนอื่นซ้ำไม่ได้จนกว่าคำขอจะจบ · '+
+    'เมื่อผู้รับกดรับ เวรจะย้ายทันที ผู้ดูแลเห็นรายการนี้ในคิวเพื่อรู้ว่าตารางเปลี่ยนตรงไหน</div>'+
+  '</div>';
+  return h;
+}
+
+function swRow(k,v,c){
+  return '<tr><td class="k">'+esc(k)+'</td><td class="v '+(c||'')+'">'+v+'</td></tr>';
+}
+
+/** ตารางหนึ่งฝั่ง — แถว = ช่วงเวลา, คอลัมน์ = วันสอบ */
+function swGrid(days,by,leaveBy,duty,side,tv){
+  var h='<div class="gwrap"><table class="grid"><thead><tr><th class="pcol"></th>';
+  days.forEach(function(d){
+    var p=String(d).split('-');
+    h+='<th'+(d===duty.date?' class="hi"':'')+'>'+esc(dmy(d))+'</th>';
+  });
+  h+='</tr></thead><tbody>';
+  ['P1','P2','P3'].forEach(function(per){
+    h+='<tr><th class="pcol t-'+per+'"><b>'+esc(pShort(per))+'</b><span>'+esc(pTime(per))+'</span></th>';
+    days.forEach(function(d){
+      var k=d+'|'+per;
+      var isTarget=(d===duty.date&&per===duty.period);
+      var cell=by[k];
+      var leave=leaveBy?leaveBy[k]:'';
+      var cls='',inner='',id='';
+
+      if(side==='mine'&&isTarget){
+        cls='tgt-from';
+        id=' id="cellFrom"';
+        inner='<b>'+esc(duty.role)+'</b><span>'+esc(duty.section||duty.room||'')+'</span>'+
+              '<em>เวรที่ยกให้</em>';
+      }else if(side==='theirs'&&isTarget){
+        cls='tgt-to '+(tv.verdict==='ok'?'ok':(tv.verdict==='warn'?'warn':'block'));
+        id=' id="cellTo"';
+        if(cell){
+          inner='<b>'+esc(cell.role)+'</b><span>'+esc(cell.section||cell.room||'')+'</span>'+
+                '<em>ไม่ว่าง — มีเวรอยู่แล้ว</em>';
+        }else if(leave){
+          inner='<em>แจ้งไม่ว่าง · '+esc(leave)+'</em>';
+        }else{
+          inner='<em>'+(tv.verdict==='block'?'รับไม่ได้':'เวรคุณมาอยู่นี่')+'</em>';
+        }
+      }else if(cell){
+        cls='has t-'+per;
+        inner='<b>'+esc(cell.role)+'</b><span>'+esc(cell.section||cell.room||'')+'</span>';
+      }else if(leave){
+        cls='leave';
+        inner='<em>✕ '+esc(leave)+'</em>';
+      }else{
+        cls='free'; inner='<em>ว่าง</em>';
+      }
+      h+='<td class="'+cls+'"'+id+'><div class="cell">'+inner+'</div></td>';
+    });
+    h+='</tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+
+/** ลูกศรทางเดียว ซ้าย → ขวา วาดทับหลัง render เสร็จ */
+function drawSwapArrow(){
+  var wrap=$('cmpwrap'), svg=$('cmparrow'), a=$('cellFrom'), b=$('cellTo');
+  if(!wrap||!svg||!a||!b) return;
+  var W=wrap.getBoundingClientRect(), A=a.getBoundingClientRect(), B=b.getBoundingClientRect();
+  svg.setAttribute('width',W.width); svg.setAttribute('height',W.height);
+  svg.setAttribute('viewBox','0 0 '+W.width+' '+W.height);
+  var x1=A.right-W.left, y1=A.top-W.top+A.height/2;
+  var x2=B.left-W.left,  y2=B.top-W.top+B.height/2;
+  var mx=(x1+x2)/2, lift=Math.max(26,Math.abs(x2-x1)*0.18);
+  var dpath='M '+x1+' '+y1+' C '+(x1+lift)+' '+(y1-lift)+' '+(x2-lift)+' '+(y2-lift)+' '+x2+' '+y2;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  svg.innerHTML=
+    '<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">'+
+    '<path d="M0,0 L10,4 L0,8 Z" fill="var(--navy)"/></marker></defs>'+
+    '<path d="'+dpath+'" fill="none" stroke="var(--navy)" stroke-width="2.5" '+
+    'stroke-linecap="round" marker-end="url(#ah)" '+
+    (reduce?'':'class="flow" stroke-dasharray="7 6"')+'/>'+
+    '<circle cx="'+mx+'" cy="'+((y1+y2)/2-lift*0.75)+'" r="0"/>';
+}
+
+/* ── กระดานประกาศหาคนรับ ──
+   ⭐ ไม่ใช่ใครกดก่อนได้ก่อน — ยกมือได้หลายคน เจ้าของเวรเป็นคนเลือก
+   ระหว่างนั้นเวรยังเป็นของเจ้าของเดิมทุกประการ                              */
+function swBoard(){
+  var b=SW.board||[];
+  if(!b.length) return empty('ยังไม่มีใครประกาศ',
+    'ถ้าคุณหาคนรับเองไม่ได้ ประกาศไว้ตรงนี้ได้ คนที่ว่างจะยกมือเข้ามา แล้วคุณเลือกเอง');
+  return '<div class="candlist">'+b.map(swBoardRow).join('')+'</div>';
+}
+
+function swBoardRow(x){
+  var head='<div class="chead"><b>'+esc(dmy(x.date))+' · '+esc(x.periodText||'')+'</b>'+
+    '<span class="hint">'+esc(x.role)+(x.section?' '+esc(x.section):'')+
+    (x.room?' · '+esc(x.room):'')+'</span></div>';
+
+  /* ประกาศของเราเอง — เห็นรายชื่อคนที่ยกมือ แล้วเลือกได้ */
+  if(x.isMine){
+    var h='<div class="cand v-own">'+
+      '<div class="av own">คุณ</div><div class="cbody">'+head+
+      '<div class="hint">ประกาศของคุณ · มีคนยกมือแล้ว <b>'+x.volunteerCount+'</b> คน</div>'+
+      (x.message?'<div class="quote">“'+esc(x.message)+'”</div>':'');
+    if(!x.volunteerCount){
+      h+='<div class="creason">⏳ ยังไม่มีใครยกมือ — เวรนี้ยังเป็นของคุณอยู่</div>';
+    }else{
+      h+='<div class="hint" style="margin-top:8px">เลือกคนที่จะยกเวรให้ — '+
+         'เวรจะย้ายก็ต่อเมื่อคุณกดเลือกเท่านั้น</div><div class="vlist">';
+      x.volunteers.forEach(function(v){
+        var ic=v.verdict==='ok'?'✅':(v.verdict==='warn'?'⚠️':'⛔');
+        h+='<div class="vrow '+(v.verdict==='block'?'no':'')+'">'+
+          '<div class="av sm">'+esc(initials(v.name))+'</div>'+
+          '<div class="vb"><b>'+esc(v.name)+'</b>'+
+            '<span class="ptype '+(v.type==='faculty'?'fac':'')+'">'+esc(v.typeLabel)+'</span>'+
+            (v.message?'<div class="quote">“'+esc(v.message)+'”</div>':'')+
+            '<div class="creason">'+ic+' '+esc(v.reason)+'</div>'+
+            '<div class="hint">มีเวรวันนั้นแล้ว '+v.dutiesThatDay+' รายการ · ยกมือเมื่อ '+esc(v.at)+'</div>'+
+          '</div>'+
+          (v.verdict==='block'?'<div class="pickbtn hint">ยกให้ไม่ได้</div>'
+            :'<div class="pickbtn">'+actBtn('ยกให้คนนี้',
+               'askChoose(\''+x.swapId+'\',\''+v.email+'\')','sm')+'</div>')+
+        '</div>';
+      });
+      h+='</div>';
+    }
+    return h+'</div></div>';
+  }
+
+  /* ประกาศของคนอื่น — ยกมือได้ แต่ยังไม่ได้เวร */
+  var cls=x.verdict==='ok'?'v-ok':(x.verdict==='warn'?'v-warn':'v-block');
+  var ic=x.verdict==='ok'?'✅':(x.verdict==='warn'?'⚠️':'⛔');
+  return '<div class="cand '+cls+'">'+
+    '<div class="av">'+esc(initials(x.fromName))+'</div>'+
+    '<div class="cbody">'+head+
+      '<div class="hint"><b>'+esc(x.fromName)+'</b> หาคนรับแทน · '+
+        'ยังเป็นเวรของเขาจนกว่าเขาจะเลือกผู้รับ</div>'+
+      (x.message?'<div class="quote">“'+esc(x.message)+'”</div>':'')+
+      '<div class="creason">'+ic+' '+esc(x.reason)+'</div>'+
+      (x.fix?'<div class="fix">'+esc(x.fix)+'</div>':'')+
+      (x.volunteerCount?'<div class="hint">มีคนยกมือแล้ว '+x.volunteerCount+' คน · '+
+        esc(x.fromName)+' จะเป็นคนเลือกเอง</div>':'')+
+    '</div>'+
+    (x.iVolunteered
+      ? '<div class="pickbtn"><span class="st st-wait">⏳ คุณยกมือแล้ว</span><br>'+
+        actBtn('ถอนตัว','askWithdraw(\''+x.swapId+'\')','ghost sm')+'</div>'
+      : (x.canTake?'<div class="pickbtn">'+
+          actBtn('ยกมือรับเวรนี้','askVolunteer(\''+x.swapId+'\')','sm')+'</div>':''))+
+  '</div>';
+}
+
+/* ── การกระทำ ── */
+function swReset(){ SW={dutyId:null,cand:null,pick:null,grid:null,msg:'',board:SW.board}; render(); }
+
+function swPickDuty(id){
+  if(SW.dutyId===id){ swReset(); return; }
+  SW.dutyId=id; SW.cand=null; SW.pick=null; SW.grid=null; render();
+  call('apiGetGiveCandidates',[VIEWAS,SESSION,id],function(d){ SW.cand=d; render(); });
+}
+function swPickPerson(email){
+  var x=null;
+  (SW.cand.candidates||[]).forEach(function(c){ if(c.email===email) x=c; });
+  if(!x||x.verdict==='block') return;
+  SW.pick=x; SW.grid=null; render();
+  call('apiGetPersonGrid',[VIEWAS,SESSION,email,SW.dutyId],function(d){
+    SW.grid=d; render(); setTimeout(drawSwapArrow,30);
+  });
+}
+function loadSwapBoard(){
+  call('apiGetSwapBoard',[VIEWAS,SESSION],function(d){ SW.board=d; if(ROUTE==='swap') render(); });
+}
+
+function askUnconfirm(id){
+  var d=null; D.my.duties.forEach(function(x){ if(x.id===id) d=x; });
+  openDialog({
+    kind:'EMERGENCY', title:'ถอนคำยืนยันเวรนี้',
+    body:'การยืนยันคือการยอมรับเวรที่ได้รับมอบหมาย — ถอนแล้วเวรจะกลับเป็น “รอยืนยัน” '+
+         'และผู้ดูแลจะเห็นว่าคุณถอนคำยืนยันพร้อมเหตุผล',
+    lines:[['เวรที่จะถอน',d?dmy(d.date)+' · '+dTime(d)+' · '+d.role:'—','danger'],
+           ['หลังถอนแล้ว','ยกเวรใบนี้ให้คนอื่นได้','']],
+    warn:'ถ้าหาคนรับไม่ได้ เวรใบนี้ยังเป็นของคุณอยู่ — การถอนคำยืนยันไม่ได้แปลว่าพ้นหน้าที่',
+    needReason:true, reasonLabel:'เหตุผลที่ต้องถอน (ผู้ดูแลจะเห็น)',
+    ok:'ถอนคำยืนยัน',
+    run:function(reason){
+      call('apiUnconfirmDuty',[VIEWAS,SESSION,id,reason],function(){
+        closeDialog(); loadRoute();
+      },'ถอนคำยืนยันแล้ว');
+    }
+  });
+}
+
+function askSendGive(){
+  var g=SW.grid, c=SW.cand; if(!g||!c) return;
+  var msgEl=$('swmsg'); SW.msg=msgEl?msgEl.value:'';
+  var tv=g.target||{};
+  openDialog({
+    kind:'IRREVERSIBLE', title:'ส่งคำขอยกเวรให้',
+    body:'คำขอจะไปที่ '+g.name+' เมื่อเขากดรับ เวรจะย้ายทันที และผู้ดูแลจะเห็นรายการนี้ในคิว',
+    lines:[['เวรที่คุณยกให้',dmy(c.duty.date)+' · '+dTime(c.duty)+' · '+c.duty.role,'danger'],
+           ['ผู้รับ',g.name,'ok'],
+           ['คุณได้เวรกลับมา','ไม่มี — เป็นการยกให้ทางเดียว',''],
+           ['stack ร่าง','ไม่เปลี่ยนทั้งสองฝ่าย','']],
+    warn:tv.verdict==='warn'?tv.reason:
+         'ส่งแล้วเวรใบนี้จะยกให้คนอื่นซ้ำไม่ได้จนกว่าคำขอจะจบ',
+    ok:'ส่งคำขอ',
+    run:function(){
+      call('apiCreateGive',[VIEWAS,SESSION,SW.dutyId,g.email,SW.msg],function(){
+        closeDialog(); swReset(); loadRoute();
+      },'ส่งคำขอแล้ว');
+    }
+  });
+}
+
+function askAnnounce(){
+  var c=SW.cand; if(!c) return;
+  var msgEl=$('swmsg'); SW.msg=msgEl?msgEl.value:'';
+  openDialog({
+    kind:'IRREVERSIBLE', title:'ประกาศหาคนรับแทน',
+    body:'เวรใบนี้จะขึ้นบนกระดานให้ทุกคนที่ว่างและมีสิทธิ์เห็น ใครกดรับก่อนได้ก่อน',
+    lines:[['เวรที่ประกาศ',dmy(c.duty.date)+' · '+dTime(c.duty)+' · '+c.duty.role,'danger'],
+           ['ผู้รับ','ยังไม่เจาะจงตัวคน','']],
+    warn:'ประกาศแล้วยกให้เจาะจงคนไม่ได้จนกว่าจะยกเลิกประกาศ',
+    ok:'ประกาศ',
+    run:function(){
+      call('apiAnnounceDuty',[VIEWAS,SESSION,SW.dutyId,SW.msg],function(){
+        closeDialog(); swReset(); loadRoute(); loadSwapBoard();
+      },'ประกาศแล้ว');
+    }
+  });
+}
+
+function askVolunteer(swapId){
+  var x=null; (SW.board||[]).forEach(function(b){ if(b.swapId===swapId) x=b; });
+  if(!x) return;
+  openDialog({
+    kind:'IRREVERSIBLE', title:'ยกมือรับเวรนี้',
+    body:'การยกมือคือการบอก '+x.fromName+' ว่าคุณรับเวรนี้ได้ '+
+         'เวรจะยังไม่ย้ายมาเป็นของคุณ จนกว่าเขาจะเลือกคุณ',
+    lines:[['เวรที่คุณอาสารับ',dmy(x.date)+' · '+(x.periodText||'')+' · '+x.role,'ok'],
+           ['เจ้าของเวรตอนนี้',x.fromName,''],
+           ['คนที่ยกมือแล้ว',(x.volunteerCount||0)+' คน (รวมคุณเป็น '+((x.volunteerCount||0)+1)+')',''],
+           ['ใครเป็นคนตัดสิน',x.fromName+' เลือกเอง ไม่ใช่ใครกดก่อนได้ก่อน','']],
+    warn:x.verdict==='warn'?x.reason:
+         'ถ้าเขาเลือกคนอื่น ระบบจะแจ้งให้คุณทราบ และคุณไม่ได้เวรนี้',
+    needReason:false, note:true, noteLabel:'ข้อความถึง '+x.fromName+' (ไม่บังคับ)',
+    ok:'ยกมือ',
+    run:function(){
+      var m=$('dlgNote'); var note=m?m.value:'';
+      call('apiVolunteerForDuty',[VIEWAS,SESSION,swapId,note],function(){
+        closeDialog(); loadSwapBoard();
+      },'ยกมือแล้ว');
+    }
+  });
+}
+
+function askWithdraw(swapId){
+  openDialog({
+    kind:'TO ADMIN', title:'ถอนตัวจากการยกมือ',
+    body:'เจ้าของเวรจะไม่เห็นชื่อคุณในรายชื่อผู้อาสาอีก',
+    lines:[], warn:'', ok:'ถอนตัว',
+    run:function(){
+      call('apiWithdrawVolunteer',[VIEWAS,SESSION,swapId],function(){
+        closeDialog(); loadSwapBoard();
+      },'ถอนตัวแล้ว');
+    }
+  });
+}
+
+function askChoose(swapId,email){
+  var x=null; (SW.board||[]).forEach(function(b){ if(b.swapId===swapId) x=b; });
+  if(!x) return;
+  var v=null; (x.volunteers||[]).forEach(function(o){ if(o.email===email) v=o; });
+  if(!v) return;
+  var others=(x.volunteerCount||1)-1;
+  openDialog({
+    kind:'IRREVERSIBLE', title:'ยกเวรให้ '+v.name,
+    body:'กดแล้วเวรย้ายไปเป็นของ '+v.name+' ทันที'+
+         (others>0?' และระบบจะแจ้งผู้ยกมืออีก '+others+' คนว่าไม่ได้รับเลือก':''),
+    lines:[['เวรที่คุณยกให้',dmy(x.date)+' · '+(x.periodText||'')+' · '+x.role,'danger'],
+           ['ผู้รับ',v.name,'ok'],
+           ['ผู้ยกมือที่ไม่ได้รับเลือก',others+' คน',''],
+           ['stack ร่าง','ไม่เปลี่ยนทั้งสองฝ่าย',''],
+           ['ตารางงานจริง','ของคุณ −1 · ของ '+v.name+' +1','']],
+    warn:v.verdict==='warn'?v.reason:'เลือกแล้วเปลี่ยนใจไม่ได้ ต้องขอให้เขายกกลับมาเอง',
+    ok:'ยกเวรให้คนนี้',
+    run:function(){
+      call('apiChooseVolunteer',[VIEWAS,SESSION,swapId,email],function(){
+        closeDialog(); loadRoute(); loadSwapBoard();
+      },'ยกเวรให้แล้ว');
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   กล่องยืนยัน — ทุกการกระทำที่ย้อนกลับไม่ได้ต้องผ่านกล่องนี้
+   บอกครบ 3 อย่างเสมอ: จะเกิดอะไร · ตัวเลขที่เกี่ยวข้อง · สิ่งที่ต้องรู้
+   ══════════════════════════════════════════════════════════════ */
+var DLG=null;
+function openDialog(cfg){
+  DLG=cfg;
+  var tagCls={IRREVERSIBLE:'d-irr',EMERGENCY:'d-emg','TO ADMIN':'d-adm'}[cfg.kind]||'d-irr';
+  var h='<div class="dlgwrap" onclick="if(event.target===this)closeDialog()">'+
+    '<div class="dlg" role="dialog" aria-modal="true">'+
+      '<div class="dlghead"><span class="dtag '+tagCls+'">'+esc(cfg.kind)+'</span>'+
+        '<h3>'+esc(cfg.title)+'</h3></div>'+
+      '<p class="dbody">'+esc(cfg.body)+'</p>';
+  if(cfg.lines&&cfg.lines.length){
+    h+='<table class="sb-t"><tbody>';
+    cfg.lines.forEach(function(l){ h+=swRow(l[0],esc(l[1]),l[2]); });
+    h+='</tbody></table>';
+  }
+  if(cfg.warn) h+='<div class="warnbox">⚠️ '+esc(cfg.warn)+'</div>';
+  if(cfg.needReason)
+    h+='<label class="dlab">'+esc(cfg.reasonLabel||'เหตุผล')+'</label>'+
+       '<textarea id="dlgReason" class="ta" rows="2"></textarea>';
+  else if(cfg.note)      /* ใส่เฉพาะที่มี "อีกฝ่าย" จริง ๆ ไม่ใช่ทุกกล่องที่ย้อนกลับไม่ได้ */
+    h+='<label class="dlab">'+esc(cfg.noteLabel||'ข้อความถึงอีกฝ่าย (ไม่บังคับ)')+'</label>'+
+       '<textarea id="dlgNote" class="ta" rows="2"></textarea>';
+  h+='<div class="row dlgfoot">'+
+       '<button class="btn" onclick="runDialog()">'+esc(cfg.ok||'ยืนยัน')+'</button>'+
+       '<button class="btn ghost" onclick="closeDialog()">ยกเลิก</button>'+
+     '</div></div></div>';
+  var el=$('dlgHost'); if(!el){ el=document.createElement('div'); el.id='dlgHost'; document.body.appendChild(el); }
+  el.innerHTML=h;
+  var r=$('dlgReason'); if(r) r.focus();
+}
+function closeDialog(){ DLG=null; var el=$('dlgHost'); if(el) el.innerHTML=''; }
+function runDialog(){
+  if(!DLG) return;
+  var reason='';
+  if(DLG.needReason){
+    var r=$('dlgReason'); reason=r?r.value.trim():'';
+    if(!reason){ toast('ต้องบอกเหตุผลก่อน',true); if(r) r.focus(); return; }
+  }
+  DLG.run(reason);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   ตารางสอบรวม — ทุกคนเห็นเหมือนกัน และอัพเดทตามจริง
+
+   ⚠️ Apps Script ส่งข้อมูลมาหาเบราว์เซอร์เองไม่ได้ (ไม่มี push)
+   "อัพเดทเอง" ที่ทำได้จริงคือฝั่งนี้ถามซ้ำเป็นระยะ จึงต้องถามให้ถูก:
+     • ถามแค่ "เลขรุ่น" ซึ่งฝั่ง server อ่าน property ใบเดียว ไม่แตะชีต
+     • เลขเปลี่ยนเมื่อไหร่ ค่อยดึงตารางเต็ม
+     • สลับไปแท็บอื่น หยุดถามทันที ไม่เผาโควต้าทิ้ง
+     • ถามไม่ผ่านติดกันหลายครั้ง ค่อยๆ ถี่น้อยลง แทนที่จะถล่มต่อ
+   ══════════════════════════════════════════════════════════════ */
+var LIVE={stamp:null,timer:null,base:40000,ms:40000,fails:0,checking:false,
+          last:null,paused:false,flash:0};
+
+function startLive(){
+  stopLive();
+  LIVE.ms=LIVE.base; LIVE.fails=0;
+  LIVE.timer=setInterval(liveTick,LIVE.ms);
+}
+function stopLive(){ if(LIVE.timer){clearInterval(LIVE.timer);LIVE.timer=null;} }
+function reschedLive(ms){
+  LIVE.ms=ms; stopLive(); LIVE.timer=setInterval(liveTick,ms);
+}
+
+/** เรียก server แบบเงียบ — ไม่ล็อกปุ่ม ไม่เด้ง error ให้ผู้ใช้รำคาญ */
+function callQuiet(fn,args,onOk,onFail){
+  var r=google.script.run
+    .withSuccessHandler(function(res){
+      if(res&&res.ok) onOk(res.data); else onFail&&onFail(res&&res.error);
+    })
+    .withFailureHandler(function(e){ onFail&&onFail(e&&e.message?e.message:String(e)); });
+  r[fn].apply(r,args||[]);
+}
+
+function liveTick(){
+  if(ROUTE!=='schedule'){ stopLive(); return; }
+  if(document.hidden||LIVE.checking||busy) return;
+  LIVE.checking=true;
+  callQuiet('apiGetLiveStamp',[],function(d){
+    LIVE.checking=false; LIVE.fails=0;
+    if(LIVE.ms!==LIVE.base) reschedLive(LIVE.base);
+    LIVE.last=d.at;
+    if(!d.stamp||d.stamp===LIVE.stamp){ paintLiveStatus(); return; }
+    LIVE.stamp=d.stamp;
+    callQuiet('apiGetExamBoard',[VIEWAS,SESSION],function(b){
+      D.board=b; LIVE.flash=Date.now();
+      if(ROUTE==='schedule') render();
+    });
+  },function(){
+    LIVE.checking=false; LIVE.fails++;
+    /* ถามไม่ผ่าน ค่อยๆ ถอย สูงสุด 5 นาที แทนที่จะถล่มซ้ำทุก 40 วิ */
+    if(LIVE.fails>=2) reschedLive(Math.min(LIVE.ms*2,300000));
+    paintLiveStatus();
+  });
+}
+
+document.addEventListener('visibilitychange',function(){
+  if(ROUTE!=='schedule') return;
+  if(document.hidden){ LIVE.paused=true; }
+  else{ LIVE.paused=false; liveTick(); }   /* กลับมาดู เช็คให้ทันทีไม่ต้องรอรอบ */
+  paintLiveStatus();
+});
+
+function paintLiveStatus(){
+  var el=$('liveDot'); if(!el) return;
+  var cls='live-on',txt='อัพเดทให้เองทุก '+Math.round(LIVE.ms/1000)+' วินาที';
+  if(document.hidden){ cls='live-off'; txt='หยุดไว้ชั่วคราว เพราะไม่ได้เปิดหน้านี้อยู่'; }
+  else if(LIVE.fails){ cls='live-bad'; txt='ต่อไม่ติด กำลังลองใหม่ทุก '+Math.round(LIVE.ms/1000)+' วินาที'; }
+  el.className='livedot '+cls;
+  el.title=txt;
+  var t=$('liveTxt'); if(t) t.textContent=txt;
+}
+
+function vSchedule(){
+  var b=D.board;
+  if(!b) return '';
+  var fresh=LIVE.flash&&(Date.now()-LIVE.flash<4000);
+  var t=b.totals;
+
+  var h='<div class="bento">';
+
+  h+='<section class="box s12">'+
+    '<div class="liverow">'+
+      '<span class="livedot live-on" id="liveDot"></span>'+
+      '<div><b>ตารางสอบรวมของรอบ '+esc(b.session)+'</b>'+
+        '<div class="hint" id="liveTxt">อัพเดทให้เองทุก '+Math.round(LIVE.ms/1000)+' วินาที</div></div>'+
+      '<div class="sp"></div>'+
+      (fresh?'<span class="st st-ok">✅ เพิ่งอัพเดท</span>':'')+
+      '<button class="btn ghost sm" onclick="liveNow()">ดึงใหม่เดี๋ยวนี้</button>'+
+    '</div>'+
+    '<div class="stats" style="margin-top:12px">'+
+      stat(t.slots,'ช่วงสอบ')+
+      stat(t.settled,'เวรที่มีเจ้าของแน่นอน','ok')+
+      stat(t.confirmed,'ในนั้นยืนยันแล้ว')+
+      stat(t.handingOver,'กำลังหาคนรับแทน',t.handingOver?'warn':'')+
+    '</div>'+
+    '<div class="hint">ตารางนี้เอาเวรที่อยู่ในมือแต่ละคนมาแสดง <b>แม้เจ้าตัวยังไม่ได้กดยืนยัน</b><br>'+
+    'เวรที่กำลังหาคนรับแทน <b>ยังขึ้นชื่อเจ้าของเดิม</b> เพราะยังเป็นเวรของเขาอยู่ '+
+    'จนกว่าเขาจะเลือกเองว่าจะยกให้ใคร — ติดป้าย ⏳ ไว้ให้รู้ว่าช่องนี้อาจเปลี่ยน</div>'+
+    '</section>';
+
+  if(!b.slots.length){
+    h+=box('s12','','',empty('ยังไม่มีตารางเวร','ร่างตารางของรอบนี้ยังไม่ถูกสร้าง'));
+    return h+'</div>';
+  }
+
+  /* จัดกลุ่มตามวัน เพื่อให้อ่านเป็นวันๆ ไม่ใช่กองรวมกัน */
+  var byDay={},order=[];
+  b.slots.forEach(function(s){
+    if(!byDay[s.date]){ byDay[s.date]=[]; order.push(s.date); }
+    byDay[s.date].push(s);
+  });
+
+  order.forEach(function(date){
+    var rows=byDay[date].map(schedSlot).join('');
+    h+='<section class="box s12 daybox">'+
+       '<div class="dayhd"><b>'+esc(dmy(date))+'</b>'+
+       '<span class="hint">'+byDay[date].length+' ช่วงสอบ</span></div>'+
+       rows+'</section>';
+  });
+
+  return h+'</div>';
+}
+
+function schedSlot(s){
+  var mine=s.people.some(function(p){return p.mine;});
+  var h='<div class="slotrow'+(mine?' mine':'')+'">'+
+    '<div class="slottime t-'+esc(s.period)+'">'+
+      '<b>'+esc(s.start)+'</b><span>ถึง '+esc(s.end)+'</span>'+
+      '<em>'+esc(pShort(s.period))+'</em></div>'+
+    '<div class="slotbody">'+
+      '<div class="slotmeta">'+
+        (s.sections.length?'<span class="secs">'+s.sections.map(esc).join(' · ')+'</span>':'')+
+        (s.rooms.length?'<span class="hint">'+s.rooms.map(esc).join(' · ')+'</span>':'')+
+        (mine?'<span class="st st-act">🟠 คุณมีเวรช่วงนี้</span>':'')+
+      '</div>'+
+      '<div class="dutychips">';
+
+  s.people.forEach(function(p){
+    /* เวรที่กำลังหาคนรับแทน ยังขึ้นชื่อเจ้าของเดิม เพราะยังเป็นของเขาจริงๆ
+       จนกว่าเขาจะเลือกผู้รับเอง — แค่ติดป้ายบอกว่าช่องนี้อาจเปลี่ยน */
+    var cls='chipd'+(p.mine?' me':'')+(p.confirmed?'':' unconf')+(p.handingOver?' handing':'');
+    var tip=p.role+(p.confirmed?' · ยืนยันแล้ว':' · เจ้าตัวยังไม่ได้กดยืนยัน')+
+      (p.handingOver?' · '+p.handoverNote:'');
+    h+='<span class="'+cls+'" title="'+esc(tip)+'">'+
+       '<span class="cn">'+(p.confirmed?'':'○ ')+esc(p.name)+'</span>'+
+       '<small>'+esc(p.roleShort)+(p.room?' · '+esc(p.room):'')+'</small>'+
+       (p.handingOver?'<em class="ho">⏳ กำลังหาคนรับแทน'+
+         (p.volunteers?' · มีคนยกมือ '+p.volunteers+' คน':'')+'</em>':'')+
+       '</span>';
+  });
+
+  return h+'</div></div></div>';
+}
+
+function liveNow(){
+  LIVE.stamp=null;
+  call('apiGetExamBoard',[VIEWAS,SESSION],function(d){
+    D.board=d; LIVE.stamp=d.stamp; LIVE.flash=Date.now(); render();
+  });
+}
+
+/* ── 5.6 รายงาน ── */
+function vReports(){
+  var m=D.my;
+  return '<div class="bento">'+
+    box('s6','รอบที่ 1 · ตารางที่ได้รับมอบหมาย','ออกตอนล็อกร่าง — ตัวเลขนี้คือ stack ทางการ',
+      m.duties.length?('<div class="stats">'+stat(m.duties.length,'เวร')+stat(n(m.stack.total),'stack รวม')+'</div>'+
+        '<div class="row">'+actBtn('พิมพ์ / PDF','window.print()','ghost')+'</div>')
+        :empty('ยังไม่มีรายงาน','รายงานรอบที่ 1 จะออกเมื่อผู้ดูแลล็อกร่าง'))+
+    box('s6','รอบที่ 2 · ตารางปฏิบัติจริง','ออกหลังปิดตาราง พร้อมป้ายที่มาของแต่ละเวร',
+      empty('ยังไม่มีรายงาน','รายงานรอบที่ 2 จะออกเมื่อปิดตาราง'))+
+    '</div>';
+}
+
+/* ── 5.8 ประวัติ ── */
+function vHistory(){
+  return empty('ยังไม่มีประวัติการคุม','ประวัติจะถูกบันทึกหลังปิดตารางของแต่ละรอบ (จาก Final_Snapshot)');
+}
+
+/* ── 5.4 ตารางรอบสอบ ── */
+/* ── จัดร่างตารางเวร (optimize) ── */
+var OPTPV=null;   // ผลการลองคำนวณ ยังไม่เขียนอะไรลงชีต
+
+function optCard(a){
+  var locked=['Locked','Swap','Final','Closed'].indexOf(a.sessionStatus||'')>=0;
+  var made=(a.counts&&a.counts.duties)||0;
+  var h='<div class="ow-h"><span class="ow-ar" style="border-color:var(--p2);color:var(--p2)">⚙</span>'+
+    '<div><b>จัดร่างตารางเวร</b><span>เลือกห้อง แบ่งที่นั่ง แล้วจ่ายเวรด้วยกฎความเป็นธรรม 4 แกน</span></div></div>';
+
+  if(locked){
+    h+='<div class="warnbox">🔒 รอบนี้ล็อกร่างแล้ว (สถานะ '+esc(a.sessionStatus)+') จัดร่างใหม่ไม่ได้'+
+       '<div class="fix">ถ้าต้องแก้จริง ต้องปลดล็อกก่อน ซึ่งจะทำให้ stack ของรอบนี้ถูกคำนวณใหม่</div></div>';
+    return '<section class="box s12 oneway">'+h+'</section>';
+  }
+
+  if(OPTPV){
+    h+='<div class="stats" style="margin-top:12px">'+
+      stat(OPTPV.slots,'ช่วงสอบ')+
+      stat(OPTPV.allocations,'ห้องที่ใช้')+
+      stat(OPTPV.duties,'เวรที่จะได้','ok')+
+      stat(OPTPV.peopleUsed,'คนที่ถูกใช้')+
+      stat(OPTPV.minPerPerson+'–'+OPTPV.maxPerPerson,'ใบต่อคน')+
+      stat(OPTPV.problems.length,'ปัญหา',OPTPV.problems.length?'warn':'ok')+
+      '</div>';
+    if(OPTPV.problems.length){
+      var byCode={};
+      OPTPV.problems.forEach(function(p){ (byCode[p.code]=byCode[p.code]||[]).push(p); });
+      h+='<div class="warnbox">⚠️ <b>เจอปัญหา '+OPTPV.problems.length+' เรื่อง</b> — '+
+         'กดจัดร่างจริงได้ ปัญหาเหล่านี้จะถูกยกขึ้นทะเบียนให้ตามไปแก้'+
+         Object.keys(byCode).map(function(c){
+           return '<div class="fix"><b>'+esc(c)+'</b> ('+byCode[c].length+') · '+
+                  esc(byCode[c][0].detail)+(byCode[c].length>1?' …':'')+'</div>';
+         }).join('')+'</div>';
+    }else{
+      h+='<div class="ow-note">✅ ลองคำนวณแล้วไม่มีปัญหา — จัดห้องครบ คนพอ ไม่มีใครถูกจ่ายทับวันที่แจ้งไม่ว่าง</div>';
+    }
+  }else{
+    h+='<div class="ow-note">'+
+       (made?'ตอนนี้มีเวรในร่างอยู่ <b>'+n(made)+'</b> ใบ — จัดใหม่จะ<u>ไม่ลบ</u>ของเดิม '+
+             'แต่ตีตราว่าถูกแทนที่ แล้วออกร่างรุ่นใหม่'
+           :'ยังไม่เคยจัดร่าง')+
+       '<br><span class="hint">แนะนำให้กด “ลองคำนวณดูก่อน” ทุกครั้ง — ไม่เขียนอะไรลงชีตเลย</span></div>';
+  }
+
+  h+='<div class="row" style="margin-top:12px">'+
+      actBtn('ลองคำนวณดูก่อน','optPreview()','ghost')+
+      (OPTPV?actBtn('จัดร่างจริง '+OPTPV.duties+' ใบ','askRunOpt()'):'')+
+     '</div>';
+  return '<section class="box s12 oneway">'+h+'</section>';
+}
+
+function optPreview(){
+  call('apiPreviewOptimizer',[VIEWAS,SESSION],function(d){ OPTPV=d; render(); },'คำนวณเสร็จ');
+}
+function askRunOpt(){
+  var a=D.admin, made=(a.counts&&a.counts.duties)||0;
+  openDialog({
+    kind:'IRREVERSIBLE', title:'จัดร่างตารางเวร',
+    body:'ระบบจะเขียนร่างรุ่นใหม่ลงชีต และตีตราร่างเดิมว่าถูกแทนที่',
+    lines:[['เวรที่จะสร้าง',OPTPV.duties+' ใบ','ok'],
+           ['ร่างเดิมที่จะถูกตีตราแทนที่',made?n(made)+' ใบ (ไม่ถูกลบ)':'ไม่มี',''],
+           ['คนที่ถูกใช้',OPTPV.peopleUsed+' คน · '+OPTPV.minPerPerson+'–'+OPTPV.maxPerPerson+' ใบต่อคน',''],
+           ['ปัญหาที่จะถูกยกขึ้นทะเบียน',OPTPV.problems.length+' เรื่อง',
+             OPTPV.problems.length?'danger':'']],
+    warn:'ทุกคนที่เคยยืนยันร่างเดิมไว้ จะต้องยืนยันใหม่ เพราะเวรเปลี่ยนใบ',
+    ok:'จัดร่างจริง',
+    run:function(){
+      call('apiRunOptimizer',[VIEWAS,SESSION],function(){
+        closeDialog(); OPTPV=null; loadRoute();
+      },'จัดร่างเสร็จแล้ว');
+    }
+  });
+}
+
+function vBoard(){
+  var a=D.admin; if(!a) return '';
+  if(!a.slots.length) return empty('ยังไม่มีช่วงสอบ','ไปที่ “ด่านแรก · นำเข้าข้อมูล” เพื่อดึงตารางสอบเข้ามาก่อน');
+  var short=a.slots.filter(function(s){return s.shortfall>0;}).length;
+  var rows=a.slots.map(function(s){
+    var pct=s.capacity?Math.min(100,Math.round(s.students/s.capacity*100)):0;
+    var bad=s.shortfall>0;
+    return '<tr><td>'+dmy(s.date)+'</td><td><b>'+esc(s.time||'—')+'</b></td>'+
+      '<td>'+pTag(s.period)+'</td>'+
+      '<td class="num">'+s.sections+(s.extras?' <span class="hint">+'+s.extras+'</span>':'')+'</td>'+
+      '<td class="num">'+n(s.students)+'</td>'+
+      '<td class="num">'+(s.capacity?n(s.capacity):'—')+
+        (s.roomsAvailable?'<div class="hint">'+s.roomsAvailable+' ห้อง</div>':'')+'</td>'+
+      '<td><div class="bar '+(bad?'bad':'')+'"><i style="width:'+pct+'%"></i></div></td>'+
+      '<td>'+(bad?'<span class="st st-bad">⚠️ ขาด '+n(s.shortfall)+' ที่</span>'
+                 :(s.capacity?'<span class="st st-ok">✅ พอ</span>':'<span class="st st-wait">ยังไม่มีห้อง</span>'))+'</td>'+
+      '<td class="num">'+(s.duties?s.confirmed+'/'+s.duties:'—')+'</td></tr>';
+  }).join('');
+  return '<div class="bento">'+
+    optCard(a)+
+    box('s12','','','<div class="stats" id="t-board">'+
+      stat(a.slots.length,'ช่วงสอบ')+
+      stat(n(a.slots.reduce(function(x,s){return x+s.students;},0)),'ที่นั่งที่ต้องใช้')+
+      stat(a.rooms.length,'ห้องในคลัง',a.rooms.length?'':'warn')+
+      stat(short,'ช่วงที่นั่งไม่พอ',short?'bad':'ok')+
+      stat(a.counts.duties,'เวรที่จัดแล้ว',a.counts.duties?'':'warn')+
+    '</div>'+
+    (a.rooms.length?'':'<div class="hint" style="color:var(--act);font-weight:600">'+
+      '⚠️ ยังไม่มีห้องในคลัง — คอลัมน์ “ที่นั่งที่มี” จึงว่าง '+
+      '<button class="btn sm ghost" onclick="go(\'rooms\')">ไปหน้าจัดการห้อง</button></div>'))+
+    box('s12 pad0','','','<div class="bh"><h3>ตารางช่วงสอบ</h3>'+
+      '<div class="cap">ยึด<b>วันเวลาจริงที่อาจารย์แจ้ง</b> — คอลัมน์ “ช่วง” เป็นแค่ป้ายกำกับไว้นับ stack ของคนคุมสอบ · '+
+      'ที่นั่งที่มีนับเฉพาะห้องที่ว่างตลอดช่วงสอบนั้น</div></div>'+
+      '<div class="tw" style="border:0;border-radius:0"><table><thead><tr>'+
+      '<th>วันสอบ</th><th>เวลาสอบจริง</th><th>ช่วง (นับ stack)</th><th class="num">วิชา</th>'+
+      '<th class="num">ที่นั่งที่ต้องใช้</th><th class="num">ที่นั่งที่มี</th><th>สัดส่วน</th>'+
+      '<th>สถานะ</th><th class="num">คุมสอบ</th></tr></thead><tbody>'+rows+'</tbody></table></div>')+
+    '</div>';
+}
+
+/* ── 5.5 คิวอนุมัติ ── */
+function vApprovals(){
+  var a=D.admin;
+  if(!a.counts.pendingSwaps) return empty('ไม่มีคำขอรออนุมัติ','คำขอแลกที่คู่แลกตอบรับแล้วจะมาโผล่ที่นี่');
+  return box('s12','คำขอรออนุมัติ','',empty('กำลังพัฒนา','มีคำขอ '+a.counts.pendingSwaps+' รายการรออยู่'));
+}
+
+/* ── 5.7 stack ── */
+function vStack(){
+  var a=D.admin;
+  if(!a.stack.length)
+    return empty('ยังไม่มีข้อมูล stack',
+      'ตัวเลขมาจาก Stack_Baseline + ร่างที่ล็อก — วางตารางความถี่ลงชีต Stack_Frequency_Input แล้วกดแปลงเป็น Stack_Baseline ก่อน');
+  var f=a.fairness||{teamRate:0,graceRounds:2,shares:{},activeCells:0,supplyTotal:0};
+  var newbies=a.stack.filter(function(r){return r.isNew;}).length;
+  var skewed=a.stack.filter(function(r){return Math.abs(r.worstGap||0)>=1.5;}).length;
+
+  var rows=a.stack.map(function(r){
+    var g=r.gapTotal||0;
+    var w=Math.min(100,Math.abs(g)/6*50);
+    return '<tr'+(r.isNew?' class="newrow"':'')+'><td>'+esc(r.name)+
+      (r.isNew?' <span class="st st-wait">✦ คนใหม่</span>':'')+'</td>'+
+      '<td class="hint">'+esc(r.unit)+'</td>'+
+      '<td class="num">'+n(r.total)+'</td>'+
+      '<td class="num hint">'+n(r.ref)+'</td>'+
+      '<td class="num"><b class="'+(g>0.5?'over':(g<-0.5?'under':''))+'">'+
+        (g>0?'+':'')+g.toFixed(1)+'</b></td>'+
+      '<td><div class="gapbar">'+
+        '<i class="'+(g<0?'neg':'pos')+'" style="width:'+w+'%;'+
+        (g<0?'right':'left')+':50%"></i></div></td>'+
+      '<td class="num">'+(r.skew||0).toFixed(2)+
+        (Math.abs(r.worstGap||0)>=1.5?' <span title="ช่องที่เบ้ที่สุด '+esc(cellName(r.worstCell))+
+          ' '+(r.worstGap>0?'+':'')+r.worstGap+' ใบ">⚠️</span>':'')+'</td>'+
+      '<td class="num">'+r.weekendPct+'%</td><td class="num">'+r.eveningPct+'%</td></tr>';
+  }).join('');
+
+  /* ตารางสัดส่วนงานจริง — ของที่ทำให้เทียบข้ามช่องได้ */
+  var sh=f.shares||{}, keys=Object.keys(sh).sort(function(x,y){return sh[y]-sh[x];});
+  var shareRows=keys.map(function(k){
+    var pct=sh[k]*100;
+    return '<tr><td>'+esc(cellName(k))+'</td>'+
+      '<td class="num">'+pct.toFixed(1)+'%</td>'+
+      '<td><div class="bar"><i style="width:'+Math.round(pct/(sh[keys[0]]*100)*100)+'%"></i></div></td></tr>';
+  }).join('');
+
+  return '<div class="bento">'+
+    box('s12','','','<div class="stats">'+stat(a.stack.length,'คน')+
+      stat(f.teamRate,'อัตราต่อรอบ ค่ากลางทีม')+
+      stat(newbies,'คนใหม่',newbies?'warn':'')+
+      stat(skewed,'สัดส่วนเบ้',skewed?'warn':'')+'</div>'+
+      '<div class="hint">นับจากร่างที่ล็อกเท่านั้น — การยกเวรให้ไม่เปลี่ยนตัวเลขนี้</div>')+
+
+    box('s7','วัดด้วยไม้บรรทัดเดียว: "คนทั่วไปที่อายุงานเท่ากัน ควรมีเท่าไหร่"',
+      'ทุกแกนจึงอยู่ในหน่วยเดียวกันคือจำนวนใบ และเอามาเทียบกันได้ตรง ๆ',
+      '<div class="ow-note">'+
+      '<b>ที่ควรมี</b> = อัตราต่อรอบค่ากลางทีม ('+f.teamRate+') × จำนวนรอบที่เขาผ่านมา<br>'+
+      '<b>ส่วนต่าง</b> = ที่มีจริง − ที่ควรมี · <span class="under">ติดลบ = ยังได้น้อยกว่าที่ควร</span> · '+
+      '<span class="over">เป็นบวก = ได้เกินไปแล้ว</span><br><br>'+
+      '<b>วัดพร้อมกัน 4 แกน</b> ช่อง(วัน×ช่วง) '+f.weights.cell+
+      ' · วัน '+f.weights.weekday+' · ช่วง '+f.weights.period+
+      ' · ภาพรวม '+f.weights.total+'<br>'+
+      '<span class="hint">ภาพรวมอย่างเดียวไม่พอ — คนที่ยอดปกติแต่โดนเย็นวันอาทิตย์รัว ๆ จะมองไม่เห็น '+
+      'รายช่องอย่างเดียวก็ไม่พอ — คนที่งานล้นแล้วจะยังได้เวรอีกถ้าบังเอิญมีช่องที่เขาว่าง</span><br><br>'+
+      '<b>คนใหม่</b> 0 รอบ → ที่ควรมี = 0 และยังไม่มีเวร → ส่วนต่างเป็น 0 ทุกแกน '+
+      'คือยืนกลางพอดี ไม่ถูกเท ไม่ถูกเว้น โดยไม่ต้องตั้งกฎพิเศษ<br>'+
+      'กันซ้ำอีกชั้น: '+f.graceRounds+' รอบแรกห้ามเกินค่าเฉลี่ยของรอบเด็ดขาด</div>')+
+
+    box('s5','สัดส่วนงานจริงของแต่ละช่อง',
+      'มีงานจริงแค่ '+f.activeCells+' ช่องจาก 21 · รวม '+n(f.supplyTotal)+' ใบ — จึงเทียบจำนวนดิบข้ามช่องไม่ได้',
+      '<div class="tw" style="max-height:260px;overflow:auto"><table><thead><tr>'+
+      '<th>ช่อง</th><th class="num">สัดส่วน</th><th>เทียบ</th></tr></thead>'+
+      '<tbody>'+shareRows+'</tbody></table></div>')+
+
+    box('s12 pad0','','','<div class="tw" style="border:0"><table><thead><tr>'+
+      '<th>ชื่อ</th><th>หน่วยงาน</th>'+
+      '<th class="num">ที่มีจริง</th><th class="num">ที่ควรมี</th>'+
+      '<th class="num">ส่วนต่าง</th><th>เทียบ</th>'+
+      '<th class="num">ความเบ้</th>'+
+      '<th class="num">ส-อา</th><th class="num">เย็น</th>'+
+      '</tr></thead><tbody>'+rows+'</tbody></table></div>')+
+    '</div>';
+}
+
+/* ── 5.9 จัดการห้อง: คลัง / ห้องของรอบ / ตารางว่างครึ่งชั่วโมง ── */
+var roomTab='slots', roomDate='', R=null;
+
+function vRooms(){
+  if(!R){ call('apiGetRooms',[VIEWAS,SESSION],function(d){R=d;if(!roomDate&&d.dates.length)roomDate=d.dates[0].date;render();}); return '<div class="sk"></div>'; }
+  var h='<div class="tabs">'+
+    rtab('slots','ตารางว่างของห้อง')+
+    rtab('session','ห้องของรอบนี้',R.rooms.length)+
+    rtab('catalog','คลังห้องกลาง',R.catalog.length)+'</div>';
+  h+= roomTab==='slots'? rSlots() : (roomTab==='session'? rSession() : rCatalog());
+  return h;
+}
+function rtab(id,label,cnt){
+  return '<button class="'+(roomTab===id?'on':'')+'" onclick="roomTab=\''+id+'\';render()">'+
+    esc(label)+(cnt!==undefined?' ('+cnt+')':'')+'</button>';
+}
+function reloadRooms(msg){ call('apiGetRooms',[VIEWAS,SESSION],function(d){R=d;render();refreshIssueBar();},msg); }
+
+/* ── ตารางว่างละเอียดครึ่งชั่วโมง ── */
+function rSlots(){
+  if(!R.rooms.length)
+    return box('s12','','',empty('ยังไม่มีห้องในรอบนี้',
+      'วางรายการห้องลงชีต Rooms แล้วไปแท็บ “คลังห้องกลาง” กดปุ่ม ⚡ เริ่มต้น — ระบบจะเอาเข้ารอบและตั้งว่างทุกช่วงให้')+
+      '<div class="row" style="margin-top:12px;justify-content:center">'+
+      '<button class="btn ghost" onclick="roomTab=\'catalog\';render()">ไปคลังห้องกลาง</button></div>');
+  if(!R.dates.length)
+    return empty('ยังไม่รู้ว่ารอบนี้สอบวันไหน','ดึงข้อมูลที่หน้า “ด่านแรก” ก่อน หรือกรอก Exam_Start/Exam_End ในชีต Sessions');
+
+  var anyRow=false;
+  R.rooms.forEach(function(rm){ if(R.slotMap[rm.code+'|'+roomDate]) anyRow=true; });
+
+  var h='<div class="bento">'+
+    box('s12','','',
+      '<div class="row" style="justify-content:space-between">'+
+        '<div class="row">'+
+          '<span class="hint">วันสอบ</span>'+
+          '<select onchange="roomDate=this.value;render()">'+
+            R.dates.map(function(d){
+              return '<option value="'+esc(d.date)+'"'+(d.date===roomDate?' selected':'')+'>'+
+                dmy(d.date)+'</option>';}).join('')+
+          '</select>'+
+          '<span class="hint">'+R.rooms.length+' ห้อง · ช่วงละ 30 นาที 08:00–18:30</span>'+
+        '</div>'+
+        '<div class="row">'+actBtn('สร้าง/เติมแถวตารางว่าง','doBuildSlots()','ghost')+'</div>'+
+      '</div>');
+
+  if(!anyRow){
+    h+=box('s12','','',empty('ยังไม่มีแถวตารางว่างของวันนี้',
+      'กดปุ่ม “สร้าง/เติมแถวตารางว่าง” ด้านบน ระบบจะสร้างให้ครบทุกห้อง × ทุกวันสอบ โดยตั้งค่าเริ่มต้นให้ว่างเฉพาะช่วง P1/P2/P3'));
+    return h+'</div>';
+  }
+
+  /* หัวตาราง: แถบช่วงสอบ + เวลา */
+  var head='<tr><th style="min-width:190px;position:sticky;left:0;z-index:3">ห้อง</th>'+
+    '<th class="num" style="min-width:64px">ที่นั่ง</th>';
+  R.slots.forEach(function(t,i){
+    var p=R.slotPeriods[i];
+    head+='<th class="slotc '+(p?'sp-'+p:'sp-gap')+'" title="'+esc(t)+(p?' · อยู่ใน '+p:' · นอกช่วงสอบ')+'">'+
+      esc(t.slice(0,2))+'<small>'+esc(t.slice(3))+'</small></th>';
+  });
+  head+='<th style="min-width:210px">ตั้งทั้งช่วง</th></tr>';
+
+  var body=R.rooms.map(function(rm){
+    var cell=R.slotMap[rm.code+'|'+roomDate];
+    var bits=cell?cell.bits:'';
+    var tds=R.slots.map(function(t,i){
+      var on=bits.charAt(i)==='1';
+      var p=R.slotPeriods[i];
+      return '<td class="slot '+(on?'on':'off')+' '+(p?'in-'+p:'')+'" '+
+        (roBlock()?'':'onclick="tglSlot(\''+esc(rm.code)+'\','+i+')"')+
+        ' title="'+esc(t)+' — '+(on?'ว่าง':'ไม่ว่าง')+'">'+(on?'✓':'')+'</td>';
+    }).join('');
+    var sub=[rm.building||'', rm.name!==rm.code?rm.code:''].filter(Boolean).join(' · ');
+    return '<tr><td class="rname" style="position:sticky;left:0;background:var(--surface);z-index:2">'+
+        '<b>'+esc(rm.name)+'</b>'+(rm.borrowed?' <span class="borrowed">ยืม</span>':'')+
+        (sub?'<div class="hint">'+esc(sub)+'</div>':'')+'</td>'+
+      '<td class="num"><b>'+n(rm.capacity)+'</b></td>'+tds+
+      '<td><div class="row" style="gap:4px">'+periodBtns(rm.code)+'</div></td></tr>';
+  }).join('');
+
+  /* ช่วงสอบจริงของวันนี้ — ถ้ายังไม่มีตาราง ก็ถอยไปใช้กรอบ P1/P2/P3 */
+  var wins=(R.windows||[]).filter(function(w){return w.date===roomDate;});
+  if(!wins.length) wins=['P1','P2','P3'].map(function(p){
+    var t=PERIOD_TIME[p].split('-');
+    return {date:roomDate,start:t[0],end:t[1],period:p,fallback:true};
+  });
+  wins.forEach(function(w){
+    w.seats=0; w.nrooms=0;
+    var idx=R.slots.map(function(t,i){return (t>=w.start&&t<w.end)?i:-1;}).filter(function(i){return i>=0;});
+    R.rooms.forEach(function(rm){
+      var cell=R.slotMap[rm.code+'|'+roomDate]; if(!cell) return;
+      if(idx.length&&idx.every(function(i){return cell.bits.charAt(i)==='1';})){ w.seats+=rm.capacity; w.nrooms++; }
+    });
+  });
+
+  h+= narrow()
+    ? box('s12','ตารางว่างของห้อง · '+dmy(roomDate),
+        'แตะช่องเวลาเพื่อสลับว่าง/ไม่ว่าง — สีตามช่วงสอบ P1/P2/P3',
+        R.rooms.map(roomChips).join(''))
+    : box('s12 pad0','','','<div class="bh"><h3>ตารางว่างของห้อง · '+dmy(roomDate)+'</h3>'+
+        '<div class="cap">คลิกช่องเพื่อสลับว่าง/ไม่ว่าง — แถบสีบนหัวคือช่วงสอบ P1/P2/P3 ส่วนสีเทาคือนอกช่วงสอบ</div></div>'+
+        '<div class="tw slotgrid" style="border:0;border-radius:0"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>');
+
+  h+=box('s12','ที่นั่งที่ใช้ได้จริงของวันนี้',
+    'ยึดช่วงเวลาสอบจริงที่อาจารย์แจ้ง — ห้องจะนับก็ต่อเมื่อว่างครบตั้งแต่เวลาเริ่มถึงเวลาจบ'+
+    (wins[0]&&wins[0].fallback?' (วันนี้ยังไม่มีตารางสอบ จึงใช้กรอบ P1/P2/P3 ไปก่อน)':''),
+    '<div class="stats">'+wins.map(function(w){
+      return stat(n(w.seats),w.start+'-'+w.end+(w.period?' · '+w.period:'')+' ('+w.nrooms+' ห้อง)',
+        w.seats?'ok':'warn');
+    }).join('')+'</div>');
+
+  return h+'</div>';
+}
+/** การ์ดห้อง 1 ใบ พร้อมชิปเวลา 22 ช่อง ที่ยืดตามความกว้างจอ */
+function roomChips(rm){
+  var cell=R.slotMap[rm.code+'|'+roomDate];
+  if(!cell) return '';
+  var chips=R.slots.map(function(t,i){
+    var on=cell.bits.charAt(i)==='1', p=R.slotPeriods[i];
+    return '<button class="chipslot '+(on?'on':'off')+(p?' cp-'+p:'')+'" '+
+      (roBlock()?'disabled':'onclick="tglSlot(\''+esc(rm.code)+'\','+i+')"')+
+      '>'+esc(t)+'</button>';
+  }).join('');
+  return '<div class="roomcard">'+
+    '<div class="rc-hd"><div><b>'+esc(rm.name)+'</b>'+(rm.borrowed?' <span class="borrowed">ยืม</span>':'')+
+      '<div class="hint">'+esc(rm.code)+' · '+n(rm.capacity)+' ที่นั่ง</div></div></div>'+
+    '<div class="row" style="gap:5px;margin-bottom:8px">'+periodBtns(rm.code)+'</div>'+
+    '<div class="chipgrid">'+chips+'</div></div>';
+}
+/** ปุ่มลัดเปิด/ปิดทั้งช่วงสอบทีเดียว */
+function periodBtns(code){
+  var cell=R.slotMap[code+'|'+roomDate];
+  if(!cell) return '';
+  return ['P1','P2','P3'].map(function(p){
+    var idx=R.slotPeriods.map(function(x,i){return x===p?i:-1;}).filter(function(i){return i>=0;});
+    var full=idx.every(function(i){return cell.bits.charAt(i)==='1';});
+    if(roBlock()) return '<span class="tag t-'+p+'">'+p+(full?' ว่าง':' ไม่ว่าง')+'</span>';
+    return '<button class="btn ghost sm" onclick="setPeriod(\''+esc(code)+'\',\''+p+'\','+(full?'false':'true')+')">'+
+      (full?'✓ ':'')+p+'</button>';
+  }).join('')+
+  (roBlock()?'':'<button class="btn ghost sm" onclick="rowAll(\''+esc(code)+'\',false)">ล้างทั้งวัน</button>');
+}
+function setPeriod(code,p,val){
+  var cell=R.slotMap[code+'|'+roomDate]; if(!cell) return;
+  var bits=cell.bits.split(''), list=[];
+  R.slotPeriods.forEach(function(x,i){ if(x===p){bits[i]=val?'1':'0';list.push(R.slots[i]);} });
+  cell.bits=bits.join(''); render();
+  call('apiSetRoomSlots',[VIEWAS,SESSION,code,roomDate,list,val],function(){},null);
+}
+function tglSlot(code,i){
+  var cell=R.slotMap[code+'|'+roomDate]; if(!cell) return;
+  var on=cell.bits.charAt(i)==='1';
+  var bits=cell.bits.split(''); bits[i]=on?'0':'1'; cell.bits=bits.join('');   /* optimistic */
+  render();
+  call('apiSetRoomSlots',[VIEWAS,SESSION,code,roomDate,[R.slots[i]],!on],function(){},null);
+}
+function rowAll(code,val){
+  var cell=R.slotMap[code+'|'+roomDate]; if(!cell) return;
+  cell.bits=R.slots.map(function(){return val?'1':'0';}).join('');
+  render();
+  call('apiSetRoomSlots',[VIEWAS,SESSION,code,roomDate,R.slots,val],function(){},null);
+}
+function doInitRooms(){ call('apiInitRooms',[VIEWAS,SESSION],function(){R=null;reloadRooms('เริ่มต้นห้องเรียบร้อย');}); }
+function doBuildSlots(){ call('apiBuildRoomSlots',[VIEWAS,SESSION],function(){R=null;reloadRooms('สร้างตารางว่างแล้ว');}); }
+
+/* ── ห้องของรอบนี้ ── */
+function rSession(){
+  if(!R.rooms.length) return empty('ยังไม่มีห้องในรอบนี้','ไปแท็บ “คลังห้องกลาง” แล้วกด “เข้ารอบ”');
+  var rows=R.rooms.map(function(rm){
+    return '<tr><td><b>'+esc(rm.code)+'</b></td>'+
+      '<td>'+(roBlock()?esc(rm.name):
+        '<input value="'+esc(rm.name)+'" style="width:190px;padding:5px 8px;border:1px solid var(--line);border-radius:7px" '+
+        'onchange="saveSR(\''+esc(rm.code)+'\',{name:this.value})">')+'</td>'+
+      '<td>'+esc(rm.building)+'</td>'+
+      '<td>'+esc(rm.owner)+(rm.borrowed?' <span class="borrowed">ยืม</span>':'')+'</td>'+
+      '<td class="num">'+(roBlock()?n(rm.capacity):
+        '<input type="number" min="0" value="'+rm.capacity+'" style="width:84px;padding:5px 8px;border:1px solid var(--line);border-radius:7px" '+
+        'onchange="saveSR(\''+esc(rm.code)+'\',{capacity:this.value})">')+
+        (rm.baseCapacity&&rm.capacity!==rm.baseCapacity?'<div class="hint">คลัง '+n(rm.baseCapacity)+'</div>':'')+'</td>'+
+      '<td>'+(rm.borrowed?
+        '<select '+(roBlock()?'disabled':'')+' onchange="saveSR(\''+esc(rm.code)+'\',{borrowStatus:this.value})">'+
+          op('','—',rm.borrowStatus)+op('ขอยืมแล้ว','ขอยืมแล้ว',rm.borrowStatus)+
+          op('ยืนยันแล้ว','ยืนยันแล้ว',rm.borrowStatus)+op('ยกเลิก','ยกเลิก',rm.borrowStatus)+
+        '</select>':'<span class="hint">—</span>')+'</td>'+
+      '<td>'+(roBlock()?'':'<button class="btn ghost sm" onclick="toggleSR(\''+esc(rm.code)+'\',false)">นำออก</button>')+'</td></tr>';
+  }).join('');
+  return box('s12 pad0','','','<div class="bh"><h3>ห้องของรอบ '+esc(R.session)+'</h3>'+
+    '<div class="cap">ชื่อห้องและจำนวนที่นั่งแก้ได้เฉพาะรอบนี้ ไม่กระทบคลังกลาง</div></div>'+
+    '<div class="tw" style="border:0"><table><thead><tr><th>รหัส</th><th>ชื่อห้อง (แก้ได้)</th><th>อาคาร</th>'+
+    '<th>คณะเจ้าของ</th><th class="num">ที่นั่งสอบ (แก้ได้)</th><th>สถานะยืม</th><th></th>'+
+    '</tr></thead><tbody>'+rows+'</tbody></table></div>');
+}
+function saveSR(code,patch){ call('apiUpdateSessionRoom',[VIEWAS,SESSION,code,patch],function(){R=null;reloadRooms('บันทึกแล้ว');}); }
+function toggleSR(code,inc){ call('apiToggleSessionRoom',[VIEWAS,SESSION,code,inc],function(){R=null;reloadRooms();}); }
+
+/* ── คลังห้องกลาง ── */
+function rCatalog(){
+  var rows=R.catalog.map(function(r){
+    return '<tr><td><b>'+esc(r.code)+'</b></td><td>'+esc(r.name)+'</td><td>'+esc(r.building)+'</td>'+
+      '<td>'+esc(r.owner)+(r.borrowed?' <span class="borrowed">ยืม</span>':'')+'</td>'+
+      '<td class="num">'+n(r.capacity)+'</td><td class="num"><b>'+n(r.examCapacity)+'</b></td>'+
+      '<td>'+(r.active?'<span class="st st-ok">✅ ใช้งาน</span>':'<span class="st st-wait">ปิดใช้งาน</span>')+'</td>'+
+      '<td>'+(roBlock()?'':(r.inSession
+        ?'<span class="st st-ok">อยู่ในรอบแล้ว</span>'
+        :'<button class="btn sm" onclick="toggleSR(\''+esc(r.code)+'\',true)">เข้ารอบ</button>'))+
+        (roBlock()?'':' <button class="btn ghost sm" onclick="editRoom(\''+esc(r.code)+'\')">แก้</button>')+'</td></tr>';
+  }).join('');
+  return '<div class="bento">'+
+    box('s12','','','<div class="row">'+actBtn('+ เพิ่มห้องใหม่','editRoom(\'\')')+
+      actBtn('⚡ เริ่มต้น: เอาห้องทั้งหมดเข้ารอบ + ตั้งว่างทุกช่วง','doInitRooms()','ghost')+
+      '</div><div class="hint" style="margin-top:8px">'+
+      'วางรายการห้องลงชีต Rooms ได้เลย (ต้องมีอย่างน้อย Room_Code, Room_Name, Exam_Capacity) '+
+      'แล้วกดปุ่ม ⚡ ระบบจะเอาเข้ารอบและตั้งว่างทุกช่วงให้ · '+
+      'ลบห้องไม่ได้ถ้าเคยถูกใช้ ให้ปิดใช้งานแทน</div>')+
+    (R.catalog.length
+      ? box('s12 pad0','','','<div class="tw" style="border:0"><table><thead><tr><th>รหัส</th><th>ชื่อห้อง</th>'+
+        '<th>อาคาร</th><th>คณะเจ้าของ</th><th class="num">ความจุปกติ</th><th class="num">ความจุสอบ</th>'+
+        '<th>สถานะ</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>')
+      : box('s12','','',empty('คลังห้องยังว่าง','กด “เพิ่มห้องใหม่” เพื่อเริ่ม — ระบบต้องรู้ความจุสอบ (นั่งเว้นที่) ถึงจะคำนวณได้ว่าที่นั่งพอไหม')))+
+    '</div>';
+}
+function editRoom(code){
+  var r=code?R.catalog.filter(function(x){return x.code===code;})[0]:
+    {code:'',name:'',building:'',floor:'',owner:'',borrowed:false,capacity:0,examCapacity:0,active:true};
+  var f=function(id,label,val,type){
+    return '<div style="margin-bottom:9px"><div class="hint">'+esc(label)+'</div>'+
+      '<input id="rf_'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+
+      'style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px"></div>';
+  };
+  $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg">'+
+    '<h3>'+(code?'แก้ไขห้อง '+esc(code):'เพิ่มห้องใหม่')+'</h3>'+
+    f('code','รหัสห้อง (ห้ามซ้ำ)',r.code)+f('name','ชื่อห้อง',r.name)+
+    f('building','อาคาร',r.building)+f('floor','ชั้น',r.floor)+
+    f('owner','คณะเจ้าของห้อง',r.owner)+
+    f('capacity','ความจุปกติ',r.capacity,'number')+
+    f('exam','ความจุสอบ (นั่งเว้นที่) — ตัวที่ใช้คำนวณจริง',r.examCapacity,'number')+
+    '<label class="row" style="gap:7px;margin:4px 0 2px"><input type="checkbox" id="rf_borrow" '+
+      (r.borrowed?'checked':'')+'> ยืมจากคณะอื่น</label>'+
+    '<label class="row" style="gap:7px"><input type="checkbox" id="rf_active" '+
+      (r.active?'checked':'')+'> เปิดใช้งาน</label>'+
+    '<div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button>'+
+    '<button class="btn" onclick="saveRoom()">บันทึก</button></div></div></div>';
+}
+function saveRoom(){
+  var g=function(id){var e=$('rf_'+id);return e?e.value:'';};
+  var room={code:g('code'),name:g('name'),building:g('building'),floor:g('floor'),
+    owner:g('owner'),capacity:g('capacity'),examCapacity:g('exam'),
+    borrowed:$('rf_borrow').checked,active:$('rf_active').checked};
+  if(!room.code){toast('ต้องกรอกรหัสห้อง',true);return;}
+  closeModal();
+  call('apiSaveRoom',[VIEWAS,room],function(){R=null;reloadRooms('บันทึกห้องแล้ว');});
+}
+
+/* ── 5.10 คน ── */
+function vPeople(){
+  if(!PEOPLE) { call('apiListPeople',[],function(d){PEOPLE=d;render();}); return '<div class="sk"></div>'; }
+  var fac=PEOPLE.filter(function(p){return p.type==='faculty';}).length;
+  var rows=PEOPLE.map(function(p){
+    return '<tr><td><b>'+esc(p.name)+'</b></td><td class="hint">'+esc(p.unit)+'</td>'+
+      '<td>'+(p.type==='faculty'?'อาจารย์':'พนักงาน')+'</td>'+
+      '<td>'+(p.invig?'✅':'—')+'</td><td>'+(p.pool?'✅':'—')+'</td><td>'+(p.opener?'✅':'—')+'</td>'+
+      '<td>'+(ME.actor.isAdmin?'<button class="btn ghost sm" onclick="startViewAs(\''+esc(p.email)+'\')">ดูมุมมอง</button>':'')+'</td></tr>';
+  }).join('');
+  return '<div class="bento">'+
+    box('s12','','','<div class="stats">'+stat(PEOPLE.length,'คนทั้งหมด')+
+      stat(fac,'อาจารย์')+stat(PEOPLE.length-fac,'พนักงาน')+
+      stat(PEOPLE.filter(function(p){return p.pool;}).length,'pool จ่ายข้อสอบ')+
+      stat(PEOPLE.filter(function(p){return p.opener;}).length,'ผู้เปิดห้อง')+'</div>'+
+      '<div class="hint">รายชื่อมาจากฐานกลาง (อ่านอย่างเดียว) — ตั้งค่ารายคนเก็บในชีตของระบบเอง</div>')+
+    box('s12 pad0','','','<div class="tw" style="border:0" id="t-people"><table><thead><tr><th>ชื่อ</th><th>หน่วยงาน</th>'+
+      '<th>ประเภท</th><th>คุมสอบ</th><th>จ่ายข้อสอบ</th><th>เปิดห้อง</th><th></th>'+
+      '</tr></thead><tbody>'+rows+'</tbody></table></div>')+
+    '</div>';
+}
+
+
+/* ── วันไม่ว่างของคน — ตารางติ๊กเหมือนห้อง ── */
+var leaveDate='', leaveReason='ติดสอน', leaveFilter='';
+function vLeave(){
+  var L=D.leave; if(!L) return '';
+  if(!L.dates.length) return empty('ยังไม่รู้ว่ารอบนี้สอบวันไหน','ดึงข้อมูลที่หน้าด่านแรกก่อน');
+  if(!L.people.length) return empty('ยังไม่มีรายชื่อคนในรอบนี้','รัน "ตั้งค่ารายคนเริ่มต้น" ก่อน');
+  if(!leaveDate) leaveDate=L.dates[0].date;
+
+  var list=L.people.filter(function(p){
+    if(!leaveFilter) return true;
+    return (p.name+' '+p.unit+' '+p.email).toLowerCase().indexOf(leaveFilter.toLowerCase())>=0;
+  });
+
+  var h='<div class="bento">'+
+    box('s12','','',
+      '<div class="row" style="justify-content:space-between">'+
+        '<div class="row">'+
+          '<span class="hint">วันสอบ</span>'+
+          '<select onchange="leaveDate=this.value;render()">'+
+            L.dates.map(function(d){return '<option value="'+esc(d.date)+'"'+
+              (d.date===leaveDate?' selected':'')+'>'+dmy(d.date)+'</option>';}).join('')+
+          '</select>'+
+          '<span class="hint">เหตุผลที่จะติ๊ก</span>'+
+          '<select onchange="leaveReason=this.value">'+
+            L.reasons.map(function(r){return '<option'+(r===leaveReason?' selected':'')+'>'+esc(r)+'</option>';}).join('')+
+          '</select>'+
+        '</div>'+
+        '<input placeholder="ค้นหาชื่อ/หน่วยงาน" value="'+esc(leaveFilter)+'" '+
+          'style="padding:7px 11px;border:1px solid var(--line);border-radius:8px;min-width:190px" '+
+          'oninput="leaveFilter=this.value;render()">'+
+      '</div>'+
+      '<div class="hint" style="margin-top:8px">ช่องว่าง = คนนั้นว่าง · '+
+      '<span class="st st-bad">✕ แดง</span> = <b>ไม่ว่าง</b> — optimizer จะไม่จัดเวรให้เด็ดขาด '+
+      'และถ้ามีเวรอยู่แล้วจะขึ้นธงในทะเบียนปัญหาทันที</div>');
+
+  var rows=list.map(function(p){
+    var cells=L.periods.map(function(pr){
+      var k=p.email+'|'+leaveDate+'|'+pr;
+      var on=!!L.map[k];
+      return '<td class="slot '+(on?'off':'on')+'" title="'+esc(pr+' '+(L.periodTime[pr]||''))+
+        (on?' — ไม่ว่าง: '+esc(L.map[k]):' — ว่าง')+'" '+
+        (roBlock()?'':'onclick="tglLeave(\''+esc(p.email)+'\',\''+pr+'\')"')+
+        '>'+(on?'✕':'')+'</td>';
+    }).join('');
+    var tags=(p.pool?'<span class="tag t-P2">จ่าย</span> ':'')+(p.opener?'<span class="tag t-P3">เปิดห้อง</span> ':'')+
+             (!p.invig?'<span class="st st-wait">คุมสอบไม่ได้</span>':'')+
+             (p.extra?'<span class="borrowed">นอกรายชื่อกลาง</span>':'');
+    return '<tr><td style="position:sticky;left:0;background:var(--surface);z-index:2">'+
+        '<b>'+esc(p.name)+'</b><div class="hint">'+esc(p.unit)+' '+tags+'</div></td>'+
+      cells+
+      '<td class="num">'+(p.blocked?'<span class="st st-act">'+p.blocked+' ช่วง</span>':'—')+'</td>'+
+      '<td>'+(roBlock()?'':'<button class="btn ghost sm" onclick="allDay(\''+esc(p.email)+'\','+
+        (L.periods.every(function(pr){return L.map[p.email+"|"+leaveDate+"|"+pr];})?'false':'true')+')">'+
+        (L.periods.every(function(pr){return L.map[p.email+"|"+leaveDate+"|"+pr];})?'ล้างทั้งวัน':'ไม่ว่างทั้งวัน')+
+        '</button>')+'</td></tr>';
+  }).join('');
+
+  h+=box('s12 pad0','','','<div class="bh"><h3>วันไม่ว่าง · '+dmy(leaveDate)+'</h3>'+
+    '<div class="cap">แสดง '+list.length+' จาก '+L.people.length+' คน — คอลัมน์ขวาสุดคือยอดรวมทั้งรอบ</div></div>'+
+    '<div class="tw slotgrid leavegrid" style="border:0"><table><thead><tr>'+
+      '<th style="min-width:210px;position:sticky;left:0;z-index:3">คน</th>'+
+      L.periods.map(function(pr){return '<th class="slotc sp-'+pr+'" style="min-width:56px">'+pr+
+        '<small>'+esc((L.periodTime[pr]||'').split('-')[0])+'</small></th>';}).join('')+
+      '<th class="num" style="min-width:86px">ทั้งรอบ</th><th style="min-width:120px"></th>'+
+    '</tr></thead><tbody>'+rows+'</tbody></table></div>');
+
+  var tot=Object.keys(L.map).length;
+  h+=box('s12','','','<div class="stats">'+
+    stat(L.people.length,'คนในรอบนี้')+
+    stat(tot,'ช่วงที่ติ๊กไม่ว่าง',tot?'warn':'ok')+
+    stat(L.people.filter(function(p){return p.blocked;}).length,'คนที่มีวันไม่ว่าง')+
+    stat(L.dates.length*L.periods.length,'ช่วงทั้งรอบ')+'</div>');
+  return h+'</div>';
+}
+function tglLeave(email,pr){
+  var L=D.leave, k=email+'|'+leaveDate+'|'+pr, on=!!L.map[k];
+  if(on) delete L.map[k]; else L.map[k]=leaveReason;      /* optimistic */
+  var p=L.people.filter(function(x){return x.email===email;})[0];
+  if(p) p.blocked=(p.blocked||0)+(on?-1:1);
+  render();
+  call('apiSetUnavailability',[VIEWAS,SESSION,email,leaveDate,[pr],!on,leaveReason],function(){},null);
+}
+function allDay(email,val){
+  var L=D.leave;
+  L.periods.forEach(function(pr){
+    var k=email+'|'+leaveDate+'|'+pr;
+    if(val) L.map[k]=leaveReason; else delete L.map[k];
+  });
+  render();
+  call('apiSetUnavailability',[VIEWAS,SESSION,email,leaveDate,L.periods,val,leaveReason],
+    function(){call('apiGetUnavailability',[VIEWAS,SESSION],function(d){D.leave=d;render();});},null);
+}
+
+/* ── ทะเบียนปัญหา ── */
+var issueStage='';
+function vIssues(){
+  var I=D.issues; if(!I) return '';
+  var all=I.open.concat(I.acknowledged.map(function(x){x.ack=true;return x;}));
+  var stages=[['','ทั้งหมด'],['etl','ด่านแรก'],['rooms','ห้อง'],['people','คน'],
+              ['optimize','จัดร่าง'],['lock','ล็อก'],['swap','ยกเวร']];
+  var list=all.filter(function(x){return !issueStage||x.stage===issueStage;});
+  var SEV={BLOCK:['st-bad','⛔','ไปต่อไม่ได้'],WARN:['st-act','⚠️','ต้องรู้ไว้'],INFO:['st-wait','ℹ️','บอกให้ทราบ']};
+
+  var h='<div class="bento">'+
+    box('s12','','','<div class="stats">'+
+      stat(I.counts.block,'⛔ ไปต่อไม่ได้',I.counts.block?'bad':'ok')+
+      stat(I.counts.warn,'⚠️ ต้องรู้ไว้',I.counts.warn?'warn':'ok')+
+      stat(I.counts.info,'ℹ️ บอกให้ทราบ')+
+      stat(I.acknowledged.length,'รับทราบแล้ว')+'</div>'+
+      '<div class="hint">ทุกขั้นตอนของระบบลงปัญหาที่ตารางเดียวกัน ใช้รหัสและระดับเดียวกัน '+
+      '— ปุ่มที่ "ไปต่อ" ทุกปุ่มจะถูกกั้นถ้ายังมี ⛔ ค้างอยู่</div>')+
+    box('s12','','','<div class="tabs">'+stages.map(function(g){
+      var n=all.filter(function(x){return !g[0]||x.stage===g[0];}).length;
+      return '<button class="'+(issueStage===g[0]?'on':'')+'" onclick="issueStage=\''+g[0]+'\';render()">'+
+        esc(g[1])+(n?' ('+n+')':'')+'</button>';}).join('')+'</div>'+
+      '<div class="row">'+actBtn('ตรวจใหม่ทั้งระบบ','doAudit()','ghost')+'</div>');
+
+  if(!list.length){
+    h+=box('s12','','',empty('ไม่มีปัญหาค้างในกลุ่มนี้','กด "ตรวจใหม่ทั้งระบบ" เพื่อสแกนอีกครั้ง'));
+    return h+'</div>';
+  }
+  var order={BLOCK:0,WARN:1,INFO:2};
+  list.sort(function(a,b){return (order[a.sev]-order[b.sev])||a.code.localeCompare(b.code);});
+  h+=box('s12','','',list.map(function(x){
+    var m=SEV[x.sev]||['st-wait','•',x.sev];
+    return '<div class="duty '+(x.sev==='BLOCK'&&!x.ack?'act':'')+'" style="'+(x.ack?'opacity:.6':'')+'">'+
+      '<div class="body">'+
+        '<div class="row" style="gap:8px">'+
+          '<span class="st '+m[0]+'">'+m[1]+' '+esc(m[2])+'</span>'+
+          '<b>'+esc(x.title)+'</b>'+
+          (x.ack?'<span class="st st-ok">✅ รับทราบแล้ว</span>':'')+
+          '<span class="hint mono">'+esc(x.code)+'</span>'+
+        '</div>'+
+        (x.entityKey?'<div class="hint" style="margin-top:3px">'+esc(x.entityType)+': <b>'+esc(x.entityKey)+'</b></div>':'')+
+        (x.detail?'<div style="margin-top:6px;font-size:13.5px">'+esc(x.detail)+'</div>':'')+
+        '<div class="hint" style="margin-top:7px;padding:8px 11px;background:var(--navy-soft);border-radius:8px">'+
+          '<b>ทางแก้:</b> '+esc(x.fix)+'</div>'+
+        (x.ack||roBlock()?'':'<div class="row" style="margin-top:9px">'+
+          '<button class="btn ghost sm" onclick="askAck(\''+esc(x.id)+'\',\''+esc(x.title).replace(/'/g,"")+'\')">'+
+          'รับทราบและยอมให้ผ่าน</button></div>')+
+      '</div></div>';
+  }).join(''));
+  return h+'</div>';
+}
+function doAudit(){ call('apiRunAudit',[VIEWAS,SESSION],function(){ 
+  call('apiGetIssues',[VIEWAS,SESSION,null],function(d){D.issues=d;render();},'ตรวจเสร็จแล้ว'); }); }
+function askAck(id,title){
+  $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg">'+
+    '<h3>รับทราบและยอมให้ผ่าน</h3>'+
+    '<p style="font-size:14px;color:var(--ink-2)">'+esc(title)+'</p>'+
+    '<p class="hint" style="margin-top:8px">ปัญหานี้จะไม่กั้นปุ่ม "ไปต่อ" อีก แต่ยังอยู่ในทะเบียนพร้อมเหตุผลของคุณ '+
+    'เพื่อให้ตรวจสอบย้อนหลังได้</p>'+
+    '<div style="margin-top:12px"><div class="hint">เหตุผล (บังคับ)</div>'+
+    '<textarea id="ackNote" rows="3" style="width:100%;padding:9px 11px;border:1px solid var(--line);'+
+    'border-radius:9px;font-family:inherit;font-size:14px" placeholder="เช่น ตกลงกับทะเบียนแล้วว่าจะใช้ห้องคณะอื่นเสริม"></textarea></div>'+
+    '<div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button>'+
+    '<button class="btn" onclick="doAck(\''+esc(id)+'\')">ยืนยันรับทราบ</button></div></div></div>';
+  setTimeout(function(){var e=$('ackNote'); if(e) e.focus();},50);
+}
+function doAck(id){
+  var n=$('ackNote')?$('ackNote').value.trim():'';
+  if(!n){toast('ต้องเขียนเหตุผลก่อน',true);return;}
+  closeModal();
+  call('apiAcknowledgeIssue',[VIEWAS,id,n],function(){
+    call('apiGetIssues',[VIEWAS,SESSION,null],function(d){D.issues=d;render();},'บันทึกแล้ว');});
+}
+
+/* ── 5.11 ตั้งค่า + log ── */
+function vSettings(){
+  return '<div class="bento">'+
+    box('s12','บันทึกการดูแทน (โปร่งใส)',
+      'ทุกครั้งที่ผู้ดูแลเข้าดูมุมมองของคนอื่น หรือพยายามทำแอคชันแทน จะถูกบันทึกไว้ที่นี่',
+      '<div class="row"><button class="btn ghost" onclick="loadAudit()">โหลด log ล่าสุด</button></div>'+
+      '<div id="auditBox" style="margin-top:12px"></div>')+
+    '</div>';
+}
+function loadAudit(){
+  call('apiGetAuditLog',[80],function(rows){
+    $('auditBox').innerHTML = rows.length
+      ? '<div class="tw"><table><thead><tr><th>เวลา</th><th>ผู้ดูแล</th><th>การกระทำ</th>'+
+        '<th>เป้าหมาย</th><th>หน้า</th></tr></thead><tbody>'+
+        rows.map(function(r){
+          var m={VIEW_AS_START:['st-wait','👁 เริ่มดูแทน'],VIEW_AS_END:['st-ok','✅ ออกจากโหมด'],
+                 BLOCKED_WRITE:['st-bad','⛔ ถูกปฏิเสธ (ทำแทนไม่ได้)']}[r.action]||['st-wait',r.action];
+          return '<tr><td class="hint">'+esc(r.at)+'</td><td>'+esc(r.actor)+'</td>'+
+            '<td><span class="st '+m[0]+'">'+esc(m[1])+'</span></td>'+
+            '<td>'+esc(r.target||'—')+'</td><td class="hint">'+esc(r.view||'')+'</td></tr>';
+        }).join('')+'</tbody></table></div>'
+      : empty('ยังไม่มีบันทึก','ยังไม่เคยมีการดูมุมมองของผู้ใช้คนอื่น');
+  });
+}
+
+/* ── ด่านแรก ETL ── */
+function slotLabel(s){ return (s.time||s.start&&s.end?(s.start+'-'+s.end):'') ; }
+function vEtl(){
+  var S=D.etl; if(!S) return '';
+  var m=S.summary, lk=S.locked, c=S.contacts;
+  var left=m.needsChoice-m.decided;
+  var h='<div class="bento">';
+
+  h+=box('s12','','','<div class="row" style="gap:12px">'+
+    '<span class="chip '+(lk?'locked':'draft')+'">'+(lk?'🔒 ล็อกแล้ว':(S.run?'ร่าง (Draft)':'ยังไม่เคยดึงข้อมูล'))+'</span>'+
+    (S.run?'<span class="hint">'+esc(S.run.batchId)+' · ดึงเมื่อ '+esc(S.run.runAt)+'</span>':'')+
+    (lk?'<span class="hint">ล็อกโดย '+esc(S.run.lockedBy)+' · '+esc(S.run.lockedAt)+'</span>':'')+
+    '</div>');
+
+  h+=box('s6','① รายชื่อกลาง','ต้นทาง allContacts → สำเนาในระบบ เพื่อให้เปิดหน้าได้เร็ว',
+    '<div class="stats">'+stat(c.source,'ใน allContacts')+
+      stat(c.system,'ในระบบ',c.system?(c.stale?'warn':'ok'):'warn')+'</div>'+
+    (c.stale?'<div class="hint" style="color:var(--act);font-weight:600">⚠️ สำเนาไม่ตรงกับต้นทาง — กดซิงค์</div>'
+            :'<div class="hint">ตรงกับต้นทางแล้ว'+(c.systemAt?' · '+esc(c.systemAt):'')+'</div>')+
+    '<div class="row" style="margin-top:10px">'+
+      actBtn('ดึงจากต้นทาง','doImport()','ghost')+actBtn('ซิงค์เข้าระบบ','doSync()')+'</div>','t-etl1');
+
+  h+=box('s6','② ดึงตารางสอบ','กดซ้ำได้ทุกครั้งที่ต้นทางมีการแก้ไข ค่าที่เลือกไว้ไม่หาย',
+    '<div class="stats">'+stat(m.sections,'ตอน')+stat(m.courses,'วิชา')+
+      stat(m.included,'เข้าสอบกลาง','ok')+stat(n(m.students),'นักศึกษา')+'</div>'+
+    '<div class="row">'+
+      (lk?'<button class="btn ghost" disabled>🔒 ล็อกอยู่</button>':actBtn(S.run?'ดึงข้อมูลใหม่':'ดึงครั้งแรก','doEtl()',S.run?'ghost':''))+
+      '<a class="hint" href="'+esc(S.urls.staging)+'" target="_blank">เปิดชีต staging ↗</a></div>','t-etl2');
+
+  /* แยก "ลืมตอบ" ออกจาก "ค้านกันจริง" — สองอย่างนี้ปนกันไม่ได้
+     ลืมตอบ    = มีแต่ตอนที่ตอบ central กับตอนที่เว้นว่าง ไม่มีใครค้าน
+     ค้านจริง  = มีอาจารย์ตอบมาแล้วว่าจัดสอบเอง ถ้าเหมารวมคือไปลบคำตอบเขา */
+  var undone=S.choices.filter(function(x){return !x.choice;});
+  var forgot=undone.filter(function(x){return !x.nOther;});   /* รวมกลุ่มตามตารางทะเบียนด้วย */
+  var conflict=undone.filter(function(x){return x.nOther;});
+  /* ทางลัดทำทีเดียว อยู่เป็นบรรทัดเล็ก ๆ ใต้หัวข้อ
+     ตัวเลือกหลักย้ายไปอยู่ที่การ์ดของแต่ละวิชาแล้ว ไม่ใช่กล่องใหญ่ด้านบน */
+  var shortcut='';
+  if(undone.length&&!lk&&!roBlock()){
+    shortcut='<div class="shortcut">หรือทำทีเดียว: '+
+      (forgot.length?'<a onclick="askBulkCentral(false)">เข้าสอบกลาง '+forgot.length+
+        ' วิชาที่ไม่มีใครค้าน</a>':'')+
+      (forgot.length&&conflict.length?' · ':'')+
+      (conflict.length?'<a class="danger" onclick="askBulkCentral(true)">เหมาทั้ง '+
+        undone.length+' วิชา (ทับคำตอบของ '+conflict.length+' วิชา)</a>':'')+
+      '</div>';
+  }
+
+  h+=box('s12','③ วิชาที่ตอบไม่ตรงกัน',
+    left?('ยังเหลือ '+left+' วิชาที่ต้องเลือก — ตอนที่เว้นว่างจะเกาะกลุ่มที่ใหญ่กว่า'):'เลือกครบแล้ว',
+    shortcut+
+    (S.choices.length? S.choices.map(choiceCard).join('')
+      : empty('ไม่มีวิชาที่ตอบขัดกัน','ผ่านขั้นนี้ได้เลย')),'t-etl3');
+
+  /* ④ วันเวลาที่สองฝั่งไม่ตรงกัน
+     อาจารย์กดเลือกไว้เองในระบบว่าจะยึดตารางทะเบียนหรือจะเลือกวันเอง
+     ถ้าเราลากทุกตอนไปลงตารางทะเบียนเหมือนกันหมด เท่ากับลบคำตอบเขาทิ้งเงียบ ๆ
+     ระบบจึงเลือกค่าตั้งต้นให้ตามที่เขากด แล้วยกเรื่องมาให้ผู้ดูแลตัดสินทับได้ */
+  var SC=S.slotConflicts||[];
+  if(SC.length){
+    h+=box('s12','④ วันเวลาที่ทะเบียนกับที่อาจารย์กรอกไม่ตรงกัน',
+      (m.pendingSlot?('ใช้ค่าตั้งต้นตามที่อาจารย์กดเลือกไว้ '+m.pendingSlot+' ตอน — ทับได้ถ้ารู้ข้อเท็จจริงมากกว่า')
+                    :'ตัดสินครบทุกตอนแล้ว'),
+      SC.map(slotCard).join(''),'t-etl4b');
+  }
+
+  h+=box('s12','⑤ คอมเมนต์จากตอนกลุ่ม other',
+    m.pendingAction?('ยังไม่ได้เลือกสิ่งที่จะทำ '+m.pendingAction+' รายการ'):'จัดการครบแล้ว',
+    S.comments.length? (S.comments.map(function(x){
+      var warn=x.flag.indexOf('⚠')===0;
+      return '<div class="duty '+(x.action?'':(warn?'act':''))+'"><div class="body">'+
+        '<div><b>'+esc(x.code)+'</b> ตอน '+esc(x.sec)+' · '+esc(x.title)+'</div>'+
+        '<div class="hint" style="margin-top:3px"><span class="st '+(warn?'st-act':'st-wait')+'">'+esc(x.flag)+'</span> '+
+          'โหมด '+esc(x.mode)+' · '+n(x.students)+' คน'+(x.date?' · '+dmy(x.date):'')+'</div>'+
+        '<div class="hint" style="margin-top:6px;padding:7px 10px;background:var(--navy-50);border-radius:8px">'+esc(x.text)+'</div>'+
+        '<div class="row" style="margin-top:9px">'+
+          '<select '+(lk||roBlock()?'disabled':'')+' onchange="setAct(\''+esc(x.key)+'\',this.value)">'+
+            op('',' — เลือกสิ่งที่จะทำ — ',x.action)+
+            op('ดึงเข้าสอบกลาง','ดึงเข้าสอบกลาง (ทั้งตอน)',x.action)+
+            op('เปิดที่นั่ง onsite เพิ่ม','เปิดที่นั่ง onsite เพิ่ม',x.action)+
+            op('จัดห้องให้แต่ไม่นับเป็นสอบกลาง','จัดห้องให้ ไม่นับเป็นสอบกลาง',x.action)+
+            op('ไม่ต้องทำอะไร','ไม่ต้องทำอะไร',x.action)+'</select>'+
+          (lk||roBlock()?'':'<button class="btn ghost sm" onclick="openOwnSlot(\''+esc(x.key)+'\')">'+
+            'กำหนดวันเวลาเอง…</button>')+
+          (x.actionBy?'<span class="hint">'+esc(x.actionBy)+'</span>':'')+
+        '</div>'+
+        '<div class="hint" style="margin-top:4px">อาจารย์บางคนเขียนวันเวลามาเป็นข้อความ '+
+        'ซึ่งระบบอ่านเองไม่ได้ — ถ้าจะดึงเข้าสอบกลาง อย่าลืมตั้งวันเวลาให้ตรงกับที่เขาขอ</div>'+
+        '</div></div>';
+    }).join('')+'<div class="row">'+(lk?'':actBtn('ทำตาม Action ที่เลือกไว้','doActions()'))+
+      '<span class="hint">จะสร้าง “ตอนเพิ่ม” และตั้ง Override ให้อัตโนมัติ</span></div>')
+    : empty('ไม่มีคอมเมนต์ค้าง',''),'t-etl4');
+
+  /* ⑥ ตอนเพิ่ม / ตอนนอกระบบทะเบียน
+     สามเคสที่ข้อมูลต้นทางตอบให้ไม่ได้ และต้องเป็นการตัดสินใจของคน:
+       · วิชาสอบออนไลน์ แต่ขอกันห้องเผื่อคนมาสอบที่คณะ (ยอดที่นั่ง ≠ ยอดลงทะเบียน)
+       · วิชาของอาจารย์นอกคณะ/ชั่วคราว ที่ต้องกันห้องให้ แต่ไม่ใช่ภาระคุมสอบของคณะ
+       · ตอนที่ไม่มีในระบบทะเบียนเลย แต่เคยจัดสอบจริงเมื่อรอบก่อน */
+  h+=box('s12 pad0','','','<div class="bh"><h3>⑥ ตอนเพิ่ม / ตอนนอกระบบทะเบียน</h3>'+
+    '<div class="cap">ตอนที่ไม่ได้มาจากคำตอบของอาจารย์โดยตรง — ระบบเดาแทนไม่ได้ ต้องมีคนตัดสิน</div></div>'+
+    '<div style="padding:0 16px 16px">'+
+    (lk||roBlock()?'':'<div class="row" style="margin-bottom:10px">'+
+      actBtn('➕ เพิ่มตอนเอง','openExtra()','ghost')+
+      actBtn('⇠ ดึงตอนจากรอบก่อนในเทอมเดียวกัน','openSibling()','ghost')+
+      '<span class="hint">กลางภาคกับปลายภาคใช้ข้อมูลต้นทางชุดเดียวกัน</span></div>')+
+    (S.extras.length?
+      '<div class="tw" style="border:0"><table><thead><tr><th>วิชา</th><th>ประเภท</th>'+
+      '<th>วันเวลา</th><th>คนนั่ง onsite</th><th>ต้องมีคนคุม</th><th></th></tr></thead><tbody>'+
+      S.extras.map(extraRow).join('')+'</tbody></table></div>'
+      : empty('ยังไม่มีตอนเพิ่ม','ถ้ามีวิชาที่ต้องกันห้องให้แต่ไม่ได้อยู่ในตารางสอบกลาง เพิ่มที่นี่'))+
+    '</div>');
+
+  var blk=[];
+  if(left>0) blk.push('ยังเลือกวิชาไม่ครบ '+left+' วิชา');
+  if(m.extraIncomplete>0) blk.push('ตอนเพิ่มยังกรอกไม่ครบ '+m.extraIncomplete+' แถว');
+  if(!S.run) blk.push('ยังไม่เคยดึงข้อมูล');
+
+  if(S.summary.clashes){
+    h+=box('s12','🚨 นักศึกษาชนเวลา',
+      'ลงสอบกลางมากกว่า 1 วิชาในช่วงเดียวกัน — ต้องแก้ก่อนจัดร่าง ไม่งั้น optimizer จะจัดให้ไม่ได้',
+      '<div class="tw"><table><thead><tr><th>รหัส นศ.</th><th>ชื่อ</th><th>วันสอบ</th>'+
+      '<th>ช่วง</th><th class="num">วิชา</th><th>ตอนที่ชน</th></tr></thead><tbody>'+
+      S.clashes.map(function(x){
+        return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td>'+dmy(x.date)+'</td>'+
+          '<td>'+pTag(x.period)+'</td><td class="num">'+x.exams+'</td>'+
+          '<td class="hint">'+esc(x.sections)+'</td></tr>';
+      }).join('')+'</tbody></table></div>');
+  }
+
+  h+=box('s12','⑦ ล็อกและส่งต่อ',
+    lk?'ล็อกแล้ว ข้อมูลชุดนี้พร้อมส่งต่อให้ขั้นจัดร่าง':'ตรวจตัวเลขให้ครบก่อนล็อก หลังล็อกแก้ไม่ได้จนกว่าจะปลดล็อก',
+    '<div class="stats">'+stat(m.slots,'ช่วงสอบ')+stat(m.included,'ตอนที่เข้าสอบกลาง','ok')+
+      stat(n(m.seats!==undefined?m.seats:m.students),'ที่นั่งที่ต้องใช้')+
+      stat(m.clashes||0,'นักศึกษาชนเวลา',m.clashes?'bad':'ok')+
+      stat(m.assumed,'ตอนที่ระบบเดาให้',m.assumed?'warn':'')+'</div>'+
+    '<div class="row">'+
+      (lk?actBtn('🔓 ปลดล็อกเพื่อแก้ไข','doUnlock()','danger')
+         :(blk.length?'<button class="btn" disabled>🔒 ล็อกและส่งต่อ</button>':actBtn('🔒 ล็อกและส่งต่อขั้น optimize','askLock()')))+
+      (blk.length&&!lk?'<span class="hint" style="color:var(--act)">ติด: '+esc(blk.join(' · '))+'</span>':'')+
+    '</div>','t-etl6');
+
+  return h+'</div>';
+}
+function op(v,l,cur){return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(l)+'</option>';}
+
+/* ══════════ ④ วันเวลาที่สองฝั่งไม่ตรงกัน ══════════ */
+/**
+ * การ์ดนี้ต้องตอบคำถามเดียว: "ตอนนี้จะไปนั่งสอบวันไหน เวลาไหน"
+ * จึงต้องเห็นทั้งสองฝั่งพร้อมกัน และเห็นว่าตอนนี้ระบบกำลังใช้ฝั่งไหนอยู่
+ * ห้ามซ่อนฝั่งที่ไม่ได้ใช้ เพราะนั่นคือคำตอบที่อาจารย์กรอกมาจริง ๆ
+ */
+function slotCard(x){
+  var lk=D.etl.locked;
+  var side=function(label,val,on,why){
+    return '<div class="slotside'+(on?' on':'')+'">'+
+      '<div class="hint">'+esc(label)+(on?' <b>← ใช้อยู่</b>':'')+'</div>'+
+      '<div style="font-weight:600;margin-top:2px">'+esc(val||'(ไม่มี)')+'</div>'+
+      (why?'<div class="hint">'+esc(why)+'</div>':'')+'</div>';
+  };
+  var usingReg = x.used===x.registrar;
+  var usingIns = x.used===x.instructor;
+  return '<div class="duty '+(x.decision?'':'act')+'"><div class="body">'+
+    '<div class="chead"><b>'+esc(x.code)+'</b> ตอน '+esc(x.sec)+' · '+esc(x.title)+
+      '<span class="hint">'+n(x.students)+' คน</span></div>'+
+    '<div class="hint" style="margin-top:3px">อาจารย์กดเลือกไว้ว่า “'+esc(x.confirmed)+'” · '+esc(x.why)+'</div>'+
+    '<div class="slotcmp">'+
+      side('ตารางทะเบียน',x.registrar,usingReg)+
+      side('ที่อาจารย์กรอก',x.instructor,usingIns)+
+    '</div>'+
+    (!usingReg&&!usingIns&&x.used?'<div class="hint" style="margin-top:6px">ใช้อยู่: <b>'+
+      esc(x.used)+'</b> ('+esc(x.usedSource)+')</div>':'')+
+    (lk||roBlock()?'':'<div class="row" style="margin-top:9px">'+
+      slotBtn(x,'ตามตารางทะเบียน')+slotBtn(x,'ตามที่อาจารย์กรอก')+
+      '<button class="btn ghost sm" onclick="openOwnSlot(\''+esc(x.key)+'\')">กำหนดเอง…</button>'+
+      (x.decision?'<button class="btn ghost sm" onclick="setSlotDec(\''+esc(x.key)+'\',\'\')">ล้างคำตัดสิน</button>':'')+
+      '<span class="hint">'+(x.decision?'ตัดสินโดย '+esc(x.decidedBy||'—')
+        :'ยังไม่ได้ตัดสิน — ใช้ค่าตั้งต้นตามที่อาจารย์กดเลือกไว้')+'</span></div>')+
+    '</div></div>';
+}
+function slotBtn(x,v){
+  var on=x.decision===v;
+  return '<button class="btn sm '+(on?'':'ghost')+'" onclick="setSlotDec(\''+esc(x.key)+'\',\''+esc(v)+'\')">'+
+    (on?'✓ ':'')+esc(v)+'</button>';
+}
+function setSlotDec(key,v,custom){
+  call('apiSetSlotDecision',[VIEWAS,SESSION,key,v,custom||''],function(msg){ reloadEtl(msg||'บันทึกแล้ว'); });
+}
+/* บางเคสไม่มีฝั่งไหนถูกเลย — อาจารย์เขียนวันเวลามาเป็นข้อความอิสระในคอมเมนต์
+   ระบบอ่านไม่ได้ แต่คนอ่านได้ ถ้าไม่มีช่องให้กรอก คำขอนั้นจะหายทั้งที่ทุกคนเห็น */
+function openOwnSlot(key){
+  var cur=(D.etl.slotConflicts||[]).filter(function(x){return x.key===key;})[0]||{};
+  var txt=cur.used||'';
+  if(!txt){   /* ตอนที่ไม่เคยขัดกัน ให้ตั้งต้นจากวันเวลาที่ใช้อยู่ตอนนี้ */
+    (D.etl.choices||[]).forEach(function(c){
+      (c.rows||[]).forEach(function(r){ if(r.key===key&&r.date) txt=r.date+' '+r.start+'-'+r.end; });
+    });
+    if(!txt){
+      var cm=(D.etl.comments||[]).filter(function(x){return x.key===key;})[0];
+      if(cm&&cm.date) txt=cm.date+' '+(cm.start||'')+'-';
+    }
+  }
+  var p=txt.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})-(\d{2}:\d{2})$/)||['','','',''];
+  $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg">'+
+    '<h3>กำหนดวันเวลาเอง</h3>'+
+    '<p class="hint" style="margin-bottom:10px">ใช้เมื่ออาจารย์เขียนวันเวลามาเป็นข้อความ '+
+    'ซึ่งระบบอ่านเองไม่ได้ — ค่าที่กรอกจะไม่หายตอนดึงข้อมูลใหม่</p>'+
+    '<div class="row" style="gap:10px;align-items:flex-start">'+
+      '<div style="flex:1"><label class="dlab">วันสอบ</label>'+
+        '<input id="os_d" class="ta" type="date" value="'+esc(p[1])+'"></div>'+
+      '<div style="width:120px"><label class="dlab">เริ่ม</label>'+
+        '<input id="os_s" class="ta" type="time" value="'+esc(p[2])+'"></div>'+
+      '<div style="width:120px"><label class="dlab">จบ</label>'+
+        '<input id="os_e" class="ta" type="time" value="'+esc(p[3])+'"></div>'+
+    '</div>'+
+    '<div class="row dlgfoot"><button class="btn" onclick="saveOwnSlot(\''+esc(key)+'\')">บันทึก</button>'+
+    '<button class="btn ghost" onclick="closeModal()">ยกเลิก</button></div></div></div>';
+}
+function saveOwnSlot(key){
+  var d=$('os_d').value, s1=$('os_s').value, e1=$('os_e').value;
+  if(!d||!s1||!e1){ toast('กรอกให้ครบทั้งวัน เวลาเริ่ม และเวลาจบ',true); return; }
+  if(e1<=s1){ toast('เวลาจบต้องหลังเวลาเริ่ม',true); return; }
+  closeModal();
+  setSlotDec(key,'ผู้ดูแลกำหนดเอง',d+' '+s1+'-'+e1);
+}
+
+/* ══════════ ⑥ ตอนเพิ่ม / ตอนนอกระบบทะเบียน ══════════ */
+function extraRow(x){
+  var lk=D.etl.locked, ro=lk||roBlock();
+  var miss=[];
+  if(!x.date) miss.push('วันเวลา');
+  if(!x.students) miss.push('จำนวนคน');
+  return '<tr'+(x.active?'':' style="opacity:.45"')+'>'+
+    '<td><b>'+esc(x.code)+'</b> ตอน '+esc(x.sec)+'<div class="hint">'+esc(x.title||'')+
+      (x.instructorName?' · '+esc(x.instructorName):'')+
+      (x.source?'<br>จาก '+esc(x.source):'')+'</div></td>'+
+    '<td>'+esc(x.kind)+'</td>'+
+    '<td>'+(x.date?dmy(x.date)+' '+esc(x.start)+'–'+esc(x.end)+' '+pTag(x.period)
+                  :'<span class="st st-act">ยังไม่มีวันเวลา</span>')+'</td>'+
+    '<td>'+(x.students?n(x.students):'<span class="st st-act">ต้องกรอก</span>')+'</td>'+
+    '<td>'+(x.countsAsCentral?'ใช่':'<span class="hint">ไม่ — กันห้องให้เฉย ๆ</span>')+'</td>'+
+    '<td>'+(ro?'':'<button class="btn ghost sm" onclick="openExtra(\''+esc(x.id)+'\')">แก้</button> '+
+      '<button class="btn ghost sm" onclick="toggleExtra(\''+esc(x.id)+'\','+(x.active?'false':'true')+')">'+
+      (x.active?'ปิด':'เปิด')+'</button>')+
+      (miss.length?'<div class="hint" style="color:var(--act)">ขาด: '+esc(miss.join(' · '))+'</div>':'')+
+    '</td></tr>';
+}
+
+/** ฟอร์มเพิ่ม/แก้ตอนเพิ่ม — ช่องที่ต้องกรอกคือช่องที่ข้อมูลต้นทางตอบให้ไม่ได้ */
+function openExtra(id){
+  var x=id?(D.etl.extras||[]).filter(function(e){return e.id===id;})[0]:null;
+  x=x||{kind:'ตอนสร้างใหม่',lab:'000',countsAsCentral:true,roomType:'normal'};
+  var f=function(k,label,val,type,hint){
+    return '<label class="dlab">'+esc(label)+'</label>'+
+      '<input id="ex_'+k+'" class="ta" type="'+(type||'text')+'" value="'+esc(val==null?'':String(val))+'">'+
+      (hint?'<div class="hint">'+esc(hint)+'</div>':'');
+  };
+  $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg" style="max-width:560px">'+
+    '<h3>'+(id?'แก้ตอนเพิ่ม '+esc(id):'เพิ่มตอนเอง')+'</h3>'+
+    '<p class="hint" style="margin-bottom:10px">ใช้กับตอนที่ระบบทะเบียนไม่มี หรือมีแต่จำนวนคนที่นั่งจริงไม่เท่ายอดลงทะเบียน</p>'+
+    '<label class="dlab">ประเภท</label><select id="ex_Kind" class="ta">'+
+      op('ตอนสร้างใหม่','ตอนสร้างใหม่ — ไม่มีในระบบทะเบียน แต่ต้องจัดสอบ',x.kind)+
+      op('ที่นั่ง onsite เพิ่ม','ที่นั่ง onsite เพิ่ม — วิชาสอบออนไลน์ แต่กันห้องให้คนมาสอบที่คณะ',x.kind)+
+      op('จัดห้องไม่นับสอบกลาง','จัดห้องไม่นับสอบกลาง — กันห้องให้ แต่ไม่ใช่ภาระคุมสอบของคณะ',x.kind)+
+    '</select>'+
+    '<div class="row" style="gap:10px;align-items:flex-start">'+
+      '<div style="flex:1">'+f('Course_Code','รหัสวิชา',x.code)+'</div>'+
+      '<div style="width:90px">'+f('Sec','ตอน',x.sec)+'</div>'+
+      '<div style="width:90px">'+f('Lab','Lab',x.lab||'000')+'</div>'+
+    '</div>'+
+    f('Course_Title','ชื่อวิชา',x.title)+
+    '<div class="row" style="gap:10px;align-items:flex-start">'+
+      '<div style="flex:1">'+f('Exam_Date','วันสอบ',x.date,'date')+'</div>'+
+      '<div style="width:120px">'+f('Start_Time','เริ่ม',x.start,'time')+'</div>'+
+      '<div style="width:120px">'+f('End_Time','จบ',x.end,'time')+'</div>'+
+    '</div>'+
+    f('Students_Onsite','จำนวนคนที่นั่งจริง',x.students||'','number',
+      'ไม่ใช่ยอดลงทะเบียนทั้งตอน — ใส่เฉพาะคนที่มานั่งสอบที่คณะ')+
+    f('Responsible_Email','อีเมลผู้รับผิดชอบ',x.email,'email','เว้นว่างได้ถ้าเป็นอาจารย์นอกคณะที่ไม่มีอีเมลในระบบ')+
+    f('Instructor_Name','ชื่ออาจารย์ (ถ้าไม่มีอีเมลในระบบ)',x.instructorName)+
+    '<label class="dlab">นับเป็นภาระคุมสอบของคณะ</label><select id="ex_Counts_As_Central" class="ta">'+
+      op('TRUE','ใช่ — ต้องจัดคนคุมสอบให้',x.countsAsCentral?'TRUE':'FALSE')+
+      op('FALSE','ไม่ — กันห้องให้เฉย ๆ',x.countsAsCentral?'TRUE':'FALSE')+
+    '</select>'+
+    f('Reason','เหตุผล / ที่มา',x.reason)+
+    '<div class="row dlgfoot"><button class="btn" onclick="saveExtra('+(id?'\''+esc(id)+'\'':'null')+')">บันทึก</button>'+
+    '<button class="btn ghost" onclick="closeModal()">ยกเลิก</button></div>'+
+    '</div></div>';
+}
+function saveExtra(id){
+  var g=function(k){var e=$('ex_'+k);return e?e.value.trim():'';};
+  var patch={Kind:g('Kind'),Course_Code:g('Course_Code'),Sec:g('Sec'),Lab:g('Lab')||'000',
+    Course_Title:g('Course_Title'),Exam_Date:g('Exam_Date'),Start_Time:g('Start_Time'),
+    End_Time:g('End_Time'),Responsible_Email:g('Responsible_Email'),
+    Instructor_Name:g('Instructor_Name'),
+    Counts_As_Central:g('Counts_As_Central')==='TRUE',Reason:g('Reason')};
+  if(g('Students_Onsite')!=='') patch.Students_Onsite=Number(g('Students_Onsite'));
+  if(!patch.Course_Code){ toast('ต้องใส่รหัสวิชา',true); return; }
+  closeModal();
+  if(id) call('apiUpdateExtraSection',[VIEWAS,SESSION,id,patch],function(){reloadEtl('บันทึกแล้ว');});
+  else   call('apiAddExtraSection',[VIEWAS,SESSION,patch],function(r){reloadEtl(r&&r.message||'เพิ่มแล้ว');});
+}
+function toggleExtra(id,on){
+  call('apiSetExtraActive',[VIEWAS,SESSION,id,on],function(msg){reloadEtl(msg);});
+}
+
+/* ── ดึงตอนจากรอบก่อนในภาคเรียนเดียวกัน ──
+   กลางภาคกับปลายภาคใช้ต้นทางชุดเดียวกัน วิชาที่คณะเคยกันห้องให้เมื่อกลางภาค
+   แต่ไม่มีในระบบทะเบียนของคณะ จะไม่โผล่มาเองในรอบปลายภาค ต้องมีปุ่มดึงกลับ */
+function openSibling(){
+  call('apiGetSiblingSections',[VIEWAS,SESSION],function(d){
+    var list=d.sections||[];
+    $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg picker">'+
+      '<h3>ดึงตอนจากรอบก่อนในภาคเรียนเดียวกัน</h3>'+
+      '<p class="hint" style="margin-bottom:12px">แสดงเฉพาะตอนที่เคยจัดไว้ในรอบอื่นของเทอมนี้ '+
+      'และยังไม่มีในรอบปัจจุบัน — วันเวลาไม่ลอกมา ต้องกรอกของรอบนี้เอง</p>'+
+      '<div class="plist">'+(list.length?list.map(function(x){
+        return '<div class="prow" onclick="doImportSibling(\''+esc(x.from)+'\',\''+esc(x.code)+'\',\''+
+          esc(x.sec)+'\',\''+esc(x.lab)+'\')">'+
+          '<div class="nm"><b>'+esc(x.code)+' ตอน '+esc(x.sec)+'</b>'+
+          '<span>'+esc(x.title||'')+' · '+n(x.students)+' คน · จาก '+esc(x.fromName||x.from)+
+          (x.wasExtra?' (เคยเป็นตอนเพิ่ม)':'')+'</span></div>'+
+          '<span class="st st-wait">ดึง</span></div>';
+      }).join(''):empty('ไม่มีตอนให้ดึง','ทุกตอนของรอบก่อนมีอยู่ในรอบนี้แล้ว'))+'</div>'+
+      '<div class="row"><button class="btn ghost" onclick="closeModal()">ปิด</button></div>'+
+      '</div></div>';
+  });
+}
+function doImportSibling(from,code,sec,lab){
+  closeModal();
+  call('apiImportFromSibling',[VIEWAS,SESSION,from,code,sec,lab],function(r){
+    reloadEtl(r&&r.message||'ดึงมาแล้ว');
+    if(r&&r.id) setTimeout(function(){ openExtra(r.id); },400);
+  });
+}
+/**
+ * การ์ดตัดสินใจรายวิชา
+ * ปุ่มต้องบอก "จำนวนตอนที่จะเข้าจริง" ไม่ใช่บอกแค่ชื่อกลุ่ม
+ * เพราะตอนที่ไม่ตอบจะเกาะกลุ่มที่ใหญ่กว่าโดยอัตโนมัติ
+ * ป้ายเดิม "เอาเฉพาะตอนกลุ่ม central" ชวนเข้าใจผิดว่าตอนที่ไม่ตอบจะถูกทิ้ง
+ */
+function choiceCard(x){
+  var lk=D.etl.locked;
+  var reg=x.nRegular||0, same=x.nSameSlot||0;
+  var blanksJoinCentral=(x.suggested==='central');
+  /* ตอนที่ทะเบียนจัดช่องมาตรฐานให้แล้ว และตอนที่อยู่ช่องเดียวกับวิชา
+     เข้าเสมอเมื่อเลือกสอบกลาง ไม่ต้องรอว่าเสียงส่วนใหญ่จะเป็นฝั่งไหน */
+  var inCentral=x.nCentral+reg+same+(blanksJoinCentral?x.nBlank:0);
+  var outCentral=Math.max(0,x.sections-inCentral);
+
+  var parts=[];
+  if(x.nCentral) parts.push('ตอบว่าสอบกลาง '+x.nCentral);
+  if(reg) parts.push('ตามตารางมาตรฐานของทะเบียน '+reg+' (ไม่ได้ตอบ แต่ทะเบียนจัดช่องให้แล้ว)');
+  if(same) parts.push('อยู่ช่องเดียวกับตอนที่สอบกลาง '+same+
+    ' (ตอบว่าจัดสอบเอง แต่ทะเบียนจัดวันเวลาเดียวกันเป๊ะ)');
+  if(x.nBlank) parts.push('ไม่ตอบ '+x.nBlank+
+    (blanksJoinCentral?' (ถือว่าลืม จึงเข้าด้วย)':' (เกาะกลุ่มจัดสอบเอง จึงไม่เข้า)'));
+  if(x.nOther) parts.push('ตอบว่าจัดสอบเอง '+x.nOther+' (ไม่เข้า)');
+
+  return '<div class="duty '+(x.choice?'':'act')+'"><div class="body">'+
+    '<div class="chead"><b>'+esc(x.code)+'</b> · '+esc(x.title)+
+      '<span class="hint">'+x.sections+' ตอน</span></div>'+
+    '<div class="hint" style="margin-top:4px">'+
+      (x.nCentral?'<span class="st st-ok">สอบกลาง '+x.nCentral+'</span> ':'')+
+      (reg?'<span class="st st-ok" title="ทะเบียนจัดลงช่องตารางสอบมาตรฐานแล้ว">'+
+        '📅 ตามตารางทะเบียน '+reg+'</span> ':'')+
+      (same?'<span class="st st-ok" title="ตอบว่าจัดสอบเอง แต่ทะเบียนจัดวันเวลาเดียวกับตอนที่สอบกลางเป๊ะ">'+
+        '⇢ ช่องเดียวกับวิชา '+same+'</span> ':'')+
+      (x.nOther?'<span class="st st-bad">จัดสอบเอง '+x.nOther+'</span> ':'')+
+      (x.nBlank?'<span class="st st-wait">ไม่ตอบ '+x.nBlank+'</span>':'')+
+    '</div>'+
+    (x.otherComments?'<div style="margin-top:6px;padding:7px 10px;font-size:12.5px;'+
+      'background:var(--navy-50);border-radius:8px;white-space:pre-wrap">'+esc(x.otherComments)+'</div>':'')+
+    '<div class="effect">ถ้าให้เข้าสอบกลาง → เข้า <b>'+inCentral+'</b> ตอน'+
+      (outCentral?' · ไม่เข้า <b>'+outCentral+'</b> ตอน':'')+
+      '<div class="hint">'+esc(parts.join(' · '))+'</div></div>'+
+    '<div class="row" style="margin-top:9px">'+
+      chBtn(x,'central','เข้าสอบกลาง '+inCentral+' ตอน',lk)+
+      chBtn(x,'other','ไม่เข้าสอบกลางทั้งวิชา',lk)+
+      '<span class="hint">'+(x.choice?'เลือกโดย '+esc(x.decidedBy||'—')
+        :'แนะนำ: '+(x.suggested==='central'?'เข้าสอบกลาง':'ไม่เข้า'))+'</span>'+
+    '</div>'+
+    secList(x,lk)+
+    '</div></div>';
+}
+
+/**
+ * รายตอนของวิชา — กางดูและเลือกทับเป็นรายตอนได้
+ * จำเป็นเพราะการตัดสินระดับวิชาเป็นแบบทั้งก้อน แต่ของจริงมีกรณีที่
+ * ตอนหนึ่งสอบในตารางกลาง อีกตอนไม่สอบ หรือกลับกัน
+ */
+function secList(x,lk){
+  var rows=x.rows||[];
+  if(!rows.length) return '';
+  var open=SECOPEN[x.code];
+  var odd=rows.filter(function(r){return r.override;}).length;
+  var head='<div class="secbar" onclick="toggleSec(\''+esc(x.code)+'\')">'+
+    (open?'▾':'▸')+' รายตอน '+rows.length+' ตอน'+
+    (odd?' · <b>เลือกทับไว้ '+odd+' ตอน</b>':'')+
+    '<span class="hint"> — กดเพื่อเลือกทับเป็นรายตอน</span></div>';
+  if(!open) return head;
+
+  return head+'<div class="sectbl">'+rows.map(function(r){
+    var mode=r.mode||'(ไม่ตอบ)';
+    var when=r.date?(dmy(r.date)+' '+r.start+'–'+r.end):'ไม่มีตาราง';
+    var st=r.include?'<span class="st st-ok">✅ เข้าสอบกลาง</span>'
+                    :'<span class="st st-bad">✕ ไม่เข้า</span>';
+    return '<div class="secrow'+(r.override?' ovr':'')+'">'+
+      '<div class="sb"><b>ตอน '+esc(r.sec)+(r.lab&&r.lab!=='000'?'-'+esc(r.lab):'')+'</b>'+
+        '<span class="hint">'+esc(mode)+' · '+n(r.students)+' คน</span>'+
+        '<span class="hint">'+esc(when)+
+          (r.dateSource==='Regular_Exam_Schedule'?' 📅':'')+
+          (r.dateSource==='ช่องสอบของวิชาเดียวกัน'
+            ?' <span class="st st-wait" title="ตอนนี้ถูกดึงเข้าสอบกลาง จึงใช้วันเวลาเดียวกับตอนอื่นของวิชา">'+
+             '⇢ ตามช่องของวิชา</span>':'')+'</span>'+
+        (r.override?'<span class="st st-wait">เลือกทับ: '+esc(r.override)+'</span>':'')+
+      '</div>'+
+      '<div class="sa">'+st+
+        (lk||roBlock()?'':
+          '<div class="row" style="margin-top:5px">'+
+          ovrBtn(r,'เอาเข้า')+ovrBtn(r,'ไม่เอา')+
+          '<button class="btn ghost sm" onclick="openOwnSlot(\''+esc(r.key)+'\')">วันเวลา…</button>'+
+          (r.override?'<button class="btn ghost sm" onclick="setOvr(\''+esc(r.key)+'\',\'\')">ยกเลิกทับ</button>':'')+
+          '</div>')+
+      '</div></div>';
+  }).join('')+'</div>';
+}
+function ovrBtn(r,v){
+  var on=r.override===v;
+  return '<button class="btn sm '+(on?'':'ghost')+'" onclick="setOvr(\''+esc(r.key)+'\',\''+v+'\')">'+
+    (on?'✓ ':'')+esc(v)+'</button>';
+}
+var SECOPEN={};
+function toggleSec(code){ SECOPEN[code]=!SECOPEN[code]; render(); }
+function setOvr(key,v){
+  call('apiSetSectionOverride',[VIEWAS,SESSION,key,v],function(){
+    reloadEtl(v?('เลือกทับเป็น "'+v+'" แล้ว'):'ยกเลิกการเลือกทับแล้ว');
+  });
+}
+
+function chBtn(x,val,label,lk){
+  var on=x.choice===val;
+  if(lk||roBlock()) return '<button class="btn sm '+(on?'':'ghost')+'" disabled>'+esc(label)+'</button>';
+  return '<button class="btn sm '+(on?'':'ghost')+'" onclick="setChoice(\''+esc(x.code)+'\',\''+val+'\')">'+
+    (on?'✓ ':'')+esc(label)+'</button>';
+}
+function reloadEtl(msg){ call('apiGetState',[SESSION],function(d){D.etl=d;render();refreshIssueBar();},msg); }
+function doImport(){ call('apiImportContacts',[VIEWAS],function(){reloadEtl('ดึงรายชื่อแล้ว');}); }
+function doSync(){ call('apiSyncContacts',[VIEWAS],function(){reloadEtl('ซิงค์เข้าระบบแล้ว');}); }
+function doEtl(){ call('apiRunEtl',[VIEWAS,SESSION],function(){reloadEtl('ดึงตารางสอบแล้ว');}); }
+function doActions(){ call('apiApplyActions',[VIEWAS,SESSION],function(){reloadEtl('ทำตาม Action แล้ว');}); }
+function doUnlock(){ call('apiUnlock',[VIEWAS,SESSION],function(){reloadEtl('ปลดล็อกแล้ว');}); }
+function setChoice(c,v){ call('apiSetChoice',[VIEWAS,SESSION,c,v],function(){reloadEtl('บันทึกแล้ว');}); }
+function setAct(k,v){ call('apiSetAction',[VIEWAS,SESSION,k,v],function(){reloadEtl();}); }
+function setExtra(id,v){ call('apiSetExtraStudents',[VIEWAS,SESSION,id,v],function(){reloadEtl();}); }
+function askLock(){
+  var m=D.etl.summary;
+  $('modal').innerHTML='<div class="ov" onclick="if(event.target===this)closeModal()"><div class="dlg">'+
+    '<h3>ล็อกข้อมูลรอบ '+esc(D.etl.session)+'?</h3>'+
+    '<p style="font-size:14px">หลังล็อกจะแก้ไขชีตไม่ได้ จนกว่าจะกดปลดล็อก</p><ul>'+
+    '<li>ตอนที่เข้าสอบกลาง <b>'+m.included+'</b> · นักศึกษา <b>'+n(m.students)+'</b> คน</li>'+
+    '<li>ช่วงสอบ <b>'+m.slots+'</b> slot · ตอนเพิ่ม <b>'+m.extras+'</b> รายการ</li>'+
+    '<li>ตอนที่ระบบเดาให้ (ไม่ตอบ) <b>'+m.assumed+'</b> ตอน</li></ul>'+
+    '<div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button>'+
+    '<button class="btn" onclick="closeModal();call(\'apiLock\',[VIEWAS,null],function(){reloadEtl(\'ล็อกแล้ว\')})">ยืนยันล็อก</button>'+
+    '</div></div></div>';
+}
+
+/* ══════════ ทัวร์แนะนำครั้งแรก (บรีฟ 5.0) ══════════ */
+var TOURS={
+ home:[{el:'#t-home1',h:'ภาพรวมของคุณ',p:'ตัวเลขชุดนี้บอกว่ามีอะไรรอคุณอยู่บ้างในรอบสอบนี้'},
+       {el:'#t-home2',h:'Stack คืออะไร',p:'ตัวนับภาระงานสะสม นับจากร่างที่ล็อกแล้วเท่านั้น การแลกเวรไม่ทำให้ตัวเลขนี้เปลี่ยน'},
+       {el:'#t-heat',h:'ตารางความถี่ 7×3',p:'ดูว่าคุณได้เวรวันไหนช่วงไหนบ่อย ยิ่งเข้มยิ่งบ่อย'}],
+ my:[{el:'#t-tabs',h:'แยก 3 กลุ่มให้ชัด',p:'🟠 ต้องทำ คือถึงคิวคุณ · ⏳ รอคนอื่น ไม่ต้องทำอะไร · ✅ เรียบร้อย'}],
+ swap:[{el:'#t-swap1',h:'ขั้นที่ 1 เลือกคาบ',p:'แตะคาบที่คุณไปไม่ได้ก่อน เลือกได้ทีละ 1 คาบ'},
+       {el:'#t-swap2',h:'ขั้นที่ 2 ระบบหาคนให้',p:'จะแสดงเฉพาะคนที่ว่างคาบนั้น ไม่ต้องไล่เปิดดูตารางทีละคน'}],
+ board:[{el:'#t-board',h:'เกจที่นั่ง',p:'เทียบที่นั่งที่ต้องใช้กับที่นั่งที่มี แถบแดงคือห้องไม่พอ ต้องเพิ่มห้อง'}],
+ rooms:[{el:'.slotgrid',h:'ติ๊กทีละครึ่งชั่วโมง',p:'คลิกช่องเพื่อสลับว่าง/ไม่ว่าง ห้องจะนับเข้าช่วงสอบก็ต่อเมื่อว่างครบทุกช่องของช่วงนั้น'}],
+ people:[{el:'#t-people',h:'ดูมุมมองผู้ใช้',p:'กดปุ่ม “ดูมุมมอง” เพื่อเห็นหน้าจอแบบที่เขาเห็น ช่วยตอบคำถามได้ตรงจุด — เป็นการดูอย่างเดียว และถูกบันทึก log ไว้'}],
+ etl:[{el:'#t-etl1',h:'เริ่มจากรายชื่อ',p:'ต้นทางคือ allContacts ระบบเก็บสำเนาไว้เพื่อให้เปิดหน้าได้เร็ว ต้นทางแก้เมื่อไหร่ กดซิงค์ใหม่ได้ตลอด'},
+      {el:'#t-etl2',h:'ดึงซ้ำได้เสมอ',p:'กดทุกครั้งที่ระบบ e-EXAM มีการแก้ไข ค่าที่คุณเลือกไว้จะไม่หาย'},
+      {el:'#t-etl3',h:'วิชาที่ตอบไม่ตรงกัน',p:'เลือกว่าจะยึดกลุ่ม central หรือ other — ตอนที่ไม่ตอบจะเกาะกลุ่มที่ใหญ่กว่า'},
+      {el:'#t-etl4b',h:'วันเวลาที่ไม่ตรงกัน',p:'อาจารย์กดเลือกไว้เองว่าจะยึดตารางทะเบียนหรือเลือกวันเอง ระบบใช้ตามที่เขากด แล้วยกเรื่องมาให้คุณทับได้ถ้ารู้มากกว่า'},
+      {el:'#t-etl4',h:'อย่าข้ามคอมเมนต์',p:'บางตอนไม่ได้ตอบ central แต่เขียนขอห้องสอบไว้ ถ้าดูแค่โหมดจะหลุดไป'},
+      {el:'#t-etl6',h:'ตรวจแล้วค่อยล็อก',p:'ล็อกคือจุดจบของด่านแรก หลังจากนี้ข้อมูลจะถูกส่งต่อให้ขั้นจัดร่าง'}]
+};
+var TV=1, ti=0, tsteps=[];
+function maybeTour(){
+  if(!TOURS[ROUTE]||ME&&ME.impersonating) return;
+  google.script.run.withSuccessHandler(function(r){
+    if(r&&r.ok&&(!r.data.seen||r.data.version<TV)) startTour();
+  }).withFailureHandler(function(){}).apiGetTourSeen(ROUTE);
+}
+function startTour(){
+  tsteps=(TOURS[ROUTE]||[]).filter(function(s){return document.querySelector(s.el);});
+  if(!tsteps.length){toast('หน้านี้ยังไม่มีคำแนะนำ');return;}
+  ti=0; drawTour();
+}
+function drawTour(){
+  if(ti>=tsteps.length) return endTour(false);
+  var s=tsteps[ti], el=document.querySelector(s.el);
+  if(!el) return endTour(false);
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  setTimeout(function(){
+    var r=el.getBoundingClientRect(), pad=8;
+    var below=r.bottom+200<window.innerHeight;
+    var top=below?r.bottom+14:Math.max(12,r.top-196);
+    var left=Math.min(Math.max(12,r.left),Math.max(12,window.innerWidth-346));
+    $('tour').innerHTML='<div class="tour-ov"></div>'+
+      '<div class="spot" style="top:'+(r.top-pad)+'px;left:'+(r.left-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px"></div>'+
+      '<div class="tip" style="top:'+top+'px;left:'+left+'px">'+
+        '<button class="skip" onclick="endTour(true)">ข้าม</button>'+
+        '<h4>'+esc(s.h)+'</h4><p>'+esc(s.p)+'</p><div class="nav2"><div class="dots">'+
+        tsteps.map(function(_,i){return '<span class="dot'+(i===ti?' on':'')+'"></span>';}).join('')+
+        '</div><span class="hint">'+(ti+1)+'/'+tsteps.length+'</span>'+
+        (ti>0?'<button class="back" onclick="tourGo(-1)">ย้อนกลับ</button>':'')+
+        '<button class="next" onclick="tourGo(1)">'+(ti===tsteps.length-1?'เริ่มใช้งาน':'ถัดไป')+'</button>'+
+      '</div></div>';
+  },320);
+}
+function tourGo(d){ti+=d;drawTour();}
+function endTour(sk){
+  $('tour').innerHTML='';
+  google.script.run.withSuccessHandler(function(){}).withFailureHandler(function(){})
+    .apiMarkTourSeen(ROUTE,TV,!!sk);
+}
+$('helpBtn').onclick=startTour;
+window.addEventListener('resize',function(){ if(tsteps.length&&$('tour').innerHTML) drawTour(); });
+
+/* ══════════ เริ่มต้น ══════════ */
+call('apiWhoAmI',[''],function(w){
+  ME=w;
+  if(!ME.actor.isAdmin && !ME.actor.canRooms && ME.actor.role==='Guest'){
+    $('skeleton').style.display='none';
+    $('view').style.display='';
+    $('view').innerHTML=empty('ยังไม่มีสิทธิ์เข้าใช้ระบบ',
+      'อีเมล '+ME.actor.email+' ยังไม่อยู่ในรายชื่อผู้ใช้ — ติดต่องานบริการการศึกษาเพื่อเพิ่มสิทธิ์');
+    paintHeader(); return;
+  }
+  ROUTE = ME.actor.isAdmin ? 'etl' : (ME.actor.canRooms ? 'rooms' : 'home');
+  if(ME.actor.isAdmin){
+    google.script.run.withSuccessHandler(function(r){
+      if(r&&r.ok){ SESSIONS=r.data; paintSessionPicker(); }
+    }).withFailureHandler(function(){}).apiListSessions('');
+  }
+  buildNav(); loadRoute();
+});
+</script>

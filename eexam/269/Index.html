@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<?!= include('Style'); ?>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">exchangeExam<small>ระบบแลกเวรตารางสอบ</small></div>
+    <div id="railNav"></div>
+  </aside>
+
+  <div class="main">
+    <div id="viewasBar"></div>
+    <div id="issueBar"></div>
+    <div id="hero"></div>
+
+    <div class="top"><div class="in">
+      <div>
+        <h1 id="pgTitle">กำลังโหลด…</h1>
+        <div class="sub" id="pgSub"></div>
+      </div>
+      <div class="sp"></div>
+      <span id="sessChip" class="chip">—</span>
+      <button class="iconbtn" id="helpBtn" title="ดูคำแนะนำหน้านี้อีกครั้ง">?</button>
+      <div class="me" id="meBox" title="บัญชีผู้ใช้"></div>
+    </div></div>
+
+    <div class="page">
+      <div id="err" style="display:none"></div>
+      <div id="skeleton">
+        <div class="bento"><div class="box s6">
+          <div class="sk" style="width:42%"></div><div class="sk" style="width:70%"></div>
+          <div class="sk" style="width:55%"></div>
+          <div class="hint" style="margin-top:10px">กำลังโหลดผ่าน google.script.run …</div>
+        </div><div class="box s6">
+          <div class="sk" style="width:60%"></div><div class="sk" style="width:38%"></div>
+          <div class="sk" style="width:74%"></div>
+        </div></div>
+      </div>
+      <main id="view" style="display:none"></main>
+    </div>
+  </div>
+</div>
+
+<nav class="mobnav" id="mobNav"></nav>
+<div id="modal"></div>
+<div id="tour"></div>
+
+<?!= include('App'); ?>
+</body>
+</html>

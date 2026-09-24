@@ -1,0 +1,22 @@
+# ── เฉพาะไฟล์ที่เป็นโค้ดของ Apps Script เท่านั้นที่ push ขึ้นไป ──
+# ปฏิเสธทุกอย่างก่อน แล้วค่อยอนุญาตทีละไฟล์ — ปลอดภัยกว่าไล่กันทีละโฟลเดอร์
+# เพราะโฟลเดอร์จาก session อื่น (.claude/worktrees) เคยหลุดขึ้นไปแล้วทำ push พัง
+**/**
+
+!appsscript.json
+!Api.js
+!Auth.js
+!Etl.js
+!Issues.js
+!Live.js
+!Main.js
+!Optimize.js
+!Optimizer.js
+!People.js
+!Rooms.js
+!Schema.js
+!Seed.js
+!Swap.js
+!App.html
+!Index.html
+!Style.html

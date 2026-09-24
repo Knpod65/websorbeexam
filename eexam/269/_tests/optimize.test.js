@@ -1,0 +1,819 @@
+/**
+ * ทดสอบทั้งสายของการจัดร่าง — รันด้วย: node _tests/optimize.test.js
+ *
+ * ดึงฟังก์ชันวางแผนจาก Optimize.js + กฎจาก Optimizer.js + Schema.js มารัน
+ * โดยสร้าง ctx ขึ้นเองแทนการอ่าน Google Sheets
+ * ตรวจว่า A→B→C ทำงานต่อกันได้จริง และกฎเหล็กไม่ถูกละเมิด
+ */
+const fs = require('fs'), path = require('path');
+const R = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+
+function grab(src, names) {
+  let out = '';
+  for (const k of names) {
+    const i = src.indexOf(k);
+    if (i < 0) { console.log('MISSING ' + k); process.exit(1); }
+    // บางตัวเป็น array บางตัวเป็น object ต้องดูว่าเปิดด้วยวงเล็บแบบไหน
+    const b1 = src.indexOf('{', i), b2 = src.indexOf('[', i);
+    const open = (b2 >= 0 && b2 < b1) ? '[' : '{', close = open === '[' ? ']' : '}';
+    let d = 0, j = src.indexOf(open, i);
+    do { if (src[j] === open) d++; else if (src[j] === close) d--; j++; } while (d > 0 && j < src.length);
+    out += src.slice(i, j).replace(/^const ([A-Z_]+) = /, 'globalThis.$1 = ') +
+           (k.startsWith('const') ? ';' : '') + '\n';
+  }
+  return out;
+}
+let code = '';
+code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
+code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
+        "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function pickRooms_',
+  'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
+  'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
+  'function cellKey_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
+  'function fairIndex_', 'function teamMedianRate_', 'function capFor_', 'function pickScore_',
+  'function canTakeMoreToday_', 'function proposeOpenerRotation_', 'function mergeFacultySections_',
+  'function addDays_']);
+code += grab(R('Swap.js'), ['function periodOfStart_', 'function mins_', 'function timeOverlap_']);
+code += grab(R('Etl.js'), ['const SLOT_OWNER = ', 'function pickSlot_']);
+
+globalThis.SLOT_PICK_REG='ตามตารางทะเบียน';
+globalThis.SLOT_PICK_INS='ตามที่อาจารย์กรอก';
+globalThis.SLOT_PICK_OWN='ผู้ดูแลกำหนดเอง';
+code += "var SLOT_PICK_REG=globalThis.SLOT_PICK_REG,SLOT_PICK_INS=globalThis.SLOT_PICK_INS," +
+        "SLOT_PICK_OWN=globalThis.SLOT_PICK_OWN;\n";
+code += grab(R('Rooms.js'), ['function slotsCovering_']);
+code += grab(R('Optimize.js'), ['function roomFreeFor_', 'function planRooms_',
+  'function planDistributors_', 'function isBlocked_', 'function assignDuties_',
+  'function planOpeners_']);
+code += 'function ymd_(v){return String(v).slice(0,10);}\n' +
+        'function hm_(v){return String(v).slice(0,5);}\n' +
+        'function weekdayOf_(d){var t=new Date(d+"T00:00:00Z");var w=t.getUTCDay();return w===0?7:w;}\n';
+eval(code);
+
+let failed = 0;
+const check = (ok, msg) => { console.log((ok ? '  ✅ ' : '  ❌ ') + msg); if (!ok) failed++; };
+
+/* ── ข้อมูลสังเคราะห์จากตัวเลขจริงของคณะ ── */
+const SLOTS = [
+  ['2026-10-21', '12:00', '15:00', 6, 319], ['2026-10-22', '12:00', '15:00', 5, 239],
+  ['2026-10-24', '12:00', '15:00', 1, 135], ['2026-10-25', '08:00', '11:00', 11, 323],
+  ['2026-10-26', '08:00', '11:00', 5, 189], ['2026-10-26', '15:30', '18:30', 7, 290],
+  ['2026-10-28', '12:00', '15:00', 4, 88],  ['2026-10-29', '12:00', '15:00', 1, 85],
+  ['2026-10-31', '15:30', '18:30', 4, 133], ['2026-11-01', '15:30', '18:30', 8, 426],
+];
+const ROOMS = [
+  ['PSB1101', 150], ['PSB1201', 50], ['PSB1204', 40], ['PSB1205', 44], ['PSB1206', 44],
+  ['PSB1207', 25], ['PSB1208', 25], ['PSB1301', 33], ['PSB1302', 55], ['PSB1303', 10],
+  ['PSB1306', 10], ['PSB1307', 32], ['PSB1308', 44], ['PSB1309', 44], ['PSB1310', 54],
+  ['PSB1311', 25], ['PSB1312', 25], ['AUD50', 175],
+].map(([code, seats]) => ({ code, seats, zone: 'PS', building: 'อาคารรัฐศาสตร์', floor: '1', active: true }));
+
+const sections = [];
+SLOTS.forEach(([date, start, end, nSec, students], si) => {
+  const per = Math.max(1, Math.floor(students / nSec));
+  for (let i = 0; i < nSec; i++) {
+    const n = i === nSec - 1 ? students - per * (nSec - 1) : per;
+    sections.push({
+      Section_Key: 'S' + si + '-' + i, Course_Code: '1271' + (10 + si), Sec: '00' + (i + 1), Lab: '000',
+      Exam_Date: date, Start_Time: start, End_Time: end, Students: n,
+      Responsible_Email: 'fac' + (i % 4) + '@cmu.ac.th', Include: 'TRUE',
+    });
+  }
+});
+
+const STAFF = 32, FAC = 4;
+const settings = {}, contacts = {};
+for (let i = 0; i < STAFF; i++) {
+  const e = 'staff' + i + '@cmu.ac.th';
+  settings[e] = { Email: e, Active: 'TRUE', Invig_Eligible: i < 30 ? 'TRUE' : 'FALSE',
+                  Distributor_Pool: i < 8 ? 'TRUE' : 'FALSE',
+                  Opener_Rotation: i >= 30 ? 'TRUE' : 'FALSE' };
+  contacts[e] = { Email: e, Type: 'support', Name: 'พนักงาน ' + i };
+}
+for (let i = 0; i < FAC; i++) {
+  const e = 'fac' + i + '@cmu.ac.th';
+  settings[e] = { Email: e, Active: 'TRUE', Invig_Eligible: 'TRUE',
+                  Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' };
+  contacts[e] = { Email: e, Type: 'faculty', Name: 'อาจารย์ ' + i };
+}
+
+const people = Object.keys(settings).map(e => ({
+  email: e, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0,
+  rounds: 4, weekendRatio: 0, isNew: false,
+}));
+const shares = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+const teamRate = 0;
+people.forEach(p => attachGaps_(p, shares, teamRate));
+
+/* คนหนึ่งแจ้งไม่ว่าง เพื่อพิสูจน์ว่ากฎแข็งไม่ถูกละเมิด */
+const BLOCKED = 'staff3@cmu.ac.th', BLOCKED_DATE = '2026-11-01';
+/* รายชื่อนักศึกษาจริงรายตอน — รหัส 9 หลักเรียงขึ้น */
+const roster = {};
+let sid = 660000000;
+sections.forEach(sec => {
+  roster[sec.Section_Key] = [];
+  for (let i = 0; i < sec.Students; i++) roster[sec.Section_Key].push({ id: String(++sid) });
+});
+
+// สต๊อกชั้นจ่ายข้อสอบ (แยกจากภาพรวม) — ในฟิกซ์เจอร์นี้ไม่มีประวัติจริงเหมือนกันทั้งคู่ (teamRate=0)
+// แต่ต้องเป็นอ็อบเจ็กต์คนละชุด ไม่ใช่ตัวเดียวกับ people เพราะ give() จะแก้สองชุดนี้แยกกัน
+const distPeople = Object.keys(settings).map(e => ({
+  email: e, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0,
+  rounds: 4, weekendRatio: 0, isNew: false,
+}));
+distPeople.forEach(p => attachGaps_(p, shares, teamRate));
+
+const ctx = {
+  sections, rooms: ROOMS, slotMap: {}, settings, contacts, roster,
+  unavail: { [BLOCKED + '|' + BLOCKED_DATE]: [''] },   // เว้นว่าง = ไม่ว่างทั้งวัน
+  stacks: { people, teamRate, shares },
+  distStacks: { people: distPeople, teamRate, shares },
+};
+
+console.log('\n── A) จัดห้อง ──');
+const rp = planRooms_(ctx);
+console.log('  ตอนทั้งหมด ' + sections.length + ' · จัดห้องได้ ' +
+  new Set(rp.allocations.map(a => a.sectionKey)).size + ' ตอน · ใช้ห้องรวม ' + rp.allocations.length + ' รายการ');
+console.log('  ปัญหา ' + rp.problems.length + (rp.problems.length ? ': ' + rp.problems[0].detail : ''));
+check(rp.allocations.length > 0, 'จัดห้องออกมาได้');
+check(rp.problems.length === 0, 'ไม่มีตอนไหนหาห้องไม่ได้');
+
+/* ห้ามมีห้องไหนถูกใช้ซ้อนเวลากัน */
+const clash = [];
+const byRoom = {};
+rp.allocations.forEach(a => {
+  const k = a.room + '|' + a.date;
+  (byRoom[k] = byRoom[k] || []).forEach(o => {
+    if (timeOverlap_(a.window.from, a.window.to, o.from, o.to)) clash.push(k);
+  });
+  byRoom[k].push(a.window);
+});
+check(clash.length === 0, 'ไม่มีห้องถูกจองซ้อนเวลากัน' + (clash.length ? ' (' + clash[0] + ')' : ''));
+
+/* ที่นั่งต้องพอทุกห้อง */
+const overfull = rp.allocations.filter(a => {
+  const r = ROOMS.find(x => x.code === a.room);
+  return a.students > usableSeats_(r.seats);
+});
+check(overfull.length === 0, 'ไม่มีห้องไหนใส่นักศึกษาเกินที่นั่ง (หักเผื่อ ' + OPT.SEAT_BUFFER + ' ที่)');
+
+/* จำนวนคนที่ถูกจัดเข้าห้อง ต้องเท่ากับจำนวนที่ลงทะเบียนเป๊ะ ไม่ตกหล่นไม่ซ้ำ */
+const placed = {}, want = {};
+rp.allocations.forEach(a => { placed[a.sectionKey] = (placed[a.sectionKey] || 0) + a.students; });
+sections.forEach(s2 => { want[s2.Section_Key] = s2.Students; });
+const lost = Object.keys(want).filter(k => (placed[k] || 0) !== want[k]);
+check(lost.length === 0, 'นักศึกษาถูกจัดเข้าห้องครบทุกคน ไม่ตกหล่น' +
+  (lost.length ? ' (ตก ' + lost.length + ' ตอน เช่น ' + lost[0] + ' ได้ ' + (placed[lost[0]]||0) + '/' + want[lost[0]] + ')' : ''));
+
+/* ช่วงรหัสต้องต่อกันและเรียงขึ้น */
+const badRange = rp.allocations.filter(a => a.students > 0 && (!a.idFrom || !a.idTo || a.idFrom > a.idTo));
+check(badRange.length === 0, 'ทุกห้องมีช่วงรหัสนักศึกษาที่ถูกต้อง');
+
+/* ── ผังที่นั่งรายคน: เรียงรหัสน้อยไปมาก แล้วตัดเข้าห้องตามลำดับ ── */
+console.log('\n── A2) ผังที่นั่งรายคน ──');
+const seatRows = [];
+rp.allocations.forEach(a => {
+  if (!a.hasRealIds) return;
+  a.seats.forEach((st, i) => seatRows.push({
+    sectionKey: a.sectionKey, room: a.room, seq: i + 1, id: st.id, roomSeq: a.seq,
+  }));
+});
+console.log('  ที่นั่งทั้งหมด ' + seatRows.length + ' คน');
+check(seatRows.length === sections.reduce((x, s2) => x + s2.Students, 0),
+  'ที่นั่งครบเท่าจำนวนนักศึกษาที่ลงทะเบียน');
+
+/* ไม่มีใครถูกจัดสองที่ */
+const idSeen = {}, dup = [];
+seatRows.forEach(r => { const k = r.sectionKey + '|' + r.id; if (idSeen[k]) dup.push(k); idSeen[k] = 1; });
+check(dup.length === 0, 'ไม่มีนักศึกษาคนไหนถูกจัดที่นั่งซ้ำ');
+
+/* ภายในห้องเดียวกัน รหัสต้องเรียงขึ้นตามลำดับที่นั่ง */
+const byRoomSec = {};
+seatRows.forEach(r => { (byRoomSec[r.sectionKey + '|' + r.room] = byRoomSec[r.sectionKey + '|' + r.room] || []).push(r); });
+const notSorted = Object.keys(byRoomSec).filter(k => {
+  const list = byRoomSec[k].slice().sort((a, b) => a.seq - b.seq);
+  for (let i = 1; i < list.length; i++) if (String(list[i].id) < String(list[i - 1].id)) return true;
+  return false;
+});
+check(notSorted.length === 0, 'ในแต่ละห้อง รหัสนักศึกษาเรียงจากน้อยไปมากตามลำดับที่นั่ง');
+
+/* ข้ามห้อง: ห้องลำดับถัดไปต้องได้รหัสที่มากกว่าห้องก่อนหน้าทั้งหมด (ตัดต่อกันไม่สลับ) */
+const bySec = {};
+seatRows.forEach(r => { (bySec[r.sectionKey] = bySec[r.sectionKey] || []).push(r); });
+const crossBad = Object.keys(bySec).filter(k => {
+  const rooms = {};
+  bySec[k].forEach(r => { (rooms[r.roomSeq] = rooms[r.roomSeq] || []).push(String(r.id)); });
+  const seqs = Object.keys(rooms).map(Number).sort((a, b) => a - b);
+  for (let i = 1; i < seqs.length; i++) {
+    const prevMax = rooms[seqs[i - 1]].reduce((m, x) => x > m ? x : m, '');
+    const curMin = rooms[seqs[i]].reduce((m, x) => (m === '' || x < m) ? x : m, '');
+    if (curMin < prevMax) return true;
+  }
+  return false;
+});
+const splitSecs = Object.keys(bySec).filter(k => new Set(bySec[k].map(r => r.room)).size > 1);
+console.log('  ตอนที่ต้องแยกห้อง ' + splitSecs.length + ' ตอน');
+check(crossBad.length === 0,
+  'ตอนที่แยกห้อง — ห้องถัดไปได้รหัสที่มากกว่าห้องก่อนหน้าทั้งหมด (ตัดต่อกัน ไม่สลับ)');
+
+console.log('\n── B) กระจายข้อสอบ ──');
+const slots = planDistributors_(rp.allocations);
+const slotKeys = Object.keys(slots);
+console.log('  ช่วงสอบ ' + slotKeys.length + ' ช่วง · ต้องมีคนกระจายรวม ' +
+  slotKeys.reduce((a, k) => a + slots[k].distributorsNeeded, 0) + ' คน-ช่วง');
+check(slotKeys.length === SLOTS.length, 'จำนวนช่วงสอบตรงกับตารางจริง (' + slotKeys.length + ')');
+
+console.log('\n── C) จ่ายเวร ──');
+const asg = assignDuties_(ctx, slots);
+const invig = asg.duties.filter(d => d.role === 'คุมสอบ');
+const dist = asg.duties.filter(d => d.role === 'จ่ายข้อสอบ');
+const facD = asg.duties.filter(d => d.role === 'อาจารย์คุมวิชาตนเอง');
+console.log('  เวรทั้งหมด ' + asg.duties.length + ' ใบ · คุมสอบ ' + invig.length +
+  ' · จ่ายข้อสอบ ' + dist.length + ' · อาจารย์คุมวิชาตนเอง ' + facD.length);
+console.log('  ต้องการคน ' + asg.totalNeed + ' คน-ช่วง · เพดานต่อคน ' + asg.baseCap);
+console.log('  ขาดคน ' + asg.shortages.length + ' เรื่อง' +
+  (asg.shortages.length ? ': ' + asg.shortages[0].detail : ''));
+check(asg.duties.length > 0, 'จ่ายเวรออกมาได้');
+
+/* กฎเหล็ก 1: ห้ามจ่ายทับวันที่แจ้งไม่ว่าง */
+const violated = asg.duties.filter(d => d.email === BLOCKED && d.date === BLOCKED_DATE);
+check(violated.length === 0, 'ไม่จ่ายเวรให้คนที่แจ้งไม่ว่าง (' + BLOCKED + ' วันที่ ' + BLOCKED_DATE + ')');
+
+/* กฎเหล็ก 2: optimize ห้ามเพิ่มงานให้อาจารย์ นอกจากวิชาตัวเอง */
+const facExtra = asg.duties.filter(d =>
+  (contacts[d.email] || {}).Type === 'faculty' && d.role !== 'อาจารย์คุมวิชาตนเอง');
+check(facExtra.length === 0, 'ไม่จ่ายเวรเพิ่มให้อาจารย์ (เจอ ' + facExtra.length + ' ใบ)');
+
+/* กฎเหล็ก 3: 1 คน 1 งานต่อวัน ตอน optimize */
+const perDay = {};
+asg.duties.filter(d => d.role !== 'อาจารย์คุมวิชาตนเอง')
+  .forEach(d => { const k = d.email + '|' + d.date; perDay[k] = (perDay[k] || 0) + 1; });
+const over = Object.keys(perDay).filter(k => perDay[k] > OPT.MAX_DUTIES_PER_DAY_OPTIMIZE);
+check(over.length === 0, '1 คน 1 งานต่อวัน (เกิน ' + over.length + ' ราย)');
+
+/* กฎเหล็ก 4: ห้ามชนเวลาตัวเอง */
+const seen = {}, tclash = [];
+asg.duties.forEach(d => {
+  const k = d.email + '|' + d.date + '|' + d.start;
+  if (seen[k]) tclash.push(k);
+  seen[k] = 1;
+});
+check(tclash.length === 0, 'ไม่มีใครถูกจ่ายซ้อนเวลาตัวเอง');
+
+/* กฎเหล็ก 5: คนคุมต้องมีสิทธิ์คุม · คนจ่ายต้องอยู่ใน pool */
+const badInvig = invig.filter(d => settings[d.email].Invig_Eligible === 'FALSE');
+const badDist = dist.filter(d => settings[d.email].Distributor_Pool !== 'TRUE');
+check(badInvig.length === 0 && badDist.length === 0, 'สิทธิ์ถูกต้องทุกใบ');
+
+/* ความเป็นธรรม: ช่วงห่างของจำนวนเวรต่อคน */
+const cnt = {};
+asg.duties.filter(d => d.role !== 'อาจารย์คุมวิชาตนเอง')
+  .forEach(d => { cnt[d.email] = (cnt[d.email] || 0) + 1; });
+const vals = Object.values(cnt);
+console.log('  คนที่ได้เวร ' + vals.length + ' คน · น้อยสุด ' + Math.min(...vals) +
+  ' · มากสุด ' + Math.max(...vals));
+check(Math.max(...vals) - Math.min(...vals) <= 2,
+  'ภาระต่อคนห่างกันไม่เกิน 2 ใบ (ห่าง ' + (Math.max(...vals) - Math.min(...vals)) + ')');
+
+console.log('\n── D) เวรเปิดห้อง ──');
+const openerDuties = asg.duties.filter(d => d.role === 'เปิดห้อง');
+const openerDays = new Set();
+Object.keys(slots).forEach(k => openerDays.add(slots[k].date));
+check(openerDuties.length === openerDays.size,
+  'ได้เวรเปิดห้องวันละ 1 ใบพอดี (' + openerDuties.length + '/' + openerDays.size + ' วัน)');
+
+/* ลงช่องตามเวลาเริ่มของรอบแรกของวันนั้นเท่านั้น */
+const firstSlotOfDay = {};
+Object.keys(slots).forEach(k => {
+  const s = slots[k];
+  const cur = firstSlotOfDay[s.date];
+  if (!cur || mins_(s.start) < mins_(cur.start)) firstSlotOfDay[s.date] = s;
+});
+const badOpenerPeriod = openerDuties.filter(d => d.period !== firstSlotOfDay[d.date].period);
+check(badOpenerPeriod.length === 0,
+  'เวรเปิดห้องลงช่องตามเวลาเริ่มของรอบแรกของวันนั้นเท่านั้น');
+const dupOpenerDay = {};
+const openerDupBad = openerDuties.filter(d => {
+  const k = d.email + '|' + d.date;
+  if (dupOpenerDay[k]) return true;
+  dupOpenerDay[k] = true;
+  return false;
+});
+check(openerDupBad.length === 0, 'ไม่มีใครได้เวรเปิดห้องซ้ำวันเดียวกัน');
+
+/* ในฟิกซ์เจอร์นี้ผู้เปิดห้องทั้งสองคน Invig_Eligible=FALSE — ต้องไม่มีทางได้เวรคุมสอบเลย แม้เป็น fallback */
+const openerEmails = Object.keys(settings).filter(e => settings[e].Opener_Rotation === 'TRUE');
+const openerInvig = invig.filter(d => openerEmails.indexOf(d.email) >= 0);
+check(openerInvig.length === 0,
+  'ผู้เปิดห้องที่ Invig_Eligible=FALSE ไม่มีทางถูกเลือกคุมสอบแบบ fallback (เจอ ' + openerInvig.length + ' ใบ)');
+
+console.log('\n── D2) fallback: ผู้เปิดห้องที่คุมสอบได้ รับคุมสอบเพิ่มเฉพาะตอนขาดคนจริง ๆ ──');
+{
+  // สร้าง ctx จิ๋วแยกต่างหาก: 1 ห้อง ต้องการคุม 2 คน แต่มีคนคุมสอบได้จริงแค่ 1
+  // (อีกคนแจ้งไม่ว่าง) ผู้เปิดห้องของวันนั้น (Invig_Eligible=TRUE) ต้องถูกดึงมาคุมเพิ่มแทนการขาดคน
+  const miniSections = [{
+    Section_Key: 'MINI-1', Course_Code: '999999', Sec: '001', Lab: '000',
+    Exam_Date: '2027-01-04', Start_Time: '08:00', End_Time: '11:00',
+    Students: 60, Responsible_Email: '', Include: 'TRUE',
+  }];
+  const miniRooms = [{ code: 'MINI-A', seats: 62, zone: 'MZ', building: 'อาคารทดสอบ', floor: '1', active: true }];
+  const miniSettings = {
+    // proposeOpenerRotation_() ต้องมีคนหมุนเวียนอย่างน้อย 2 คนถึงจะทำงาน (ไม่งั้นคืน [] ตรงๆ)
+    // มีสอบแค่ 1 วัน -> วันที่ 0 ได้ openerEmails[0] เสมอ = opener.can (มาก่อนตามลำดับคีย์)
+    'regular@test.local': { Email: 'regular@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'blocked@test.local': { Email: 'blocked@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'opener.can@test.local': { Email: 'opener.can@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'TRUE' },
+    // Invig_Eligible=FALSE โดยตั้งใจ — มีไว้แค่ให้ proposeOpenerRotation_() มีคนหมุนครบ 2 คน ไม่ใช่ผู้สมัครคุมสอบ
+    'opener.other@test.local': { Email: 'opener.other@test.local', Active: 'TRUE', Invig_Eligible: 'FALSE', Distributor_Pool: 'FALSE', Opener_Rotation: 'TRUE' },
+  };
+  const miniContacts = {};
+  Object.keys(miniSettings).forEach(e => { miniContacts[e] = { Email: e, Type: 'support', Name: e }; });
+  const miniPeople = Object.keys(miniSettings).map(e => ({
+    email: e, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 0, weekendRatio: 0, isNew: true,
+  }));
+  const miniShares = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+  miniPeople.forEach(p => attachGaps_(p, miniShares, 0));
+  const miniDistPeople = Object.keys(miniSettings).map(e => ({
+    email: e, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 0, weekendRatio: 0, isNew: true,
+  }));
+  miniDistPeople.forEach(p => attachGaps_(p, miniShares, 0));
+  const miniCtx = {
+    sections: miniSections, rooms: miniRooms, slotMap: {}, settings: miniSettings, contacts: miniContacts,
+    roster: {}, unavail: { 'blocked@test.local|2027-01-04': [''] },
+    stacks: { people: miniPeople, teamRate: 0, shares: miniShares },
+    distStacks: { people: miniDistPeople, teamRate: 0, shares: miniShares },
+  };
+  const miniRp = planRooms_(miniCtx);
+  check(miniRp.problems.length === 0, 'จิ๋ว: จัดห้องได้ (ต้องการคุม 2 คน)');
+  const miniSlots = planDistributors_(miniRp.allocations);
+  const miniAsg = assignDuties_(miniCtx, miniSlots);
+  const miniInvig = miniAsg.duties.filter(d => d.role === 'คุมสอบ');
+  const miniOpen = miniAsg.duties.filter(d => d.role === 'เปิดห้อง');
+  check(miniOpen.length === 1 && miniOpen[0].email === 'opener.can@test.local',
+    'จิ๋ว: ผู้เปิดห้องได้เวรเปิดห้องฐาน 1 ใบ');
+  check(miniInvig.some(d => d.email === 'opener.can@test.local'),
+    'จิ๋ว: ขาดคนคุมสอบจริง — ผู้เปิดห้อง (คุมสอบได้) ถูกดึงมาคุมเพิ่มแบบ fallback');
+  check(miniInvig.filter(d => d.email === 'regular@test.local').length === 1,
+    'จิ๋ว: คนคุมสอบปกติยังได้ 1 ใบตามเดิม (ไม่ถูก fallback แย่งที่)');
+  check(miniAsg.shortages.filter(s => s.code === 'STAFF_SHORT').length === 0,
+    'จิ๋ว: ไม่มี STAFF_SHORT ค้าง เพราะ fallback เติมครบแล้ว');
+}
+
+console.log('\n── D3) ชั้นจ่ายข้อสอบ: ไม่ปนกับภาพรวม (คนละสต๊อก) ──');
+{
+  // a: ภาพรวมสูง (เคยคุมสอบเยอะ) แต่ไม่เคยจ่ายข้อสอบเลย · b: ภาพรวม 0 แต่จ่ายข้อสอบไปแล้ว 5 ครั้ง
+  // ถ้าเลือกด้วยสต๊อกภาพรวม (ของเดิมก่อนมีชั้นนี้) จะเลือก b ผิด เพราะ b ภาพรวมต่ำกว่า
+  // ถ้าเลือกด้วยสต๊อกชั้นจ่ายข้อสอบ (ที่เพิ่งทำ) ต้องเลือก a เพราะ a ไม่เคยจ่ายข้อสอบเลย
+  const miniSections2 = [{
+    Section_Key: 'MINI2-1', Course_Code: '999998', Sec: '001', Lab: '000',
+    Exam_Date: '2027-02-01', Start_Time: '08:00', End_Time: '11:00',
+    Students: 5, Responsible_Email: '', Include: 'TRUE',
+  }];
+  const miniRooms2 = [{ code: 'MINI-B', seats: 7, zone: 'MZ2', building: 'อาคารทดสอบ2', floor: '1', active: true }];
+  const miniSettings2 = {
+    'a@test.local': { Email: 'a@test.local', Active: 'TRUE', Invig_Eligible: 'FALSE', Distributor_Pool: 'TRUE', Opener_Rotation: 'FALSE' },
+    'b@test.local': { Email: 'b@test.local', Active: 'TRUE', Invig_Eligible: 'FALSE', Distributor_Pool: 'TRUE', Opener_Rotation: 'FALSE' },
+  };
+  const miniContacts2 = {};
+  Object.keys(miniSettings2).forEach(e => { miniContacts2[e] = { Email: e, Type: 'support', Name: e }; });
+  const mk = (email, total) => ({ email, byCell: {}, byWeekday: {}, byPeriod: {}, total, weekend: 0, rounds: 0, weekendRatio: 0, isNew: false });
+  const overallPeople = [mk('a@test.local', 10), mk('b@test.local', 0)];
+  const distPeople2 = [mk('a@test.local', 0), mk('b@test.local', 5)];
+  const shares2 = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+  overallPeople.forEach(p => attachGaps_(p, shares2, 0));
+  distPeople2.forEach(p => attachGaps_(p, shares2, 0));
+  const miniCtx2 = {
+    sections: miniSections2, rooms: miniRooms2, slotMap: {}, settings: miniSettings2, contacts: miniContacts2,
+    roster: {}, unavail: {},
+    stacks: { people: overallPeople, teamRate: 0, shares: shares2 },
+    distStacks: { people: distPeople2, teamRate: 0, shares: shares2 },
+  };
+  const miniRp2 = planRooms_(miniCtx2);
+  const miniSlots2 = planDistributors_(miniRp2.allocations);
+  const miniAsg2 = assignDuties_(miniCtx2, miniSlots2);
+  const miniDist2 = miniAsg2.duties.filter(d => d.role === 'จ่ายข้อสอบ');
+  check(miniDist2.length === 1 && miniDist2[0].email === 'a@test.local',
+    'จิ๋ว: เลือกคนจ่ายข้อสอบด้วยสต๊อกชั้นจ่ายข้อสอบ ไม่ใช่ภาพรวม (a ไม่เคยจ่ายเลยแม้ภาพรวมจะสูงกว่า b มาก)');
+}
+
+console.log('\n── E) แบ่งนักศึกษาข้ามห้องตามสัดส่วนความจุ (ไม่ยัดห้องแรกจนเต็มก่อน) ──');
+{
+  const bySection = {};
+  rp.allocations.forEach(a => { (bySection[a.sectionKey] = bySection[a.sectionKey] || []).push(a); });
+  const splitAllocs = Object.values(bySection).filter(list => list.length > 1);
+  console.log('  ตอนที่แยกห้องในฟิกซ์เจอร์นี้ ' + splitAllocs.length + ' ตอน');
+  let worstGapPct = 0, worstKey = '';
+  splitAllocs.forEach(list => {
+    const occ = list.map(a => a.students / usableSeats_(ROOMS.find(r => r.code === a.room).seats));
+    const gapPct = (Math.max(...occ) - Math.min(...occ)) * 100;
+    if (gapPct > worstGapPct) { worstGapPct = gapPct; worstKey = list[0].sectionKey; }
+  });
+  console.log('  ช่องว่างเปอร์เซ็นต์เติมห้องที่ห่างที่สุดในกลุ่มเดียวกัน ' + worstGapPct.toFixed(1) + '% (' + worstKey + ')');
+  check(splitAllocs.length > 0, 'มีตอนที่ต้องแยกห้องให้ตรวจ (' + splitAllocs.length + ' ตอน)');
+  check(worstGapPct <= 15,
+    'ทุกห้องในตอนที่ถูกแยก เติมเป็นเปอร์เซ็นต์ใกล้เคียงกัน ไม่ใช่ห้องแรกแน่นแต่ห้องหลังว่างโหรง (ห่างสุด ' +
+    worstGapPct.toFixed(1) + '%)');
+}
+
+console.log('\n── F) กระจายข้อสอบช่วยคุมได้ต่อเมื่อโซน "ห้องเดียว" จริง ๆ เท่านั้น ──');
+{
+  // ตอนเดียว 30 คน ห้องเดียวพอ (ไม่ต้องแยก) — กรณีปกติที่กฎนี้ต้องยังใช้ได้เหมือนเดิม
+  const secF = [{
+    Section_Key: 'F-SINGLE', Course_Code: '777777', Sec: '001', Lab: '000',
+    Exam_Date: '2027-03-01', Start_Time: '08:00', End_Time: '11:00',
+    Students: 30, Responsible_Email: '', Include: 'TRUE',
+  }];
+  const roomsF = [{ code: 'F-A', seats: 32, zone: 'FZ', building: 'ตึกทดสอบ', floor: '1', active: true }];
+  const settingsF = {
+    'dist.f@test.local': { Email: 'dist.f@test.local', Active: 'TRUE', Invig_Eligible: 'FALSE', Distributor_Pool: 'TRUE', Opener_Rotation: 'FALSE' },
+    'invig.f1@test.local': { Email: 'invig.f1@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+  };
+  const contactsF = {};
+  Object.keys(settingsF).forEach(e => { contactsF[e] = { Email: e, Type: 'support', Name: e }; });
+  const mkF = email => ({ email, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 0, weekendRatio: 0, isNew: true });
+  const peopleF = Object.keys(settingsF).map(mkF);
+  const sharesF = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+  peopleF.forEach(p => attachGaps_(p, sharesF, 0));
+  const distPeopleF = Object.keys(settingsF).map(mkF);
+  distPeopleF.forEach(p => attachGaps_(p, sharesF, 0));
+  const ctxF = {
+    sections: secF, rooms: roomsF, slotMap: {}, settings: settingsF, contacts: contactsF,
+    roster: {}, unavail: {},
+    stacks: { people: peopleF, teamRate: 0, shares: sharesF },
+    distStacks: { people: distPeopleF, teamRate: 0, shares: sharesF },
+  };
+  const rpF = planRooms_(ctxF);
+  check(rpF.problems.length === 0 && rpF.allocations.length === 1, 'F: ตอนนี้อยู่ห้องเดียวตามคาด (ไม่ต้องแยก)');
+  const slotsF = planDistributors_(rpF.allocations);
+  const zF = slotsF[Object.keys(slotsF)[0]].zoneList[0];
+  check(zF.canAlsoInvigilate === true, 'F: โซนห้องเดียวจริง ๆ — คนกระจายข้อสอบช่วยคุมได้ (พฤติกรรมเดิม)');
+  const needBefore = zF.rooms.reduce((s, r) => s + r.staffNeeded, 0);
+  const asgF = assignDuties_(ctxF, slotsF);
+  const helpedRoom = zF.rooms.find(r => r.distHelps === 'dist.f@test.local');
+  check(!!helpedRoom, 'F: ห้องเดียวนั้นถูกคนกระจายข้อสอบช่วยคุมจริง (distHelps ถูกตั้งค่า)');
+  const needAfter = zF.rooms.reduce((s, r) => s + r.staffNeeded, 0);
+  check(needAfter === needBefore - 1, 'F: โควตาคนคุมของห้องนั้นลดลง 1 พอดี');
+}
+
+console.log('\n── F-SPLIT) ตอนสอบเดียวกันแต่ถูกแยกเป็น 2 ห้อง — คนกระจายข้อสอบต้องคุมไปด้วยไม่ได้ ──');
+{
+  // ⚠️ ย้ำ (แก้กลับจากที่เคยลองขยายกฎ): "ห้องเดียว" หมายถึงนับห้องจริง ๆ ไม่ใช่นับตอนสอบ
+  // แม้จะเป็นตอนเดียวกัน ถ้าต้องแยกมากกว่า 1 ห้อง ก็ยังไม่เข้าเงื่อนไขนี้
+  const secFS = [{
+    Section_Key: 'F-SPLIT', Course_Code: '777778', Sec: '001', Lab: '000',
+    Exam_Date: '2027-03-01', Start_Time: '08:00', End_Time: '11:00',
+    Students: 90, Responsible_Email: '', Include: 'TRUE',
+  }];
+  const roomsFS = [
+    { code: 'FS-A', seats: 52, zone: 'FSZ', building: 'ตึกทดสอบ', floor: '1', active: true },
+    { code: 'FS-B', seats: 42, zone: 'FSZ', building: 'ตึกทดสอบ', floor: '1', active: true },
+  ];
+  const settingsFS = {
+    'dist.fs@test.local': { Email: 'dist.fs@test.local', Active: 'TRUE', Invig_Eligible: 'FALSE', Distributor_Pool: 'TRUE', Opener_Rotation: 'FALSE' },
+    'invig.fs1@test.local': { Email: 'invig.fs1@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'invig.fs2@test.local': { Email: 'invig.fs2@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'invig.fs3@test.local': { Email: 'invig.fs3@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+  };
+  const contactsFS = {};
+  Object.keys(settingsFS).forEach(e => { contactsFS[e] = { Email: e, Type: 'support', Name: e }; });
+  const mkFS = email => ({ email, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 0, weekendRatio: 0, isNew: true });
+  const peopleFS = Object.keys(settingsFS).map(mkFS);
+  const sharesFS = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+  peopleFS.forEach(p => attachGaps_(p, sharesFS, 0));
+  const distPeopleFS = Object.keys(settingsFS).map(mkFS);
+  distPeopleFS.forEach(p => attachGaps_(p, sharesFS, 0));
+  const ctxFS = {
+    sections: secFS, rooms: roomsFS, slotMap: {}, settings: settingsFS, contacts: contactsFS,
+    roster: {}, unavail: {},
+    stacks: { people: peopleFS, teamRate: 0, shares: sharesFS },
+    distStacks: { people: distPeopleFS, teamRate: 0, shares: sharesFS },
+  };
+  const rpFS = planRooms_(ctxFS);
+  check(rpFS.allocations.length === 2, 'F-SPLIT: ตอนนี้ถูกแยกเป็น 2 ห้องตามคาด');
+  const slotsFS = planDistributors_(rpFS.allocations);
+  const zFS = slotsFS[Object.keys(slotsFS)[0]].zoneList[0];
+  check(zFS.canAlsoInvigilate === false,
+    'F-SPLIT: แม้เป็นตอนสอบเดียวกัน แต่แยก 2 ห้อง — คนกระจายข้อสอบคุมไปด้วยไม่ได้');
+}
+
+console.log('\n── F2) โซนมี 2 ตอนสอบต่างกัน — คนกระจายข้อสอบต้องคุมไปด้วยไม่ได้ ──');
+{
+  const secF2 = [
+    { Section_Key: 'F2-A', Course_Code: '777801', Sec: '001', Lab: '000',
+      Exam_Date: '2027-03-02', Start_Time: '08:00', End_Time: '11:00',
+      Students: 8, Responsible_Email: '', Include: 'TRUE' },
+    { Section_Key: 'F2-B', Course_Code: '777802', Sec: '001', Lab: '000',
+      Exam_Date: '2027-03-02', Start_Time: '08:00', End_Time: '11:00',
+      Students: 8, Responsible_Email: '', Include: 'TRUE' },
+  ];
+  const roomsF2 = [
+    { code: 'F2-A', seats: 12, zone: 'FZ2', building: 'ตึกทดสอบ2', floor: '1', active: true },
+    { code: 'F2-B', seats: 12, zone: 'FZ2', building: 'ตึกทดสอบ2', floor: '1', active: true },
+  ];
+  const settingsF2 = {
+    'dist.f2@test.local': { Email: 'dist.f2@test.local', Active: 'TRUE', Invig_Eligible: 'FALSE', Distributor_Pool: 'TRUE', Opener_Rotation: 'FALSE' },
+    'invig.f2a@test.local': { Email: 'invig.f2a@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'invig.f2b@test.local': { Email: 'invig.f2b@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+  };
+  const contactsF2 = {};
+  Object.keys(settingsF2).forEach(e => { contactsF2[e] = { Email: e, Type: 'support', Name: e }; });
+  const mkF2 = email => ({ email, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 0, weekendRatio: 0, isNew: true });
+  const peopleF2 = Object.keys(settingsF2).map(mkF2);
+  const sharesF2 = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+  peopleF2.forEach(p => attachGaps_(p, sharesF2, 0));
+  const distPeopleF2 = Object.keys(settingsF2).map(mkF2);
+  distPeopleF2.forEach(p => attachGaps_(p, sharesF2, 0));
+  const ctxF2 = {
+    sections: secF2, rooms: roomsF2, slotMap: {}, settings: settingsF2, contacts: contactsF2,
+    roster: {}, unavail: {},
+    stacks: { people: peopleF2, teamRate: 0, shares: sharesF2 },
+    distStacks: { people: distPeopleF2, teamRate: 0, shares: sharesF2 },
+  };
+  const rpF2 = planRooms_(ctxF2);
+  check(rpF2.allocations.length === 2, 'F2: 2 ตอน ได้คนละห้อง');
+  const slotsF2 = planDistributors_(rpF2.allocations);
+  const zF2 = slotsF2[Object.keys(slotsF2)[0]].zoneList[0];
+  check(zF2.canAlsoInvigilate === false,
+    'F2: โซนที่มี 2 ตอนสอบต่างกันในห้องต่างกัน คนกระจายข้อสอบคุมไปด้วยไม่ได้ (ต้องส่ง 2 ชุด)');
+}
+
+console.log('\n── G) เลือกห้องแยกแบบ "ติดกัน" ไม่ใช่แค่ห้องใหญ่สุดก่อน ──');
+{
+  // Z1=10, Z2=10, Z3=40, Z4=10 เรียงติดกันตามรหัส ต้องการ 45 ที่นั่ง (ไม่มีห้องเดียวพอ)
+  // แบบเดิม (ไล่ห้องใหญ่สุดก่อน) จะได้ Z3+Z1 (ข้าม Z2 ไปเลย ไม่ติดกัน)
+  // แบบใหม่ต้องได้ช่วงห้องที่ติดกันจริง ๆ เช่น Z2+Z3 หรือ Z3+Z4 ไม่ใช่ Z1+Z3
+  const roomsG = [
+    { code: 'Z1', seats: 10, zone: 'GZ', building: 'ตึกจี', floor: '1', active: true },
+    { code: 'Z2', seats: 10, zone: 'GZ', building: 'ตึกจี', floor: '1', active: true },
+    { code: 'Z3', seats: 40, zone: 'GZ', building: 'ตึกจี', floor: '1', active: true },
+    { code: 'Z4', seats: 10, zone: 'GZ', building: 'ตึกจี', floor: '1', active: true },
+  ];
+  const pickedG = pickRooms_(45, roomsG);
+  const codesG = pickedG.map(r => r.code);
+  console.log('  เลือกได้:', codesG.join(', '));
+  check(pickedG.length === 2, 'G: เลือก 2 ห้อง (น้อยที่สุดที่พอ)');
+  check(!(codesG.includes('Z1') && codesG.includes('Z3') && !codesG.includes('Z2')),
+    'G: ไม่ข้าม Z2 ไปเลือก Z1+Z3 (ห้องไม่ติดกัน) แบบเดิม');
+  const idxG = codesG.map(c => roomsG.findIndex(r => r.code === c)).sort((a, b) => a - b);
+  check(idxG[idxG.length - 1] - idxG[0] === idxG.length - 1,
+    'G: ห้องที่เลือกเป็นช่วงต่อเนื่องติดกันจริง (ไม่มีห้องอื่นคั่นกลาง)');
+}
+
+console.log('\n── H) รวมตอนของอาจารย์คนเดียวกัน สอบพร้อมกัน ถ้าห้องพอ ──');
+{
+  const secH = [
+    { Section_Key: 'H-A', Course_Code: '900001', Sec: '001', Lab: '000', Course_Title: 'วิชา A',
+      Exam_Date: '2027-04-01', Start_Time: '08:00', End_Time: '11:00',
+      Students: 20, Responsible_Email: 'prof.h@cmu.ac.th', Include: 'TRUE' },
+    { Section_Key: 'H-B', Course_Code: '900002', Sec: '001', Lab: '000', Course_Title: 'วิชา B',
+      Exam_Date: '2027-04-01', Start_Time: '08:00', End_Time: '11:00',
+      Students: 15, Responsible_Email: 'prof.h@cmu.ac.th', Include: 'TRUE' },
+    // ตอนของอาจารย์คนละคน เวลาเดียวกัน ต้องไม่ถูกรวมด้วย
+    { Section_Key: 'H-C', Course_Code: '900003', Sec: '001', Lab: '000', Course_Title: 'วิชา C',
+      Exam_Date: '2027-04-01', Start_Time: '08:00', End_Time: '11:00',
+      Students: 5, Responsible_Email: 'other.h@cmu.ac.th', Include: 'TRUE' },
+  ];
+  const roomsHbig = [{ code: 'H-ROOM', seats: 37, zone: 'HZ', building: 'ตึกเอช', floor: '1', active: true }];
+  const mergedBig = mergeFacultySections_(secH, roomsHbig);
+  const mergedKeyBig = Object.keys(mergedBig.mergeMap)[0];
+  check(Object.keys(mergedBig.mergeMap).length === 1, 'H: รวมได้ 1 กลุ่ม (เฉพาะ A+B ของ prof.h)');
+  check(mergedKeyBig === 'H-A+H-B', 'H: กลุ่มที่รวมคือ H-A+H-B');
+  const mergedSecBig = mergedBig.sections.find(s => s.Section_Key === mergedKeyBig);
+  check(!!mergedSecBig && mergedSecBig.Students === 35, 'H: ตอนรวมมีจำนวนนักศึกษา 35 คนพอดี (20+15)');
+  check(mergedBig.sections.some(s => s.Section_Key === 'H-C'), 'H: ตอนของอาจารย์คนอื่น (H-C) ไม่ถูกรวมด้วย ยังแยกอยู่');
+  check(mergedBig.sections.length === 2, 'H: เหลือ 2 ตอนหลังรวม (ตอนรวม + H-C)');
+
+  // จัดห้องจริงต้องได้ห้องเดียว ไม่ใช่ 2 ห้อง และมีอาจารย์อยู่ห้องนั้น
+  const ctxH = { sections: mergedBig.sections, rooms: roomsHbig, roster: {}, slotMap: {},
+    contacts: { 'prof.h@cmu.ac.th': { Email: 'prof.h@cmu.ac.th', Type: 'faculty' } } };
+  const rpH = planRooms_(ctxH);
+  const allocH = rpH.allocations.filter(a => a.sectionKey === mergedKeyBig);
+  check(allocH.length === 1 && allocH[0].room === 'H-ROOM', 'H: ตอนรวมได้ห้องเดียวห้องเดียวกันหมด');
+  check(allocH[0].hasFaculty === true && allocH[0].facultyEmail === 'prof.h@cmu.ac.th',
+    'H: อาจารย์เจ้าของ (prof.h) อยู่ในห้องรวมนั้น');
+
+  // ห้องเล็กเกินไป (ไม่พอรวม 35 คน) -> ต้องไม่รวม ปล่อยแยกตามปกติ
+  const roomsHsmall = [{ code: 'H-SMALL', seats: 22, zone: 'HZ', building: 'ตึกเอช', floor: '1', active: true }];
+  const mergedSmall = mergeFacultySections_(secH, roomsHsmall);
+  check(Object.keys(mergedSmall.mergeMap).length === 0,
+    'H: ห้องใหญ่สุดในรอบนี้ไม่พอรวม (22 < 35) -> ไม่รวม ปล่อยแยกห้องตามปกติ');
+  check(mergedSmall.sections.length === 3, 'H: ไม่รวม -> ยังมีครบ 3 ตอนเหมือนเดิม');
+}
+
+console.log('\n── I) โทษเวรวันติดกัน (CONSECUTIVE_DAY) ──');
+{
+  // ทดสอบตรง ๆ ที่ pickScore_: สต๊อกเดียวกันเป๊ะ ต่างกันแค่ consecutiveDay ต้องห่างกันเท่ากับค่าโทษพอดี
+  const stI = { gapCell: {}, gapWd: {}, gapPer: {}, gapTotal: 0, weekendRatio: 0 };
+  const ctxNo = { weekday: 3, period: 'P2', isWeekend: false, adjacentSameDay: false, consecutiveDay: false };
+  const ctxYes = { weekday: 3, period: 'P2', isWeekend: false, adjacentSameDay: false, consecutiveDay: true };
+  const diff = pickScore_(stI, ctxYes) - pickScore_(stI, ctxNo);
+  check(diff === OPT.PENALTY.CONSECUTIVE_DAY,
+    'I: pickScore_ บวกโทษวันติดกันพอดี ' + OPT.PENALTY.CONSECUTIVE_DAY + ' แต้ม (ได้ ' + diff + ')');
+
+  // ทดสอบทั้งสาย: คนที่ทำงานเมื่อวานแล้ว ต้องไม่ถูกเลือกซ้ำวันถัดไปถ้ามีคนอื่นว่างพอ ๆ กัน
+  const secI = [
+    { Section_Key: 'I-1', Course_Code: '888001', Sec: '001', Lab: '000',
+      Exam_Date: '2027-05-03', Start_Time: '08:00', End_Time: '11:00',
+      Students: 8, Responsible_Email: '', Include: 'TRUE' },
+    { Section_Key: 'I-2', Course_Code: '888002', Sec: '001', Lab: '000',
+      Exam_Date: '2027-05-04', Start_Time: '08:00', End_Time: '11:00',
+      Students: 8, Responsible_Email: '', Include: 'TRUE' },
+  ];
+  const roomsI = [
+    { code: 'I-A', seats: 10, zone: 'IZ1', building: 'ตึกไอ1', floor: '1', active: true },
+    { code: 'I-B', seats: 10, zone: 'IZ2', building: 'ตึกไอ2', floor: '1', active: true },
+  ];
+  const settingsI = {
+    'i1@test.local': { Email: 'i1@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'i2@test.local': { Email: 'i2@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+  };
+  const contactsI = {};
+  Object.keys(settingsI).forEach(e => { contactsI[e] = { Email: e, Type: 'support', Name: e }; });
+  const mkI = email => ({ email, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 4, weekendRatio: 0, isNew: false });
+  const peopleI = Object.keys(settingsI).map(mkI);
+  const sharesI = supplyShares_([{ weekday: 1, period: 'P1', count: 1 }]);
+  peopleI.forEach(p => attachGaps_(p, sharesI, 0));
+  const distPeopleI = Object.keys(settingsI).map(mkI);
+  distPeopleI.forEach(p => attachGaps_(p, sharesI, 0));
+  const ctxI = {
+    sections: secI, rooms: roomsI, slotMap: {}, settings: settingsI, contacts: contactsI,
+    roster: {}, unavail: {},
+    stacks: { people: peopleI, teamRate: 0, shares: sharesI },
+    distStacks: { people: distPeopleI, teamRate: 0, shares: sharesI },
+  };
+  const rpI = planRooms_(ctxI);
+  const slotsI = planDistributors_(rpI.allocations);
+  const asgI = assignDuties_(ctxI, slotsI);
+  const invigI = asgI.duties.filter(d => d.role === 'คุมสอบ').sort((a, b) => a.date.localeCompare(b.date));
+  console.log('  วันที่ 1 ได้:', invigI.filter(d => d.date === '2027-05-03').map(d => d.email).join(','));
+  console.log('  วันที่ 2 ได้:', invigI.filter(d => d.date === '2027-05-04').map(d => d.email).join(','));
+  const day1 = new Set(invigI.filter(d => d.date === '2027-05-03').map(d => d.email));
+  const day2 = new Set(invigI.filter(d => d.date === '2027-05-04').map(d => d.email));
+  const overlap = [...day1].filter(e => day2.has(e));
+  check(overlap.length === 0,
+    'I: คนที่คุมวันแรกแล้ว ไม่ถูกเลือกซ้ำวันถัดไป (มีอีกคนว่างพอกันเลือกได้) เจอซ้ำ ' + overlap.length + ' คน');
+}
+
+console.log('\n── J) โทษเสาร์/อาทิตย์ติดกันข้ามสัปดาห์ (CONSECUTIVE_WEEKEND) ──');
+{
+  // ทดสอบตรง pickScore_: ต่างกันแค่ consecutiveWeekend ต้องห่างเท่ากับค่าโทษพอดี
+  const stJ = { gapCell: {}, gapWd: {}, gapPer: {}, gapTotal: 0, weekendRatio: 0 };
+  const ctxNoJ = { weekday: 6, period: 'P2', isWeekend: true, adjacentSameDay: false, consecutiveDay: false, consecutiveWeekend: false };
+  const ctxYesJ = { weekday: 6, period: 'P2', isWeekend: true, adjacentSameDay: false, consecutiveDay: false, consecutiveWeekend: true };
+  const diffJ = pickScore_(stJ, ctxYesJ) - pickScore_(stJ, ctxNoJ);
+  check(diffJ === OPT.PENALTY.CONSECUTIVE_WEEKEND,
+    'J: pickScore_ บวกโทษเสาร์/อาทิตย์ติดกันพอดี ' + OPT.PENALTY.CONSECUTIVE_WEEKEND + ' แต้ม (ได้ ' + diffJ + ')');
+
+  // ทดสอบทั้งสาย: เสาร์สัปดาห์ที่แล้วได้เวรไปแล้ว พอถึงเสาร์สัปดาห์นี้ (ห่าง 7 วัน ไม่ใช่วันติดกัน)
+  // ต้องหลีกไปให้อีกคนที่ว่างพอกัน ไม่ใช่ได้ซ้ำอีก
+  const secJ = [
+    { Section_Key: 'J-1', Course_Code: '888101', Sec: '001', Lab: '000',
+      Exam_Date: '2027-05-08', Start_Time: '08:00', End_Time: '11:00',   // เสาร์
+      Students: 8, Responsible_Email: '', Include: 'TRUE' },
+    { Section_Key: 'J-2', Course_Code: '888102', Sec: '001', Lab: '000',
+      Exam_Date: '2027-05-15', Start_Time: '08:00', End_Time: '11:00',   // เสาร์ถัดไป (ห่าง 7 วัน)
+      Students: 8, Responsible_Email: '', Include: 'TRUE' },
+  ];
+  const roomsJ = [
+    { code: 'J-A', seats: 10, zone: 'JZ1', building: 'ตึกเจ1', floor: '1', active: true },
+    { code: 'J-B', seats: 10, zone: 'JZ2', building: 'ตึกเจ2', floor: '1', active: true },
+  ];
+  const settingsJ = {
+    'j1@test.local': { Email: 'j1@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+    'j2@test.local': { Email: 'j2@test.local', Active: 'TRUE', Invig_Eligible: 'TRUE', Distributor_Pool: 'FALSE', Opener_Rotation: 'FALSE' },
+  };
+  const contactsJ = {};
+  Object.keys(settingsJ).forEach(e => { contactsJ[e] = { Email: e, Type: 'support', Name: e }; });
+  const mkJ = email => ({ email, byCell: {}, byWeekday: {}, byPeriod: {}, total: 0, weekend: 0, rounds: 4, weekendRatio: 0, isNew: false });
+  const peopleJ = Object.keys(settingsJ).map(mkJ);
+  const sharesJ = supplyShares_([{ weekday: 6, period: 'P1', count: 1 }]);
+  peopleJ.forEach(p => attachGaps_(p, sharesJ, 0));
+  const distPeopleJ = Object.keys(settingsJ).map(mkJ);
+  distPeopleJ.forEach(p => attachGaps_(p, sharesJ, 0));
+  const ctxJ = {
+    sections: secJ, rooms: roomsJ, slotMap: {}, settings: settingsJ, contacts: contactsJ,
+    roster: {}, unavail: {},
+    stacks: { people: peopleJ, teamRate: 0, shares: sharesJ },
+    distStacks: { people: distPeopleJ, teamRate: 0, shares: sharesJ },
+  };
+  const rpJ = planRooms_(ctxJ);
+  const slotsJ = planDistributors_(rpJ.allocations);
+  const asgJ = assignDuties_(ctxJ, slotsJ);
+  const invigJ = asgJ.duties.filter(d => d.role === 'คุมสอบ').sort((a, b) => a.date.localeCompare(b.date));
+  console.log('  เสาร์ที่ 1 (8 พ.ค.) ได้:', invigJ.filter(d => d.date === '2027-05-08').map(d => d.email).join(','));
+  console.log('  เสาร์ที่ 2 (15 พ.ค.) ได้:', invigJ.filter(d => d.date === '2027-05-15').map(d => d.email).join(','));
+  const wk1J = new Set(invigJ.filter(d => d.date === '2027-05-08').map(d => d.email));
+  const wk2J = new Set(invigJ.filter(d => d.date === '2027-05-15').map(d => d.email));
+  const overlapJ = [...wk1J].filter(e => wk2J.has(e));
+  check(overlapJ.length === 0,
+    'J: คนที่ได้เสาร์สัปดาห์ที่แล้ว ไม่ถูกเลือกซ้ำเสาร์สัปดาห์นี้ (มีอีกคนว่างพอกันเลือกได้) เจอซ้ำ ' + overlapJ.length + ' คน');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   K) ใครเป็นเจ้าของวันเวลาสอบ
+   ──────────────────────────────────────────────────────────────
+   ของจริงในข้อมูล: 9 ตอนที่ทะเบียนจัดไว้อย่าง แต่อาจารย์กรอกไว้อีกอย่าง
+   ถ้าลากทุกตอนไปลงตารางทะเบียน = ลบคำตอบที่เขากรอกทิ้งโดยไม่มีใครรู้
+   ══════════════════════════════════════════════════════════════ */
+console.log('\n── K) เจ้าของวันเวลาสอบ (pickSlot_) ──');
+{
+  const REG = { date: '2026-11-01', start: '15:30', end: '18:30' };
+  const REQ = { date: '2026-10-29', start: '12:00', end: '15:00' };
+
+  let r = pickSlot_('เลือกวัน/เวลาเอง', REG, REQ, '');
+  check(r.use === REQ, 'K: อาจารย์เลือกวันเอง → ใช้วันของอาจารย์ ไม่ใช่ของทะเบียน');
+  check(r.differs === true, 'K: รู้ว่าสองฝั่งไม่ตรงกัน จึงยกขึ้นมาให้ผู้ดูแลเห็น');
+
+  r = pickSlot_('ตามที่อาจารย์กรอก', REG, REQ, '');
+  check(r.use === REQ, 'K: "ตามที่อาจารย์กรอก" ก็คือฝั่งอาจารย์เช่นกัน');
+
+  r = pickSlot_('ตามตารางทะเบียน', REG, REQ, '');
+  check(r.use === REG, 'K: อาจารย์กดว่าให้ยึดทะเบียน → ใช้ของทะเบียน แม้จะเคยกรอกวันไว้');
+
+  r = pickSlot_('', REG, REQ, '');
+  check(r.use === REG, 'K: ไม่ได้เลือกอะไรเลย → ทะเบียนมาก่อน');
+
+  r = pickSlot_('', null, REQ, '');
+  check(r.use === REQ, 'K: ทะเบียนไม่มีตารางให้ → ใช้ที่อาจารย์กรอกแทน ไม่ปล่อยว่าง');
+  check(r.differs === false, 'K: มีฝั่งเดียว ไม่นับว่าขัดกัน จึงไม่ไปรบกวนผู้ดูแล');
+
+  r = pickSlot_('เลือกวัน/เวลาเอง', REG, REQ, SLOT_PICK_REG);
+  check(r.use === REG, 'K: ผู้ดูแลสั่งให้ยึดทะเบียน → ทับค่าตั้งต้นได้');
+  r = pickSlot_('ตามตารางทะเบียน', REG, REQ, SLOT_PICK_INS);
+  check(r.use === REQ, 'K: ผู้ดูแลสั่งให้ยึดของอาจารย์ → ทับค่าตั้งต้นได้เช่นกัน');
+
+  const SAME = { date: '2026-11-01', start: '15:30', end: '18:30' };
+  check(pickSlot_('เลือกวัน/เวลาเอง', REG, SAME, '').differs === false,
+    'K: สองฝั่งตรงกันเป๊ะ ไม่ต้องยกขึ้นมาให้ตัดสิน');
+
+  const OWN = { date: '2026-10-20', start: '15:30', end: '18:30' };
+  r = pickSlot_('ตามตารางทะเบียน', REG, REQ, SLOT_PICK_OWN, OWN);
+  check(r.use === OWN, 'K: ผู้ดูแลกรอกวันเวลาเอง → ชนะทุกฝั่ง (เคสที่อาจารย์เขียนมาเป็นข้อความ)');
+  check(pickSlot_('ตามตารางทะเบียน', REG, REQ, SLOT_PICK_OWN, null).use === REG,
+    'K: สั่ง "กำหนดเอง" แต่ไม่ได้กรอกค่า → ไม่ทำให้วันเวลาหาย ตกกลับไปลำดับปกติ');
+
+    check(pickSlot_('อะไรก็ไม่รู้', REG, REQ, '').use === REG,
+    'K: ค่าที่ไม่รู้จักในช่อง Schedule_Confirmed ไม่ทำให้พัง — ตกไปที่ลำดับสำรอง');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   L) ตอนเพิ่ม — ต้องได้ห้องจริง ไม่ใช่ค้างอยู่ในชีต
+   ──────────────────────────────────────────────────────────────
+   เคสจริง: "ปกติสอบออนไลน์ แต่ขอจองห้องใหญ่เผื่อคนมาสอบที่คณะ"
+            และวิชาของอาจารย์นอกคณะที่ต้องกันห้องให้ แต่ไม่ใช่ภาระคุมสอบของคณะ
+   ══════════════════════════════════════════════════════════════ */
+console.log('\n── L) ตอนเพิ่ม (Extra Sections) ──');
+{
+  const roomsL = [
+    { code: 'PSB1101', seats: 150, zone: 'PS', active: true },
+    { code: 'PSB1302', seats: 55, zone: 'PS', active: true },
+    { code: 'PSB1201', seats: 50, zone: 'PS', active: true },
+  ];
+  const secL = [
+    { Section_Key: 'L-NORMAL', Course_Code: '111111', Sec: '001', Lab: '000',
+      Exam_Date: '2026-10-20', Start_Time: '12:00', End_Time: '15:00',
+      Students: 40, Responsible_Email: '', Include: 'TRUE' },
+    // ① กันห้องให้คนมาสอบที่คณะ — ยังเป็นภาระของคณะ ต้องมีคนคุม
+    { Section_Key: 'EXTRA|EXT-0001', Course_Code: '222222', Sec: '014', Lab: '000',
+      Exam_Date: '2026-10-20', Start_Time: '12:00', End_Time: '15:00',
+      Students: 50, Responsible_Email: '', Include: 'TRUE',
+      Is_Extra: 'TRUE', Extra_Kind: 'ที่นั่ง onsite เพิ่ม', Needs_Invigilation: 'TRUE' },
+    // ② อาจารย์นอกคณะ — กันห้องให้ แต่ไม่ใช่ภาระคุมสอบของคณะ
+    { Section_Key: 'EXTRA|EXT-0002', Course_Code: '333333', Sec: '701', Lab: '000',
+      Exam_Date: '2026-10-20', Start_Time: '12:00', End_Time: '15:00',
+      Students: 30, Responsible_Email: '', Include: 'TRUE',
+      Is_Extra: 'TRUE', Extra_Kind: 'จัดห้องไม่นับสอบกลาง', Needs_Invigilation: 'FALSE' },
+  ];
+  const ctxL = { sections: secL, rooms: roomsL, slotMap: {}, settings: {}, contacts: {},
+                 roster: {}, unavail: {} };
+  const rpL = planRooms_(ctxL);
+  const byKey = {};
+  rpL.allocations.forEach(a => { (byKey[a.sectionKey] = byKey[a.sectionKey] || []).push(a); });
+
+  check(!!byKey['EXTRA|EXT-0001'], 'L: ตอนเพิ่มแบบ onsite ได้ห้องจริง ไม่ใช่ค้างอยู่ในชีต');
+  check(!!byKey['EXTRA|EXT-0002'], 'L: ตอนของอาจารย์นอกคณะก็ได้ห้องเหมือนกัน');
+  check(rpL.problems.length === 0, 'L: ไม่มีปัญหาค้าง (' + rpL.problems.map(p => p.code).join(',') + ')');
+
+  const needA = (byKey['EXTRA|EXT-0001'] || []).reduce((n, a) => n + a.staffNeeded, 0);
+  const needB = (byKey['EXTRA|EXT-0002'] || []).reduce((n, a) => n + a.staffNeeded, 0);
+  check(needA > 0, 'L: ตอนที่นับเป็นภาระของคณะ ต้องมีคนคุม (' + needA + ' คน)');
+  check(needB === 0, 'L: ตอนที่กันห้องให้เฉย ๆ ต้องไม่กินคนคุมของคณะ (' + needB + ' คน)');
+
+  // ห้องต้องไม่ถูกจองซ้อนกัน แม้จะเป็นตอนเพิ่ม
+  const used = rpL.allocations.map(a => a.room);
+  check(new Set(used).size === used.length,
+    'L: ตอนเพิ่มจองห้องจริง ห้องเดียวกันไม่ถูกใช้ซ้อนในช่วงเดียวกัน');
+
+  const slotsL = planDistributors_(rpL.allocations);
+  const kL = '2026-10-20|12:00|15:00';
+  const distRooms = [];
+  slotsL[kL].zoneList.forEach(z => z.rooms.forEach(r => distRooms.push(r.sectionKey)));
+  check(distRooms.indexOf('EXTRA|EXT-0002') === -1,
+    'L: ห้องที่ไม่นับเป็นภาระของคณะ ไม่ต้องมีคนเดินจ่ายข้อสอบให้');
+  check(distRooms.indexOf('EXTRA|EXT-0001') >= 0,
+    'L: ห้อง onsite ที่ยังเป็นภาระของคณะ ยังต้องมีคนจ่ายข้อสอบตามปกติ');
+}
+
+console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
+process.exit(failed ? 1 : 0);
