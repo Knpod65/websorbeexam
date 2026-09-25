@@ -28,7 +28,8 @@
   "open_questions": [
    "127303 · 128429 · 128481 · 140106 ไม่มีหลักฐานว่ามีสอบกลาง — อาจารย์ไม่ได้ตอบ และตารางเป็นแค่ proposed ยังไม่ประกาศ: ต้องตามอาจารย์ให้ตอบ",
    "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
-   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา"
+   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา",
+   "ตารางคุมสอบภาษาอังกฤษพื้นฐาน (001xxx) ปลายภาค 19 ต.ค. 69 เป็นคนละระบบกับเรา ตอนนี้มีแค่ชื่ออติกานต์ที่ยืนยันแล้วว่าชนกับเวรจ่ายข้อสอบ 19 ต.ค. P2 — ต้องเอารายชื่อทั้งตารางนั้นมาใส่เป็นแถว \"ไม่ว่าง\" ให้ครบ ไม่งั้นคนอื่นในตารางเดียวกันก็ยังถูกจ่ายเวรทับได้ (ร่างเดิมยังมีชื่อเกตุดาวอยู่ด้วย)"
   ],
   "assumption_2_ketdao_removed_from_pool": true,
   "sections_total_responses": 178,
@@ -51,8 +52,8 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "napaporn.ph@cmu.ac.th": {
-    "Email": "napaporn.ph@cmu.ac.th",
+   "rapattra.h@cmu.ac.th": {
+    "Email": "rapattra.h@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -65,15 +66,15 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "rapattra.h@cmu.ac.th": {
-    "Email": "rapattra.h@cmu.ac.th",
+   "paweena.t@cmu.ac.th": {
+    "Email": "paweena.t@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "paweena.t@cmu.ac.th": {
-    "Email": "paweena.t@cmu.ac.th",
+   "napaporn.ph@cmu.ac.th": {
+    "Email": "napaporn.ph@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -18033,6 +18034,155 @@
   "EXTRA|EXT-9002": [],
   "EXTRA|EXT-9003": []
  },
+ "external_prev_duties": [
+  {
+   "email": "thitaree.b@cmu.ac.th",
+   "name": "นางสาวฐิตารีย์ บูรณะธนะสิทธิ์",
+   "date": "2026-08-24",
+   "period": "P1",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "rungtiwa.p@cmu.ac.th",
+   "name": "นางสาวรุ่งทิวา ปาลี",
+   "date": "2026-08-24",
+   "period": "P1",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "thanapat.p@cmu.ac.th",
+   "name": "นายธนภัทร ปัญญาวุฒิ",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "pitcha.k@cmu.ac.th",
+   "name": "pitcha.k@cmu.ac.th",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "mathawee.m@cmu.ac.th",
+   "name": "นางสาวมาธวี เมืองศรี",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "waricha.s@cmu.ac.th",
+   "name": "นางสาววริชา สร้อยสวิง",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "veeraphat.han@cmu.ac.th",
+   "name": "นายวีรภัทร์ หาญสุข",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "sapanyu.wong@cmu.ac.th",
+   "name": "นายสัพพัญญู วงศ์ชัย",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "supheerutai.b@cmu.ac.th",
+   "name": "นางสาวสุภีฤทัย บัวแก้ว",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "ketdao.l@cmu.ac.th",
+   "name": "นางสาวเกตุดาว หลงลืม",
+   "date": "2026-08-24",
+   "period": "P2",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "wipawee.s@cmu.ac.th",
+   "name": "นางสาวณัฏฐพัชร ศรีรินทร์",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "pitcharee.l@cmu.ac.th",
+   "name": "นางสาวพิชชารีย์ ลิ่วเกียรติ",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "phusanisa.sai@cmu.ac.th",
+   "name": "นางสาวภูษณิศา สายคำ",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "ratchaneewan.p@cmu.ac.th",
+   "name": "นางสาวรัชนีวรรณ ปัญญาเทพ",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "laddaporn.y@cmu.ac.th",
+   "name": "นางสาวลัดดาภรณ์ ยาบุญนะ",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "wachiravut.ya@cmu.ac.th",
+   "name": "นายวชิราวุธ ยาเก๋",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "sakawkawin.kan@cmu.ac.th",
+   "name": "นางสาวสกาวกวิน กาญจนเสมา",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "sarat.khattiya@cmu.ac.th",
+   "name": "นายสารัตถ์ ขัตติยะ",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "atikant.s@cmu.ac.th",
+   "name": "นายอติกานต์ แสงวิลัย",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "araya.fa@cmu.ac.th",
+   "name": "นางสาวอารยา ฟ้ารุ่งสาง",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  },
+  {
+   "email": "sosittha.s@cmu.ac.th",
+   "name": "นางสาวโศศิษฐา ศรีสุข",
+   "date": "2026-08-24",
+   "period": "P3",
+   "src": "1/2569-MID-ENG-001"
+  }
+ ],
  "unavail": {
   "thanapat.p@cmu.ac.th|2026-10-24": [
    ""
@@ -18057,8 +18207,103 @@
   ],
   "sosittha.s@cmu.ac.th|2026-11-01": [
    ""
+  ],
+  "atikant.s@cmu.ac.th|2026-10-19": [
+   "P2"
   ]
  },
+ "unavail_log": [
+  {
+   "Email": "thanapat.p@cmu.ac.th",
+   "Name": "นายธนภัทร ปัญญาวุฒิ",
+   "Exam_Date": "2026-10-24",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "thanapat.p@cmu.ac.th",
+   "Name": "นายธนภัทร ปัญญาวุฒิ",
+   "Exam_Date": "2026-10-25",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "thanapat.p@cmu.ac.th",
+   "Name": "นายธนภัทร ปัญญาวุฒิ",
+   "Exam_Date": "2026-10-31",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "thanapat.p@cmu.ac.th",
+   "Name": "นายธนภัทร ปัญญาวุฒิ",
+   "Exam_Date": "2026-11-01",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "sosittha.s@cmu.ac.th",
+   "Name": "นางสาวโศศิษฐา ศรีสุข",
+   "Exam_Date": "2026-10-24",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "sosittha.s@cmu.ac.th",
+   "Name": "นางสาวโศศิษฐา ศรีสุข",
+   "Exam_Date": "2026-10-25",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "sosittha.s@cmu.ac.th",
+   "Name": "นางสาวโศศิษฐา ศรีสุข",
+   "Exam_Date": "2026-10-31",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "sosittha.s@cmu.ac.th",
+   "Name": "นางสาวโศศิษฐา ศรีสุข",
+   "Exam_Date": "2026-11-01",
+   "Period": "",
+   "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+   "Source": "แจ้งเอง",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-24 23:50:00"
+  },
+  {
+   "Email": "atikant.s@cmu.ac.th",
+   "Name": "นายอติกานต์ แสงวิลัย",
+   "Exam_Date": "2026-10-19",
+   "Period": "P2",
+   "Reason": "คุมสอบภาษาอังกฤษพื้นฐาน (001xxx) ปลายภาค 1/2569 — ตารางคนละระบบ",
+   "Source": "ตารางคุมสอบภาษาอังกฤษพื้นฐาน ปลายภาค 1/2569 (19 ต.ค. 69)",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-09-25 09:40"
+  }
+ ],
  "contacts": {
   "achara.b@cmu.ac.th": {
    "Email": "achara.b@cmu.ac.th",
@@ -22581,7 +22826,8 @@
   "open_questions": [
    "127303 · 128429 · 128481 · 140106 ไม่มีหลักฐานว่ามีสอบกลาง — อาจารย์ไม่ได้ตอบ และตารางเป็นแค่ proposed ยังไม่ประกาศ: ต้องตามอาจารย์ให้ตอบ",
    "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
-   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา"
+   "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา",
+   "ตารางคุมสอบภาษาอังกฤษพื้นฐาน (001xxx) ปลายภาค 19 ต.ค. 69 เป็นคนละระบบกับเรา ตอนนี้มีแค่ชื่ออติกานต์ที่ยืนยันแล้วว่าชนกับเวรจ่ายข้อสอบ 19 ต.ค. P2 — ต้องเอารายชื่อทั้งตารางนั้นมาใส่เป็นแถว \"ไม่ว่าง\" ให้ครบ ไม่งั้นคนอื่นในตารางเดียวกันก็ยังถูกจ่ายเวรทับได้ (ร่างเดิมยังมีชื่อเกตุดาวอยู่ด้วย)"
   ],
   "scenarios": {
    "A": {
@@ -22788,6 +23034,41 @@
     "borrowed": true,
     "active": true,
     "note": "ยืมสำหรับ 126101 ตอน 702 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริง"
+   }
+  ],
+  "unavailability": [
+   {
+    "Session_ID": "1/2569-FINAL",
+    "Email": "thanapat.p@cmu.ac.th",
+    "Name": "นายธนภัทร ปัญญาวุฒิ",
+    "Exam_Date": "*WEEKEND*",
+    "Period": "",
+    "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+    "Source": "แจ้งเอง",
+    "Created_By": "pungpoundpound@gmail.com",
+    "Created_At": "2026-09-24 23:50:00"
+   },
+   {
+    "Session_ID": "1/2569-FINAL",
+    "Email": "sosittha.s@cmu.ac.th",
+    "Name": "นางสาวโศศิษฐา ศรีสุข",
+    "Exam_Date": "*WEEKEND*",
+    "Period": "",
+    "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+    "Source": "แจ้งเอง",
+    "Created_By": "pungpoundpound@gmail.com",
+    "Created_At": "2026-09-24 23:50:00"
+   },
+   {
+    "Session_ID": "1/2569-FINAL",
+    "Email": "atikant.s@cmu.ac.th",
+    "Name": "นายอติกานต์ แสงวิลัย",
+    "Exam_Date": "2026-10-19",
+    "Period": "P2",
+    "Reason": "คุมสอบภาษาอังกฤษพื้นฐาน (001xxx) ปลายภาค 1/2569 — ตารางคนละระบบ",
+    "Source": "ตารางคุมสอบภาษาอังกฤษพื้นฐาน ปลายภาค 1/2569 (19 ต.ค. 69)",
+    "Created_By": "pungpoundpound@gmail.com",
+    "Created_At": "2026-09-25 09:40"
    }
   ]
  },

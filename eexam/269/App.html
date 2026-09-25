@@ -1361,6 +1361,7 @@ function vHistory(){
 /* ── 5.4 ตารางรอบสอบ ── */
 /* ── จัดร่างตารางเวร (optimize) ── */
 var OPTPV=null;   // ผลการลองคำนวณ ยังไม่เขียนอะไรลงชีต
+var OPTRUN=null;  // ผลจัดร่างจริงล่าสุด — โชว์คำเตือน/ปัญหา + ปุ่มดาวน์โหลด ทันทีที่รันเสร็จ
 
 function optCard(a){
   var locked=['Locked','Swap','Final','Closed'].indexOf(a.sessionStatus||'')>=0;
@@ -1371,6 +1372,36 @@ function optCard(a){
   if(locked){
     h+='<div class="warnbox">🔒 รอบนี้ล็อกร่างแล้ว (สถานะ '+esc(a.sessionStatus)+') จัดร่างใหม่ไม่ได้'+
        '<div class="fix">ถ้าต้องแก้จริง ต้องปลดล็อกก่อน ซึ่งจะทำให้ stack ของรอบนี้ถูกคำนวณใหม่</div></div>';
+    return '<section class="box s12 oneway">'+h+'</section>';
+  }
+
+  if(OPTRUN){
+    h+='<div class="ow-note">✅ <b>จัดร่างจริงเสร็จแล้ว</b> — รุ่นที่ '+OPTRUN.version+
+       (OPTRUN.supersededOld?' · แทนที่ร่างเดิม '+n(OPTRUN.supersededOld)+' ใบ (ไม่ถูกลบ)':'')+'</div>';
+    h+='<div class="stats" style="margin-top:12px">'+
+      stat(OPTRUN.duties,'เวรที่สร้าง','ok')+
+      stat(OPTRUN.allocations,'ห้องที่ใช้')+
+      stat(OPTRUN.seats,'ที่นั่งที่จัดแล้ว')+
+      stat(OPTRUN.openers,'เวรเปิดห้อง')+
+      stat(OPTRUN.problems.length,'ปัญหา',OPTRUN.problems.length?'warn':'ok')+
+      '</div>';
+    if(OPTRUN.problems.length){
+      var byCode2={};
+      OPTRUN.problems.forEach(function(p){ (byCode2[p.code]=byCode2[p.code]||[]).push(p); });
+      h+='<div class="warnbox">⚠️ <b>เจอปัญหา '+OPTRUN.problems.length+' เรื่อง</b> — ถูกยกขึ้นทะเบียนปัญหาให้แล้ว '+
+         'ตามไปแก้ได้ที่หน้า “ปัญหา”'+
+         Object.keys(byCode2).map(function(c){
+           return '<div class="fix"><b>'+esc(c)+'</b> ('+byCode2[c].length+') · '+
+                  esc(byCode2[c][0].detail)+(byCode2[c].length>1?' …':'')+'</div>';
+         }).join('')+'</div>';
+    }else{
+      h+='<div class="ow-note">✅ ไม่มีปัญหาค้าง — จัดห้องครบ คนพอ</div>';
+    }
+    h+='<div class="row" style="margin-top:12px">'+
+        actBtn('ดาวน์โหลดร่างตารางคุมสอบ','downloadDraftSchedule()')+
+        actBtn('ดาวน์โหลด Excel รายงานเต็ม','downloadFullReport()','ghost')+
+        actBtn('ปิด','dismissOptRun()','ghost')+
+       '</div>';
     return '<section class="box s12 oneway">'+h+'</section>';
   }
 
@@ -1426,12 +1457,38 @@ function askRunOpt(){
     warn:'ทุกคนที่เคยยืนยันร่างเดิมไว้ จะต้องยืนยันใหม่ เพราะเวรเปลี่ยนใบ',
     ok:'จัดร่างจริง',
     run:function(){
-      call('apiRunOptimizer',[VIEWAS,SESSION],function(){
-        closeDialog(); OPTPV=null; loadRoute();
+      call('apiRunOptimizer',[VIEWAS,SESSION],function(res){
+        closeDialog(); OPTPV=null; OPTRUN=res; loadRoute();
       },'จัดร่างเสร็จแล้ว');
     }
   });
 }
+
+/** แปลง base64 ที่เซิร์ฟเวอร์ส่งมาเป็นไฟล์ .xlsx แล้วสั่งดาวน์โหลดในเบราว์เซอร์ */
+function downloadBase64_(filename,base64){
+  try{
+    var bin=atob(base64), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  }catch(e){
+    toast('ดาวน์โหลดไม่สำเร็จ: '+(e&&e.message?e.message:String(e)),true);
+  }
+}
+function downloadDraftSchedule(){
+  call('apiExportDraftSchedule',[VIEWAS,SESSION],function(d){
+    downloadBase64_(d.filename,d.base64);
+  },'ดาวน์โหลดร่างตารางคุมสอบแล้ว');
+}
+function downloadFullReport(){
+  call('apiExportFullReport',[VIEWAS,SESSION],function(d){
+    downloadBase64_(d.filename,d.base64);
+  },'ดาวน์โหลดรายงานเต็มแล้ว');
+}
+function dismissOptRun(){ OPTRUN=null; render(); }
 
 function vBoard(){
   var a=D.admin; if(!a) return '';

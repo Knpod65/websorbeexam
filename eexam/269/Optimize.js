@@ -33,6 +33,16 @@ function optimizeContext_(session) {
   let rooms = sessionRooms_(session).filter(function (r) { return r.active !== false; });
   const slotMap = roomSlotMap_(session);
 
+  // เก็บข้อมูลตอนย่อยไว้ก่อนถูกรวม — ใช้แยกกลับเป็นรายวิชาตอนออกรายงาน/ดาวน์โหลดร่างตาราง
+  // (mergeFacultySections_ จะรวมตอนเหล่านี้เข้าด้วยกัน ข้อมูลเดิมของตอนย่อยจะหายไปจาก sections)
+  const origSectionInfo = {};
+  sections.forEach(function (s) {
+    origSectionInfo[String(s.Section_Key)] = {
+      course: String(s.Course_Code || ''), sec: String(s.Sec || ''),
+      title: String(s.Course_Title || ''), students: Number(s.Students || 0)
+    };
+  });
+
   // อาจารย์คนเดียวกันสอบหลายวิชาพร้อมกัน + ห้องพอรวม -> รวมเป็นตอนเดียว กันขาดคนคุมห้องที่สอง
   const facMerge = mergeFacultySections_(sections, rooms);
   const mergedSections = facMerge.sections;
@@ -83,7 +93,7 @@ function optimizeContext_(session) {
   return { db: db, dst: dst, session: session, sections: mergedSections, rooms: rooms,
            slotMap: slotMap, settings: settings, contacts: contacts,
            unavail: unavail, roster: roster, stacks: stacks, distStacks: distStacks,
-           facultyMergeMap: facultyMergeMap,
+           facultyMergeMap: facultyMergeMap, origSectionInfo: origSectionInfo,
            stackOf: byEmail };
 }
 
@@ -749,6 +759,18 @@ function runOptimizer(sessionId) {
                 a.seq, a.date, a.start, a.end, a.students, a.idFrom, a.idTo,
                 a.hasFaculty ? 'TRUE' : 'FALSE', a.staffNeeded, who, stamp];
       }), session, ['Student_ID_From', 'Student_ID_To', 'Start_Time', 'End_Time']);
+
+    // ── ตอนที่ถูกรวมเพราะอาจารย์คนเดียวกัน — เก็บรายละเอียดตอนย่อยไว้เฉพาะออกรายงาน ──
+    const mergeRows = [];
+    Object.keys(ctx.facultyMergeMap || {}).forEach(function (mergedKey) {
+      ctx.facultyMergeMap[mergedKey].forEach(function (subKey) {
+        const info = ctx.origSectionInfo[subKey] || {};
+        mergeRows.push([session, mergedKey, subKey, info.course || '', info.sec || '',
+                        info.title || '', info.students || 0, version, stamp]);
+      });
+    });
+    writeSessionSheet_(db, 'Section_Merges', SCHEMA.Section_Merges.headers,
+      mergeRows, session, ['Merged_Key', 'Sub_Key', 'Sub_Course', 'Sub_Sec']);
 
     // ── ผังที่นั่งรายคน ──
     // เรียงรหัสนักศึกษาจากน้อยไปมากภายในตอน แล้วตัดเข้าห้องตามลำดับที่ splitStudents_ แบ่งไว้

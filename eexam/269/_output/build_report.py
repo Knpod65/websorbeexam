@@ -433,6 +433,32 @@ for r in log_rows:
 df_adminlog = pd.DataFrame(log_rows,
     columns=['ชนิด', 'เป้าหมาย', 'ค่าที่ตั้ง', 'เหตุผล', 'ผู้ตัดสิน', 'เมื่อ'])
 
+# ── วันไม่ว่าง / เวรจากระบบสอบอื่น ─────────────────────────────────────────
+# เวรของตารางสอบระบบอื่น (ภาษาอังกฤษพื้นฐาน 001xxx ฯลฯ) ไม่ได้อยู่ฐานข้อมูลเดียวกับเรา
+# ถ้าไม่บันทึกไว้เป็น "ไม่ว่าง" optimize จะมองไม่เห็น แล้วจ่ายเวรทับคนเดิมในเวลาเดียวกัน
+un_rows = []
+for r in inp.get('unavail_log', []):
+    un_rows.append({'อีเมล': r['Email'], 'ชื่อ': r.get('Name') or name_of(r['Email']),
+                    'วันที่': r['Exam_Date'], 'ช่วง': r['Period'] or '(ทั้งวัน)',
+                    'เหตุผล': r['Reason'], 'ที่มา': r.get('Source', ''),
+                    'ใครบันทึก': r.get('Created_By', ''), 'เมื่อ': r.get('Created_At', '')})
+df_unavail = pd.DataFrame(un_rows, columns=['อีเมล', 'ชื่อ', 'วันที่', 'ช่วง', 'เหตุผล',
+                                            'ที่มา', 'ใครบันทึก', 'เมื่อ'])
+
+# คนที่เคยอยู่ในตารางคุมสอบระบบอื่นรอบก่อน = กลุ่มเสี่ยงว่ารอบนี้ก็อาจถูกเรียกอีก
+ext_prev = {}
+for r in inp.get('external_prev_duties', []):
+    ext_prev.setdefault(r['email'], []).append('%s %s' % (r['date'], r['period']))
+blocked_now = {r['Email'] for r in inp.get('unavail_log', [])}
+risk_rows = []
+for em, when in sorted(ext_prev.items()):
+    risk_rows.append({'อีเมล': em, 'ชื่อ': name_of(em),
+                      'เคยคุมสอบระบบอื่นเมื่อ': ' · '.join(when),
+                      'รอบนี้บันทึกวันไม่ว่างแล้วหรือยัง': 'บันทึกแล้ว' if em in blocked_now else '⚠️ ยังไม่ได้บันทึก',
+                      'เวรที่ได้รับรอบนี้': sum(1 for d in out['duties'] if d['email'] == em)})
+df_extrisk = pd.DataFrame(risk_rows, columns=['อีเมล', 'ชื่อ', 'เคยคุมสอบระบบอื่นเมื่อ',
+                                              'รอบนี้บันทึกวันไม่ว่างแล้วหรือยัง', 'เวรที่ได้รับรอบนี้'])
+
 df_open = pd.DataFrame({'เรื่องที่ยังค้าง ต้องมีคนตอบ': inp['meta'].get('open_questions', [])})
 
 # ── ความเป็นธรรมเรื่องวันหยุด: วันติดกัน · เสาร์ชนอาทิตย์ · สองสุดสัปดาห์ติด ──
@@ -543,6 +569,9 @@ with pd.ExcelWriter(XLSX, engine='openpyxl') as w:
     df_adminlog.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False)
     df_open.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False,
                      startrow=len(df_adminlog) + 3)
+    df_unavail.to_excel(w, sheet_name='วันไม่ว่าง-เวรระบบอื่น', index=False)
+    df_extrisk.to_excel(w, sheet_name='วันไม่ว่าง-เวรระบบอื่น', index=False,
+                        startrow=len(df_unavail) + 3)
     df_slotconf.to_excel(w, sheet_name='วันเวลาที่ไม่ตรงกัน', index=False)
     df_extras.to_excel(w, sheet_name='ตอนเพิ่ม-นอกทะเบียน', index=False)
     df_override.to_excel(w, sheet_name='วิชาที่ถูกเพิ่ม(assumption)', index=False)

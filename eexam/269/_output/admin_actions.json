@@ -1,362 +1,398 @@
 {
- "_readme": [
-  "สิ่งที่ผู้ดูแลกดในระบบจริง เก็บเป็นข้อมูล ไม่ใช่เงื่อนไขในโค้ด",
-  "แต่ละรายการตรงกับชีตจริง 1 ชีต และมีร่องรอยครบว่าใครตัดสิน เมื่อไหร่ เพราะอะไร",
-  "  course_choices    -> ETL_Course_Decisions.Choice        (ปุ่ม 'เข้าสอบกลาง N ตอน')",
-  "  section_overrides -> ETL_Sections.Override              (ปุ่ม 'เอาเข้า' / 'ไม่เอา' รายตอน)",
-  "  slot_decisions    -> ETL_Slot_Conflicts.Decision        (การ์ด 'วันเวลาไม่ตรงกัน')",
-  "  extra_sections    -> ETL_Extra_Sections                 (ฟอร์ม 'เพิ่มตอนเอง')",
-  "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง"
- ],
- "session": "1/2569-FINAL",
- "actor": "pungpoundpound@gmail.com",
- "decided_at": "2026-09-24 23:50:00",
- "course_choices": [
-  {
-   "Course_Code": "126101",
-   "Choice": "central",
-   "Reason": "8 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
-  },
-  {
-   "Course_Code": "127101",
-   "Choice": "central",
-   "Reason": "2 ตอนตอบว่าสอบกลาง อีก 3 ตอนไม่ตอบ ไม่มีใครค้าน"
-  },
-  {
-   "Course_Code": "127207",
-   "Choice": "central",
-   "Reason": "2 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
-  },
-  {
-   "Course_Code": "127711",
-   "Choice": "central",
-   "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
-  },
-  {
-   "Course_Code": "127716",
-   "Choice": "central",
-   "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
-  },
-  {
-   "Course_Code": "127759",
-   "Choice": "central",
-   "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
-  },
-  {
-   "Course_Code": "128101",
-   "Choice": "central",
-   "Reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
-  },
-  {
-   "Course_Code": "128307",
-   "Choice": "central",
-   "Reason": "สอบในตารางทุกตอน — อีกตอนทะเบียนจัดลงช่องมาตรฐานแล้ว"
-  },
-  {
-   "Course_Code": "128403",
-   "Choice": "central",
-   "Reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
-  }
- ],
- "section_overrides": [
-  {
-   "Section_Key": "1/2569-FINAL|131101|701|000",
-   "Override": "เอาเข้า",
-   "Reason": "ตอบ other แต่เขียนมาว่า 'ขอรบกวนจัดห้องสอบ' — อาจารย์ในคณะ มีรายชื่อนักศึกษาครบ 56 คน"
-  }
- ],
- "slot_decisions": [
-  {
-   "Section_Key": "1/2569-FINAL|131101|701|000",
-   "Decision": "ผู้ดูแลกำหนดเอง",
-   "Custom_Slot": "2026-10-20 15:30-18:30",
-   "Reason": "อาจารย์เขียนมาเป็นข้อความว่า 'ต้องการจัดสอบวันที่ 20 ตุลาคม เวลา 15.30-18.30 น.' ระบบอ่านเองไม่ได้"
-  },
-  {
-   "Section_Key": "1/2569-FINAL|131204|701|000",
-   "Decision": "ผู้ดูแลกำหนดเอง",
-   "Custom_Slot": "2026-10-29 12:00-15:00",
-   "Reason": "ย้ายจากที่อาจารย์กรอกไว้ (22 ต.ค. 12:00-15:00) ตามการตัดสินของผู้ดูแล"
-  }
- ],
- "extra_sections": [
-  {
-   "Extra_ID": "EXT-9001",
-   "Kind": "ที่นั่ง onsite เพิ่ม",
-   "Course_Code": "140104",
-   "Sec": "014",
-   "Lab": "000",
-   "Course_Title": "Citizenship (ที่นั่ง onsite)",
-   "Exam_Date": "2026-10-20",
-   "Start_Time": "12:00",
-   "End_Time": "15:00",
-   "Students_Onsite": 50,
-   "Room_Type": "normal",
-   "Room_Preference": "ห้องประชุมใหญ่ อาคาร 50 ปี",
-   "Counts_As_Central": true,
-   "Responsible_Email": "chanintorn.p@cmu.ac.th",
-   "Instructor_Name": "",
-   "Source_Section_Key": "1/2569-FINAL|140104|014|000",
-   "Active": true,
-   "Reason": "อาจารย์เขียนว่า 'ปกติเราสอบออนไลน์ แต่อยากให้จองห้อง 1 ห้องขนาดใหญ่ เผื่อน้อง ๆ ลงทะเบียนสอบออนไซต์' — จำนวน 50 คนผู้ดูแลกำหนด ไม่มีในทะเบียน · มติ: ไม่ต้องจัดคนคุมและคนส่งข้อสอบ อาจารย์ดูแลเองทั้งหมด คณะแค่กันห้องให้",
-   "Needs_Invigilator": false,
-   "Needs_Distributor": false
-  },
-  {
-   "Extra_ID": "EXT-9002",
-   "Kind": "ตอนสร้างใหม่",
-   "Course_Code": "213362",
-   "Sec": "701",
-   "Lab": "000",
-   "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 701)",
-   "Exam_Date": "2026-10-22",
-   "Start_Time": "12:00",
-   "End_Time": "15:00",
-   "Students_Onsite": 19,
-   "Room_Type": "normal",
-   "Room_Preference": "",
-   "Counts_As_Central": true,
-   "Responsible_Email": "",
-   "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
-   "Source_Section_Key": "",
-   "Active": true,
-   "Reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302) · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)",
-   "Needs_Invigilator": true,
-   "Needs_Distributor": true
-  },
-  {
-   "Extra_ID": "EXT-9003",
-   "Kind": "ตอนสร้างใหม่",
-   "Course_Code": "213362",
-   "Sec": "702",
-   "Lab": "000",
-   "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 702)",
-   "Exam_Date": "2026-10-22",
-   "Start_Time": "12:00",
-   "End_Time": "15:00",
-   "Students_Onsite": 35,
-   "Room_Type": "normal",
-   "Room_Preference": "",
-   "Counts_As_Central": true,
-   "Responsible_Email": "",
-   "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
-   "Source_Section_Key": "",
-   "Active": true,
-   "Reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701 · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)",
-   "Needs_Invigilator": true,
-   "Needs_Distributor": true
-  }
- ],
- "open_questions": [
-  "127303 · 128429 · 128481 · 140106 ไม่มีหลักฐานว่ามีสอบกลาง — อาจารย์ไม่ได้ตอบ และตารางเป็นแค่ proposed ยังไม่ประกาศ: ต้องตามอาจารย์ให้ตอบ",
-  "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
-  "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา"
- ],
- "scenarios": {
-  "A": {
-   "name": "A · 128203 ย้ายไป 30 ต.ค. เที่ยง",
-   "note": "ช่วงที่โล่งที่สุดที่ยังเป็นช่วงเที่ยงเหมือนที่อาจารย์ขอ",
-   "slot_moves": [
+  "_readme": [
+    "สิ่งที่ผู้ดูแลกดในระบบจริง เก็บเป็นข้อมูล ไม่ใช่เงื่อนไขในโค้ด",
+    "แต่ละรายการตรงกับชีตจริง 1 ชีต และมีร่องรอยครบว่าใครตัดสิน เมื่อไหร่ เพราะอะไร",
+    "  course_choices    -> ETL_Course_Decisions.Choice        (ปุ่ม 'เข้าสอบกลาง N ตอน')",
+    "  section_overrides -> ETL_Sections.Override              (ปุ่ม 'เอาเข้า' / 'ไม่เอา' รายตอน)",
+    "  slot_decisions    -> ETL_Slot_Conflicts.Decision        (การ์ด 'วันเวลาไม่ตรงกัน')",
+    "  extra_sections    -> ETL_Extra_Sections                 (ฟอร์ม 'เพิ่มตอนเอง')",
+    "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง"
+  ],
+  "session": "1/2569-FINAL",
+  "actor": "pungpoundpound@gmail.com",
+  "decided_at": "2026-09-24 23:50:00",
+  "course_choices": [
     {
-     "Section_Key": "1/2569-FINAL|128203|001|000",
-     "Slot": "2026-10-30 12:00-15:00",
-     "Reason": "ย้ายทั้งวัน คงช่วงเที่ยงไว้ตามที่อาจารย์ขอ"
-    }
-   ],
-   "drop_sections": []
-  },
-  "B": {
-   "name": "B · 128203 กลับไปตามตารางทะเบียน",
-   "note": "เฉพาะวิชานี้ — ตอนอื่นยังยึดวันเวลาที่อาจารย์กรอกเหมือนเดิม",
-   "slot_moves": [
-    {
-     "Section_Key": "1/2569-FINAL|128203|001|000",
-     "Slot": "2026-11-01 15:30-18:30",
-     "Reason": "กลับไปใช้ช่องที่ทะเบียนจัดไว้"
-    }
-   ],
-   "drop_sections": []
-  },
-  "C": {
-   "name": "C · 128203 อยู่ 27 ต.ค. แต่ย้ายไปตอนเย็น",
-   "note": "คงวันเดิมที่อาจารย์ขอ เปลี่ยนแค่ช่วงเป็น 15:30-18:30",
-   "slot_moves": [
-    {
-     "Section_Key": "1/2569-FINAL|128203|001|000",
-     "Slot": "2026-10-27 15:30-18:30",
-     "Reason": "คงวันเดิม เลี่ยงช่วงเที่ยงที่ 126101 ใช้ 9 ตอน"
-    }
-   ],
-   "drop_sections": []
-  },
-  "D": {
-   "name": "D · 126101 ตอน 701-702 ไปสอบที่ตึกคณะเศรษฐศาสตร์",
-   "note": "ยังเป็นภาระของคณะ ต้องส่งคนไปคุมและส่งคนไปจ่ายข้อสอบที่ตึกนั้นแยกอีกชุด",
-   "slot_moves": [],
-   "drop_sections": [],
-   "zone_locks": [
-    {
-     "Section_Key": "1/2569-FINAL|126101|701|000",
-     "Zone": "EC",
-     "Reason": "ย้ายออกจาก 27 ต.ค. ที่ตึกเราเต็ม — ไปใช้ห้องที่ยืมจากคณะเศรษฐศาสตร์"
+      "Course_Code": "126101",
+      "Choice": "central",
+      "Reason": "8 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
     },
     {
-     "Section_Key": "1/2569-FINAL|126101|702|000",
-     "Zone": "EC",
-     "Reason": "ย้ายออกจาก 27 ต.ค. ที่ตึกเราเต็ม — ไปใช้ห้องที่ยืมจากคณะเศรษฐศาสตร์"
+      "Course_Code": "127101",
+      "Choice": "central",
+      "Reason": "2 ตอนตอบว่าสอบกลาง อีก 3 ตอนไม่ตอบ ไม่มีใครค้าน"
+    },
+    {
+      "Course_Code": "127207",
+      "Choice": "central",
+      "Reason": "2 ตอนตอบว่าสอบกลาง อีก 1 ตอนไม่ตอบ ไม่มีใครค้าน"
+    },
+    {
+      "Course_Code": "127711",
+      "Choice": "central",
+      "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
+    },
+    {
+      "Course_Code": "127716",
+      "Choice": "central",
+      "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
+    },
+    {
+      "Course_Code": "127759",
+      "Choice": "central",
+      "Reason": "ตอน 001 สอบในตาราง อีกตอนไม่สอบ — เลือก central จึงเข้าเฉพาะตอน 001"
+    },
+    {
+      "Course_Code": "128101",
+      "Choice": "central",
+      "Reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
+    },
+    {
+      "Course_Code": "128307",
+      "Choice": "central",
+      "Reason": "สอบในตารางทุกตอน — อีกตอนทะเบียนจัดลงช่องมาตรฐานแล้ว"
+    },
+    {
+      "Course_Code": "128403",
+      "Choice": "central",
+      "Reason": "สอบในตารางทุกตอน (ตอนที่ตอบอย่างอื่นอยู่ช่องเดียวกับวิชาเป๊ะ)"
     }
-   ]
-  }
- },
- "rooms": [
-  {
-   "code": "PSB1101",
-   "seats": 150,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
+  ],
+  "section_overrides": [
+    {
+      "Section_Key": "1/2569-FINAL|131101|701|000",
+      "Override": "เอาเข้า",
+      "Reason": "ตอบ other แต่เขียนมาว่า 'ขอรบกวนจัดห้องสอบ' — อาจารย์ในคณะ มีรายชื่อนักศึกษาครบ 56 คน"
+    }
+  ],
+  "slot_decisions": [
+    {
+      "Section_Key": "1/2569-FINAL|131101|701|000",
+      "Decision": "ผู้ดูแลกำหนดเอง",
+      "Custom_Slot": "2026-10-20 15:30-18:30",
+      "Reason": "อาจารย์เขียนมาเป็นข้อความว่า 'ต้องการจัดสอบวันที่ 20 ตุลาคม เวลา 15.30-18.30 น.' ระบบอ่านเองไม่ได้"
+    },
+    {
+      "Section_Key": "1/2569-FINAL|131204|701|000",
+      "Decision": "ผู้ดูแลกำหนดเอง",
+      "Custom_Slot": "2026-10-29 12:00-15:00",
+      "Reason": "ย้ายจากที่อาจารย์กรอกไว้ (22 ต.ค. 12:00-15:00) ตามการตัดสินของผู้ดูแล"
+    }
+  ],
+  "extra_sections": [
+    {
+      "Extra_ID": "EXT-9001",
+      "Kind": "ที่นั่ง onsite เพิ่ม",
+      "Course_Code": "140104",
+      "Sec": "014",
+      "Lab": "000",
+      "Course_Title": "Citizenship (ที่นั่ง onsite)",
+      "Exam_Date": "2026-10-20",
+      "Start_Time": "12:00",
+      "End_Time": "15:00",
+      "Students_Onsite": 50,
+      "Room_Type": "normal",
+      "Room_Preference": "ห้องประชุมใหญ่ อาคาร 50 ปี",
+      "Counts_As_Central": true,
+      "Responsible_Email": "chanintorn.p@cmu.ac.th",
+      "Instructor_Name": "",
+      "Source_Section_Key": "1/2569-FINAL|140104|014|000",
+      "Active": true,
+      "Reason": "อาจารย์เขียนว่า 'ปกติเราสอบออนไลน์ แต่อยากให้จองห้อง 1 ห้องขนาดใหญ่ เผื่อน้อง ๆ ลงทะเบียนสอบออนไซต์' — จำนวน 50 คนผู้ดูแลกำหนด ไม่มีในทะเบียน · มติ: ไม่ต้องจัดคนคุมและคนส่งข้อสอบ อาจารย์ดูแลเองทั้งหมด คณะแค่กันห้องให้",
+      "Needs_Invigilator": false,
+      "Needs_Distributor": false
+    },
+    {
+      "Extra_ID": "EXT-9002",
+      "Kind": "ตอนสร้างใหม่",
+      "Course_Code": "213362",
+      "Sec": "701",
+      "Lab": "000",
+      "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 701)",
+      "Exam_Date": "2026-10-22",
+      "Start_Time": "12:00",
+      "End_Time": "15:00",
+      "Students_Onsite": 19,
+      "Room_Type": "normal",
+      "Room_Preference": "",
+      "Counts_As_Central": true,
+      "Responsible_Email": "",
+      "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
+      "Source_Section_Key": "",
+      "Active": true,
+      "Reason": "อาจารย์นอกคณะมาสอนให้คณะ ไม่มีในระบบทะเบียนของคณะ — ตอนนี้สอนให้คณะอื่น เราจึงรู้แค่จำนวน กลางภาคคณะจัดห้องและคนคุมให้ (PSB 1302) · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)",
+      "Needs_Invigilator": true,
+      "Needs_Distributor": true
+    },
+    {
+      "Extra_ID": "EXT-9003",
+      "Kind": "ตอนสร้างใหม่",
+      "Course_Code": "213362",
+      "Sec": "702",
+      "Lab": "000",
+      "Course_Title": "วิชาของอาจารย์นอกคณะ (ตอน 702)",
+      "Exam_Date": "2026-10-22",
+      "Start_Time": "12:00",
+      "End_Time": "15:00",
+      "Students_Onsite": 35,
+      "Room_Type": "normal",
+      "Room_Preference": "",
+      "Counts_As_Central": true,
+      "Responsible_Email": "",
+      "Instructor_Name": "ผศ.ดร.ภูมิศร์ ทับทิมแดง",
+      "Source_Section_Key": "",
+      "Active": true,
+      "Reason": "ตอนที่สอนให้คณะเรา — นักศึกษา 35 คน สาขาศาสตร์แห่งความยั่งยืน (ยืนยันจากไฟล์ทะเบียน นศ.คณะ×วิชาทุกคณะ) สอบห้องเดียวกับตอน 701 · วันเวลาสอบ 22 ต.ค. 12:00-15:00 ยืนยันโดยผู้ดูแล (เจ้าของวิชาแจ้งมา)",
+      "Needs_Invigilator": true,
+      "Needs_Distributor": true
+    }
+  ],
+  "open_questions": [
+    "127303 · 128429 · 128481 · 140106 ไม่มีหลักฐานว่ามีสอบกลาง — อาจารย์ไม่ได้ตอบ และตารางเป็นแค่ proposed ยังไม่ประกาศ: ต้องตามอาจารย์ให้ตอบ",
+    "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
+    "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา",
+    "ตารางคุมสอบภาษาอังกฤษพื้นฐาน (001xxx) ปลายภาค 19 ต.ค. 69 เป็นคนละระบบกับเรา ตอนนี้มีแค่ชื่ออติกานต์ที่ยืนยันแล้วว่าชนกับเวรจ่ายข้อสอบ 19 ต.ค. P2 — ต้องเอารายชื่อทั้งตารางนั้นมาใส่เป็นแถว \"ไม่ว่าง\" ให้ครบ ไม่งั้นคนอื่นในตารางเดียวกันก็ยังถูกจ่ายเวรทับได้ (ร่างเดิมยังมีชื่อเกตุดาวอยู่ด้วย)"
+  ],
+  "scenarios": {
+    "A": {
+      "name": "A · 128203 ย้ายไป 30 ต.ค. เที่ยง",
+      "note": "ช่วงที่โล่งที่สุดที่ยังเป็นช่วงเที่ยงเหมือนที่อาจารย์ขอ",
+      "slot_moves": [
+        {
+          "Section_Key": "1/2569-FINAL|128203|001|000",
+          "Slot": "2026-10-30 12:00-15:00",
+          "Reason": "ย้ายทั้งวัน คงช่วงเที่ยงไว้ตามที่อาจารย์ขอ"
+        }
+      ],
+      "drop_sections": []
+    },
+    "B": {
+      "name": "B · 128203 กลับไปตามตารางทะเบียน",
+      "note": "เฉพาะวิชานี้ — ตอนอื่นยังยึดวันเวลาที่อาจารย์กรอกเหมือนเดิม",
+      "slot_moves": [
+        {
+          "Section_Key": "1/2569-FINAL|128203|001|000",
+          "Slot": "2026-11-01 15:30-18:30",
+          "Reason": "กลับไปใช้ช่องที่ทะเบียนจัดไว้"
+        }
+      ],
+      "drop_sections": []
+    },
+    "C": {
+      "name": "C · 128203 อยู่ 27 ต.ค. แต่ย้ายไปตอนเย็น",
+      "note": "คงวันเดิมที่อาจารย์ขอ เปลี่ยนแค่ช่วงเป็น 15:30-18:30",
+      "slot_moves": [
+        {
+          "Section_Key": "1/2569-FINAL|128203|001|000",
+          "Slot": "2026-10-27 15:30-18:30",
+          "Reason": "คงวันเดิม เลี่ยงช่วงเที่ยงที่ 126101 ใช้ 9 ตอน"
+        }
+      ],
+      "drop_sections": []
+    },
+    "D": {
+      "name": "D · 126101 ตอน 701-702 ไปสอบที่ตึกคณะเศรษฐศาสตร์",
+      "note": "ยังเป็นภาระของคณะ ต้องส่งคนไปคุมและส่งคนไปจ่ายข้อสอบที่ตึกนั้นแยกอีกชุด",
+      "slot_moves": [],
+      "drop_sections": [],
+      "zone_locks": [
+        {
+          "Section_Key": "1/2569-FINAL|126101|701|000",
+          "Zone": "EC",
+          "Reason": "ย้ายออกจาก 27 ต.ค. ที่ตึกเราเต็ม — ไปใช้ห้องที่ยืมจากคณะเศรษฐศาสตร์"
+        },
+        {
+          "Section_Key": "1/2569-FINAL|126101|702|000",
+          "Zone": "EC",
+          "Reason": "ย้ายออกจาก 27 ต.ค. ที่ตึกเราเต็ม — ไปใช้ห้องที่ยืมจากคณะเศรษฐศาสตร์"
+        }
+      ]
+    }
   },
-  {
-   "code": "PSB1201",
-   "seats": 50,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1204",
-   "seats": 40,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1205",
-   "seats": 44,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1206",
-   "seats": 44,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1207",
-   "seats": 25,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1208",
-   "seats": 25,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1301",
-   "seats": 33,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": false,
-   "note": "งดใช้เฉพาะรอบนี้ ยืนยันโดยผู้ดูแล"
-  },
-  {
-   "code": "PSB1302",
-   "seats": 55,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1303",
-   "seats": 10,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1306",
-   "seats": 10,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1307",
-   "seats": 32,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1308",
-   "seats": 44,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1309",
-   "seats": 44,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1310",
-   "seats": 54,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1311",
-   "seats": 25,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "PSB1312",
-   "seats": 25,
-   "zone": "PS",
-   "building": "อาคารรัฐศาสตร์",
-   "active": true
-  },
-  {
-   "code": "AUD50",
-   "seats": 175,
-   "zone": "PS",
-   "building": "อาคาร 50 ปี",
-   "active": true
-  }
- ],
- "borrowed_rooms": [
-  {
-   "code": "ECON-A",
-   "seats": 80,
-   "zone": "EC",
-   "building": "อาคารคณะเศรษฐศาสตร์",
-   "owner_faculty": "เศรษฐศาสตร์",
-   "borrowed": true,
-   "active": true,
-   "note": "ยืมสำหรับ 126101 ตอน 701 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริงกับคณะเศรษฐศาสตร์"
-  },
-  {
-   "code": "ECON-B",
-   "seats": 90,
-   "zone": "EC",
-   "building": "อาคารคณะเศรษฐศาสตร์",
-   "owner_faculty": "เศรษฐศาสตร์",
-   "borrowed": true,
-   "active": true,
-   "note": "ยืมสำหรับ 126101 ตอน 702 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริง"
-  }
- ]
+  "rooms": [
+    {
+      "code": "PSB1101",
+      "seats": 150,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1201",
+      "seats": 50,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1204",
+      "seats": 40,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1205",
+      "seats": 44,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1206",
+      "seats": 44,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1207",
+      "seats": 25,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1208",
+      "seats": 25,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1301",
+      "seats": 33,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": false,
+      "note": "งดใช้เฉพาะรอบนี้ ยืนยันโดยผู้ดูแล"
+    },
+    {
+      "code": "PSB1302",
+      "seats": 55,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1303",
+      "seats": 10,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1306",
+      "seats": 10,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1307",
+      "seats": 32,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1308",
+      "seats": 44,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1309",
+      "seats": 44,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1310",
+      "seats": 54,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1311",
+      "seats": 25,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "PSB1312",
+      "seats": 25,
+      "zone": "PS",
+      "building": "อาคารรัฐศาสตร์",
+      "active": true
+    },
+    {
+      "code": "AUD50",
+      "seats": 175,
+      "zone": "PS",
+      "building": "อาคาร 50 ปี",
+      "active": true
+    }
+  ],
+  "borrowed_rooms": [
+    {
+      "code": "ECON-A",
+      "seats": 80,
+      "zone": "EC",
+      "building": "อาคารคณะเศรษฐศาสตร์",
+      "owner_faculty": "เศรษฐศาสตร์",
+      "borrowed": true,
+      "active": true,
+      "note": "ยืมสำหรับ 126101 ตอน 701 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริงกับคณะเศรษฐศาสตร์"
+    },
+    {
+      "code": "ECON-B",
+      "seats": 90,
+      "zone": "EC",
+      "building": "อาคารคณะเศรษฐศาสตร์",
+      "owner_faculty": "เศรษฐศาสตร์",
+      "borrowed": true,
+      "active": true,
+      "note": "ยืมสำหรับ 126101 ตอน 702 — ต้องยืนยันเลขห้องและจำนวนที่นั่งจริง"
+    }
+  ],
+  "unavailability": [
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Email": "thanapat.p@cmu.ac.th",
+      "Name": "นายธนภัทร ปัญญาวุฒิ",
+      "Exam_Date": "*WEEKEND*",
+      "Period": "",
+      "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+      "Source": "แจ้งเอง",
+      "Created_By": "pungpoundpound@gmail.com",
+      "Created_At": "2026-09-24 23:50:00"
+    },
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Email": "sosittha.s@cmu.ac.th",
+      "Name": "นางสาวโศศิษฐา ศรีสุข",
+      "Exam_Date": "*WEEKEND*",
+      "Period": "",
+      "Reason": "เรียน ป.โท ทุกเสาร์-อาทิตย์ของรอบนี้",
+      "Source": "แจ้งเอง",
+      "Created_By": "pungpoundpound@gmail.com",
+      "Created_At": "2026-09-24 23:50:00"
+    },
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Email": "atikant.s@cmu.ac.th",
+      "Name": "นายอติกานต์ แสงวิลัย",
+      "Exam_Date": "2026-10-19",
+      "Period": "P2",
+      "Reason": "คุมสอบภาษาอังกฤษพื้นฐาน (001xxx) ปลายภาค 1/2569 — ตารางคนละระบบ",
+      "Source": "ตารางคุมสอบภาษาอังกฤษพื้นฐาน ปลายภาค 1/2569 (19 ต.ค. 69)",
+      "Created_By": "pungpoundpound@gmail.com",
+      "Created_At": "2026-09-25 09:40"
+    }
+  ]
 }

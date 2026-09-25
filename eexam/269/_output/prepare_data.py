@@ -11,6 +11,7 @@
      ของรอบนี้ (ประวัติเดิมใน stack ไม่แตะ)
 """
 import json
+import re
 import sys
 import openpyxl
 
@@ -437,16 +438,38 @@ for s in sections_out:
 
 overridden_courses = [c for c, d in decision.items() if d['needsChoice']]
 
-# ── วันไม่ว่าง: ธนภัทร + โศศิษฐา เรียน ป.โท รอบนี้ -> ไม่ว่างทุกวันเสาร์-อาทิตย์ของรอบนี้ ──
-# กฎแข็ง (เหมือนใครแจ้งไม่ว่างในระบบจริง) เฉพาะรอบนี้ — ไม่ใช่ policy ถาวรแบบ NO_EXAM_DUTY
-WEEKEND_BLOCKED = ['thanapat.p@cmu.ac.th', 'sosittha.s@cmu.ac.th']
+# ── วันไม่ว่าง ──────────────────────────────────────────────────────────────
+# อ่านจาก admin_actions.json คีย์ "unavailability" ซึ่งมีคอลัมน์ตรงกับชีต
+# Unavailability ของจริง (Session_ID · Email · Exam_Date · Period · Reason)
+# เหมือนผู้ดูแลกดปุ่ม apiSetUnavailability ทีละแถว ไม่มีรหัสวิชา/ชื่อคนฝังในโค้ดนี้
+#
+# Exam_Date = '*WEEKEND*' คือทางลัดของผู้ดูแล: กางเป็นทุกวันเสาร์-อาทิตย์ของรอบนี้
+# Period ว่าง = ไม่ว่างทั้งวัน (ตรงกับ isBlocked_ ของจริง)
+#
+# ⚠️ ช่องโหว่ที่แถวพวกนี้ปิดอยู่: ตารางสอบระบบอื่น (เช่น ภาษาอังกฤษพื้นฐาน 001xxx)
+#    ไม่ได้อยู่ในฐานข้อมูลเดียวกับเรา optimize จึงมองไม่เห็นและจ่ายเวรทับได้
+#    เวรจากระบบอื่นต้องถูกบันทึกเป็นแถว "ไม่ว่าง" เสมอ
 import datetime
 weekend_dates = sorted({s['Exam_Date'] for s in sections_out
                          if datetime.date.fromisoformat(s['Exam_Date']).isoweekday() >= 6})
 unavail_out = {}
-for email in WEEKEND_BLOCKED:
-    for d in weekend_dates:
-        unavail_out[email + '|' + d] = ['']  # '' = ทั้งวันทุกช่วง (ตรงกับ isBlocked_ ของจริง)
+unavail_log = []
+for row in ADMIN.get('unavailability', []):
+    if str(row.get('Session_ID') or SESSION) != SESSION:
+        continue
+    email = str(row['Email']).strip().lower()
+    period = str(row.get('Period') or '')
+    raw = str(row.get('Exam_Date') or '').strip()
+    dates = weekend_dates if raw == '*WEEKEND*' else ([raw] if raw else [])
+    for d in dates:
+        unavail_out.setdefault(email + '|' + d, [])
+        if period not in unavail_out[email + '|' + d]:
+            unavail_out[email + '|' + d].append(period)
+        unavail_log.append({'Email': email, 'Name': row.get('Name', ''), 'Exam_Date': d,
+                            'Period': period, 'Reason': row.get('Reason', ''),
+                            'Source': row.get('Source', ''),
+                            'Created_By': row.get('Created_By', ''),
+                            'Created_At': row.get('Created_At', '')})
 
 # ── คน: Contacts + EXTRA_PEOPLE + DISTRIBUTOR_POOL (ตัดเกตุดาวออกจากรอบนี้) + OPENER_ROTATION ──
 OPENER_ROTATION = ['chanachon.th@cmu.ac.th', 'thiraphan.y@cmu.ac.th']
@@ -654,7 +677,16 @@ out = {
     'zone_locks': SC.get('zone_locks', []),
     'sections': sections_out,
     'roster': roster_out,
+    # เวรจากตารางสอบ "ระบบอื่น" ที่เคยเกิดขึ้นจริง — ดูจาก src ที่ไม่ใช่รหัสรอบของระบบเรา
+    # (รอบของเราเป็นรูปแบบ <เทอม>/<ปี>-MID|FINAL) ใช้เป็นรายชื่อกลุ่มเสี่ยงว่ารอบนี้ก็อาจถูกเรียกอีก
+    'external_prev_duties': [
+        {'email': r['email'], 'name': r.get('name', ''), 'date': r['date'],
+         'period': r['period'], 'src': r['src']}
+        for r in pdf_stack
+        if not re.match(r'^\d+/\d{4}-(MID|FINAL)$', str(r.get('src', '')))
+    ],
     'unavail': unavail_out,
+    'unavail_log': unavail_log,
     'contacts': contacts_out,
     'settings': settings_out,
     'stack_people': people_for_ctx,
