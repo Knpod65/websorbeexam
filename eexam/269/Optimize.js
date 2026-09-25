@@ -195,6 +195,7 @@ function planRooms_(ctx) {
       out.push({
         sectionKey: key, course: String(sec.Course_Code), sec: String(sec.Sec || ''),
         lab: String(sec.Lab || ''), room: room.code, zone: room.zone || room.building || '',
+        ownerFaculty: String(room.ownerFaculty || ''),
         seq: i + 1, date: date, start: start, end: end, window: w,
         period: periodOfStart_(start),
         students: inRoom,
@@ -378,6 +379,7 @@ function assignDuties_(ctx, slots) {
    * และจะไม่มี error อะไรขึ้นเลย เพราะเวลาไม่ได้ทับกันตรง ๆ
    */
   const awayFromOpenerPost = function (email, date, where) {
+    if (!OPT.OPENER_STAYS_IN_OWN_BUILDING) return false;
     if (!where || !where.borrowed) return false;
     return openerOfDay[date] === email;
   };

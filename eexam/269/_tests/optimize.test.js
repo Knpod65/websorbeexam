@@ -1218,6 +1218,9 @@ console.log('\n── O) ไปสอบที่ตึกคณะอื่น 
     check(clash === 0, 'O: ไม่มีใครถูกจัดให้อยู่สองที่ในเวลาเดียวกัน (เจอ ' + clash + ' คู่)');
   }
 
+  check(OPT.OPENER_STAYS_IN_OWN_BUILDING === true,
+    'O: กติกา "คนเปิดห้องอยู่ประจำตึกตัวเอง" เป็นสวิตช์ ปิดได้ถ้าคณะรับได้ (ตอนนี้เปิดอยู่)');
+
   // ไม่มีห้องในโซนที่กำหนด ต้องฟ้อง ไม่ใช่เงียบแล้วไปนั่งตึกเรา
   const ctxNo = Object.assign({}, ctxO, { rooms: roomsO.filter(r => r.zone === 'PS') });
   const rpNo = planRooms_(ctxNo);
