@@ -385,12 +385,38 @@ console.log('\n── D2) fallback: ผู้เปิดห้องที่�
   const miniOpen = miniAsg.duties.filter(d => d.role === 'เปิดห้อง');
   check(miniOpen.length === 1 && miniOpen[0].email === 'opener.can@test.local',
     'จิ๋ว: ผู้เปิดห้องได้เวรเปิดห้องฐาน 1 ใบ');
-  check(miniInvig.some(d => d.email === 'opener.can@test.local'),
-    'จิ๋ว: ขาดคนคุมสอบจริง — ผู้เปิดห้อง (คุมสอบได้) ถูกดึงมาคุมเพิ่มแบบ fallback');
+  /* ⛔ กฎเหล็ก: คนเปิดห้องคุมสอบใน "ช่วงเวลาเดียวกับที่ตัวเองเปิดห้อง" ไม่ได้
+     อยู่สองที่พร้อมกันไม่ได้ — ขาดคนก็ต้องฟ้องว่าขาด ไม่ใช่เติมด้วยคนที่ไม่ว่างจริง
+     รอบจิ๋วนี้มีช่วงเดียว และเป็นช่วงที่เขาเปิดห้องพอดี จึงต้องไม่ถูกดึง */
+  check(!miniInvig.some(d => d.email === 'opener.can@test.local'),
+    'จิ๋ว: ผู้เปิดห้องไม่ถูกดึงมาคุมสอบในช่วงเวลาที่ตัวเองกำลังเปิดห้องอยู่');
   check(miniInvig.filter(d => d.email === 'regular@test.local').length === 1,
-    'จิ๋ว: คนคุมสอบปกติยังได้ 1 ใบตามเดิม (ไม่ถูก fallback แย่งที่)');
-  check(miniAsg.shortages.filter(s => s.code === 'STAFF_SHORT').length === 0,
-    'จิ๋ว: ไม่มี STAFF_SHORT ค้าง เพราะ fallback เติมครบแล้ว');
+    'จิ๋ว: คนคุมสอบปกติยังได้ 1 ใบตามเดิม');
+  check(miniAsg.shortages.filter(s => s.code === 'STAFF_SHORT').length === 1,
+    'จิ๋ว: ขาดคนจริง → ฟ้อง STAFF_SHORT ตรง ๆ ไม่กลบด้วยคนที่ติดงานอยู่');
+
+  /* แต่ fallback ยังต้องทำงานเมื่อเป็น "คนละช่วงเวลา" ของวันเดียวกัน
+     เปิดห้องตอนเช้าแล้วมาช่วยคุมตอนบ่าย ทำได้จริง ไม่ได้ชนกัน */
+  {
+    const two = [
+      Object.assign({}, miniSections[0], { Section_Key: 'MINI-AM' }),
+      Object.assign({}, miniSections[0], { Section_Key: 'MINI-PM',
+        Start_Time: '12:00', End_Time: '15:00' }),
+    ];
+    const rooms2 = miniRooms.concat([{ code: 'MINI-B', seats: 62, zone: 'MZ',
+      building: 'อาคารทดสอบ', floor: '1', active: true }]);
+    const ctx2 = Object.assign({}, miniCtx, { sections: two, rooms: rooms2 });
+    const rp2 = planRooms_(ctx2);
+    const asg2 = assignDuties_(ctx2, planDistributors_(rp2.allocations));
+    const inv2 = asg2.duties.filter(d => d.role === 'คุมสอบ');
+    const open2 = asg2.duties.filter(d => d.role === 'เปิดห้อง')[0];
+    const pulled = inv2.filter(d => d.email === 'opener.can@test.local');
+    check(pulled.length > 0,
+      'จิ๋ว2: คนละช่วงเวลา → ผู้เปิดห้องยังถูกดึงมาช่วยคุมได้เมื่อขาดคนจริง');
+    check(pulled.every(d => d.start !== open2.start),
+      'จิ๋ว2: และใบที่ถูกดึงต้องไม่ใช่ช่วงเดียวกับที่เขาเปิดห้อง (' +
+      pulled.map(d => d.start).join(',') + ' vs ' + open2.start + ')');
+  }
 }
 
 console.log('\n── D3) ชั้นจ่ายข้อสอบ: ไม่ปนกับภาพรวม (คนละสต๊อก) ──');
@@ -1126,6 +1152,70 @@ console.log('\n── O) ไปสอบที่ตึกคณะอื่น 
                                         .map(d => d.email));
     check([...ecPeople].every(e => !psPeople.has(e)),
       'O: คนที่ไปคุมตึกอื่น ไม่ถูกจัดให้คุมตึกเราในช่วงเดียวกันด้วย');
+  }
+
+  /* ⛔ คนเปิดห้องของวันนั้น ออกไปตึกคณะอื่นไม่ได้
+     เวรเปิดห้องนับเป็น 1 ใบที่ช่วงแรกของวัน แต่ของจริงคือความรับผิดชอบทั้งวัน
+     วันที่สอบ 2 ช่วง เขาต้องเปิดห้องให้ทั้งสองช่วง ถ้าส่งไปคุมที่ตึกอื่นช่วงหลัง
+     ช่วงนั้นจะไม่มีคนเปิดห้องให้ตึกเรา และเวลาไม่ได้ทับกันตรง ๆ จึงไม่มี error ขึ้น */
+  {
+    const roomsP = [
+      { code: 'PSB1101', seats: 150, zone: 'PS', active: true },
+      { code: 'ECON201', seats: 90, zone: 'EC', active: true, borrowed: true },
+    ];
+    const secP = [
+      // ช่วงเช้า: ตึกเราอย่างเดียว — คนเปิดห้องรับเวรเปิดห้องตรงนี้
+      { Section_Key: 'AM', Course_Code: '111', Sec: '001', Lab: '000',
+        Exam_Date: '2026-10-27', Start_Time: '08:00', End_Time: '11:00',
+        Students: 30, Responsible_Email: '', Include: 'TRUE' },
+      // ช่วงบ่าย: มีแต่ตึกคณะอื่น — ห้ามดึงคนเปิดห้องข้ามไป
+      { Section_Key: 'PM-AWAY', Course_Code: '222', Sec: '701', Lab: '000',
+        Exam_Date: '2026-10-27', Start_Time: '12:00', End_Time: '15:00',
+        Students: 60, Responsible_Email: '', Include: 'TRUE', Room_Zone: 'EC' },
+    ];
+    // มีคนเดียวที่คุมสอบได้ และเขาคือคนเปิดห้องด้วย → ต้องยอมขาดคน ไม่ใช่ส่งเขาข้ามตึก
+    const onlyOne = ['op1@t', 'op2@t'];
+    const setP = {}, conP = {}, stkP = [];
+    onlyOne.forEach((e, i) => {
+      setP[e] = { Email: e, Active: 'TRUE', Invig_Eligible: 'TRUE',
+                  Distributor_Pool: 'TRUE', Opener_Rotation: 'TRUE' };
+      conP[e] = { Email: e, Name: e, Type: 'staff' };
+      stkP.push({ email: e, byCell: {}, byWeekday: {}, byPeriod: {},
+                  total: 0, weekend: 0, rounds: 1 });
+    });
+    const shP = supplyShares_([{ weekday: 2, period: 'P2', count: 1 }]);
+    stkP.forEach(p => attachGaps_(p, shP, 0));
+    const dsP = JSON.parse(JSON.stringify(stkP));
+    dsP.forEach(p => attachGaps_(p, shP, 0));
+    const ctxP = { sections: secP, rooms: roomsP, slotMap: {}, settings: setP,
+                   contacts: conP, roster: {}, unavail: {},
+                   stacks: { people: stkP, teamRate: 0, shares: shP },
+                   distStacks: { people: dsP, teamRate: 0, shares: shP } };
+    const rpP = planRooms_(ctxP);
+    const slP = planDistributors_(rpP.allocations);
+    const asgP = assignDuties_(ctxP, slP);
+
+    const openers = asgP.duties.filter(d => d.role === 'เปิดห้อง' && d.date === '2026-10-27');
+    check(openers.length === 1, 'O: มีคนเปิดห้องของวันนั้น 1 คน');
+    const opener = openers[0].email;
+    const awayDuties = asgP.duties.filter(d => d.email === opener && d.zone === 'EC');
+    check(awayDuties.length === 0,
+      'O: คนเปิดห้องไม่ถูกส่งไปทำเวรที่ตึกคณะอื่นในวันเดียวกัน (เจอ ' + awayDuties.length + ' ใบ)');
+    check(asgP.shortages.some(x => x.code === 'STAFF_SHORT'),
+      'O: ถ้าเหลือแต่คนเปิดห้อง ต้องฟ้องว่าขาดคน ไม่ใช่แอบดึงเขาข้ามตึกไป');
+
+    // และเวลาที่ทับกันจริงก็ยังห้ามเหมือนเดิม
+    const byPerson = {};
+    asgP.duties.forEach(d => { (byPerson[d.email] = byPerson[d.email] || []).push(d); });
+    let clash = 0;
+    Object.keys(byPerson).forEach(e => {
+      const ds = byPerson[e];
+      for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) {
+        if (ds[i].date !== ds[j].date) continue;
+        if (mins_(ds[i].start) < mins_(ds[j].end) && mins_(ds[j].start) < mins_(ds[i].end)) clash++;
+      }
+    });
+    check(clash === 0, 'O: ไม่มีใครถูกจัดให้อยู่สองที่ในเวลาเดียวกัน (เจอ ' + clash + ' คู่)');
   }
 
   // ไม่มีห้องในโซนที่กำหนด ต้องฟ้อง ไม่ใช่เงียบแล้วไปนั่งตึกเรา

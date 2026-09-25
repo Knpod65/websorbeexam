@@ -203,6 +203,7 @@ function planRooms_(ctx) {
         seats: seatList,
         hasFaculty: hasFaculty, facultyEmail: hasFaculty ? owner : '',
         hasRealIds: hasRealIds,
+        borrowed: !!room.borrowed,
         isExtra: String(sec.Is_Extra) === 'TRUE',
         extraKind: String(sec.Extra_Kind || ''),
         noDuty: noDuty,
@@ -283,6 +284,7 @@ function assignDuties_(ctx, slots) {
     live[p.email].round = 0;
     live[p.email].datesWorked = {};   // ใช้เช็กวันติดกัน (CONSECUTIVE_DAY) ตอนให้คะแนน
     live[p.email].wkPair = false;     // เคยได้เสาร์ชนอาทิตย์ในก้อนเดียวกันแล้วหรือยัง
+    live[p.email].windows = {};       // วันที่ → [{from,to}] ช่วงเวลาจริงที่ถูกจองแล้ว
   });
 
   const keys = Object.keys(slots).sort();
@@ -360,14 +362,45 @@ function assignDuties_(ctx, slots) {
     return n;
   };
 
-  const choose = function (ctxSlot, need) {
+  /**
+   * ⛔ คนคนเดียวอยู่สองที่พร้อมกันไม่ได้ — ต้องวัดด้วย "เวลาจริง" ไม่ใช่ชื่อช่วง
+   *
+   * ctxSlot.busy กันได้แค่ภายในช่วงเดียวกัน แต่ตอนนี้มีช่วงที่คาบเกี่ยวกันจริง
+   * เพราะอาจารย์เลือกเวลาเองได้ (22 ต.ค. มีทั้ง 12:00–15:00 และ 13:00–16:00)
+   * และเวรเปิดห้องถูกจ่ายนอกลูปหลัก จึงไม่มีใครตีตรา busy ให้ในช่วงที่เขาเปิด
+   */
+  /**
+   * ⛔ คนเปิดห้องของวันนั้น ต้องอยู่ประจำตึกของเราทั้งวัน
+   *
+   * เวรเปิดห้องถูกนับเป็น 1 ใบที่ช่วงแรกของวัน แต่ของจริงคือความรับผิดชอบทั้งวัน —
+   * วันที่มีสอบ 2 ช่วง เขาต้องเปิดห้องให้ทั้งสองช่วง
+   * ถ้าส่งเขาข้ามไปคุมสอบที่ตึกคณะอื่นในช่วงหลัง ช่วงนั้นจะไม่มีคนเปิดห้องให้ตึกเรา
+   * และจะไม่มี error อะไรขึ้นเลย เพราะเวลาไม่ได้ทับกันตรง ๆ
+   */
+  const awayFromOpenerPost = function (email, date, where) {
+    if (!where || !where.borrowed) return false;
+    return openerOfDay[date] === email;
+  };
+
+  const busyAt = function (email, date, start, end) {
+    const list = (live[email] && live[email].windows[date]) || [];
+    const from = mins_(start), to = mins_(end);
+    for (let i = 0; i < list.length; i++) {
+      if (timeOverlap_(from, to, list[i].from, list[i].to)) return true;
+    }
+    return false;
+  };
+
+  const choose = function (ctxSlot, need, where) {
     const cands = [];
     Object.keys(live).forEach(function (e) {
       const p = live[e], st = ctx.settings[e];
       if (need === 'invig' && String(st.Invig_Eligible).toUpperCase() === 'FALSE') return;
       if (need === 'dist' && String(st.Distributor_Pool).toUpperCase() !== 'TRUE') return;
       if (isBlocked_(ctx, e, ctxSlot.date, ctxSlot.period)) return;     // กฎแข็ง
-      if (ctxSlot.busy[e]) return;                                      // ชนเวลาจริงในช่วงนี้
+      if (ctxSlot.busy[e]) return;                                      // ได้เวรในช่วงนี้ไปแล้ว
+      if (busyAt(e, ctxSlot.date, ctxSlot.start, ctxSlot.end)) return;  // ชนเวลาจริงกับเวรใบอื่น
+      if (awayFromOpenerPost(e, ctxSlot.date, where)) return;           // คนเปิดห้องต้องอยู่ตึกเรา
       if (!canTakeMoreToday_('support', p.jobsToday[ctxSlot.date] || 0, true)) return;
       if (p.round >= capFor_(p, baseCap)) return;
       cands.push(p);
@@ -427,11 +460,17 @@ function assignDuties_(ctx, slots) {
     // ไม่เหลือใครเลยจริง ๆ — ทางสำรองเฉพาะคุมสอบ: ผู้เปิดห้องของวันนั้น ถ้าคุมสอบได้
     // (Invig_Eligible=FALSE ตัดสิทธิ์ทันทีที่เงื่อนไขด้านบน คนที่คุมสอบไม่ได้จึงไม่มีทางถูกเลือกตรงนี้)
     // ข้ามเพดาน 1 งาน/วันเฉพาะกรณีนี้ เพราะเป็นทางสำรองจริง ๆ ไม่ใช่ตัวเลือกปกติ
+    //
+    // ⛔ แต่ข้าม "การชนเวลาจริง" ไม่ได้เด็ดขาด — คนเปิดห้องคุมสอบในช่วงที่ตัวเอง
+    //    กำลังเปิดห้องอยู่ไม่ได้ เพราะอยู่สองที่พร้อมกันไม่ได้
+    //    เวรเปิดห้องถูกจ่ายนอกลูปหลัก ctxSlot.busy จึงไม่เคยรู้จักมัน ต้องเช็กจากเวลาจริง
     if (need === 'invig') {
       const oe = openerOfDay[ctxSlot.date];
       const op = oe && live[oe], ost = oe && ctx.settings[oe];
       if (op && ost && String(ost.Invig_Eligible).toUpperCase() === 'TRUE' &&
-          !isBlocked_(ctx, oe, ctxSlot.date, ctxSlot.period) && !ctxSlot.busy[oe]) {
+          !isBlocked_(ctx, oe, ctxSlot.date, ctxSlot.period) && !ctxSlot.busy[oe] &&
+          !busyAt(oe, ctxSlot.date, ctxSlot.start, ctxSlot.end) &&
+          !awayFromOpenerPost(oe, ctxSlot.date, where)) {
         return op;
       }
     }
@@ -454,6 +493,8 @@ function assignDuties_(ctx, slots) {
       if (wdNow === 6 && lw.datesWorked[addDays_(slot.date, 1)]) lw.wkPair = true;
       if (wdNow === 7 && lw.datesWorked[addDays_(slot.date, -1)]) lw.wkPair = true;
       lw.datesWorked[slot.date] = true;  // เผื่อ p เป็น liveDist/obj ชั่วคราว
+      (lw.windows[slot.date] = lw.windows[slot.date] || [])
+        .push({ from: mins_(slot.start), to: mins_(slot.end) });
     }
     const wd = weekdayOf_(slot.date);
     const ck = cellKey_(wd, slot.period);
@@ -494,6 +535,17 @@ function assignDuties_(ctx, slots) {
          'เปิดห้อง', null, fp.zone || '');
   });
 
+  const facWindows = {};   // อีเมลอาจารย์|วันที่ → [{from,to}] ช่วงที่เขาถูกวางไว้แล้ว
+  /** อาจารย์คนนี้ถูกวางไว้ที่ห้องอื่นในเวลาที่ทับกันแล้วหรือยัง */
+  const facBusyAt_ = function (email, date, start, end) {
+    const list = facWindows[email + '|' + date] || [];
+    const from = mins_(start), to = mins_(end);
+    for (let i = 0; i < list.length; i++) {
+      if (timeOverlap_(from, to, list[i].from, list[i].to)) return true;
+    }
+    return false;
+  };
+
   keys.forEach(function (k) {
     const s = slots[k];
     const wd = weekdayOf_(s.date);
@@ -511,7 +563,8 @@ function assignDuties_(ctx, slots) {
 
     // ── C1) คนกระจายข้อสอบ — โซนละ 1 คน ──
     s.zoneList.forEach(function (z) {
-      const p = choose(slotCtx, 'dist');
+      const p = choose(slotCtx, 'dist',
+        { zone: z.zone, borrowed: z.rooms.some(function (r) { return r.borrowed; }) });
       if (!p) {
         shortages.push({ code: 'DIST_POOL_SHORT',
           key: s.date + ' ' + s.start + ' โซน ' + z.zone,
@@ -537,10 +590,12 @@ function assignDuties_(ctx, slots) {
 
     // อาจารย์คนหนึ่งอยู่ได้ห้องเดียวต่อช่วง แม้จะเป็นเจ้าของหลายตอนที่สอบพร้อมกัน
     // ห้องที่เหลือของเขาต้องเปลี่ยนเป็นให้พนักงานคุมแทน ไม่ใช่นับว่ามีอาจารย์อยู่
-    const facSeen = {};
+    // ⚠️ ต้องดู "เวลาจริง" ทั้งวัน ไม่ใช่แค่ภายในช่วงเดียวกัน
+    //    ตอนนี้มีช่วงที่คาบเกี่ยวกันได้ เพราะอาจารย์เลือกเวลาเองได้
+    //    (22 ต.ค. มีทั้ง 12:00–15:00 และ 13:00–16:00 — คนละช่วง แต่เวลาทับกันจริง)
     allRooms.forEach(function (r) {
       if (!r.hasFaculty || !r.facultyEmail) return;
-      if (facSeen[r.facultyEmail]) {
+      if (facBusyAt_(r.facultyEmail, s.date, s.start, s.end)) {
         r.hasFaculty = false;
         r.staffNeeded = staffNeeded_(r.students, 0, r.distHelps ? 1 : 0);
         shortages.push({ code: 'FACULTY_DOUBLE_BOOKED', key: r.facultyEmail + '@' + s.date,
@@ -549,7 +604,9 @@ function assignDuties_(ctx, slots) {
                   ' (' + r.sectionKey + ') จึงต้องใช้พนักงานคุมแทน' });
         return;
       }
-      facSeen[r.facultyEmail] = true;
+      (facWindows[r.facultyEmail + '|' + s.date] =
+        facWindows[r.facultyEmail + '|' + s.date] || [])
+        .push({ from: mins_(s.start), to: mins_(s.end) });
     });
 
     // ห้องที่ต้องการคนมากกว่าได้เลือกก่อน (คำนวณใหม่แล้วหลังปรับเรื่องอาจารย์)
@@ -557,7 +614,7 @@ function assignDuties_(ctx, slots) {
 
     allRooms.forEach(function (r) {
       for (let i = 0; i < r.staffNeeded; i++) {
-        const p = choose(slotCtx, 'invig');
+        const p = choose(slotCtx, 'invig', { zone: r.zone, borrowed: !!r.borrowed });
         if (!p) {
           shortages.push({ code: 'STAFF_SHORT',
             key: r.sectionKey + '@' + r.room,
