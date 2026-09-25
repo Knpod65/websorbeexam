@@ -124,9 +124,16 @@ for r in rows('Regular_Exam_Schedule'):
 
 
 def on_regular_grid(key):
-    """ตอนนี้ถูกจัดลงช่องมาตรฐานของทะเบียนไหม (ต้องตรงทั้งวัน+เริ่ม+จบ)"""
+    """ตอนนี้ถูกจัดลงช่องมาตรฐานของทะเบียนไหม (ต้องตรงทั้งวัน+เริ่ม+จบ)
+
+    ⛔ รับเฉพาะแถวที่ทะเบียนประกาศจริง — แถว proposed ยังเป็นแค่ข้อเสนอ
+       กฎนี้ใช้กับตอนที่อาจารย์ไม่ได้ตอบอะไรเลย ถ้ารับ proposed ด้วย
+       เท่ากับดึงเข้าสอบกลางโดยไม่มีหลักฐานสักฝั่ง
+    """
     sc = schedules.get(key)
     if not sc or not sc.get('Exam_Date'):
+        return False
+    if str(sc.get('Status') or '').strip() != 'confirmed_by_registrar':
         return False
     return (ymd_(sc['Exam_Date']) + '|' + hm_(sc.get('Start_Time')) + '|' +
             hm_(sc.get('End_Time'))) in regular_slots

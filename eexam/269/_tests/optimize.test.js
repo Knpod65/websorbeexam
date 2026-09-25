@@ -1346,5 +1346,38 @@ console.log('\n── O) ไปสอบที่ตึกคณะอื่น 
     'O: และไม่ได้ห้องในตึกเราแทนจริง ๆ');
 }
 
+/* ══════════════════════════════════════════════════════════════
+   P) หลักฐาน "ตารางทะเบียน" ต้องเป็นของที่ประกาศจริง
+   ──────────────────────────────────────────────────────────────
+   กฎนี้ใช้กับตอนที่อาจารย์ไม่ได้ตอบอะไรเลย จึงเป็นหลักฐานชิ้นเดียวที่มี
+   ถ้ายอมรับแถว proposed ด้วย = ดึงเข้าสอบกลางโดยไม่มีหลักฐานสักฝั่ง
+   ══════════════════════════════════════════════════════════════ */
+console.log('\n── P) หลักฐานตารางทะเบียน ──');
+{
+  const SLOT = { d: '2026-11-02', s: '12:00', e: '15:00' };
+  const grid = {};
+  grid[SLOT.d + '|' + SLOT.s + '|' + SLOT.e] = true;
+
+  // จำลอง onRegularGrid_ ตามที่เขียนไว้จริงใน Etl.js
+  const onGrid = function (sc) {
+    if (!sc || !sc.Exam_Date) return false;
+    if (String(sc.Status || '').trim() !== 'confirmed_by_registrar') return false;
+    return !!grid[sc.Exam_Date + '|' + sc.Start_Time + '|' + sc.End_Time];
+  };
+
+  const published = { Exam_Date: SLOT.d, Start_Time: SLOT.s, End_Time: SLOT.e,
+                      Status: 'confirmed_by_registrar' };
+  const proposed = { Exam_Date: SLOT.d, Start_Time: SLOT.s, End_Time: SLOT.e,
+                     Status: 'proposed' };
+  const offGrid = { Exam_Date: '2026-11-03', Start_Time: SLOT.s, End_Time: SLOT.e,
+                    Status: 'confirmed_by_registrar' };
+
+  check(onGrid(published) === true, 'P: ทะเบียนประกาศแล้ว + ตรงช่องมาตรฐาน → นับเป็นหลักฐาน');
+  check(onGrid(proposed) === false,
+    'P: แถว proposed ไม่นับ — ยังเป็นแค่ข้อเสนอ ไม่ใช่คำยืนยันของทะเบียน');
+  check(onGrid(offGrid) === false, 'P: ประกาศแล้วแต่ไม่ตรงช่องมาตรฐาน ก็ไม่นับ');
+  check(onGrid(null) === false, 'P: ไม่มีแถวตารางเลย ก็ไม่นับ');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

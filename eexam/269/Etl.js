@@ -461,10 +461,22 @@ function runExamEtl(sessionId) {
     if (k.length > 2) regularSlots[k] = true;
   });
 
-  /** ตอนนี้ถูกจัดลงช่องมาตรฐานของทะเบียนไหม */
+  /**
+   * ตอนนี้ถูกจัดลงช่องมาตรฐานของทะเบียนไหม
+   *
+   * ⛔ ต้องเป็นแถวที่ทะเบียน "ประกาศจริง" เท่านั้น (Status = confirmed_by_registrar)
+   *    แถว proposed คือช่องที่ยังเป็นข้อเสนอ ไม่ใช่คำยืนยันของทะเบียน
+   *
+   * ทำไมถึงสำคัญ: กฎนี้ใช้กับตอนที่ "อาจารย์ไม่ได้ตอบอะไรเลย" เท่านั้น
+   * ถ้ายอมรับแถว proposed ด้วย เท่ากับดึงวิชาเข้าสอบกลางโดยไม่มีหลักฐานสักฝั่ง
+   * — ไม่มีใครบอกว่ามีสอบ และทะเบียนก็ยังไม่ได้ประกาศ
+   * ของจริงรอบนี้: 127303 · 128429 · 128481 · 140106 เข้ามาแบบนั้นทั้งหมด
+   * (สัมมนา 11 คน · วิชาเลือก 13 คน · SDGs 10 คน — ไม่น่ามีสอบกลางจริง)
+   */
   function onRegularGrid_(key) {
     const sc = schedules[key];
     if (!sc || !sc.Exam_Date) return false;
+    if (String(sc.Status || '').trim() !== 'confirmed_by_registrar') return false;
     return !!regularSlots[ymd_(sc.Exam_Date) + '|' + hm_(sc.Start_Time) + '|' + hm_(sc.End_Time)];
   }
 
