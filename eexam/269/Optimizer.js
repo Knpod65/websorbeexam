@@ -48,6 +48,30 @@ const OPT = {
   FAIR_WEIGHT: { cell: 40, weekday: 12, period: 8, total: 10 },
 
   /**
+   * ⭐ ส่วนผสมของแต่ละคน "ภายในรอบนี้" — คนละเรื่องกับ FAIR_WEIGHT
+   *
+   * FAIR_WEIGHT เทียบคนกับไม้บรรทัดของทีมข้ามรอบ ตอบคำถามว่า
+   * "เขาได้มากหรือน้อยกว่าที่ควร" — ตอบได้ดี แต่ตอบอีกคำถามไม่ได้เลยคือ
+   * "ของที่เขาได้ กระจุกอยู่ที่เดิมหรือเปล่า"
+   *
+   * คนที่ได้ 5 ใบ เป็นเย็น 4 ใบ กับคนที่ได้ 5 ใบ กระจาย P1/P2/P3
+   * มียอดรวมเท่ากัน ส่วนต่างภาพรวมเท่ากัน แต่ชีวิตไม่เหมือนกันเลย
+   * และคนแรกคือคนที่จะมาบ่นทีหลัง
+   *
+   * SPREAD จึงวัด "ส่วนผสมของเขาเอง" เทียบกับ "ส่วนผสมของงานที่มีจริงในรอบนี้"
+   *   งานรอบนี้เป็นเย็น 30% → ของเขาก็ควรเป็นเย็นราว 30%
+   *   เกินเท่าไหร่ = โทษ · ยังไม่ถึง = แต้มบวก (ดึงให้ไปเติมช่องที่เขายังไม่มี)
+   *
+   * น้ำหนัก period สูงสุดในสามแกน เพราะ "เวลาในวัน" คือสิ่งที่คนรู้สึกที่สุด
+   * เช้า/บ่าย/เย็น กระทบการเดินทาง มื้ออาหาร และเรื่องที่บ้านคนละแบบกัน
+   * ส่วน weekday/cell ตามมา เพื่อไม่ให้กระจายเวลาได้แต่ไปกระจุกที่วันเดิม
+   */
+  SPREAD: { period: 30, weekday: 16, cell: 12, CAP: 2.3 },
+  // เพดานรวมของสามแกน = 2.3 x (30+16+12) = 133 ตั้งใจให้ต่ำกว่า WEEKEND_NEW_BLOCK (140)
+  // เพื่อรักษาลำดับที่ตกลงกันไว้: เรื่องวันหยุดสำคัญกว่าเรื่องส่วนผสมเสมอ
+  // ไม่ว่าส่วนผสมจะเบ้แค่ไหน ก็ห้ามดันให้ใครไปเสียสุดสัปดาห์เพิ่ม
+
+  /**
    * 1 ตอน = 1 ห้อง เป็นค่าเริ่มต้น
    * ไม่รวมหลายตอนของวิชาเดียวกันไว้ห้องเดียว แม้จะพอดีก็ตาม
    * (EMS v17 ยอมให้รวมได้ แต่ที่นี่ตั้งใจไม่รวม เพราะคุมง่ายกว่าและแยกข้อสอบชัดกว่า)
@@ -584,6 +608,42 @@ function capFor_(st, baseCap) {
  *                       pairsUsed, pairsAllowed,
  *                       teamRate }
  */
+/**
+ * ส่วนเกินของคนคนหนึ่งในแกนหนึ่ง "ถ้ารับใบนี้เพิ่ม" — หน่วยเดียวกับทุกแกนคือจำนวนใบ
+ *
+ *   own   ใบที่เขามีอยู่แล้วในค่านั้น (เช่น P3 3 ใบ)
+ *   tot   ใบทั้งหมดของเขาในรอบนี้
+ *   share สัดส่วนงานจริงของค่านั้นในรอบนี้ (เช่น P3 คิดเป็น 30% ของงานทั้งรอบ)
+ *
+ *   เกิน = (own + 1) − (tot + 1) × share
+ *
+ * บวก = รับใบนี้แล้วเขาจะกระจุกเกินส่วนผสมของงาน → โทษ
+ * ลบ  = ยังไม่ถึงส่วนของตัวเอง → แต้มบวก ดึงให้ไปเติมช่องที่ยังว่าง
+ *
+ * ต้องตัดเพดานทั้งสองทาง เพราะช่องที่งานน้อยมาก (share ใกล้ 0) จะให้ค่าพุ่ง
+ * จนกลบโทษเสาร์ชนอาทิตย์ได้ ซึ่งผิดลำดับความสำคัญที่ตกลงกันไว้
+ */
+function spreadExcess_(own, tot, share, cap) {
+  const e = (Number(own || 0) + 1) - (Number(tot || 0) + 1) * Number(share || 0);
+  const c = Number(cap || 0);
+  return Math.max(-c, Math.min(c, e));
+}
+
+/**
+ * รวมสามแกนของส่วนผสมรายคนในรอบนี้ ให้เป็นคะแนนเดียว
+ * @param {Object} mine  { rTotal, rPer, rWd, rCell } ของคนคนนั้น เฉพาะรอบนี้
+ * @param {Object} shares { per, wd, cell } สัดส่วนงานจริงของรอบนี้ (จาก supplyShares_)
+ */
+function spreadScore_(mine, shares, weekday, period) {
+  if (!mine || !shares) return 0;
+  const W = OPT.SPREAD, cap = W.CAP;
+  const tot = Number(mine.rTotal || 0);
+  const ck = cellKey_(weekday, period);
+  return spreadExcess_((mine.rPer || {})[period], tot, (shares.per || {})[period], cap) * W.period
+       + spreadExcess_((mine.rWd || {})[weekday], tot, (shares.wd || {})[weekday], cap) * W.weekday
+       + spreadExcess_((mine.rCell || {})[ck], tot, (shares.cell || {})[ck], cap) * W.cell;
+}
+
 function pickScore_(st, ctx) {
   const ck = cellKey_(ctx.weekday, ctx.period);
   const gCell = Number((st.gapCell || {})[ck] || 0);
@@ -594,7 +654,9 @@ function pickScore_(st, ctx) {
   // ทั้งสี่แกนอยู่ในหน่วย "จำนวนใบ" เท่ากันแล้ว จึงชั่งน้ำหนักกันได้ตรง ๆ
   // ตัวเลขคือลำดับความสำคัญ ไม่ใช่การแปลงหน่วย
   const W = OPT.FAIR_WEIGHT;
-  const score = gCell * W.cell + gWd * W.weekday + gPer * W.period + gTot * W.total;
+  const score = gCell * W.cell + gWd * W.weekday + gPer * W.period + gTot * W.total
+    // ส่วนผสมของเขาเองในรอบนี้ — กันคนที่ยอดรวมปกติแต่โดนเย็นรัว ๆ
+    + spreadScore_(ctx.mine, ctx.roundShares, ctx.weekday, ctx.period);
 
   let penalty = 0;
   if (ctx.adjacentSameDay) penalty += OPT.PENALTY.ADJACENT_PERIOD_SAME_DAY;

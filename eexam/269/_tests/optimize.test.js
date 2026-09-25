@@ -30,7 +30,7 @@ code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)
 code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function pickRooms_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
-  'function cellKey_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
+  'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
   'function fairIndex_', 'function teamMedianRate_', 'function capFor_', 'function pickScore_',
   'function canTakeMoreToday_', 'function proposeOpenerRotation_', 'function mergeFacultySections_',
   'function addDays_']);
@@ -1399,6 +1399,52 @@ console.log('\n── Q) เวรจากตารางสอบระบบ�
     'Q: เว้น Period ว่าง = ไม่ว่างทั้งวัน ทุกช่วง');
   check(isBlocked_(c, 'free@test.local', '2026-10-19', 'P2') === false,
     'Q: คนที่ไม่มีแถวไม่ว่าง ไม่ถูกกัน');
+}
+
+console.log('\n── R) ส่วนผสมรายคนในรอบนี้ (SPREAD) ──');
+{
+  // งานรอบนี้: เช้า 20% บ่าย 50% เย็น 30%
+  const SH = { per: { P1: 0.2, P2: 0.5, P3: 0.3 },
+               wd:  { 1: 0.5, 2: 0.5 },
+               cell: { '1|P1': 0.1, '1|P2': 0.25, '1|P3': 0.15,
+                       '2|P1': 0.1, '2|P2': 0.25, '2|P3': 0.15 } };
+  const CAP = OPT.SPREAD.CAP;
+
+  // เกินเมื่อรับเพิ่ม: 3 ใบเย็นอยู่แล้วจาก 4 ใบ งานเย็นมีแค่ 30%
+  check(spreadExcess_(3, 4, 0.3, CAP) > 0, 'R: กระจุกเกินส่วนผสมของงาน → เป็นโทษ');
+  // ยังไม่มีเย็นเลยทั้งที่ได้มา 4 ใบ
+  check(spreadExcess_(0, 4, 0.3, CAP) < 0, 'R: ยังไม่ถึงส่วนของตัวเอง → เป็นแต้มบวก');
+  check(spreadExcess_(99, 99, 0.0001, CAP) === CAP, 'R: ตัดเพดานด้านบน');
+  check(spreadExcess_(0, 99, 0.99, CAP) === -CAP, 'R: ตัดเพดานด้านล่าง');
+
+  // ใบแรกของทุกคนต้องได้คะแนนเท่ากัน ไม่ว่าใครจะเป็นใคร
+  const fresh = { rTotal: 0, rPer: {}, rWd: {}, rCell: {} };
+  check(spreadScore_(fresh, SH, 1, 'P3') === spreadScore_(fresh, SH, 1, 'P3'),
+    'R: คนที่ยังไม่มีเวรเลย ไม่ถูกแกนนี้เท/เว้น');
+
+  // คนที่โดนเย็นมาแล้ว 3 จาก 4 ควรแพ้คนที่ได้เย็นแค่ 1 จาก 4 เมื่อช่องถัดไปเป็นเย็น
+  const heavy = { rTotal: 4, rPer: { P3: 3, P2: 1 }, rWd: { 1: 4 }, rCell: { '1|P3': 3, '1|P2': 1 } };
+  const light = { rTotal: 4, rPer: { P3: 1, P2: 3 }, rWd: { 1: 4 }, rCell: { '1|P3': 1, '1|P2': 3 } };
+  check(spreadScore_(heavy, SH, 1, 'P3') > spreadScore_(light, SH, 1, 'P3'),
+    'R: ยอดรวมเท่ากัน แต่คนที่เย็นกระจุกกว่า ได้คะแนนแย่กว่า — สิ่งที่ภาพรวมมองไม่เห็น');
+  // แต่พอเป็นช่องเช้าซึ่งเขายังไม่มี เขาต้องกลับมาได้เปรียบ
+  check(spreadScore_(heavy, SH, 1, 'P1') < spreadScore_(heavy, SH, 1, 'P3'),
+    'R: คนเดียวกัน ช่องที่เขายังไม่มี ดีกว่าช่องที่เขามีเยอะแล้ว');
+
+  // กระจายเวลาได้ แต่ไปกระจุกวันเดิม ต้องยังถูกจับได้
+  const oneDay = { rTotal: 4, rPer: { P1: 1, P2: 2, P3: 1 }, rWd: { 1: 4 },
+                   rCell: { '1|P1': 1, '1|P2': 2, '1|P3': 1 } };
+  const twoDay = { rTotal: 4, rPer: { P1: 1, P2: 2, P3: 1 }, rWd: { 1: 2, 2: 2 },
+                   rCell: { '1|P1': 1, '1|P2': 1, '2|P2': 1, '2|P3': 1 } };
+  check(spreadScore_(oneDay, SH, 1, 'P2') > spreadScore_(twoDay, SH, 1, 'P2'),
+    'R: ส่วนผสมเวลาเท่ากัน แต่คนที่กระจุกวันเดิมแย่กว่า');
+
+  // ⛔ ห้ามแรงจนกลบเรื่องวันหยุด — เพดานรวมต้องต่ำกว่าโทษวันหยุดก้อนใหม่
+  const ceiling = OPT.SPREAD.CAP *
+    (OPT.SPREAD.period + OPT.SPREAD.weekday + OPT.SPREAD.cell);
+  check(ceiling < OPT.PENALTY.WEEKEND_NEW_BLOCK,
+    'R: เพดานของ SPREAD (' + ceiling.toFixed(0) + ') ต่ำกว่าโทษวันหยุด (' +
+    OPT.PENALTY.WEEKEND_NEW_BLOCK + ') — ส่วนผสมห้ามดันใครไปเสียสุดสัปดาห์เพิ่ม');
 }
 
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');

@@ -29,7 +29,7 @@ code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)
 code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function pickRooms_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
-  'function cellKey_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
+  'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
   'function fairIndex_', 'function teamMedianRate_', 'function capFor_', 'function pickScore_',
   'function canTakeMoreToday_', 'function proposeOpenerRotation_', 'function mergeFacultySections_',
   'function addDays_']);

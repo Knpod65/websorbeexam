@@ -308,7 +308,28 @@ function assignDuties_(ctx, slots) {
     live[p.email].wkPair = false;     // เคยได้เสาร์ชนอาทิตย์ในก้อนเดียวกันแล้วหรือยัง
     live[p.email].windows = {};       // วันที่ → [{from,to}] ช่วงเวลาจริงที่ถูกจองแล้ว
     live[p.email].periodsWorked = {}; // วันที่ → { P1:true, ... } ใช้ดูว่าเย็นชนเช้าไหม
+    // ส่วนผสมเฉพาะ "รอบนี้" แยกจาก byCell/byWeekday/byPeriod ซึ่งรวมของเก่ามาด้วย
+    // ต้องแยก เพราะคำถามคนละข้อ: ของเก่าตอบ "เขาได้มากไปไหม"
+    // ของรอบนี้ตอบ "รอบนี้เขาโดนกระจุกที่เดิมไหม" ซึ่งเป็นสิ่งที่เขารู้สึกจริง
+    live[p.email].rTotal = 0;
+    live[p.email].rPer = {};
+    live[p.email].rWd = {};
+    live[p.email].rCell = {};
   });
+
+  /* ส่วนผสมของ "งานที่มีจริงในรอบนี้" — ไม้บรรทัดที่เอาไว้เทียบส่วนผสมรายคน
+     ต้องนับตามจำนวนคนที่ต้องใช้ ไม่ใช่จำนวนช่วงสอบ เพราะช่วงที่มี 13 ห้อง
+     กับช่วงที่มี 1 ห้อง กินแรงคนไม่เท่ากันเลย */
+  const demandRows = [];
+  Object.keys(slots).forEach(function (k) {
+    const s = slots[k];
+    let need = s.distributorsNeeded;
+    s.zoneList.forEach(function (z) {
+      z.rooms.forEach(function (r) { need += r.staffNeeded; });
+    });
+    if (need) demandRows.push({ weekday: weekdayOf_(s.date), period: s.period, count: need });
+  });
+  const roundShares = supplyShares_(demandRows);
 
   const keys = Object.keys(slots).sort();
   let totalNeed = 0;
@@ -474,7 +495,10 @@ function assignDuties_(ctx, slots) {
           consecutiveDay: consecutiveDay,
           weekendSameBlock: !!weekendSameBlock,
           eveningToMorning: !!eveningToMorning,
-          consecutiveWeekend: consecutiveWeekend
+          consecutiveWeekend: consecutiveWeekend,
+          // ส่วนผสมรายคนใช้ของ live เสมอ แม้ตอนเลือกคนจ่ายข้อสอบ
+          // เพราะ "รอบนี้ฉันโดนเย็นกี่ครั้ง" ไม่ได้แยกตามบทบาท
+          mine: live[email], roundShares: roundShares
         });
         return pickScore_(stockForScore, slotCtxForThis);
       };
@@ -529,6 +553,13 @@ function assignDuties_(ctx, slots) {
     p.byWeekday[wd] = (p.byWeekday[wd] || 0) + 1;
     p.byPeriod[slot.period] = (p.byPeriod[slot.period] || 0) + 1;
     attachGaps_(p, shares, teamRate);
+    if (live[p.email]) {
+      const lm = live[p.email];
+      lm.rTotal = Number(lm.rTotal || 0) + 1;
+      lm.rPer[slot.period] = (lm.rPer[slot.period] || 0) + 1;
+      lm.rWd[wd] = (lm.rWd[wd] || 0) + 1;
+      lm.rCell[ck] = (lm.rCell[ck] || 0) + 1;
+    }
     slot.busy[p.email] = true;
     duties.push({
       email: p.email, date: slot.date, start: slot.start, end: slot.end,

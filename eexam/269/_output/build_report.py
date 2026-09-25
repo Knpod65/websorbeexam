@@ -292,13 +292,40 @@ df_stack_before = pd.DataFrame([wide_stack_row(e, before_cell.get(e, {})) for e 
 df_stack_after = pd.DataFrame([wide_stack_row(e, after_cell.get(e, {})) for e in all_stack_emails])     .sort_values('ชื่อ')
 
 # ── 6. ภาระต่อคน ──
+# ส่วนผสมของแต่ละคนในรอบนี้ — ยอดรวมเท่ากันไม่ได้แปลว่าชีวิตเหมือนกัน
+# คนที่ได้ 5 ใบเป็นเย็น 4 คือคนที่จะมาบ่น ต้องเห็นได้จากตารางนี้ ไม่ใช่ต้องไปนั่งนับเอง
+from collections import Counter as _Ct, defaultdict as _dd0
+_mix = _dd0(_Ct)
+_mixwd = _dd0(set)
+_demand = _Ct()
+for d in out['duties']:
+    if d['role'] == 'อาจารย์คุมวิชาตนเอง':
+        continue
+    _mix[d['email']][d['period']] += 1
+    _mixwd[d['email']].add(d['weekday'])
+    _demand[d['period']] += 1
+_dtot = sum(_demand.values()) or 1
+PNAME = {'P1': 'เช้า', 'P2': 'บ่าย', 'P3': 'เย็น'}
+
 load_rows = []
 all_emails = set(out['perPersonLoad'].keys())
 for e in sorted(all_emails):
     st = settings.get(e, {})
+    c = _mix[e]
+    n = sum(c.values())
+    # "กระจุก" = สัดส่วนของช่วงที่เขาได้บ่อยที่สุด · 1.00 = ได้ช่วงเดิมล้วน
+    top = max(c.values()) / n if n else 0
+    topp = max(c, key=lambda k: c[k]) if n else ''
     load_rows.append({
         'อีเมล': e, 'ชื่อ': name_of(e),
         'จำนวนเวร (คุมสอบ+จ่ายข้อสอบ)': out['perPersonLoad'].get(e, 0),
+        'เช้า P1': c['P1'], 'บ่าย P2': c['P2'], 'เย็น P3': c['P3'],
+        'จำนวนวันที่ต่างกัน': len(_mixwd[e]),
+        'กระจุกที่ช่วงเดียว': round(top, 2),
+        'ช่วงที่ได้บ่อยสุด': PNAME.get(topp, ''),
+        'เทียบส่วนผสมของงานทั้งรอบ': '%s %d%% ของเขา · งานทั้งรอบมี %d%%' % (
+            PNAME.get(topp, ''), round(top * 100),
+            round(_demand[topp] / _dtot * 100)) if n else '',
         'อยู่ pool จ่ายข้อสอบ': 'ใช่' if st.get('Distributor_Pool') == 'TRUE' else '',
         'คุมสอบได้': 'ใช่' if st.get('Invig_Eligible') == 'TRUE' else '',
     })
@@ -315,7 +342,10 @@ for e, note in [
         continue
     load_rows.append({
         'อีเมล': e, 'ชื่อ': contacts.get(e, {}).get('Name', e),
-        'จำนวนเวร (คุมสอบ+จ่ายข้อสอบ)': 0, 'อยู่ pool จ่ายข้อสอบ': note, 'คุมสอบได้': '',
+        'จำนวนเวร (คุมสอบ+จ่ายข้อสอบ)': 0, 'เช้า P1': 0, 'บ่าย P2': 0, 'เย็น P3': 0,
+        'จำนวนวันที่ต่างกัน': 0, 'กระจุกที่ช่วงเดียว': '', 'ช่วงที่ได้บ่อยสุด': '',
+        'เทียบส่วนผสมของงานทั้งรอบ': '',
+        'อยู่ pool จ่ายข้อสอบ': note, 'คุมสอบได้': '',
     })
 df_load = pd.DataFrame(load_rows).sort_values('จำนวนเวร (คุมสอบ+จ่ายข้อสอบ)', ascending=False)
 
