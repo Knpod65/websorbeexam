@@ -169,7 +169,33 @@ function planRooms_(ctx) {
                 ' แต่ยังไม่มีห้องในโซนนั้นที่ว่าง ' + date + ' ' + start + '–' + end });
       return;
     }
-    const picked = pickRooms_(students, free);
+    let picked = pickRooms_(students, free);
+
+    /* ⭐ ตอนที่ "ไม่ขอคนคุม" = อาจารย์ดูแลเองคนเดียว จึงต้องอยู่ห้องเดียวเท่านั้น
+       ถ้าปล่อยให้แยกห้อง ห้องที่สองจะไม่มีใครอยู่เลย เพราะคนคนเดียวอยู่สองห้องไม่ได้
+       ไม่ใช่กฎใหม่ที่ตั้งขึ้นมา แต่เป็นผลที่ตามมาจากธง Needs_Invigilator = ไม่
+       (เช่น 213362 ตอน 701+702 ที่ ผศ.ดร.ภูมิศร์ คุมเอง · 140104 ที่อาจารย์ดูแลเอง)
+       หาห้องเดียวที่พอไม่ได้ ต้องยกขึ้นทะเบียนปัญหาให้คนตัดสิน
+       ไม่ใช่แยกห้องเงียบ ๆ แล้วได้ตารางที่ดูครบแต่ของจริงไม่มีคนเฝ้า */
+    const mustBeOneRoom = String(sec.Is_Extra) === 'TRUE' &&
+      String(sec.Needs_Invigilation).toUpperCase() !== 'TRUE';
+    if (mustBeOneRoom && picked && picked.length > 1) {
+      const fits = free.filter(function (r) { return usableSeats_(r.seats) >= students; })
+                       .sort(function (a, b) { return usableSeats_(a.seats) - usableSeats_(b.seats); });
+      if (fits.length) {
+        picked = [fits[0]];
+      } else {
+        const best = free.reduce(function (m, r) {
+          return Math.max(m, usableSeats_(r.seats));
+        }, 0);
+        problems.push({ code: 'EXTRA_NEEDS_ONE_ROOM', key: key,
+          detail: 'ตอน ' + key + ' (' + students + ' คน) ' + date + ' ' + start + '–' + end +
+                  ' ไม่ขอคนคุม อาจารย์ดูแลเอง จึงต้องอยู่ห้องเดียว ' +
+                  'แต่ห้องว่างที่ใหญ่สุดตอนนั้นรับได้ ' + best + ' คน ขาดอีก ' +
+                  (students - best) + ' ที่นั่ง — ต้องย้ายเวลา ขยายห้อง หรือขอคนคุมเพิ่ม' });
+        return;
+      }
+    }
 
     if (!picked || !picked.length) {
       problems.push({ code: 'ROOM_SEATS_SHORT', key: key,

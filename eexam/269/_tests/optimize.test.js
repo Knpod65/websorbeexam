@@ -1498,5 +1498,61 @@ console.log('\n── T) ความสม่ำเสมอของกลุ�
     'T: ตอนเลือกคนคุมสอบ ไม่เอาโควตาจ่ายข้อสอบมาคิด');
 }
 
+console.log('\n── U) ตอนที่ไม่ขอคนคุม ต้องอยู่ห้องเดียว ──');
+{
+  const R = [{ code: 'BIG', seats: 60, zone: 'PS' }, { code: 'S1', seats: 30, zone: 'PS' },
+             { code: 'S2', seats: 30, zone: 'PS' }];
+  const mk = function (students, needInvig) {
+    return [{ Section_Key: 'EXTRA|X', Course_Code: '999999', Sec: '701', Lab: '000',
+              Course_Title: 'อาจารย์ดูแลเอง', Exam_Date: '2027-01-04',
+              Start_Time: '12:00', End_Time: '15:00', Students: students,
+              Responsible_Email: 'own@test.local', Include: 'TRUE',
+              Is_Extra: 'TRUE', Extra_Kind: 'ตอนสร้างใหม่',
+              Needs_Invigilation: needInvig ? 'TRUE' : 'FALSE',
+              Needs_Distributor: 'FALSE' }];
+  };
+  const run = function (students, needInvig) {
+    return planRooms_({ sections: mk(students, needInvig), rooms: R, roster: {}, slotMap: {},
+                        contacts: { 'own@test.local': { Type: 'faculty' } } });
+  };
+
+  // 45 คน ห้องใหญ่รับได้ (60−2=58) → ต้องได้ห้องเดียว
+  const a = run(45, false);
+  check(a.allocations.length === 1, 'U: ไม่ขอคนคุม + มีห้องเดียวที่พอ → ไม่แยกห้อง');
+  check(a.allocations[0].room === 'BIG', 'U: เลือกห้องที่พอจริง');
+  check(a.problems.length === 0, 'U: ไม่มีปัญหาเมื่อหาห้องเดียวได้');
+
+  // ตอนปกติ (ขอคนคุม) 45 คน ยังแยกห้องได้ตามเดิม ไม่ถูกกฎใหม่กระทบ
+  const b = run(45, true);
+  check(b.allocations.length >= 1, 'U: ตอนที่ขอคนคุม ยังทำงานเหมือนเดิม');
+
+  // 90 คน ไม่มีห้องเดียวที่พอ → ต้องขึ้นปัญหา ห้ามแยกเงียบ ๆ
+  const c = run(90, false);
+  check(c.allocations.length === 0, 'U: หาห้องเดียวไม่ได้ → ไม่จัดห้องให้เลย');
+  check(c.problems.length === 1 && c.problems[0].code === 'EXTRA_NEEDS_ONE_ROOM',
+    'U: ยก EXTRA_NEEDS_ONE_ROOM ขึ้นทะเบียนปัญหา');
+  check(/ขาดอีก \d+ ที่นั่ง/.test(c.problems[0].detail),
+    'U: บอกด้วยว่าขาดอีกกี่ที่นั่ง จะได้ตัดสินใจได้');
+
+  // หลายตอนของอาจารย์คนเดียวกัน ช่วงเดียวกัน → รวมเป็นห้องเดียว
+  const two = [
+    { Section_Key: 'EXTRA|A', Course_Code: '213362', Sec: '701', Lab: '000',
+      Course_Title: 'ตอน 701', Exam_Date: '2027-01-04', Start_Time: '12:00', End_Time: '15:00',
+      Students: 19, Responsible_Email: 'own@test.local', Include: 'TRUE',
+      Is_Extra: 'TRUE', Needs_Invigilation: 'FALSE', Needs_Distributor: 'FALSE' },
+    { Section_Key: 'EXTRA|B', Course_Code: '213362', Sec: '702', Lab: '000',
+      Course_Title: 'ตอน 702', Exam_Date: '2027-01-04', Start_Time: '12:00', End_Time: '15:00',
+      Students: 26, Responsible_Email: 'own@test.local', Include: 'TRUE',
+      Is_Extra: 'TRUE', Needs_Invigilation: 'FALSE', Needs_Distributor: 'FALSE' }];
+  const m = mergeFacultySections_(two, R);
+  check(m.sections.length === 1, 'U: อาจารย์คนเดียวกัน ช่วงเดียวกัน → รวมเป็นตอนเดียว');
+  check(m.sections[0].Students === 45, 'U: จำนวนคนรวมกันถูก');
+  check(m.sections[0].Needs_Invigilation === 'FALSE',
+    'U: ทั้งสองตอนไม่ขอคนคุม ตอนที่รวมแล้วก็ต้องไม่ขอ');
+  const mr = planRooms_({ sections: m.sections, rooms: R, roster: {}, slotMap: {},
+                          contacts: { 'own@test.local': { Type: 'faculty' } } });
+  check(mr.allocations.length === 1, 'U: ตอนที่รวมแล้วได้ห้องเดียวจริง');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);
