@@ -1447,5 +1447,56 @@ console.log('\n── R) ส่วนผสมรายคนในรอบน�
     OPT.PENALTY.WEEKEND_NEW_BLOCK + ') — ส่วนผสมห้ามดันใครไปเสียสุดสัปดาห์เพิ่ม');
 }
 
+console.log('\n── S) คนจ่ายข้อสอบช่วยคุม · นับเป็น 1 เวร ──');
+{
+  // กฎ: โซนที่มีห้องต้องส่งเพียงห้องเดียว คนจ่ายข้อสอบอยู่คุมห้องนั้นต่อได้
+  check(distCanInvigilate_(1) === true, 'S: โซนห้องเดียว → ช่วยคุมได้');
+  check(distCanInvigilate_(2) === false, 'S: สองห้องขึ้นไป → ต้องเดินส่ง ช่วยคุมไม่ได้');
+  check(distCanInvigilate_(0) === false, 'S: ไม่มีห้องต้องส่ง → ไม่มีอะไรให้ช่วย');
+
+  // แต่ถ้านักศึกษาน้อยจนอาจารย์คนเดียวครบโควตา เขาไม่ได้ช่วยอะไร
+  check(quotaFor_(4) === 1, 'S: 4 คน ต้องมีคนคุม 1');
+  check(staffNeeded_(4, 1, 0) === 0, 'S: 4 คน + อาจารย์ → ไม่ต้องใช้พนักงานอยู่แล้ว');
+  check(staffNeeded_(4, 1, 1) === staffNeeded_(4, 1, 0),
+    'S: คนจ่ายข้อสอบไม่ได้ลดภาระเลย → ห้ามติดป้ายว่าช่วยคุม');
+  // 56 คน = โควตา 2 อาจารย์ 1 → ขาด 1 คนจ่ายข้อสอบเติมพอดี
+  check(staffNeeded_(56, 1, 0) === 1 && staffNeeded_(56, 1, 1) === 0,
+    'S: 56 คน อาจารย์ 1 → คนจ่ายข้อสอบเติมแล้วไม่ต้องหาพนักงานเพิ่ม');
+  // 135 คน = โควตา 3 ถึงช่วยแล้วก็ยังขาด
+  check(staffNeeded_(135, 1, 1) === 1, 'S: 135 คน ช่วยแล้วยังขาดพนักงาน 1 คน');
+
+  // ⛔ นับเป็น 1 เวร — ผลลัพธ์จริงต้องไม่มีใครได้สองใบในช่วงเดียวกัน
+  const seen = {};
+  let dup = 0;
+  asg.duties.forEach(function (d) {
+    const k = d.email + '|' + d.date + '|' + d.start;
+    if (seen[k]) dup++;
+    seen[k] = 1;
+  });
+  check(dup === 0, 'S: ไม่มีใครได้เกิน 1 เวรในช่วงเวลาเดียวกัน (ช่วยคุม = ยังนับ 1 ใบ)');
+}
+
+console.log('\n── T) ความสม่ำเสมอของกลุ่มจ่ายข้อสอบ ──');
+{
+  const base = { gapCell: {}, gapWd: {}, gapPer: {}, gapTotal: 0 };
+  const ctxOf = function (done) {
+    return { weekday: 1, period: 'P2', roleQuota: 3, roleDone: done };
+  };
+  check(pickScore_(base, ctxOf(0)) < pickScore_(base, ctxOf(1)),
+    'T: คนที่ยังไม่เคยจ่ายข้อสอบรอบนี้ มาก่อนคนที่จ่ายไปแล้ว 1 ใบ');
+  check(pickScore_(base, ctxOf(1)) < pickScore_(base, ctxOf(3)),
+    'T: ยิ่งจ่ายไปมาก ยิ่งถอยหลัง');
+  // ไม่ใช่กฎห้าม — ถ้าไม่เหลือใครก็ยังรับเกินได้
+  check(isFinite(pickScore_(base, ctxOf(9))), 'T: เกินโควตาแล้วยังรับได้ ไม่ใช่การบล็อก');
+  // แต่ต้องไม่แรงจนกลบเรื่องวันหยุด
+  check(OPT.PENALTY.ROLE_BALANCE_MAX < OPT.PENALTY.WEEKEND_SAME_BLOCK,
+    'T: เพดานการเกลี่ยบทบาท (' + OPT.PENALTY.ROLE_BALANCE_MAX + ') ต่ำกว่าโทษเสาร์ชนอาทิตย์ (' +
+    OPT.PENALTY.WEEKEND_SAME_BLOCK + ')');
+  // คนคุมสอบไม่มีโควตาบทบาท จึงต้องไม่ถูกคิดราคานี้เลย
+  check(pickScore_(base, { weekday: 1, period: 'P2', roleQuota: 0, roleDone: 5 }) ===
+        pickScore_(base, { weekday: 1, period: 'P2', roleQuota: 0, roleDone: 0 }),
+    'T: ตอนเลือกคนคุมสอบ ไม่เอาโควตาจ่ายข้อสอบมาคิด');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

@@ -1701,6 +1701,78 @@ function applySlotDecision_(session, sectionKey, value, custom, who) {
   return 'ใช้ ' + slot.date + ' ' + slot.start + '–' + slot.end + ' (' + src + ')';
 }
 
+/**
+ * กรอกอาจารย์ผู้รับผิดชอบให้ตอนที่ต้นทางไม่มีชื่อมา
+ *
+ * ทำไมต้องมี: e-EXAM บางตอนไม่มี Responsible_Email เลย (ยังไม่ได้มอบหมาย หรือ
+ * ตกหล่นตอนกรอก) ถ้าปล่อยว่าง ตอนนั้นจะไม่มี "อาจารย์คุมวิชาตนเอง" แล้ว optimize
+ * ต้องหาพนักงานมาคุมเต็มโควตา ทั้งที่ความจริงมีอาจารย์อยู่
+ * เช่น 127101 ตอน 001 (77 คน) = โควตา 3 → ถ้าไม่มีอาจารย์ต้องใช้พนักงาน 3 คนแทนที่จะเป็น 2
+ *
+ * ⚠️ ต้นทาง e-EXAM อ่านอย่างเดียว ห้ามเขียนกลับ — แก้ที่ ETL_Sections ของเราเท่านั้น
+ *    ถ้าดึงข้อมูลใหม่แล้วต้นทางยังว่าง ต้องกดซ้ำ (จึงบันทึกไว้ใน ETL_Instructor_Fills ด้วย)
+ */
+function applyInstructorFill_(session, sectionKey, email, who) {
+  const dst = ssById_('DEST_SCHEDULE_ID', DEST.SCHEDULE);
+  if (isBatchLocked_(dst, session)) throw new Error('รอบ ' + session + ' ถูกล็อกอยู่ — ปลดล็อกก่อน');
+
+  const mail = String(email || '').trim().toLowerCase();
+  if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))
+    throw new Error('อีเมลไม่ถูกต้อง: ' + email);
+
+  const sh = dst.getSheetByName('ETL_Sections');
+  if (!sh) throw new Error('ยังไม่มี ETL_Sections — ดึงข้อมูลก่อน');
+  const v = sh.getDataRange().getValues();
+  const ix = {};
+  v[0].map(String).forEach(function (n, i) { ix[n] = i; });
+  if (ix.Responsible_Email === undefined)
+    throw new Error('ETL_Sections ไม่มีคอลัมน์ Responsible_Email');
+
+  let at = -1;
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][ix.Session_ID]).trim() !== session) continue;
+    if (String(v[i][ix.Section_Key]).trim() !== String(sectionKey).trim()) continue;
+    at = i; break;
+  }
+  if (at === -1) throw new Error('ไม่พบตอน ' + sectionKey + ' ในรอบ ' + session);
+
+  const before = String(v[at][ix.Responsible_Email] || '');
+  sh.getRange(at + 1, ix.Responsible_Email + 1).setValue(mail);
+  if (ix.Instructor_Name !== undefined) {
+    const c = (readSheet_(getDb_(), 'Contacts') || []).filter(function (r) {
+      return String(r.Email).trim().toLowerCase() === mail;
+    })[0];
+    sh.getRange(at + 1, ix.Instructor_Name + 1).setValue(c ? String(c.Name || '') : '');
+  }
+
+  // เก็บไว้ต่างหากด้วย เพราะการดึงข้อมูลใหม่จะทับ ETL_Sections ทิ้ง
+  const FILL_COLS = ['Session_ID', 'Section_Key', 'Course_Code', 'Sec',
+                     'Responsible_Email', 'Was_Before', 'Filled_By', 'Filled_At'];
+  const fs = ensureSheet_(dst, 'ETL_Instructor_Fills', FILL_COLS, TXT_ID);
+  const fv = fs.getDataRange().getValues();
+  const fi = {};
+  fv[0].map(String).forEach(function (n, i) { fi[n] = i; });
+  let fat = -1;
+  for (let i = 1; i < fv.length; i++) {
+    if (String(fv[i][fi.Session_ID]).trim() === session &&
+        String(fv[i][fi.Section_Key]).trim() === String(sectionKey).trim()) { fat = i; break; }
+  }
+  const row = new Array(FILL_COLS.length).fill('');
+  row[fi.Session_ID] = session;
+  row[fi.Section_Key] = String(sectionKey);
+  row[fi.Course_Code] = code_(v[at][ix.Course_Code]);
+  row[fi.Sec] = pad3_(v[at][ix.Sec]);
+  row[fi.Responsible_Email] = mail;
+  row[fi.Was_Before] = before;
+  row[fi.Filled_By] = who;
+  row[fi.Filled_At] = now_();
+  if (fat === -1) fs.appendRow(row);
+  else fs.getRange(fat + 1, 1, 1, FILL_COLS.length).setValues([row]);
+
+  return mail ? ('ใส่ ' + mail + ' ให้ ' + sectionKey + ' แล้ว')
+              : ('ล้างอาจารย์ของ ' + sectionKey + ' แล้ว');
+}
+
 /* ── ตอนเพิ่ม: สร้าง/แก้/ปิด จากหน้าเว็บ ──
    เดิมทำได้เฉพาะในชีต ซึ่งแปลว่าคนที่ดูแลจริงต้องออกจากระบบไปแก้มือ
    เคสที่ต้องใช้: วิชาสอบออนไลน์แต่ขอห้องเผื่อคนมาสอบที่คณะ ·

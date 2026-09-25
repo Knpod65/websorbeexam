@@ -2147,6 +2147,16 @@ function vEtl(){
       SC.map(slotCard).join(''),'t-etl4b');
   }
 
+  /* ④b ตอนที่ไม่มีอาจารย์ผู้รับผิดชอบ
+     ต้นทางบางตอนไม่มีชื่ออาจารย์มาเลย ถ้าปล่อยไว้ optimize จะไม่มี "อาจารย์คุมวิชาตนเอง"
+     แล้วต้องหาพนักงานมาคุมเต็มโควตา ทั้งที่ความจริงมีอาจารย์อยู่ */
+  var MI=S.missingInstructor||[];
+  if(MI.length){
+    h+=box('s12','④b ตอนที่ยังไม่มีอาจารย์ผู้รับผิดชอบ',
+      'ต้นทางไม่ได้ส่งชื่อมา '+MI.length+' ตอน — ถ้าไม่กรอก ต้องใช้พนักงานคุมเต็มโควตา',
+      MI.map(instrRow).join(''),'t-etl4c');
+  }
+
   h+=box('s12','⑤ คอมเมนต์จากตอนกลุ่ม other',
     m.pendingAction?('ยังไม่ได้เลือกสิ่งที่จะทำ '+m.pendingAction+' รายการ'):'จัดการครบแล้ว',
     S.comments.length? (S.comments.map(function(x){
@@ -2232,6 +2242,31 @@ function op(v,l,cur){return '<option value="'+esc(v)+'"'+(v===cur?' selected':''
  * จึงต้องเห็นทั้งสองฝั่งพร้อมกัน และเห็นว่าตอนนี้ระบบกำลังใช้ฝั่งไหนอยู่
  * ห้ามซ่อนฝั่งที่ไม่ได้ใช้ เพราะนั่นคือคำตอบที่อาจารย์กรอกมาจริง ๆ
  */
+function instrRow(x){
+  var lk=D.etl.locked;
+  var opts=(typeof PEOPLE!=='undefined'?PEOPLE:[]).filter(function(p){return p.type==='faculty';});
+  return '<div class="duty act"><div class="body">'+
+    '<div><b>'+esc(x.code)+'</b> ตอน '+esc(x.sec)+' · '+esc(x.title)+'</div>'+
+    '<div class="hint" style="margin-top:3px">'+n(x.students)+' คน · '+
+      (x.date?dmy(x.date)+' '+esc(x.start)+'–'+esc(x.end):'(ยังไม่มีวันสอบ)')+
+      ' · ถ้าไม่มีอาจารย์ต้องใช้พนักงาน '+x.need+' คน (มีอาจารย์เหลือ '+(x.need-1)+')</div>'+
+    '<div class="row" style="margin-top:9px">'+
+      '<input id="mi_'+esc(x.key)+'" list="faclist" placeholder="อีเมลอาจารย์ เช่น name@cmu.ac.th" '+
+        'style="min-width:280px" '+(lk||roBlock()?'disabled':'')+'>'+
+      '<button class="btn sm" '+(lk||roBlock()?'disabled':'')+
+        ' onclick="saveInstr(\''+esc(x.key)+'\')">บันทึกอาจารย์</button>'+
+    '</div>'+
+    '<datalist id="faclist">'+opts.map(function(p){
+      return '<option value="'+esc(p.email)+'">'+esc(p.name)+'</option>';}).join('')+'</datalist>'+
+  '</div></div>';
+}
+function saveInstr(key){
+  var v=(document.getElementById('mi_'+key)||{}).value||'';
+  if(!v.trim()) return toast('ใส่อีเมลอาจารย์ก่อน',true);
+  call('apiSetSectionInstructor',[VIEWAS,SESSION,key,v.trim()],function(msg){
+    reloadEtl(msg||'บันทึกแล้ว');
+  });
+}
 function slotCard(x){
   var lk=D.etl.locked;
   var side=function(label,val,on,why){

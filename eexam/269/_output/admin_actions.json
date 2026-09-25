@@ -6,6 +6,7 @@
     "  section_overrides -> ETL_Sections.Override              (ปุ่ม 'เอาเข้า' / 'ไม่เอา' รายตอน)",
     "  slot_decisions    -> ETL_Slot_Conflicts.Decision        (การ์ด 'วันเวลาไม่ตรงกัน')",
     "  extra_sections    -> ETL_Extra_Sections                 (ฟอร์ม 'เพิ่มตอนเอง')",
+    "  instructor_overrides -> ETL_Sections.Responsible_Email  (ช่อง อาจารย์ผู้รับผิดชอบ รายตอน)",
     "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง"
   ],
   "session": "1/2569-FINAL",
@@ -393,6 +394,19 @@
       "Source": "ตารางคุมสอบภาษาอังกฤษพื้นฐาน ปลายภาค 1/2569 (19 ต.ค. 69)",
       "Created_By": "pungpoundpound@gmail.com",
       "Created_At": "2026-09-25 09:40"
+    }
+  ],
+  "instructor_overrides": [
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Section_Key": "1/2569-FINAL|127101|001|000",
+      "Course_Code": "127101",
+      "Sec": "001",
+      "Responsible_Email": "pinsuda.w@cmu.ac.th",
+      "Instructor_Name": "อ.ดร.พินสุดา วงศ์อนันต์",
+      "Reason": "ต้นทางไม่มีอาจารย์ผู้รับผิดชอบ (77 คน) — ผู้ดูแลยืนยันว่าเป็น อ.ดร.พินสุดา",
+      "Decided_By": "pungpoundpound@gmail.com",
+      "Decided_At": "2026-09-25 10:15"
     }
   ]
 }

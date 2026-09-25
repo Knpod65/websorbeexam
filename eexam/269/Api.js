@@ -208,6 +208,18 @@ function apiGetState(sessionId) {
           }).sort(function (a, b) { return a.sec.localeCompare(b.sec); })
         };
       }),
+      // ตอนที่เข้าสอบกลางแต่ไม่มีอาจารย์ผู้รับผิดชอบเลย
+      // ถ้าปล่อยไว้ optimize ต้องหาพนักงานมาคุมเต็มโควตา ทั้งที่จริงมีอาจารย์อยู่
+      missingInstructor: sections.filter(function (r) {
+        return String(r.Include).toUpperCase() === 'TRUE' &&
+               !String(r.Responsible_Email || '').trim();
+      }).map(function (r) {
+        return { key: String(r.Section_Key), code: String(r.Course_Code),
+                 sec: String(r.Sec), title: String(r.Course_Title || ''),
+                 students: Number(r.Students || 0), date: ymd_(r.Exam_Date),
+                 start: hm_(r.Start_Time), end: hm_(r.End_Time),
+                 need: quotaFor_(Number(r.Students || 0)) };
+      }),
       slotConflicts: slotConflicts.map(function (r) {
         return {
           key: String(r.Section_Key), code: String(r.Course_Code), sec: String(r.Sec),
@@ -397,6 +409,19 @@ function apiSetAction(viewAs, sessionId, sectionKey, value) {
 }
 
 /** ตัดสินว่าจะยึดวันเวลาของทะเบียน หรือของที่อาจารย์กรอก */
+/** ผู้ดูแลกรอกอาจารย์ผู้รับผิดชอบให้ตอนที่ต้นทางไม่มีชื่อมา */
+function apiSetSectionInstructor(viewAs, sessionId, sectionKey, email) {
+  return guardCap_('etl', function () {
+    assertCanAct_(viewAs, 'setSectionInstructor ' + sectionKey);
+    const session = sessionId || DEFAULT_SESSION;
+    const who = Session.getActiveUser().getEmail() || 'web';
+    const msg = applyInstructorFill_(session, clean_(sectionKey, 120),
+                                     clean_(email || '', 120), who);
+    audit_(who, 'setSectionInstructor', String(sectionKey), viewAs, email || '(ล้างค่า)');
+    return msg;
+  });
+}
+
 function apiSetSlotDecision(viewAs, sessionId, sectionKey, value, custom) {
   return guardCap_('etl', function () {
     assertCanAct_(viewAs, 'setSlotDecision ' + sectionKey);

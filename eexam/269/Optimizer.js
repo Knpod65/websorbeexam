@@ -66,7 +66,7 @@ const OPT = {
    * เช้า/บ่าย/เย็น กระทบการเดินทาง มื้ออาหาร และเรื่องที่บ้านคนละแบบกัน
    * ส่วน weekday/cell ตามมา เพื่อไม่ให้กระจายเวลาได้แต่ไปกระจุกที่วันเดิม
    */
-  SPREAD: { period: 30, weekday: 16, cell: 12, CAP: 2.3 },
+  SPREAD: { period: 30, weekday: 16, cell: 12, CAP: 2.3, OTHER: 0.5 },
   // เพดานรวมของสามแกน = 2.3 x (30+16+12) = 133 ตั้งใจให้ต่ำกว่า WEEKEND_NEW_BLOCK (140)
   // เพื่อรักษาลำดับที่ตกลงกันไว้: เรื่องวันหยุดสำคัญกว่าเรื่องส่วนผสมเสมอ
   // ไม่ว่าส่วนผสมจะเบ้แค่ไหน ก็ห้ามดันให้ใครไปเสียสุดสัปดาห์เพิ่ม
@@ -120,7 +120,14 @@ const OPT = {
     WEEKEND_HEAVY: 40,               // สัดส่วนเสาร์-อาทิตย์ ≥ 40% ของประวัติสะสม
     WEEKEND_OVER_QUOTA: 600,         // เกินโควตาวันหยุดต่อคนของรอบนี้ — แพงกว่าทุกเคส
                                      // กันคนที่โดนวันหยุด 3 จาก 4 วัน ทั้งที่ยังมีคนอื่นว่างอยู่
-    CONSECUTIVE_WEEKEND: 60          // เปิดสุดสัปดาห์ก้อนที่สอง — บวกทับ WEEKEND_NEW_BLOCK
+    CONSECUTIVE_WEEKEND: 60,         // เปิดสุดสัปดาห์ก้อนที่สอง — บวกทับ WEEKEND_NEW_BLOCK
+    // เกินโควตาเวร "เฉพาะบทบาท" ของรอบนี้ (ตอนนี้ใช้กับจ่ายข้อสอบ)
+    // กลุ่มจ่ายข้อสอบเล็กมาก (9 คน / 22 ใบ) ถ้าปล่อยให้แกนส่วนต่างตัดสินอย่างเดียว
+    // คนที่บังเอิญว่างช่วงแรก ๆ จะกวาดไปก่อน จนคนท้ายแถวเหลือ 0 ใบ
+    // ราคานี้แรงพอจะดันให้คนที่ยังไม่ครบโควตาได้ก่อนเสมอ แต่ไม่ถึงขั้นห้าม
+    // ถ้าไม่เหลือใครจริง ๆ ก็ยังรับเกินได้ ดีกว่าปล่อยให้ไม่มีคนส่งข้อสอบ
+    ROLE_EACH: 80,
+    ROLE_BALANCE_MAX: 240
   },
   WEEKEND_HEAVY_THRESHOLD: 0.40,
 
@@ -656,10 +663,21 @@ function pickScore_(st, ctx) {
   const W = OPT.FAIR_WEIGHT;
   const score = gCell * W.cell + gWd * W.weekday + gPer * W.period + gTot * W.total
     // ส่วนผสมของเขาเองในรอบนี้ — กันคนที่ยอดรวมปกติแต่โดนเย็นรัว ๆ
-    + spreadScore_(ctx.mine, ctx.roundShares, ctx.weekday, ctx.period);
+    // ชั้นหลัก = ชั้นเดียวกับที่ใช้วัดส่วนต่างข้างบน
+    //   เลือกคนคุมสอบ  → ส่วนผสมรวมทุกบทบาท
+    //   เลือกคนจ่ายข้อสอบ → ส่วนผสมของเวร "จ่ายข้อสอบ" ของเขาเอง
+    //     เพราะคนกระจายก็ต้องได้กระจาย ไม่ใช่ถึงคิวจ่ายทีไรได้เย็นวันเดิมทุกที
+    + spreadScore_(ctx.mine, ctx.roundShares, ctx.weekday, ctx.period)
+    // ชั้นรอง = อีกชั้นหนึ่ง คิดครึ่งเดียว ให้เห็นภาพรวมด้วยแต่ไม่กลบชั้นหลัก
+    + spreadScore_(ctx.mineOther, ctx.otherShares, ctx.weekday, ctx.period) * OPT.SPREAD.OTHER;
 
   let penalty = 0;
   if (ctx.adjacentSameDay) penalty += OPT.PENALTY.ADJACENT_PERIOD_SAME_DAY;
+  // ครบโควตาบทบาทของรอบนี้แล้ว — ถอยไปให้คนที่ยังไม่ครบก่อน
+  if (ctx.roleQuota) {
+    penalty += Math.min(Number(ctx.roleDone || 0) * OPT.PENALTY.ROLE_EACH,
+                        OPT.PENALTY.ROLE_BALANCE_MAX);
+  }
   if (ctx.isWeekend) {
     // เกินโควตาวันหยุดต่อคนของรอบนี้แล้ว — ถอยไปให้คนอื่นก่อนเสมอ
     if (ctx.weekendQuota && Number(st.weekendThisRound || 0) >= ctx.weekendQuota) {

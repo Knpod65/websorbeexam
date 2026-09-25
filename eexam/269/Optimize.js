@@ -331,6 +331,26 @@ function assignDuties_(ctx, slots) {
   });
   const roundShares = supplyShares_(demandRows);
 
+  /* ไม้บรรทัดของ "ชั้นจ่ายข้อสอบ" ต่างหาก — ส่วนผสมของงานจ่ายข้อสอบไม่เหมือนงานคุมสอบ
+     ช่วงที่มีห้องเยอะต้องใช้คนจ่ายหลายคน ช่วงที่มีห้องเดียวใช้คนเดียว */
+  const distDemandRows = [];
+  Object.keys(slots).forEach(function (k) {
+    const s = slots[k];
+    if (s.distributorsNeeded) {
+      distDemandRows.push({ weekday: weekdayOf_(s.date), period: s.period,
+                            count: s.distributorsNeeded });
+    }
+  });
+  const distRoundShares = supplyShares_(distDemandRows);
+
+  /* โควตาเวรจ่ายข้อสอบต่อคนในรอบนี้ — หลักเดียวกับโควตาวันหยุด
+     งานจ่ายข้อสอบทั้งรอบ หารด้วยจำนวนคนในกลุ่ม ปัดขึ้น */
+  const distNeed = distDemandRows.reduce(function (n, r) { return n + r.count; }, 0);
+  const distPoolCount = Object.keys(live).filter(function (e) {
+    return String((ctx.settings[e] || {}).Distributor_Pool).toUpperCase() === 'TRUE';
+  }).length;
+  const distQuota = distPoolCount ? Math.max(1, Math.ceil(distNeed / distPoolCount)) : 0;
+
   const keys = Object.keys(slots).sort();
   let totalNeed = 0;
   keys.forEach(function (k) {
@@ -375,7 +395,15 @@ function assignDuties_(ctx, slots) {
    */
   const distShares = ctx.distStacks.shares, distTeamRate = ctx.distStacks.teamRate;
   const liveDist = {};
-  ctx.distStacks.people.forEach(function (p) { liveDist[p.email] = JSON.parse(JSON.stringify(p)); });
+  ctx.distStacks.people.forEach(function (p) {
+    liveDist[p.email] = JSON.parse(JSON.stringify(p));
+    // ส่วนผสมของ "เวรจ่ายข้อสอบ" โดยเฉพาะ แยกจากส่วนผสมรวมทุกบทบาท
+    // คนกระจายก็ต้องได้กระจาย ไม่ใช่รับแต่เย็นวันเดิมทุกครั้งที่ถึงคิวจ่าย
+    liveDist[p.email].rTotal = 0;
+    liveDist[p.email].rPer = {};
+    liveDist[p.email].rWd = {};
+    liveDist[p.email].rCell = {};
+  });
 
   /** เลือกคนที่ควรได้เวรนี้ที่สุด — คืน null ถ้าไม่เหลือใครที่รับได้จริง */
   /* โควตาคนที่ยอมให้ได้ "เสาร์ชนอาทิตย์" — เลื่อนจุดสมดุลระหว่างสองเรื่องที่เลี่ยงพร้อมกันไม่ได้
@@ -498,7 +526,13 @@ function assignDuties_(ctx, slots) {
           consecutiveWeekend: consecutiveWeekend,
           // ส่วนผสมรายคนใช้ของ live เสมอ แม้ตอนเลือกคนจ่ายข้อสอบ
           // เพราะ "รอบนี้ฉันโดนเย็นกี่ครั้ง" ไม่ได้แยกตามบทบาท
-          mine: live[email], roundShares: roundShares
+          // ชั้นหลักต้องเป็นชั้นเดียวกับสต๊อกที่ใช้ให้คะแนน ไม่งั้นสองส่วนจะขัดกันเอง
+          mine: need === 'dist' ? liveDist[email] : live[email],
+          roundShares: need === 'dist' ? distRoundShares : roundShares,
+          mineOther: need === 'dist' ? live[email] : null,
+          otherShares: need === 'dist' ? roundShares : null,
+          roleQuota: need === 'dist' ? distQuota : 0,
+          roleDone: need === 'dist' ? Number((liveDist[email] || {}).rTotal || 0) : 0
         });
         return pickScore_(stockForScore, slotCtxForThis);
       };
@@ -578,6 +612,10 @@ function assignDuties_(ctx, slots) {
       dp.byWeekday[wd] = (dp.byWeekday[wd] || 0) + 1;
       dp.byPeriod[slot.period] = (dp.byPeriod[slot.period] || 0) + 1;
       dp.total += 1;
+      dp.rTotal = Number(dp.rTotal || 0) + 1;
+      dp.rPer[slot.period] = (dp.rPer[slot.period] || 0) + 1;
+      dp.rWd[wd] = (dp.rWd[wd] || 0) + 1;
+      dp.rCell[ck] = (dp.rCell[ck] || 0) + 1;
       attachGaps_(dp, distShares, distTeamRate);
     }
   };
@@ -638,11 +676,19 @@ function assignDuties_(ctx, slots) {
       }
       give(p, slotCtx, 'จ่ายข้อสอบ', null, z.zone);
       z.distributor = p.email;
-      // โซนห้องเดียว: คนกระจายคุมห้องนั้นไปด้วย ลดคนคุมที่ต้องหาลง 1
+      /* โซนห้องเดียว: คนกระจายส่งข้อสอบจบแล้วก็อยู่คุมห้องนั้นต่อได้เลย
+         ⚠️ นับเป็น 1 เวรเท่านั้น — เขาได้ใบ "จ่ายข้อสอบ" ใบเดียว ไม่มีใบคุมสอบซ้อน
+            เพราะเป็นงานต่อเนื่องในห้องเดียวกัน ไม่ใช่สองงาน
+         ⚠️ ถ้านักศึกษาน้อยจนอาจารย์คนเดียวก็ครบโควตาแล้ว เขาไม่ได้ช่วยอะไรเลย
+            (staffNeeded_ คืน 0 เท่ากันทั้งคู่) จึงห้ามติดป้ายว่าเขาช่วยคุม
+            ไม่งั้นรายงานจะบอกว่ามีคนคุม 2 คน ทั้งที่จริงมีอาจารย์คนเดียว */
       if (z.canAlsoInvigilate && z.distRooms.length === 1) {
-        z.distRooms[0].staffNeeded = staffNeeded_(
-          z.distRooms[0].students, z.distRooms[0].hasFaculty ? 1 : 0, 1);
-        z.distRooms[0].distHelps = p.email;
+        const r0 = z.distRooms[0];
+        const nFac = r0.hasFaculty ? 1 : 0;
+        const withoutHim = staffNeeded_(r0.students, nFac, 0);
+        const withHim = staffNeeded_(r0.students, nFac, 1);
+        r0.staffNeeded = withHim;
+        if (withHim < withoutHim) r0.distHelps = p.email;
       }
     });
 

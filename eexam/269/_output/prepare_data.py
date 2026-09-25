@@ -185,6 +185,9 @@ with open('admin_actions.json', encoding='utf-8') as f:
 admin_choice = {str(x['Course_Code']): x for x in ADMIN.get('course_choices', [])}
 admin_override = {str(x['Section_Key']): x for x in ADMIN.get('section_overrides', [])}
 admin_slot = {str(x['Section_Key']): x for x in ADMIN.get('slot_decisions', [])}
+# อาจารย์ผู้รับผิดชอบที่ผู้ดูแลกรอกให้ — ต้นทางบางตอนไม่มีชื่ออาจารย์มาเลย
+# ถ้าปล่อยว่าง ตอนนั้นจะไม่มี "อาจารย์คุมวิชาตนเอง" แล้วต้องใช้พนักงานเต็มโควตา
+admin_instructor = {str(x['Section_Key']): x for x in ADMIN.get('instructor_overrides', [])}
 
 # ทางเลือกที่กำลังเทียบกันอยู่ — ทับคำตัดสินปกติเฉพาะตอนที่ระบุ
 SC = (ADMIN.get('scenarios', {}) or {}).get(SCENARIO, {}) if SCENARIO else {}
@@ -383,7 +386,9 @@ for r in responses:
         'Section_Key': key, 'Course_Code': c, 'Sec': sec, 'Lab': lab,
         'Course_Title': str(r.get('Course_Title') or ''),
         'Exam_Date': date, 'Start_Time': st, 'End_Time': en, 'Students': n_use,
-        'Responsible_Email': str(r.get('Responsible_Email') or '').strip().lower(),
+        'Responsible_Email': (str((admin_instructor.get(key) or {}).get('Responsible_Email')
+                                  or r.get('Responsible_Email') or '').strip().lower()),
+        '_instructor_from_admin': key in admin_instructor,
         'Include': 'TRUE', '_own_mode': mode or '(ไม่ตอบ)',
         '_assumed': bool(assumed or ovr), '_date_source': src,
         'Room_Zone': (scenario_zone.get(key) or {}).get('Zone', ''),
@@ -696,6 +701,15 @@ out = {
     'override_log': override_log,
     'borrowed_schedule_log': borrowed_schedule_log,
     'slot_conflict_log': slot_conflict_log,
+    'missing_instructor': [
+        {'Section_Key': x['Section_Key'], 'Course_Code': x['Course_Code'],
+         'Sec': x['Sec'], 'Course_Title': x.get('Course_Title', ''),
+         'Students': x['Students'], 'Exam_Date': x['Exam_Date'],
+         'Start_Time': x['Start_Time']}
+        for x in sections_out
+        if x.get('Include') == 'TRUE' and not x.get('Responsible_Email')
+        and not str(x.get('Is_Extra', '')) == 'TRUE'
+    ],
     'admin_actions': ADMIN,
     'decision_table': decision,
 }

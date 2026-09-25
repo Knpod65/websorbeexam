@@ -307,6 +307,14 @@ for d in out['duties']:
 _dtot = sum(_demand.values()) or 1
 PNAME = {'P1': 'เช้า', 'P2': 'บ่าย', 'P3': 'เย็น'}
 
+# สต๊อกเดิมก่อนรอบนี้ — ต้องเอามารวม เพราะความเป็นธรรมวัดกันที่ยอดสะสม ไม่ใช่ยอดรอบเดียว
+_stk = {p['email']: p for p in inp['stack_people']}
+_dstk = {p['email']: p for p in inp.get('dist_stack_people', [])}
+_nowd = _Ct()
+for d in out['duties']:
+    if d['role'] == 'จ่ายข้อสอบ':
+        _nowd[d['email']] += 1
+
 load_rows = []
 all_emails = set(out['perPersonLoad'].keys())
 for e in sorted(all_emails):
@@ -326,6 +334,12 @@ for e in sorted(all_emails):
         'เทียบส่วนผสมของงานทั้งรอบ': '%s %d%% ของเขา · งานทั้งรอบมี %d%%' % (
             PNAME.get(topp, ''), round(top * 100),
             round(_demand[topp] / _dtot * 100)) if n else '',
+        'สแตคเดิมก่อนรอบนี้': int(_stk.get(e, {}).get('total', 0)),
+        'รวมสะสม (เดิม+รอบนี้)': int(_stk.get(e, {}).get('total', 0)) + n,
+        'รอบที่เคยผ่านมา': int(_stk.get(e, {}).get('rounds', 0)),
+        'จ่ายข้อสอบ รอบนี้': _nowd[e],
+        'จ่ายข้อสอบ เดิม': int(_dstk.get(e, {}).get('total', 0)),
+        'จ่ายข้อสอบ รวมสะสม': int(_dstk.get(e, {}).get('total', 0)) + _nowd[e],
         'อยู่ pool จ่ายข้อสอบ': 'ใช่' if st.get('Distributor_Pool') == 'TRUE' else '',
         'คุมสอบได้': 'ใช่' if st.get('Invig_Eligible') == 'TRUE' else '',
     })
@@ -345,6 +359,11 @@ for e, note in [
         'จำนวนเวร (คุมสอบ+จ่ายข้อสอบ)': 0, 'เช้า P1': 0, 'บ่าย P2': 0, 'เย็น P3': 0,
         'จำนวนวันที่ต่างกัน': 0, 'กระจุกที่ช่วงเดียว': '', 'ช่วงที่ได้บ่อยสุด': '',
         'เทียบส่วนผสมของงานทั้งรอบ': '',
+        'สแตคเดิมก่อนรอบนี้': int(_stk.get(e, {}).get('total', 0)),
+        'รวมสะสม (เดิม+รอบนี้)': int(_stk.get(e, {}).get('total', 0)),
+        'รอบที่เคยผ่านมา': int(_stk.get(e, {}).get('rounds', 0)),
+        'จ่ายข้อสอบ รอบนี้': 0, 'จ่ายข้อสอบ เดิม': int(_dstk.get(e, {}).get('total', 0)),
+        'จ่ายข้อสอบ รวมสะสม': int(_dstk.get(e, {}).get('total', 0)),
         'อยู่ pool จ่ายข้อสอบ': note, 'คุมสอบได้': '',
     })
 df_load = pd.DataFrame(load_rows).sort_values('จำนวนเวร (คุมสอบ+จ่ายข้อสอบ)', ascending=False)
