@@ -65,7 +65,7 @@ var AUTH_DISPATCH_ALLOWLIST = [
   'getUserProfile',
   'listMySections', 'listMySectionsWithCompleteness', 'getSectionDetail',
   'confirmResponsibility', 'saveExamResponse',
-  'listFinalSubmissions',
+  'listFinalSubmissions', 'listInstructorsForAdmin', 'getInstructorSectionsForAdmin',
   'listNotifications', 'markNotificationsRead',
   'listUsers', 'upsertUser', 'syncUsersFromEOverloadContacts',
   'triggerEtlPull',
@@ -186,28 +186,50 @@ function requestLoginOtp(email) {
   var cache = CacheService.getScriptCache();
   var issuedAt = Date.now();
   var cooldownKey = 'otp_resend:' + norm;
-  if (cache.get(cooldownKey)) {
-    return { ok: false, error: 'กรุณารอสักครู่ก่อนขอรหัสใหม่ (60 วินาที)' };
-  }
-
   var hourKey = 'otp_hourly:' + norm;
-  var hourCount = Number(cache.get(hourKey) || 0);
-  if (hourCount >= OTP_MAX_PER_HOUR) {
-    return { ok: false, error: 'ขอรหัสบ่อยเกินไป กรุณาลองใหม่ภายหลัง' };
-  }
-
   var contact = findContact_(norm);
-  if (!contact) {
-    // Do not reveal identity existence via timing/response shape; behave as if sent.
-    cache.put(cooldownKey, '1', OTP_RESEND_COOLDOWN_SEC);
-    return otpRequestMeta_(norm, issuedAt);
-  }
+  var code = '';
+  var requestId = Utilities.getUuid();
+  var otpKey = 'otp:' + norm;
 
-  var code = String(Math.floor(100000 + Math.random() * 900000));
-  var record = JSON.stringify({ hash: sha256_(code), tries: 0, issuedAt: issuedAt });
-  cache.put('otp:' + norm, record, OTP_TTL_SEC);
-  cache.put(cooldownKey, '1', OTP_RESEND_COOLDOWN_SEC);
-  cache.put(hourKey, String(hourCount + 1), 3600);
+  // CacheService's get/put operations are not atomic. Without a lock, several
+  // requests arriving together can all observe an empty cooldown and each send
+  // a different OTP. Reserve the cooldown and OTP while holding one script-wide
+  // lock; the comparatively slow mail delivery happens after releasing it.
+  var issueLock = LockService.getScriptLock();
+  if (!issueLock.tryLock(10000)) {
+    return { ok: false, error: 'ระบบกำลังประมวลผลคำขออื่น กรุณารอสักครู่แล้วลองใหม่' };
+  }
+  try {
+    if (cache.get(cooldownKey)) {
+      return { ok: false, error: 'กรุณารอสักครู่ก่อนขอรหัสใหม่ (60 วินาที)' };
+    }
+
+    var hourCount = Number(cache.get(hourKey) || 0);
+    if (hourCount >= OTP_MAX_PER_HOUR) {
+      return { ok: false, error: 'ขอรหัสบ่อยเกินไป กรุณาลองใหม่ภายหลัง' };
+    }
+
+    // Store an owner token instead of a shared "1" so a failed older request
+    // can never remove the cooldown or OTP belonging to a newer request.
+    cache.put(cooldownKey, requestId, OTP_RESEND_COOLDOWN_SEC);
+    if (!contact) {
+      // Do not reveal identity existence via timing/response shape; behave as if sent.
+      return otpRequestMeta_(norm, issuedAt);
+    }
+
+    code = String(Math.floor(100000 + Math.random() * 900000));
+    var record = JSON.stringify({
+      hash: sha256_(code),
+      tries: 0,
+      issuedAt: issuedAt,
+      requestId: requestId
+    });
+    cache.put(otpKey, record, OTP_TTL_SEC);
+    cache.put(hourKey, String(hourCount + 1), 3600);
+  } finally {
+    issueLock.releaseLock();
+  }
 
   // GmailApp + explicit from: so recipients see polsci.ecwp@gmail.com as the
   // sender (not the deploying account's own address, which was going to junk).
@@ -252,10 +274,25 @@ function requestLoginOtp(email) {
       replyTo: replyTo
     });
   } catch (err) {
-    // The user never received this code. Remove it and the resend cooldown so
-    // a transient mail failure does not lock the person out for 60 seconds.
-    cache.remove('otp:' + norm);
-    cache.remove(cooldownKey);
+    // The user never received this code. Roll back only state owned by this
+    // request; ownership checks prevent deleting a newer request's valid OTP.
+    var cleanupLock = LockService.getScriptLock();
+    if (cleanupLock.tryLock(10000)) {
+      try {
+        if (cache.get(cooldownKey) === requestId) {
+          var currentOtp = cache.get(otpKey);
+          var currentRecord = null;
+          try { currentRecord = currentOtp ? JSON.parse(currentOtp) : null; } catch (ignored) {}
+          if (currentRecord && currentRecord.requestId === requestId) cache.remove(otpKey);
+          cache.remove(cooldownKey);
+          var failedHourCount = Number(cache.get(hourKey) || 0);
+          if (failedHourCount > 1) cache.put(hourKey, String(failedHourCount - 1), 3600);
+          else cache.remove(hourKey);
+        }
+      } finally {
+        cleanupLock.releaseLock();
+      }
+    }
     return { ok: false, error: 'ส่งอีเมลไม่สำเร็จ: ' + String(err && err.message ? err.message : err) };
   }
 

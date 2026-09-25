@@ -39,6 +39,35 @@ function sectionKey_(sessionId, courseCode, sec, lab) {
   }).join('|');
 }
 
+/**
+ * Google Sheets silently auto-converts plain 'YYYY-MM-DD' strings (from
+ * opencourse import and the instructor's <input type=date>) into real Date
+ * cells. Reading those back gives a JS Date anchored to local midnight;
+ * round-tripping that through google.script.run's UTC serialization shifts
+ * it back a calendar day for any reader east of UTC (e.g. Asia/Bangkok).
+ * Reformat explicitly so the client always sees the intended calendar date.
+ */
+function normalizeDateOnly_(value) {
+  if (Object.prototype.toString.call(value) === '[object Date]' && !isNaN(value.getTime())) {
+    return Utilities.formatDate(value, Session.getScriptTimeZone() || 'Asia/Bangkok', 'yyyy-MM-dd');
+  }
+  return value || '';
+}
+
+/**
+ * Same problem as normalizeDateOnly_ but for time-only cells (e.g. '12:00').
+ * Sheets stores these as a Date anchored to its epoch (1899-12-30) with the
+ * intended wall-clock hour/minute -- reformatting with the script timezone
+ * recovers 'HH:mm' without disturbing the hour, since that's the same
+ * timezone Sheets used to build the Date on read.
+ */
+function normalizeTimeOnly_(value) {
+  if (Object.prototype.toString.call(value) === '[object Date]' && !isNaN(value.getTime())) {
+    return Utilities.formatDate(value, Session.getScriptTimeZone() || 'Asia/Bangkok', 'HH:mm');
+  }
+  return value || '';
+}
+
 /** Preserve ids such as 1/2569 when Google Sheets auto-formats them as dates. */
 function normalizeTermId_(value, examSessionId) {
   var sessionText = String(examSessionId || '').trim();
@@ -242,9 +271,9 @@ function buildSectionIndex_(includeExcluded, contextOverride) {
   sheetRowsAsObjects_(scheduleSheet).forEach(function (s) {
     var scheduleKey = String(s.Section_Key || '').trim();
     if (scheduleKey && byKey[scheduleKey]) {
-      byKey[scheduleKey].examDate = s.Exam_Date || '';
-      byKey[scheduleKey].startTime = s.Start_Time || '';
-      byKey[scheduleKey].endTime = s.End_Time || '';
+      byKey[scheduleKey].examDate = normalizeDateOnly_(s.Exam_Date);
+      byKey[scheduleKey].startTime = normalizeTimeOnly_(s.Start_Time);
+      byKey[scheduleKey].endTime = normalizeTimeOnly_(s.End_Time);
       byKey[scheduleKey].scheduleStatus = s.Status || '';
       
     }
@@ -293,11 +322,23 @@ function personNameForEmail_(email) {
 
 function writeExamResponseFields_(sheet, rowIndex, fields) {
   var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  // Read and write the response row once. The previous implementation made
+  // one Sheets API write per field (30+ round trips), which frequently left
+  // mobile clients waiting at “กำลังบันทึก” even though the data eventually
+  // arrived. A single row write is materially faster and atomic from the
+  // user's point of view.
+  var range = sheet.getRange(rowIndex, 1, 1, headers.length);
+  var row = range.getValues()[0];
   Object.keys(fields).forEach(function (k) {
     var col = headers.indexOf(k);
     if (col === -1) return;
-    sheet.getRange(rowIndex, col + 1).setValue(fields[k]);
+    row[col] = fields[k];
   });
+  try {
+    range.setValues([row]);
+  } catch (err) {
+    throw new Error('บันทึกไม่สำเร็จ: ข้อมูลบางช่องถูกปฏิเสธโดยกฎตรวจสอบข้อมูลเก่าในชีต กรุณาแจ้งผู้ดูแลระบบ');
+  }
 }
 
 function appendExamResponseRow_(sheet, section, fields) {
@@ -373,6 +414,66 @@ function listFinalSubmissions(email) {
   });
 }
 
+/** admin: every internal instructor with at least one section this session, for the drill-down directory. */
+function listInstructorsForAdmin(email) {
+  requireRole_(email, ['admin']);
+  var index = buildSectionIndex_();
+  var respByKey = {};
+  sheetRowsAsObjects_(getOrCreateTargetSheet_(TARGET_SHEETS.EXAM_RESPONSES, TARGET_SCHEMAS.Exam_Responses))
+    .forEach(function (r) { respByKey[r.Section_Key] = r; });
+
+  var byInstructor = {};
+  Object.keys(index).forEach(function (key) {
+    var s = index[key];
+    var resp = respByKey[key];
+    s.instructorEmails.forEach(function (em, i) {
+      if (!byInstructor[em]) {
+        byInstructor[em] = { email: em, name: s.instructorNames[i] || '', sectionCount: 0, submittedCount: 0 };
+      }
+      byInstructor[em].sectionCount++;
+      if (resp && ['submitted', 'approved', 'locked'].indexOf(String(resp.Status)) !== -1) {
+        byInstructor[em].submittedCount++;
+      }
+    });
+  });
+  return Object.keys(byInstructor).map(function (em) {
+    var it = byInstructor[em];
+    return {
+      email: it.email,
+      name: it.name || personNameForEmail_(it.email),
+      sectionCount: it.sectionCount,
+      submittedCount: it.submittedCount
+    };
+  }).sort(function (a, b) { return String(a.name || a.email).localeCompare(String(b.name || b.email), 'th'); });
+}
+
+/** admin: every section a given instructor is on, for the drill-down directory (any status, not just final). */
+function getInstructorSectionsForAdmin(email, instructorEmail) {
+  requireRole_(email, ['admin']);
+  var norm = normalizeEmail_(instructorEmail);
+  var index = buildSectionIndex_();
+  var respByKey = {};
+  sheetRowsAsObjects_(getOrCreateTargetSheet_(TARGET_SHEETS.EXAM_RESPONSES, TARGET_SCHEMAS.Exam_Responses))
+    .forEach(function (r) { respByKey[r.Section_Key] = r; });
+
+  var out = [];
+  Object.keys(index).forEach(function (key) {
+    var s = index[key];
+    if (s.instructorEmails.indexOf(norm) === -1) return;
+    var resp = respByKey[key];
+    out.push({
+      sectionKey: key, courseCode: s.courseCode, sec: s.sec, lab: s.lab, sectionLabel: s.sectionLabel,
+      courseTitle: s.courseTitle, students: s.students,
+      status: resp ? resp.Status : 'not_started',
+      responsibleEmail: resp ? resp.Responsible_Email : null,
+      responsibleName: resp ? personNameForEmail_(resp.Responsible_Email) : '',
+      completeness: computeCompleteness_(resp),
+      updatedAt: resp ? resp.Updated_At : null
+    });
+  });
+  return out;
+}
+
 function getSectionDetail(email, sectionKey) {
   var index = buildSectionIndex_();
   var section = index[sectionKey];
@@ -397,7 +498,10 @@ function getSectionDetail(email, sectionKey) {
     return Object.assign({}, row, { Actor_Name: personNameForEmail_(row.Actor_Email) });
   });
   var responseForClient = found.row ? Object.assign({}, found.row, {
-    Responsible_Name: personNameForEmail_(found.row.Responsible_Email)
+    Responsible_Name: personNameForEmail_(found.row.Responsible_Email),
+    Requested_Exam_Date: normalizeDateOnly_(found.row.Requested_Exam_Date),
+    Requested_Start_Time: normalizeTimeOnly_(found.row.Requested_Start_Time),
+    Requested_End_Time: normalizeTimeOnly_(found.row.Requested_End_Time)
   }) : null;
   return {
     section: section,
@@ -503,8 +607,17 @@ function saveExamResponse(email, sectionKey, payload, submit) {
       fields.Status = 'draft';
     }
     writeExamResponseFields_(found.sheet, found.rowIndex, fields);
+    SpreadsheetApp.flush();
+    var saved = loadExamResponse_(sectionKey).row || {};
+    if (submit && String(saved.Status || '') !== 'submitted') {
+      throw new Error('บันทึกข้อมูลแล้ว แต่ยังไม่สามารถยืนยันเป็นฉบับใช้งานได้ กรุณาลองกดยืนยันอีกครั้ง');
+    }
     logAudit_(email, submit ? 'EXAM_RESPONSE_SUBMITTED' : 'EXAM_RESPONSE_SAVED', sectionKey, '', found.row, fields);
-    return { ok: true, status: fields.Status || found.row.Status };
+    return {
+      ok: true,
+      status: saved.Status || fields.Status || found.row.Status,
+      submittedAt: saved.Submitted_At || fields.Submitted_At || ''
+    };
   } finally {
     lock.releaseLock();
   }
@@ -519,6 +632,11 @@ function valueOrExisting_(payload, key, existingValue) {
 
 function validateExamSubmission_(row) {
   if (!row.Exam_Mode) throw new Error('กรุณาเลือกรูปแบบการจัดสอบ');
+  // Only a central (registrar-scheduled) exam needs room/print/material
+  // logistics -- every other mode (online, in-class, self-arranged, other,
+  // no exam) is outside the exam-schedule table this workflow exists to
+  // support, so nothing further is required once the mode itself is picked.
+  if (row.Exam_Mode !== 'central') return;
   if (!row.Schedule_Confirmed) throw new Error('กรุณายืนยันวันและเวลาสอบ');
   if (String(row.Schedule_Confirmed) === 'no') {
     if (!row.Requested_Exam_Date || !row.Schedule_Change_Reason) {
@@ -529,14 +647,11 @@ function validateExamSubmission_(row) {
   if (String(row.Student_List_Confirmed) === 'no' && !row.Student_Notes) {
     throw new Error('กรุณาระบุหมายเหตุเกี่ยวกับรายชื่อนักศึกษา');
   }
-  if (row.Exam_Mode === 'no_exam') return;
-  if (row.Exam_Mode === 'central') {
-    var roomCount = Number(row.Expected_Room_Count);
-    if (!row.Room_Type) throw new Error('กรุณาระบุประเภทห้องที่ต้องการ');
-    if (row.Expected_Room_Count === '' || row.Expected_Room_Count === null || row.Expected_Room_Count === undefined ||
-        !isFinite(roomCount) || roomCount < 1 || Math.floor(roomCount) !== roomCount) {
-      throw new Error('กรุณาระบุจำนวนห้องโดยประมาณเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป');
-    }
+  var roomCount = Number(row.Expected_Room_Count);
+  if (!row.Room_Type) throw new Error('กรุณาระบุประเภทห้องที่ต้องการ');
+  if (row.Expected_Room_Count === '' || row.Expected_Room_Count === null || row.Expected_Room_Count === undefined ||
+      !isFinite(roomCount) || roomCount < 1 || Math.floor(roomCount) !== roomCount) {
+    throw new Error('กรุณาระบุจำนวนห้องโดยประมาณเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป');
   }
   if (!row.Material_Source) throw new Error('กรุณาระบุวิธีจัดเตรียมข้อสอบ');
   var bluebooks = Number(row.Bluebooks_Per_Student);
@@ -1008,13 +1123,14 @@ function backfillActiveSessionResponsibilities() {
 function computeCompleteness_(resp) {
   if (!resp) return 0;
   if (['submitted', 'approved', 'locked'].indexOf(String(resp.Status)) !== -1) return 100;
+  var isCentral = resp.Exam_Mode === 'central';
   var checks = [
     !!resp.Responsible_Email,
     !!resp.Exam_Mode,
-    !!resp.Schedule_Confirmed,
-    !!resp.Student_List_Confirmed,
-    resp.Exam_Mode === 'no_exam' || !!resp.Material_Source,
-    resp.Exam_Mode === 'no_exam' || resp.Material_Source !== 'upload' || !!resp.Exam_Format,
+    !isCentral || !!resp.Schedule_Confirmed,
+    !isCentral || !!resp.Student_List_Confirmed,
+    !isCentral || !!resp.Material_Source,
+    !isCentral || resp.Material_Source !== 'upload' || !!resp.Exam_Format,
     resp.Status === 'submitted' || resp.Status === 'approved' || resp.Status === 'locked'
   ];
   var complete = checks.filter(function (value) { return value; }).length;
@@ -1657,7 +1773,12 @@ function listProgramAssignments(email) {
       TARGET_SHEETS.PROGRAM_STAFF_ASSIGNMENT,
       TARGET_SCHEMAS.Program_Staff_Assignment
     )
-  );
+  ).map(function (row) {
+    return Object.assign({}, row, {
+      Start_Date: normalizeDateOnly_(row.Start_Date),
+      End_Date: normalizeDateOnly_(row.End_Date)
+    });
+  });
 }
 
 function upsertProgramAssignment(email, payload) {
@@ -1759,4 +1880,3 @@ function endProgramAssignment(email, id) {
   }
   throw new Error('ไม่พบการมอบหมาย');
 }
-

@@ -605,8 +605,9 @@
 
   var VIEW_RPC_TIMEOUT_MS = 45000;
   var VIEW_RPC_RETRY_DELAY_MS = 1200;
+  var WRITE_RPC_TIMEOUT_MS = 55000;
 
-  function viewRpcTimeout_(promise, fnName) {
+  function viewRpcTimeout_(promise, fnName, timeoutMs) {
     return new Promise(function (resolve, reject) {
       var settled = false;
       var timer = window.setTimeout(function () {
@@ -616,7 +617,7 @@
         error.code = 'VIEW_TIMEOUT';
         error.fnName = fnName;
         reject(error);
-      }, VIEW_RPC_TIMEOUT_MS);
+      }, Number(timeoutMs) || VIEW_RPC_TIMEOUT_MS);
       promise.then(function (value) {
         if (settled) return;
         settled = true;
@@ -777,6 +778,8 @@
   // ---------------------------------------------------------------
   var otpExpiryTimer = null;
   var otpResendTimer = null;
+  var otpRequestInFlight = false;
+  var wizardSubmitInFlight = false;
 
   function validCmuEmail(email) {
     return /^[^@\s]+@cmu\.ac\.th$/i.test(String(email || '').trim());
@@ -853,16 +856,20 @@
   }
 
   function handleSendOtp() {
+    if (otpRequestInFlight) return;
     var email = document.getElementById('login-email').value.trim().toLowerCase();
     setMsg('login-msg', '');
     if (!validCmuEmail(email)) { setMsg('login-msg', 'กรุณากรอกอีเมล @cmu.ac.th ให้ถูกต้อง'); document.getElementById('login-email').focus(); return; }
     var btn = document.getElementById('btn-send-otp');
+    otpRequestInFlight = true;
     btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>กำลังส่ง...';
     gsrun('requestLoginOtp', email).then(function (res) {
+      otpRequestInFlight = false;
       btn.disabled = false; btn.textContent = 'ส่งรหัสยืนยัน (OTP)';
       if (!res.ok) { setMsg('login-msg', res.error, 'error'); return; }
       showOtpStep(email, res);
     }).catch(function (err) {
+      otpRequestInFlight = false;
       btn.disabled = false; btn.textContent = 'ส่งรหัสยืนยัน (OTP)';
       setMsg('login-msg', String(err && err.message ? err.message : err), 'error');
     });
@@ -870,17 +877,21 @@
 
   function handleResendOtp() { handleSendOtpFor(window._pendingEmail); }
   function handleSendOtpFor(email) {
+    if (otpRequestInFlight) return;
     if (!email) { backToEmailStep(); return; }
     setMsg('login-msg', '');
     var button = document.getElementById('btn-resend-otp');
+    otpRequestInFlight = true;
     button.disabled = true;
     button.innerHTML = '<span class="spinner"></span>กำลังส่ง...';
     gsrun('requestLoginOtp', email).then(function (res) {
+      otpRequestInFlight = false;
       button.textContent = 'ส่งรหัสใหม่';
       if (!res.ok) { button.disabled = false; setMsg('login-msg', res.error, 'error'); return; }
       showOtpStep(email, res);
       setMsg('login-msg', 'ส่งรหัสใหม่แล้ว กรุณาใช้รหัสล่าสุดเท่านั้น', 'ok');
     }).catch(function (err) {
+      otpRequestInFlight = false;
       button.disabled = false; button.textContent = 'ส่งรหัสใหม่';
       setMsg('login-msg', String(err && err.message ? err.message : err), 'error');
     });
@@ -1166,6 +1177,7 @@
       { id: 'overview', label: 'ศูนย์บัญชาการ', hint: 'ภาพรวมทุกหลักสูตร', icon: 'layout-dashboard' },
       { id: 'sessions', label: 'ตั้งค่าภาคและรอบสอบ', hint: 'ซิงก์ข้อมูลและเปิดรอบ', icon: 'calendar-days' },
       { id: 'collection', label: 'รายวิชาและผู้รับผิดชอบ', hint: 'ตรวจการกำหนดผู้รับผิดชอบ', icon: 'clipboard-list' },
+      { id: 'instructorDetail', label: 'รายละเอียดอาจารย์', hint: 'ดูข้อมูลที่อาจารย์แต่ละคนกรอก', icon: 'user-search' },
       { id: 'materials', label: 'ติดตามไฟล์ข้อสอบ', hint: 'รับและดาวน์โหลดไฟล์', icon: 'file-up' },
       { id: 'reports', label: 'รายงานและบันทึกการใช้งาน', hint: 'ตรวจสอบย้อนหลัง', icon: 'history' },
       { id: 'system', label: 'ผู้ใช้และสิทธิ์ดูแลหลักสูตร', hint: 'จัดการบัญชีและขอบเขตงาน', icon: 'settings-2' },
@@ -1183,6 +1195,7 @@
     programReports: renderProgramReports,
     sessions: renderSessions,
     collection: renderCollection,
+    instructorDetail: renderInstructorDirectory,
     materials: renderMaterials,
     reports: renderReports,
     system: renderSystem,
@@ -1391,13 +1404,21 @@ function statusLabel(s) {
     return size + ' B';
   }
 
+  /** Render a stored timestamp in the viewer's local time (Thai locale) instead of a raw UTC ISO string. */
+  function formatDateTime(value) {
+    if (!value) return '-';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return String(value);
+    return d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
   function examFilesHtml(files, canDelete, context) {
     files = (files || []).filter(function (file) { return String(file.Status || 'uploaded').toLowerCase() !== 'deleted'; });
     if (!files.length) return '<div class="wizard-note">ยังไม่มีไฟล์ข้อสอบ</div>';
     return '<div class="exam-file-list">' + files.map(function (file) {
       var actions = '<button type="button" class="btn-secondary" data-file-id="' + escapeHtml(file.File_ID) + '" onclick="downloadExamMaterial(this.dataset.fileId)">ดาวน์โหลด</button>';
       if (canDelete) actions += '<button type="button" class="btn-secondary" data-file-id="' + escapeHtml(file.File_ID) + '" data-context="' + escapeHtml(context || '') + '" onclick="deleteExamMaterial(this.dataset.fileId,this.dataset.context)">ลบ</button>';
-      return '<div class="file-summary"><div><strong>' + escapeHtml(file.File_Name || 'ไฟล์ข้อสอบ') + '</strong><small>ไฟล์ลำดับที่ ' + escapeHtml(file.Version || '-') + ' · ' + escapeHtml(formatFileSize(file.Size_Bytes)) + ' · อัปโหลด ' + escapeHtml(file.Uploaded_At || '-') + '</small></div><div class="row">' + actions + '</div></div>';
+      return '<div class="file-summary"><div><strong>' + escapeHtml(file.File_Name || 'ไฟล์ข้อสอบ') + '</strong><small>ไฟล์ลำดับที่ ' + escapeHtml(file.Version || '-') + ' · ' + escapeHtml(formatFileSize(file.Size_Bytes)) + ' · อัปโหลด ' + escapeHtml(formatDateTime(file.Uploaded_At)) + '</small></div><div class="row">' + actions + '</div></div>';
     }).join('') + '</div>';
   }
 
@@ -1589,7 +1610,11 @@ function statusLabel(s) {
         '<div id="wizard-file-msg" class="muted">ระบบตรวจสิทธิ์ซ้ำก่อนเก็บไฟล์ทุกครั้ง</div></div>' +
         '<div class="field-grid" style="margin-top:16px"><div><label for="w-print-sided">วิธีพิมพ์</label><select id="w-print-sided">' + optionList(['','single','double','by_range'], x.printSided, 'เลือกวิธีพิมพ์', {single:'พิมพ์หน้าเดียว',double:'พิมพ์หน้า–หลัง',by_range:'แตกต่างกันตามช่วงหน้า'}) + '</select></div>' +
         '<div><label for="w-staple-mode">การจัดชุดและการเย็บ</label><select id="w-staple-mode">' + optionList(['','staple_each','no_staple','separate_sets'], x.stapleMode, 'เลือกวิธีจัดชุด', {staple_each:'เย็บมุมทุกชุด',no_staple:'ไม่เย็บ',separate_sets:'แยกเป็นหลายชุดตามช่วงหน้า'}) + '</select></div>' +
-        '<div class="full"><label for="w-page-ranges">ช่วงหน้าที่ต้องพิมพ์</label><input id="w-page-ranges" value="' + escapeHtml(x.pageRanges) + '" placeholder="เช่น ทั้งหมด หรือ 1–5 หน้า–หลัง; 6–8 หน้าเดียว"><small class="muted">หากพิมพ์ทั้งไฟล์ให้กรอก “ทั้งหมด”</small></div></div>' +
+        '<div class="full"><label for="w-page-ranges">ช่วงหน้าที่ต้องพิมพ์</label><input id="w-page-ranges" value="' + escapeHtml(x.pageRanges) + '" placeholder="เช่น ทั้งหมด หรือ 1-3, 4, 5-8">' +
+        '<div class="wizard-note" style="margin-top:8px"><strong>วิธีกรอกช่วงหน้า</strong><br>' +
+        '• พิมพ์ทั้งไฟล์ให้กรอก “ทั้งหมด”<br>' +
+        '• ระบุเฉพาะบางหน้า ใช้ขีด (-) สำหรับหน้าต่อเนื่อง และจุลภาค (,) คั่นระหว่างช่วง เช่น <strong>1-3, 4, 5-8</strong> หมายถึง หน้า 1 ถึง 3, หน้า 4, และหน้า 5 ถึง 8<br>' +
+        '• ถ้าเลือกวิธีพิมพ์ “แตกต่างกันตามช่วงหน้า” ด้านบน ให้ระบุวิธีพิมพ์ต่อท้ายแต่ละช่วงด้วย เช่น 1-5 หน้า-หลัง; 6-8 หน้าเดียว</div></div>' +
         '<label style="margin-top:15px">หมายเหตุถึงเจ้าหน้าที่หลักสูตร (ถ้ามี)</label>' +
         '<textarea id="w-special-notes" placeholder="เช่น ไฟล์นี้เป็นฉบับแก้ไข หรือมีรายละเอียดที่เจ้าหน้าที่ควรทราบ">' + escapeHtml(x.specialInstructions) + '</textarea>';
     } else if (step === 6) {
@@ -1629,10 +1654,13 @@ function statusLabel(s) {
   }
 
   function wizardActionsHtml(w) {
-    return '<footer class="wizard-actions"><span class="autosave-status" id="autosave-status">บันทึกร่างอัตโนมัติเมื่อเปลี่ยนขั้น</span>' +
+    var isShortcutMode = w.step === 1 && !!w.draft.examMode && w.draft.examMode !== 'central';
+    return '<footer class="wizard-actions" id="wizard-actions"><span class="autosave-status" id="autosave-status">บันทึกร่างอัตโนมัติเมื่อเปลี่ยนขั้น</span>' +
       '<div>' + (w.step > 1 ? '<button class="btn-secondary" onclick="wizardPrevious()">ย้อนกลับ</button>' : '') +
       (w.step < 7
-        ? '<button class="btn-primary" style="width:auto" onclick="wizardNext()">บันทึกและถัดไป</button>'
+        ? (isShortcutMode
+            ? '<button class="btn-primary" style="width:auto" onclick="submitWizard()">ยืนยันข้อมูลฉบับใช้งาน (ไม่ต้องกรอกข้อมูลอื่นเพิ่ม)</button>'
+            : '<button class="btn-primary" style="width:auto" onclick="wizardNext()">บันทึกและถัดไป</button>')
         : '<button class="btn-primary" style="width:auto" onclick="submitWizard()">ยืนยันข้อมูลฉบับใช้งาน</button>') +
       '</div></footer>';
   }
@@ -1658,6 +1686,11 @@ function statusLabel(s) {
     for (var i = 0; i < labels.length; i++) labels[i].parentNode.classList.remove('selected');
     input.parentNode.classList.add('selected');
     if (input.name === 'w-answer-sheet-use') updateMaterialPreview();
+    if (input.name === 'w-exam-mode' && state.wizard) {
+      state.wizard.draft.examMode = input.value;
+      var footer = document.getElementById('wizard-actions');
+      if (footer) footer.outerHTML = wizardActionsHtml(state.wizard);
+    }
   }
 
   function normalizeAnswerSheetChoice(value) {
@@ -1771,11 +1804,46 @@ function statusLabel(s) {
 
   function goWizardStep(step) {
     collectWizardStep();
-    state.wizard.step = Math.max(1, Math.min(7, step));
+    var requested = Math.max(1, Math.min(7, step));
+    // Previous steps may always be reviewed. Moving forward must follow the
+    // normal Next flow so required fields cannot be bypassed by clicking the
+    // step navigation directly.
+    if (requested > state.wizard.step) {
+      showWizardError('กรุณากด “บันทึกและถัดไป” เพื่อดำเนินการตามลำดับ ระบบจะตรวจความครบถ้วนให้ก่อน', state.wizard.step);
+      return;
+    }
+    state.wizard.step = requested;
     renderSectionWizard();
   }
   function wizardPrevious() { goWizardStep(state.wizard.step - 1); }
   function wizardNext() {
+    collectWizardStep();
+    if (state.wizard.step === 1 && !state.wizard.draft.examMode) {
+      showWizardError('กรุณาเลือกรูปแบบการจัดสอบ', 1);
+      return;
+    }
+    if (state.wizard.step === 2) {
+      var schedule = state.wizard.draft;
+      if (!schedule.scheduleConfirmed) {
+        showWizardError('กรุณายืนยันวันและเวลาสอบ', 2);
+        return;
+      }
+      if (schedule.scheduleConfirmed === 'no' && (!schedule.requestedExamDate || !schedule.scheduleChangeReason)) {
+        showWizardError('การขอเปลี่ยนวันสอบต้องระบุวันที่ใหม่และเหตุผล', 2);
+        return;
+      }
+    }
+    if (state.wizard.step === 3) {
+      var roster = state.wizard.draft;
+      if (!roster.studentListConfirmed) {
+        showWizardError('กรุณาตรวจและยืนยันรายชื่อนักศึกษา', 3);
+        return;
+      }
+      if (roster.studentListConfirmed === 'no' && !roster.studentNotes) {
+        showWizardError('กรุณาระบุข้อมูลรายชื่อนักศึกษาที่คลาดเคลื่อน', 3);
+        return;
+      }
+    }
     if (state.wizard.step === 4) {
       var roomError = validateRoomStepClient();
       if (roomError) { setMsg('detail-msg', roomError); return; }
@@ -1829,17 +1897,86 @@ function statusLabel(s) {
     if (!answerSheet) return 'กรุณาเลือก “ใช้” หรือ “ไม่ใช้” กระดาษคำตอบแบบฝนมาตรฐาน';
     return '';
   }
+
+  function showWizardError(message, step) {
+    if (state.wizard && step) state.wizard.step = Math.max(1, Math.min(7, step));
+    renderSectionWizard();
+    window.setTimeout(function () {
+      setMsg('detail-msg', message);
+      var target = document.getElementById('detail-msg');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(message, 'error');
+    }, 0);
+  }
+
+  function validateWizardSubmissionClient() {
+    if (!state.wizard) return { step: 1, message: 'ไม่พบข้อมูลรายวิชาที่กำลังดำเนินการ กรุณาเปิดรายวิชาใหม่อีกครั้ง' };
+    var x = state.wizard.draft;
+    if (!x.examMode) return { step: 1, message: 'กรุณาเลือกรูปแบบการจัดสอบ' };
+    if (x.examMode !== 'central') return null;
+    if (!x.scheduleConfirmed) return { step: 2, message: 'กรุณายืนยันวันและเวลาสอบ' };
+    if (x.scheduleConfirmed === 'no' && (!x.requestedExamDate || !x.scheduleChangeReason)) {
+      return { step: 2, message: 'การขอเปลี่ยนวันสอบต้องระบุวันที่ใหม่และเหตุผล' };
+    }
+    if (!x.studentListConfirmed) return { step: 3, message: 'กรุณาตรวจและยืนยันรายชื่อนักศึกษา' };
+    if (x.studentListConfirmed === 'no' && !x.studentNotes) {
+      return { step: 3, message: 'กรุณาระบุข้อมูลรายชื่อนักศึกษาที่คลาดเคลื่อน' };
+    }
+    if (!x.roomType) return { step: 4, message: 'กรุณาเลือกประเภทห้องที่ต้องการ' };
+    if (x.expectedRoomCount === '' || !isFinite(Number(x.expectedRoomCount)) || Number(x.expectedRoomCount) < 1 || Math.floor(Number(x.expectedRoomCount)) !== Number(x.expectedRoomCount)) {
+      return { step: 4, message: 'กรุณาระบุจำนวนห้องโดยประมาณเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป' };
+    }
+    if (!x.materialSource) return { step: 5, message: 'กรุณาเลือกวิธีส่งหรือจัดเตรียมข้อสอบ' };
+    if (x.materialSource === 'upload') {
+      if (!x.examFormat) return { step: 1, message: 'กรุณาระบุประเภทข้อสอบ' };
+      if (!(state.wizard.detail.materials || []).length) return { step: 5, message: 'กรุณาอัปโหลดไฟล์ข้อสอบอย่างน้อย 1 ไฟล์' };
+      if (!x.printSided) return { step: 5, message: 'กรุณาเลือกวิธีพิมพ์ข้อสอบ' };
+      if (!x.stapleMode) return { step: 5, message: 'กรุณาเลือกวิธีจัดชุดหรือการเย็บข้อสอบ' };
+      if (!String(x.pageRanges || '').trim()) return { step: 5, message: 'กรุณาระบุช่วงหน้าที่ต้องพิมพ์ หรือกรอก “ทั้งหมด”' };
+    }
+    function validWholeNumber(value) {
+      return value !== '' && isFinite(Number(value)) && Number(value) >= 0 && Math.floor(Number(value)) === Number(value);
+    }
+    if (!validWholeNumber(x.bluebooksPerStudent)) return { step: 6, message: 'กรุณาระบุสมุดเขียนตอบต่อคน หากไม่ใช้ให้กรอก 0' };
+    if (!validWholeNumber(x.a4PerStudent)) return { step: 6, message: 'กรุณาระบุกระดาษ A4 ต่อคน หากไม่ใช้ให้กรอก 0' };
+    if (!x.answerSheetType) return { step: 6, message: 'กรุณาเลือก “ใช้” หรือ “ไม่ใช้” กระดาษคำตอบแบบฝนมาตรฐาน' };
+    return null;
+  }
+
   function submitWizard() {
+    if (wizardSubmitInFlight) return;
+    collectWizardStep();
+    var validationError = validateWizardSubmissionClient();
+    if (validationError) {
+      showWizardError(validationError.message, validationError.step);
+      return;
+    }
     openActionDialog({
       title: 'ยืนยันข้อมูลฉบับใช้งาน',
       description: 'ระบบจะใช้ข้อมูลและไฟล์ล่าสุดนี้ทันทีโดยไม่ผ่านขั้นอนุมัติ คุณสามารถกลับมาแก้ไขเซคของตนเองได้ภายหลัง',
       confirmLabel: 'ยืนยันข้อมูลฉบับใช้งาน'
     }).then(function (result) {
       if (!result) return;
-      saveWizardDraft(true).then(function () {
+      wizardSubmitInFlight = true;
+      viewRpcTimeout_(saveWizardDraft(true), 'saveExamResponse', WRITE_RPC_TIMEOUT_MS).catch(function (err) {
+        // A mobile connection may time out after the server has already
+        // committed the submission. Re-read before telling the instructor to
+        // retry, so the screen never stays indefinitely at “กำลังบันทึก”.
+        if (!isTransientViewError_(err)) throw err;
+        return callReadOnlyView_('getSectionDetail', [state.wizard.sectionKey], 0).then(function (detail) {
+          var response = detail && detail.response;
+          if (response && ['submitted','approved','locked'].indexOf(String(response.Status)) !== -1) {
+            return { status: response.Status, submittedAt: response.Submitted_At || '' };
+          }
+          throw new Error('การเชื่อมต่อขาดช่วงและยังไม่พบสถานะยืนยัน กรุณากดอีกครั้ง โดยไม่ต้องกรอกหรือแนบไฟล์ใหม่');
+        });
+      }).then(function (saved) {
+        if (!saved || saved.status !== 'submitted') throw new Error('ระบบยังไม่ได้บันทึกเป็นข้อมูลฉบับใช้งาน กรุณาลองอีกครั้ง');
         showToast('บันทึกข้อมูลและไฟล์ข้อสอบเป็นฉบับใช้งานแล้ว', 'ok');
         setActiveTab('overview');
-      });
+      }).catch(function (err) {
+        showWizardError(String(err && err.message ? err.message : err), state.wizard ? state.wizard.step : 7);
+      }).then(function () { wizardSubmitInFlight = false; });
     });
   }
   function saveWizardDraft(submit, targetStep) {
@@ -1972,6 +2109,50 @@ function statusLabel(s) {
       selectFinalSubmissionRow(0);
     });
   }
+  /** Shared read-only breakdown of a section's exam-response data, used by both the staff
+   *  "final submissions" review and the admin per-instructor drill-down. */
+  function sectionReviewPanelHtml(d, opts) {
+    opts = opts || {};
+    var response = d.response || {};
+    var reviewStudentCount = Number((d.students && d.students.length) || d.section.students || 0);
+    var reviewAnswerSheet = normalizeAnswerSheetChoice(response.Answer_Sheet_Type);
+    var isShortcutMode = !!response.Exam_Mode && response.Exam_Mode !== 'central';
+    var rows2 = !response.Exam_Mode ? [
+      { label: 'สถานะ', value: 'อาจารย์ยังไม่เริ่มกรอกข้อมูล' }
+    ] : isShortcutMode ? [
+      { label: 'ผู้รับผิดชอบ', value: personLabel(response.Responsible_Name, response.Responsible_Email) },
+      { label: 'รูปแบบการสอบ', value: labelValue(response.Exam_Mode) || '-' },
+      { label: 'หมายเหตุถึงหลักสูตร', value: response.Special_Instructions || '-' }
+    ] : [
+      { label: 'ผู้รับผิดชอบ', value: personLabel(response.Responsible_Name, response.Responsible_Email) },
+      { label: 'รูปแบบการสอบ', value: labelValue(response.Exam_Mode) || '-' },
+      { label: 'ประเภทข้อสอบ', value: response.Exam_Format || '-' },
+      { label: 'วันและเวลา', value: response.Schedule_Confirmed === 'yes' ? 'ยืนยันกำหนดเดิม' : 'มีคำขอเปลี่ยนแปลง' },
+      { label: 'รายชื่อนักศึกษา', value: response.Student_List_Confirmed === 'yes' ? 'ยืนยันว่าถูกต้อง' : (response.Student_Notes || '-') },
+      { label: 'ห้องและข้อกำหนดพิเศษ', value: roomRequirementLabel({examMode:response.Exam_Mode,roomType:response.Room_Type,expectedRoomCount:response.Expected_Room_Count,specialAccommodations:response.Special_Accommodations}) },
+      { label: 'การส่งไฟล์ข้อสอบ', value: labelValue(response.Material_Source) || '-' },
+      { label: 'วิธีพิมพ์และการจัดชุด', value: printRequirementLabel({materialSource:response.Material_Source,printSided:response.Print_Sided,stapleMode:response.Staple_Mode,pageRanges:response.Page_Ranges}) },
+      { label: 'สมุดเขียนตอบ', value: materialReviewLabel(response.Bluebooks_Per_Student, reviewStudentCount, 'เล่ม') },
+      { label: 'กระดาษ A4', value: materialReviewLabel(response.A4_Per_Student, reviewStudentCount, 'แผ่น') },
+      { label: 'กระดาษคำตอบแบบฝนมาตรฐาน', value: reviewAnswerSheet === 'use' ? materialTotal(reviewStudentCount, 1, 5) + ' แผ่น (รวมสำรอง 5%)' : (reviewAnswerSheet === 'not_use' ? 'ไม่ใช้' : 'ยังไม่ได้ระบุ') },
+      { label: 'หมายเหตุวัสดุ', value: response.Material_Notes || '-' },
+      { label: 'หมายเหตุถึงหลักสูตร', value: response.Special_Instructions || '-' }
+    ];
+    var fieldsHtml = rows2.map(function (f) {
+      return '<div class="task-item"><div><div class="task-title">' + (f.value && f.value !== '-' ? '✅ ' : '⬜ ') + escapeHtml(f.label) + '</div>' +
+        '<div class="task-detail">' + escapeHtml(f.value) + '</div></div></div>';
+    }).join('');
+    var fileHtml = examFilesHtml(d.materials || [], false, 'review');
+    var auditHtml = (d.audit || []).slice(0, 5).map(function (event) {
+      return '<div class="audit-event"><div><strong>' + escapeHtml(event.Action) + '</strong><small>' + escapeHtml(personLabel(event.Actor_Name, event.Actor_Email, 'ระบบ')) + ' · ' + escapeHtml(formatDateTime(event.Created_At)) + '</small></div><span class="muted">' + escapeHtml(event.Detail || '') + '</span></div>';
+    }).join('') || '<p class="muted">ยังไม่มีประวัติรายการ</p>';
+    return '<h2>' + escapeHtml(d.section.courseCode) + ' ตอน ' + escapeHtml(sectionDisplay(d.section)) + ' — ' + escapeHtml(d.section.courseTitle || '') + '</h2>' +
+      '<div class="review-tabs"><strong>ข้อมูลสอบ</strong></div>' + fieldsHtml +
+      '<h3 style="margin-top:18px">ไฟล์ข้อสอบ</h3>' + fileHtml +
+      '<h3 style="margin-top:18px">ประวัติการดำเนินงาน</h3>' + auditHtml +
+      (opts.footerNote ? '<div class="wizard-note" style="margin-top:14px">' + escapeHtml(opts.footerNote) + '</div>' : '');
+  }
+
   function selectFinalSubmissionRow(i) {
     beginViewRender();
     var r = state.finalSubmissionRows[i];
@@ -1980,37 +2161,9 @@ function statusLabel(s) {
     var detail = document.getElementById('review-detail');
     detail.innerHTML = '<p class="muted">กำลังโหลด...</p>';
     viewApi('getSectionDetail', r.sectionKey).then(function (d) {
-      var response = d.response || {};
-      var reviewStudentCount = Number((d.students && d.students.length) || d.section.students || 0);
-      var reviewAnswerSheet = normalizeAnswerSheetChoice(response.Answer_Sheet_Type);
-      var rows2 = [
-        { label: 'ผู้รับผิดชอบ', value: personLabel(response.Responsible_Name, response.Responsible_Email) },
-        { label: 'รูปแบบการสอบ', value: labelValue(response.Exam_Mode) || '-' },
-        { label: 'ประเภทข้อสอบ', value: response.Exam_Format || '-' },
-        { label: 'วันและเวลา', value: response.Schedule_Confirmed === 'yes' ? 'ยืนยันกำหนดเดิม' : 'มีคำขอเปลี่ยนแปลง' },
-        { label: 'รายชื่อนักศึกษา', value: response.Student_List_Confirmed === 'yes' ? 'ยืนยันว่าถูกต้อง' : (response.Student_Notes || '-') },
-        { label: 'ห้องและข้อกำหนดพิเศษ', value: roomRequirementLabel({examMode:response.Exam_Mode,roomType:response.Room_Type,expectedRoomCount:response.Expected_Room_Count,specialAccommodations:response.Special_Accommodations}) },
-        { label: 'การส่งไฟล์ข้อสอบ', value: labelValue(response.Material_Source) || '-' },
-        { label: 'วิธีพิมพ์และการจัดชุด', value: printRequirementLabel({materialSource:response.Material_Source,printSided:response.Print_Sided,stapleMode:response.Staple_Mode,pageRanges:response.Page_Ranges}) },
-        { label: 'สมุดเขียนตอบ', value: materialReviewLabel(response.Bluebooks_Per_Student, reviewStudentCount, 'เล่ม') },
-        { label: 'กระดาษ A4', value: materialReviewLabel(response.A4_Per_Student, reviewStudentCount, 'แผ่น') },
-        { label: 'กระดาษคำตอบแบบฝนมาตรฐาน', value: reviewAnswerSheet === 'use' ? materialTotal(reviewStudentCount, 1, 5) + ' แผ่น (รวมสำรอง 5%)' : (reviewAnswerSheet === 'not_use' ? 'ไม่ใช้' : 'ยังไม่ได้ระบุ') },
-        { label: 'หมายเหตุวัสดุ', value: response.Material_Notes || '-' },
-        { label: 'หมายเหตุถึงหลักสูตร', value: response.Special_Instructions || '-' }
-      ];
-      var fieldsHtml = rows2.map(function (f) {
-        return '<div class="task-item"><div><div class="task-title">' + (f.value && f.value !== '-' ? '✅ ' : '⬜ ') + escapeHtml(f.label) + '</div>' +
-          '<div class="task-detail">' + escapeHtml(f.value) + '</div></div></div>';
-      }).join('');
-      var fileHtml = examFilesHtml(d.materials || [], false, 'review');
-      var auditHtml = (d.audit || []).slice(0, 5).map(function (event) {
-        return '<div class="audit-event"><div><strong>' + escapeHtml(event.Action) + '</strong><small>' + escapeHtml(personLabel(event.Actor_Name, event.Actor_Email, 'ระบบ')) + ' · ' + escapeHtml(event.Created_At) + '</small></div><span class="muted">' + escapeHtml(event.Detail || '') + '</span></div>';
-      }).join('') || '<p class="muted">ยังไม่มีประวัติรายการ</p>';
-      detail.innerHTML = '<h2>' + escapeHtml(r.courseCode) + ' ตอน ' + escapeHtml(sectionDisplay(r)) + ' — ' + escapeHtml(r.courseTitle || '') + '</h2>' +
-        '<div class="review-tabs"><strong>ข้อมูลสอบ</strong></div>' + fieldsHtml +
-        '<h3 style="margin-top:18px">ไฟล์ข้อสอบ</h3>' + fileHtml +
-        '<h3 style="margin-top:18px">ประวัติการดำเนินงาน</h3>' + auditHtml +
-        '<div class="wizard-note" style="margin-top:14px">ข้อมูลนี้เป็นฉบับใช้งานล่าสุดของอาจารย์ผู้รับผิดชอบ เจ้าหน้าที่ไม่ต้องอนุมัติและไม่สามารถส่งกลับแก้ไข</div>';
+      detail.innerHTML = sectionReviewPanelHtml(d, {
+        footerNote: 'ข้อมูลนี้เป็นฉบับใช้งานล่าสุดของอาจารย์ผู้รับผิดชอบ เจ้าหน้าที่ไม่ต้องอนุมัติและไม่สามารถส่งกลับแก้ไข'
+      });
     });
   }
 
@@ -2516,7 +2669,7 @@ function renderMyResponseTab() {
       if (String(rows[i].Session_ID) === String(termId)) { latest = rows[i]; break; }
     }
     statusEl.innerHTML = latest
-      ? '<strong>ซิงก์ล่าสุด:</strong> ' + escapeHtml(latest.Pulled_At || '-') +
+      ? '<strong>ซิงก์ล่าสุด:</strong> ' + escapeHtml(formatDateTime(latest.Pulled_At)) +
         ' · วิชา–ตอน ' + escapeHtml(latest.Courses_Count || 0) +
         ' · จับคู่ได้ ' + escapeHtml(latest.Matched_Count || 0) +
         ' · นอก Contacts ' + escapeHtml(latest.Unmatched_Count || 0)
@@ -2677,6 +2830,60 @@ function renderMyResponseTab() {
     });
   }
 
+  /** ----- admin: per-instructor drill-down (browse by person -> their sections -> full detail) ----- */
+  function renderInstructorDirectory() {
+    beginViewRender();
+    viewApi('listInstructorsForAdmin').then(function (rows) {
+      state.instructorDirectoryRows = rows;
+      var intro = pageIntroHtml('พื้นที่ตรวจสอบของผู้ดูแลระบบ', 'รายละเอียดอาจารย์', 'เลือกอาจารย์เพื่อดูวิชา–ตอนที่รับผิดชอบ และเปิดดูข้อมูลที่กรอกไว้ทั้งหมดของแต่ละเซค');
+      if (!rows.length) { document.getElementById('main').innerHTML = intro + cardWrap('รายชื่ออาจารย์', '<p class="muted">ยังไม่พบอาจารย์ที่มีวิชา–ตอนในรอบนี้</p>'); return; }
+      var listHtml = rows.map(function (r, i) {
+        return '<button type="button" class="task-item" style="width:100%;cursor:pointer;text-align:left" onclick="selectInstructorDirectoryRow(' + i + ')"><div><div class="task-title">' + escapeHtml(r.name || r.email) + '</div>' +
+          '<div class="task-detail">' + escapeHtml(r.email) + ' · ' + r.sectionCount + ' เซค · ส่งแล้ว ' + r.submittedCount + '</div></div></button>';
+      }).join('');
+      document.getElementById('main').innerHTML = intro + '<div class="stat-grid">' + statCard('อาจารย์ทั้งหมด', rows.length) +
+        statCard('เซครวม', rows.reduce(function (sum, r) { return sum + r.sectionCount; }, 0)) + '</div><div class="two-col">' +
+        cardWrap('รายชื่ออาจารย์ (' + rows.length + ')', listHtml) +
+        '<div class="content-card" id="instructor-directory-detail"></div>' +
+        '</div>';
+      selectInstructorDirectoryRow(0);
+    });
+  }
+  function selectInstructorDirectoryRow(i) {
+    beginViewRender();
+    var person = state.instructorDirectoryRows[i];
+    if (!person) return;
+    state.instructorDirectoryIndex = i;
+    state.instructorDirectorySections = null;
+    var detail = document.getElementById('instructor-directory-detail');
+    detail.innerHTML = '<p class="muted">กำลังโหลด...</p>';
+    viewApi('getInstructorSectionsForAdmin', person.email).then(function (sections) {
+      state.instructorDirectorySections = sections;
+      var sectionsHtml = tableHtml(sections, [
+        { key: 'courseCode', label: 'รหัสวิชา' }, { key: 'sec', label: 'Sec (Lec-Lab)', fmt: sectionDisplay },
+        { key: 'courseTitle', label: 'ชื่อวิชา' },
+        { key: 'status', label: 'สถานะ', fmt: function (r) { return statusLabel(r.status); } },
+        { key: 'completeness', label: 'ความครบถ้วน', fmt: function (r) { return progressBar(r.completeness); } },
+        { key: 'responsibleName', label: 'ผู้รับผิดชอบ', fmt: function (r) { return escapeHtml(personLabel(r.responsibleName, r.responsibleEmail, 'ยังไม่มีผู้รับผิดชอบ')); } },
+        { key: 'action', label: '', fmt: function (r) {
+          return '<button type="button" class="btn-secondary" data-section-key="' + escapeHtml(r.sectionKey) + '" onclick="openInstructorDirectorySectionDetail(this.dataset.sectionKey)">รายละเอียดเพิ่มเติม</button>';
+        } }
+      ]);
+      detail.innerHTML = '<h2>' + escapeHtml(person.name || person.email) + '</h2><p class="muted">' + escapeHtml(person.email) + '</p>' +
+        sectionsHtml + '<div id="instructor-directory-section-detail" style="margin-top:18px"></div>';
+    });
+  }
+  function openInstructorDirectorySectionDetail(sectionKey) {
+    var host = document.getElementById('instructor-directory-section-detail');
+    if (!host) return;
+    host.innerHTML = '<p class="muted">กำลังโหลด...</p>';
+    viewApi('getSectionDetail', sectionKey).then(function (d) {
+      host.innerHTML = '<hr style="margin:18px 0">' + sectionReviewPanelHtml(d, {
+        footerNote: 'มุมมองสำหรับผู้ดูแลระบบ แสดงข้อมูลปัจจุบันไม่ว่าจะยืนยันฉบับใช้งานแล้วหรือยังเป็นฉบับร่าง'
+      });
+    });
+  }
+
   /** ----- admin: materials ----- */
   function renderMaterials() {
     beginViewRender();
@@ -2787,7 +2994,7 @@ function renderMyResponseTab() {
         '<div class="stat-grid">' + statCard('วิชา–ตอนทั้งหมด', overview.total || 0) + statCard('ข้อมูลฉบับใช้งาน', overview.readiness.reviewed || 0) +
         statCard('บันทึกล่าสุด', rows.length) + statCard('ประเภทกิจกรรม', Object.keys(actionCounts).length) + '</div>' +
         tableToolbarHtml('ค้นหาผู้ใช้ การกระทำ หรือรายการ', 'audit-table') + '<div id="audit-table-wrap">' + cardWrap('บันทึกการใช้งานล่าสุด', tableHtml(rows, [
-        { key: 'Created_At', label: 'เวลา' }, { key: 'Actor_Email', label: 'ผู้ทำรายการ' }, { key: 'Action', label: 'การกระทำ' },
+        { key: 'Created_At', label: 'เวลา', fmt: function (r) { return escapeHtml(formatDateTime(r.Created_At)); } }, { key: 'Actor_Email', label: 'ผู้ทำรายการ' }, { key: 'Action', label: 'การกระทำ' },
         { key: 'Entity_Key', label: 'รายการ' }, { key: 'Detail', label: 'รายละเอียด' }
       ])) + '</div>';
       attachIdToFirstTable('audit-table-wrap', 'audit-table');
