@@ -1215,6 +1215,55 @@ console.log('\n── O) ไปสอบที่ตึกคณะอื่น 
     check(asgP.shortages.some(x => x.code === 'STAFF_SHORT'),
       'O: ถ้าเหลือแต่คนเปิดห้อง ต้องฟ้องว่าขาดคน ไม่ใช่แอบดึงเขาข้ามตึกไป');
 
+    /* ⭐ ห้องตึกอื่นต้องได้จัดก่อนห้องตึกเรา — มันหาคนได้ยากกว่า
+       ถ้าจัดทีหลัง พอถึงคิวคนก็หมดพอดี แล้วฟ้องขาดคนทั้งที่จริง ๆ จัดครบได้
+       ของจริง 27 ต.ค.: ต้องการ 32 มีคน 32 แต่ 1 ในนั้นคือคนเปิดห้อง
+       ซึ่งรับได้เฉพาะห้องในตึกเรา — สลับลำดับแล้วจัดได้ครบ 0 ปัญหา */
+    {
+      const roomsQ = [
+        { code: 'PSB-A', seats: 60, zone: 'PS', active: true },
+        { code: 'ECO-A', seats: 60, zone: 'EC', active: true, borrowed: true },
+      ];
+      const secQ = [
+        { Section_Key: 'Q-HOME', Course_Code: '111', Sec: '001', Lab: '000',
+          Exam_Date: '2026-10-27', Start_Time: '12:00', End_Time: '15:00',
+          Students: 50, Responsible_Email: '', Include: 'TRUE' },
+        { Section_Key: 'Q-AWAY', Course_Code: '222', Sec: '701', Lab: '000',
+          Exam_Date: '2026-10-27', Start_Time: '12:00', End_Time: '15:00',
+          Students: 50, Responsible_Email: '', Include: 'TRUE', Room_Zone: 'EC' },
+      ];
+      // คนพอดีเป๊ะ และหนึ่งในนั้นคือคนเปิดห้อง (ไปตึกอื่นไม่ได้)
+      const who = ['q1@t', 'q2@t', 'q3@t', 'q4@t', 'q5@t'];
+      const setQ = {}, conQ = {}, stkQ = [];
+      who.forEach((e, i) => {
+        setQ[e] = { Email: e, Active: 'TRUE', Invig_Eligible: 'TRUE',
+                    Distributor_Pool: i < 2 ? 'TRUE' : 'FALSE',
+                    Opener_Rotation: i < 2 ? 'TRUE' : 'FALSE' };
+        conQ[e] = { Email: e, Name: e, Type: 'staff' };
+        stkQ.push({ email: e, byCell: {}, byWeekday: {}, byPeriod: {},
+                    total: 0, weekend: 0, rounds: 1 });
+      });
+      const shQ = supplyShares_([{ weekday: 2, period: 'P2', count: 1 }]);
+      stkQ.forEach(p => attachGaps_(p, shQ, 0));
+      const dsQ = JSON.parse(JSON.stringify(stkQ));
+      dsQ.forEach(p => attachGaps_(p, shQ, 0));
+      const ctxQ = { sections: secQ, rooms: roomsQ, slotMap: {}, settings: setQ,
+                     contacts: conQ, roster: {}, unavail: {},
+                     stacks: { people: stkQ, teamRate: 0, shares: shQ },
+                     distStacks: { people: dsQ, teamRate: 0, shares: shQ } };
+      const rpQ = planRooms_(ctxQ);
+      const asgQ = assignDuties_(ctxQ, planDistributors_(rpQ.allocations));
+      const shortQ = asgQ.shortages.filter(x => x.code === 'STAFF_SHORT');
+      check(shortQ.length === 0,
+        'O: คนพอดีเป๊ะ → จัดได้ครบ ไม่ฟ้องขาดคน (ฟ้อง ' + shortQ.length + ' เรื่อง)');
+      const awayInv = asgQ.duties.filter(d => d.role === 'คุมสอบ' && d.zone === 'EC');
+      check(awayInv.length > 0, 'O: ห้องตึกอื่นได้คนคุมจริง');
+      const openerQ = asgQ.duties.filter(d => d.role === 'เปิดห้อง')
+                                 .map(d => d.email);
+      check(awayInv.every(d => openerQ.indexOf(d.email) === -1),
+        'O: และคนที่ไปตึกอื่นไม่ใช่คนเปิดห้อง');
+    }
+
     // และเวลาที่ทับกันจริงก็ยังห้ามเหมือนเดิม
     const byPerson = {};
     asgP.duties.forEach(d => { (byPerson[d.email] = byPerson[d.email] || []).push(d); });
