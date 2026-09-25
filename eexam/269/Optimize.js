@@ -190,8 +190,14 @@ function planRooms_(ctx) {
       const inRoom = seatList.length;
       const hasFaculty = ownerIsFaculty && i === facIdx;
       // จองห้องให้ แต่ไม่นับเป็นภาระคุมสอบของคณะ (อาจารย์ภายนอก/อาจารย์ชั่วคราว)
-      const noDuty = String(sec.Is_Extra) === 'TRUE' &&
-                     String(sec.Needs_Invigilation).toUpperCase() !== 'TRUE';
+      const isExtra = String(sec.Is_Extra) === 'TRUE';
+      // ขอคนคุม กับ ขอคนเดินส่งข้อสอบ เป็นคนละคำขอ — มีเคสที่กันห้องให้เฉย ๆ
+      // แล้วอาจารย์ดูแลเองทั้งสองอย่าง (เช่น วิชาที่สอบออนไลน์แต่ขอห้องเผื่อคนมาสอบ)
+      const noDuty = isExtra && String(sec.Needs_Invigilation).toUpperCase() !== 'TRUE';
+      // ไม่ได้ระบุมา = ใช้ค่าเดียวกับคนคุม เพื่อให้ข้อมูลเก่าที่มีแต่ Counts_As_Central
+      // ยังทำงานเหมือนเดิม ไม่ใช่กลายเป็น "ไม่ขอคนจ่ายข้อสอบ" ไปเงียบ ๆ
+      const distFlag = String(sec.Needs_Distributor || '').toUpperCase();
+      const noDist = isExtra && (distFlag ? distFlag !== 'TRUE' : noDuty);
       out.push({
         sectionKey: key, course: String(sec.Course_Code), sec: String(sec.Sec || ''),
         lab: String(sec.Lab || ''), room: room.code, zone: room.zone || room.building || '',
@@ -207,7 +213,7 @@ function planRooms_(ctx) {
         borrowed: !!room.borrowed,
         isExtra: String(sec.Is_Extra) === 'TRUE',
         extraKind: String(sec.Extra_Kind || ''),
-        noDuty: noDuty,
+        noDuty: noDuty, noDist: noDist,
         // อาจารย์เจ้าของวิชานับเป็นคนคุม 1 คนในห้องที่เขาอยู่
         staffNeeded: noDuty ? 0 : staffNeeded_(inRoom, hasFaculty ? 1 : 0, 0)
       });
@@ -227,8 +233,9 @@ function planRooms_(ctx) {
 function planDistributors_(allocations) {
   const slots = {};
   allocations.forEach(function (a) {
-    // ห้องที่กันไว้ให้แต่ไม่นับเป็นภาระของคณะ ไม่ต้องมีคนเดินจ่ายข้อสอบให้
-    if (a.noDuty) return;
+    // ⚠️ ห้องที่ไม่ขอคนส่งข้อสอบ "ยังต้องอยู่ในสายพาน" — มันยังต้องมีคนคุม
+    //    และยังต้องบันทึกว่าอาจารย์เจ้าของวิชาอยู่ห้องนั้น
+    //    ที่ไม่นับคือนับเข้าโซนตอนหาคนเดินส่งข้อสอบเท่านั้น
     const k = a.date + '|' + a.start + '|' + a.end;
     if (!slots[k]) slots[k] = { date: a.date, start: a.start, end: a.end,
                                 period: a.period, window: a.window, zones: {} };
@@ -239,12 +246,16 @@ function planDistributors_(allocations) {
   Object.keys(slots).forEach(function (k) {
     const s = slots[k];
     const counts = {};
-    Object.keys(s.zones).forEach(function (z) { counts[z] = s.zones[z].length; });
+    Object.keys(s.zones).forEach(function (z) {
+      // นับเฉพาะห้องที่ขอคนส่งข้อสอบจริง โซนที่ไม่มีเลยจะได้ 0 แล้วไม่ต้องหาคน
+      counts[z] = s.zones[z].filter(function (r) { return !r.noDist; }).length;
+    });
     s.distributorsNeeded = distributorsNeeded_(counts);
     s.zoneList = Object.keys(s.zones).map(function (z) {
-      return { zone: z, rooms: s.zones[z],
-               // โซนที่มีห้องเดียว คนกระจายคุมห้องนั้นได้เลย
-               canAlsoInvigilate: distCanInvigilate_(s.zones[z].length) };
+      const needDist = s.zones[z].filter(function (r) { return !r.noDist; });
+      return { zone: z, rooms: s.zones[z], distRooms: needDist,
+               // โซนที่มีห้องเดียว (ที่ต้องส่งข้อสอบ) คนกระจายคุมห้องนั้นได้เลย
+               canAlsoInvigilate: distCanInvigilate_(needDist.length) };
     });
   });
   return slots;
@@ -286,6 +297,7 @@ function assignDuties_(ctx, slots) {
     live[p.email].datesWorked = {};   // ใช้เช็กวันติดกัน (CONSECUTIVE_DAY) ตอนให้คะแนน
     live[p.email].wkPair = false;     // เคยได้เสาร์ชนอาทิตย์ในก้อนเดียวกันแล้วหรือยัง
     live[p.email].windows = {};       // วันที่ → [{from,to}] ช่วงเวลาจริงที่ถูกจองแล้ว
+    live[p.email].periodsWorked = {}; // วันที่ → { P1:true, ... } ใช้ดูว่าเย็นชนเช้าไหม
   });
 
   const keys = Object.keys(slots).sort();
@@ -371,16 +383,16 @@ function assignDuties_(ctx, slots) {
    * และเวรเปิดห้องถูกจ่ายนอกลูปหลัก จึงไม่มีใครตีตรา busy ให้ในช่วงที่เขาเปิด
    */
   /**
-   * ⛔ คนเปิดห้องของวันนั้น ต้องอยู่ประจำตึกของเราทั้งวัน
+   * ⛔ คนเปิดห้องของวันนั้น รับเวรอื่นในวันเดียวกันไม่ได้เลย
    *
-   * เวรเปิดห้องถูกนับเป็น 1 ใบที่ช่วงแรกของวัน แต่ของจริงคือความรับผิดชอบทั้งวัน —
-   * วันที่มีสอบ 2 ช่วง เขาต้องเปิดห้องให้ทั้งสองช่วง
-   * ถ้าส่งเขาข้ามไปคุมสอบที่ตึกคณะอื่นในช่วงหลัง ช่วงนั้นจะไม่มีคนเปิดห้องให้ตึกเรา
-   * และจะไม่มี error อะไรขึ้นเลย เพราะเวลาไม่ได้ทับกันตรง ๆ
+   * หน้าที่ของเขาคือ "ดูความเรียบร้อยทั้งวัน" — เดินดูทุกห้อง รับของ แก้ปัญหาหน้างาน
+   * และเปิดห้องให้ทุกช่วงของวันนั้น ไม่ใช่ยืนประจำห้องใดห้องหนึ่ง
+   * ถ้าดึงเขาเข้าไปคุมห้องหนึ่ง ห้องที่เหลือทั้งตึกก็ไม่มีคนดูแล
+   *
+   * เวรเปิดห้องถูกนับเป็น 1 ใบที่ช่วงแรกของวัน ซึ่งเป็นแค่กติกาการนับ
+   * ห้ามใช้เวลาในใบนั้นไปสรุปว่า "ช่วงอื่นเขาว่าง"
    */
-  const awayFromOpenerPost = function (email, date, where) {
-    if (!OPT.OPENER_STAYS_IN_OWN_BUILDING) return false;
-    if (!where || !where.borrowed) return false;
+  const isOpenerToday = function (email, date) {
     return openerOfDay[date] === email;
   };
 
@@ -402,7 +414,7 @@ function assignDuties_(ctx, slots) {
       if (isBlocked_(ctx, e, ctxSlot.date, ctxSlot.period)) return;     // กฎแข็ง
       if (ctxSlot.busy[e]) return;                                      // ได้เวรในช่วงนี้ไปแล้ว
       if (busyAt(e, ctxSlot.date, ctxSlot.start, ctxSlot.end)) return;  // ชนเวลาจริงกับเวรใบอื่น
-      if (awayFromOpenerPost(e, ctxSlot.date, where)) return;           // คนเปิดห้องต้องอยู่ตึกเรา
+      if (isOpenerToday(e, ctxSlot.date)) return;                        // วันนี้เขาเป็นคนเปิดห้อง
       if (!canTakeMoreToday_('support', p.jobsToday[ctxSlot.date] || 0, true)) return;
       if (p.round >= capFor_(p, baseCap)) return;
       cands.push(p);
@@ -418,6 +430,14 @@ function assignDuties_(ctx, slots) {
         /* เคยเสียสุดสัปดาห์ "ก้อนนี้" ไปแล้วหรือยัง
            ก้อน = เสาร์ + อาทิตย์ถัดไป ถ้าเสียไปแล้วการมาอีกวันไม่ได้เสียก้อนใหม่
            (แต่แลกมาด้วยเสาร์ชนอาทิตย์ ซึ่งคิดราคาไว้ต่างหาก) */
+        /* เย็น → เช้า: เลิก 18:30 แล้วต้องมา 08:00 เหลือพักไม่ถึง 14 ชม.
+           ดูทั้งสองทิศ เพราะเวรถูกจ่ายไม่เรียงวัน — วันนี้เช้าแล้วเมื่อวานเขาได้เย็น
+           กับ วันนี้เย็นแล้วพรุ่งนี้เขามีเช้าอยู่แล้ว ถือว่าแย่เท่ากัน */
+        const perDone = live[email].periodsWorked;
+        const eveningToMorning =
+          (ctxSlot.period === 'P1' && !!(perDone[prevDate] || {}).P3) ||
+          (ctxSlot.period === 'P3' && !!(perDone[nextDate] || {}).P1);
+
         const weekendSameBlock = ctxSlot.isWeekend && (
           (weekdayOf_(ctxSlot.date) === 7 && !!worked[prevDate] && weekdayOf_(prevDate) === 6) ||
           (weekdayOf_(ctxSlot.date) === 6 && !!worked[nextDate] && weekdayOf_(nextDate) === 7));
@@ -443,6 +463,7 @@ function assignDuties_(ctx, slots) {
           weekendQuota: weekendQuota,
           consecutiveDay: consecutiveDay,
           weekendSameBlock: !!weekendSameBlock,
+          eveningToMorning: !!eveningToMorning,
           consecutiveWeekend: consecutiveWeekend
         });
         return pickScore_(stockForScore, slotCtxForThis);
@@ -459,23 +480,16 @@ function assignDuties_(ctx, slots) {
       }
       return cands[0];
     }
-    // ไม่เหลือใครเลยจริง ๆ — ทางสำรองเฉพาะคุมสอบ: ผู้เปิดห้องของวันนั้น ถ้าคุมสอบได้
-    // (Invig_Eligible=FALSE ตัดสิทธิ์ทันทีที่เงื่อนไขด้านบน คนที่คุมสอบไม่ได้จึงไม่มีทางถูกเลือกตรงนี้)
-    // ข้ามเพดาน 1 งาน/วันเฉพาะกรณีนี้ เพราะเป็นทางสำรองจริง ๆ ไม่ใช่ตัวเลือกปกติ
-    //
-    // ⛔ แต่ข้าม "การชนเวลาจริง" ไม่ได้เด็ดขาด — คนเปิดห้องคุมสอบในช่วงที่ตัวเอง
-    //    กำลังเปิดห้องอยู่ไม่ได้ เพราะอยู่สองที่พร้อมกันไม่ได้
-    //    เวรเปิดห้องถูกจ่ายนอกลูปหลัก ctxSlot.busy จึงไม่เคยรู้จักมัน ต้องเช็กจากเวลาจริง
-    if (need === 'invig') {
-      const oe = openerOfDay[ctxSlot.date];
-      const op = oe && live[oe], ost = oe && ctx.settings[oe];
-      if (op && ost && String(ost.Invig_Eligible).toUpperCase() === 'TRUE' &&
-          !isBlocked_(ctx, oe, ctxSlot.date, ctxSlot.period) && !ctxSlot.busy[oe] &&
-          !busyAt(oe, ctxSlot.date, ctxSlot.start, ctxSlot.end) &&
-          !awayFromOpenerPost(oe, ctxSlot.date, where)) {
-        return op;
-      }
-    }
+    /* ⛔ ไม่มีทางสำรองแล้ว — คนเปิดห้องคุมสอบไม่ได้เด็ดขาด
+     *
+     * เดิมมีทางสำรอง: ถ้าหาคนคุมไม่ได้จริง ๆ ให้ดึงคนเปิดห้องของวันนั้นมาคุมแทน
+     * ตัดออกตามมติ — หน้าที่ของเขาคือ "ดูความเรียบร้อยทั้งวัน" ไม่ใช่ยืนประจำห้องใดห้องหนึ่ง
+     * ถ้าเขาเข้าไปคุมห้องหนึ่ง ก็จะไม่มีใครเดินดูห้องที่เหลือ รับของ แก้ปัญหาหน้างาน
+     * หรือเปิดห้องให้ช่วงถัดไปของวันนั้น
+     *
+     * ขาดคนเมื่อไหร่ให้ยก STAFF_SHORT ขึ้นทะเบียนปัญหาตรง ๆ
+     * ตัวเลขที่ครบเพราะดึงคนออกจากหน้าที่ ไม่ใช่ตัวเลขที่ใช้ได้จริง
+     */
     return null;
   };
 
@@ -497,6 +511,7 @@ function assignDuties_(ctx, slots) {
       lw.datesWorked[slot.date] = true;  // เผื่อ p เป็น liveDist/obj ชั่วคราว
       (lw.windows[slot.date] = lw.windows[slot.date] || [])
         .push({ from: mins_(slot.start), to: mins_(slot.end) });
+      (lw.periodsWorked[slot.date] = lw.periodsWorked[slot.date] || {})[slot.period] = true;
     }
     const wd = weekdayOf_(slot.date);
     const ck = cellKey_(wd, slot.period);
@@ -532,7 +547,7 @@ function assignDuties_(ctx, slots) {
      ⚠️ "1 ใบต่อวัน ลงที่ช่วงแรก" คือ *กติกาการนับ stack* เท่านั้น
         ไม่ได้แปลว่าเขาทำงานแค่ช่วงนั้น — ของจริงเขาเปิดห้องให้ทุกช่วงของวันนั้น
         เวลาใน duty ใบนี้จึงใช้ตอบไม่ได้ว่า "ช่วงอื่นเขาว่าง"
-        กฎที่ตามมาอยู่ที่ awayFromOpenerPost(): ห้ามส่งเขาไปตึกคณะอื่นในวันเดียวกัน */
+        กฎที่ตามมาอยู่ที่ isOpenerToday(): วันที่เขาเปิดห้อง รับเวรอื่นไม่ได้เลย */
   Object.keys(openerOfDay).forEach(function (date) {
     const email = openerOfDay[date];
     const p = live[email];
@@ -570,8 +585,9 @@ function assignDuties_(ctx, slots) {
 
     // ── C1) คนกระจายข้อสอบ — โซนละ 1 คน ──
     s.zoneList.forEach(function (z) {
+      if (!z.distRooms.length) return;   // ทั้งโซนไม่มีห้องไหนขอคนส่งข้อสอบ
       const p = choose(slotCtx, 'dist',
-        { zone: z.zone, borrowed: z.rooms.some(function (r) { return r.borrowed; }) });
+        { zone: z.zone, borrowed: z.distRooms.some(function (r) { return r.borrowed; }) });
       if (!p) {
         shortages.push({ code: 'DIST_POOL_SHORT',
           key: s.date + ' ' + s.start + ' โซน ' + z.zone,
@@ -582,10 +598,10 @@ function assignDuties_(ctx, slots) {
       give(p, slotCtx, 'จ่ายข้อสอบ', null, z.zone);
       z.distributor = p.email;
       // โซนห้องเดียว: คนกระจายคุมห้องนั้นไปด้วย ลดคนคุมที่ต้องหาลง 1
-      if (z.canAlsoInvigilate && z.rooms.length === 1) {
-        z.rooms[0].staffNeeded = staffNeeded_(
-          z.rooms[0].students, z.rooms[0].hasFaculty ? 1 : 0, 1);
-        z.rooms[0].distHelps = p.email;
+      if (z.canAlsoInvigilate && z.distRooms.length === 1) {
+        z.distRooms[0].staffNeeded = staffNeeded_(
+          z.distRooms[0].students, z.distRooms[0].hasFaculty ? 1 : 0, 1);
+        z.distRooms[0].distHelps = p.email;
       }
     });
 

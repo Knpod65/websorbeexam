@@ -382,6 +382,13 @@ for r in responses:
         '_zone_reason': (scenario_zone.get(key) or {}).get('Reason', ''),
     })
 
+def _flag(v, fallback):
+    """ค่าธงที่เว้นว่างได้ — เว้นว่าง = ใช้ค่าสำรอง"""
+    if v is None or str(v).strip() == '':
+        return 'TRUE' if fallback else 'FALSE'
+    return 'TRUE' if (v is True or str(v).strip().upper() == 'TRUE') else 'FALSE'
+
+
 # ── ตอนเพิ่ม: เดินเข้าท่อเดียวกับตอนปกติ ไม่ใช่แค่ตัวเลขในชีต ──
 extras_out, extras_blocked = [], []
 for x in ADMIN.get('extra_sections', []):
@@ -396,7 +403,9 @@ for x in ADMIN.get('extra_sections', []):
         'End_Time': hm_(x.get('End_Time')), 'Students': int(x.get('Students_Onsite') or 0),
         'Responsible_Email': str(x.get('Responsible_Email') or '').strip().lower(),
         'Include': 'TRUE', 'Is_Extra': 'TRUE', 'Extra_Kind': str(x.get('Kind') or ''),
-        'Needs_Invigilation': 'TRUE' if x.get('Counts_As_Central') else 'FALSE',
+        # ขอคนคุม กับ ขอคนเดินส่งข้อสอบ เป็นคนละคำขอ เว้นว่าง = ตาม Counts_As_Central
+        'Needs_Invigilation': _flag(x.get('Needs_Invigilator'), x.get('Counts_As_Central')),
+        'Needs_Distributor': _flag(x.get('Needs_Distributor'), x.get('Counts_As_Central')),
         '_own_mode': '(ตอนเพิ่ม)', '_assumed': False, '_date_source': 'ผู้ดูแลกำหนดเอง',
         '_extra_id': str(x['Extra_ID']), '_reason': str(x.get('Reason') or ''),
         '_instructor_name': str(x.get('Instructor_Name') or ''),

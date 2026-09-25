@@ -1346,6 +1346,7 @@ const EXTRA_COLS = [
   'Extra_ID', 'Session_ID', 'Source_Section_Key', 'Course_Code', 'Sec', 'Lab', 'Course_Title',
   'Kind', 'Exam_Date', 'Start_Time', 'End_Time', 'Period',
   'Students_Onsite', 'Room_Type', 'Room_Preference', 'Counts_As_Central',
+  'Needs_Invigilator', 'Needs_Distributor',
   'Responsible_Email', 'Instructor_Name', 'Reason', 'Active', 'Created_By', 'Created_At'
 ];
 
@@ -1362,6 +1363,8 @@ function decorateExtraSheet_(sh) {
   put('Kind', EXTRA_KINDS);
   put('Period', PERIODS);
   put('Counts_As_Central', ['TRUE', 'FALSE']);
+  put('Needs_Invigilator', ['TRUE', 'FALSE']);
+  put('Needs_Distributor', ['TRUE', 'FALSE']);
   put('Active', ['TRUE', 'FALSE']);
   sh.getRange(1, 1).setNote(
     'ตอนเพิ่มที่ไม่ได้มาจากคำตอบของอาจารย์โดยตรง\n\n' +
@@ -1369,7 +1372,11 @@ function decorateExtraSheet_(sh) {
     '                     Source_Section_Key ชี้ไปที่ตอนต้นทาง ตอนเดิมไม่ถูกแตะ\n' +
     'ตอนสร้างใหม่        = ตอนที่ไม่มีในระบบทะเบียน แต่ต้องจัดสอบ\n' +
     'จัดห้องไม่นับสอบกลาง  = กันห้องให้ แต่ไม่นับเป็นภาระคุมสอบของคณะ\n\n' +
-    'Counts_As_Central = TRUE → ต้องมีคนคุมสอบ และนับเข้าภาระงาน\n' +
+    'Counts_As_Central = TRUE → นับเป็นภาระของคณะ (ค่าตั้งต้นของสองช่องล่าง)\n' +
+    'Needs_Invigilator = ต้องจัดคนคุมสอบให้ไหม\n' +
+    'Needs_Distributor = ต้องจัดคนเดินส่งข้อสอบให้ไหม\n' +
+    '  ⚠️ สองช่องนี้แยกกันจริง — มีเคสที่กันห้องให้เฉย ๆ อาจารย์ดูแลเองทั้งคุมและข้อสอบ\n' +
+    '  เว้นว่าง = ใช้ค่าจาก Counts_As_Central\n' +
     'Students_Onsite    = จำนวนคนที่นั่งจริง (ไม่ใช่ยอดลงทะเบียนทั้งตอน)');
   sh.setFrozenRows(1);
 }
@@ -1475,6 +1482,8 @@ function applyOtherActions(sessionId) {
       '',                                            // Students_Onsite — ต้องกรอกเอง
       'normal', '',
       kind === 'ที่นั่ง onsite เพิ่ม' ? 'TRUE' : 'FALSE',
+      '', '',                                        // Needs_Invigilator / Needs_Distributor
+                                                     // เว้นว่าง = ตามค่า Counts_As_Central
       String(r[ix.Responsible_Email] || ''),
       '',                                            // Instructor_Name — ใช้เมื่ออาจารย์ไม่มีอีเมลในระบบ
       String(r[ix.Comments] || '').slice(0, 500),
@@ -1524,6 +1533,13 @@ function applyOtherActions(sessionId) {
  * Counts_As_Central = FALSE → จองห้องให้ แต่ไม่สร้างเวรคุมสอบ
  *   ใช้กับวิชาที่ไม่ใช่ภาระของคณะ (อาจารย์ภายนอก/อาจารย์ชั่วคราว) แต่ต้องกันห้อง
  */
+/** ค่าธงที่เว้นว่างได้ — เว้นว่าง = ใช้ค่าสำรอง */
+function flagOr_(v, fallback) {
+  const t = String(v === null || v === undefined ? '' : v).trim().toUpperCase();
+  if (t === 'TRUE' || t === 'FALSE') return t;
+  return String(fallback).toUpperCase() === 'TRUE' ? 'TRUE' : 'FALSE';
+}
+
 function extraSections_(dst, session) {
   let rows;
   try { rows = readSheet_(dst, 'ETL_Extra_Sections'); }
@@ -1548,7 +1564,10 @@ function extraSections_(dst, session) {
       Is_Extra: 'TRUE',
       Extra_ID: String(r.Extra_ID),
       Extra_Kind: String(r.Kind || ''),
-      Needs_Invigilation: String(r.Counts_As_Central).toUpperCase() === 'TRUE' ? 'TRUE' : 'FALSE'
+      // สองช่องนี้แยกกันจริง: กันห้องให้แต่อาจารย์ดูแลเองทั้งคนคุมและข้อสอบก็มี
+      // เว้นว่าง = ใช้ค่าเดิมจาก Counts_As_Central เพื่อให้แถวเก่ายังทำงานเหมือนเดิม
+      Needs_Invigilation: flagOr_(r.Needs_Invigilator, r.Counts_As_Central),
+      Needs_Distributor: flagOr_(r.Needs_Distributor, r.Counts_As_Central)
     };
   });
 }
@@ -1677,8 +1696,8 @@ function applySlotDecision_(session, sectionKey, value, custom, who) {
 
 const EXTRA_EDITABLE = ['Course_Code', 'Sec', 'Lab', 'Course_Title', 'Kind',
   'Exam_Date', 'Start_Time', 'End_Time', 'Students_Onsite', 'Room_Type',
-  'Room_Preference', 'Counts_As_Central', 'Responsible_Email', 'Instructor_Name',
-  'Source_Section_Key', 'Reason', 'Active'];
+  'Room_Preference', 'Counts_As_Central', 'Needs_Invigilator', 'Needs_Distributor',
+  'Responsible_Email', 'Instructor_Name', 'Source_Section_Key', 'Reason', 'Active'];
 
 /** ทำให้ค่าที่รับจากหน้าเว็บอยู่ในรูปที่ชีตเข้าใจ และไม่ปล่อยค่ามั่วเข้าไป */
 function cleanExtra_(patch) {
@@ -1703,7 +1722,7 @@ function cleanExtra_(patch) {
     put('Students_Onsite', n);
   }
   if (p.Room_Type !== undefined) put('Room_Type', String(p.Room_Type || 'normal'));
-  ['Counts_As_Central', 'Active'].forEach(function (k) {
+  ['Counts_As_Central', 'Needs_Invigilator', 'Needs_Distributor', 'Active'].forEach(function (k) {
     if (p[k] !== undefined) put(k, (p[k] === true || String(p[k]).toUpperCase() === 'TRUE') ? 'TRUE' : 'FALSE');
   });
   if (p.Responsible_Email !== undefined)
@@ -1872,7 +1891,7 @@ function addExtraSectionRow(sessionId) {
   const nextId = nextExtraId_(readSheet_(dst, 'ETL_Extra_Sections'));
   const who = Session.getActiveUser().getEmail() || 'script';
   extSh.appendRow([nextId(), session, '', '', '', '000', '', 'ตอนสร้างใหม่',
-    '', '', '', '', '', 'normal', '', 'TRUE', '', '', '', 'TRUE', who, now_()]);
+    '', '', '', '', '', 'normal', '', 'TRUE', '', '', '', '', '', 'TRUE', who, now_()]);
   decorateExtraSheet_(extSh);
   return '➕ เพิ่มแถวเปล่าใน ETL_Extra_Sections แล้ว — กรอกรหัสวิชา ตอน วันเวลา และจำนวนคนที่นั่ง onsite\n' + dst.getUrl();
 }

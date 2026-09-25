@@ -2131,7 +2131,7 @@ function vEtl(){
       '<span class="hint">กลางภาคกับปลายภาคใช้ข้อมูลต้นทางชุดเดียวกัน</span></div>')+
     (S.extras.length?
       '<div class="tw" style="border:0"><table><thead><tr><th>วิชา</th><th>ประเภท</th>'+
-      '<th>วันเวลา</th><th>คนนั่ง onsite</th><th>ต้องมีคนคุม</th><th></th></tr></thead><tbody>'+
+      '<th>วันเวลา</th><th>คนนั่ง onsite</th><th>คณะจัดคนให้</th><th></th></tr></thead><tbody>'+
       S.extras.map(extraRow).join('')+'</tbody></table></div>'
       : empty('ยังไม่มีตอนเพิ่ม','ถ้ามีวิชาที่ต้องกันห้องให้แต่ไม่ได้อยู่ในตารางสอบกลาง เพิ่มที่นี่'))+
     '</div>');
@@ -2263,7 +2263,14 @@ function extraRow(x){
     '<td>'+(x.date?dmy(x.date)+' '+esc(x.start)+'–'+esc(x.end)+' '+pTag(x.period)
                   :'<span class="st st-act">ยังไม่มีวันเวลา</span>')+'</td>'+
     '<td>'+(x.students?n(x.students):'<span class="st st-act">ต้องกรอก</span>')+'</td>'+
-    '<td>'+(x.countsAsCentral?'ใช่':'<span class="hint">ไม่ — กันห้องให้เฉย ๆ</span>')+'</td>'+
+    '<td>'+(function(){
+      var inv=(x.needsInvigilator===undefined?x.countsAsCentral:x.needsInvigilator);
+      var dis=(x.needsDistributor===undefined?x.countsAsCentral:x.needsDistributor);
+      if(inv&&dis) return 'คุม + ส่งข้อสอบ';
+      if(inv) return 'คุมอย่างเดียว';
+      if(dis) return 'ส่งข้อสอบอย่างเดียว';
+      return '<span class="hint">ไม่ขอคนเลย — กันห้องให้เฉย ๆ</span>';
+    })()+'</td>'+
     '<td>'+(ro?'':'<button class="btn ghost sm" onclick="openExtra(\''+esc(x.id)+'\')">แก้</button> '+
       '<button class="btn ghost sm" onclick="toggleExtra(\''+esc(x.id)+'\','+(x.active?'false':'true')+')">'+
       (x.active?'ปิด':'เปิด')+'</button>')+
@@ -2303,10 +2310,15 @@ function openExtra(id){
       'ไม่ใช่ยอดลงทะเบียนทั้งตอน — ใส่เฉพาะคนที่มานั่งสอบที่คณะ')+
     f('Responsible_Email','อีเมลผู้รับผิดชอบ',x.email,'email','เว้นว่างได้ถ้าเป็นอาจารย์นอกคณะที่ไม่มีอีเมลในระบบ')+
     f('Instructor_Name','ชื่ออาจารย์ (ถ้าไม่มีอีเมลในระบบ)',x.instructorName)+
-    '<label class="dlab">นับเป็นภาระคุมสอบของคณะ</label><select id="ex_Counts_As_Central" class="ta">'+
-      op('TRUE','ใช่ — ต้องจัดคนคุมสอบให้',x.countsAsCentral?'TRUE':'FALSE')+
-      op('FALSE','ไม่ — กันห้องให้เฉย ๆ',x.countsAsCentral?'TRUE':'FALSE')+
-    '</select>'+
+    '<label class="dlab">คณะต้องจัดคนให้เรื่องไหนบ้าง</label>'+
+    '<div class="hint" style="margin-bottom:6px">สองข้อนี้แยกกัน — บางวิชากันห้องให้เฉย ๆ '+
+      'อาจารย์ดูแลเองทั้งคนคุมและข้อสอบ</div>'+
+    '<label class="ckrow"><input type="checkbox" id="ex_Needs_Invigilator"'+
+      ((x.needsInvigilator===undefined?x.countsAsCentral:x.needsInvigilator)?' checked':'')+'> '+
+      '<span><b>คนคุมสอบ</b><br><span class="hint">ไม่ติ๊ก = จองห้องให้ แต่ไม่จัดคนคุม</span></span></label>'+
+    '<label class="ckrow"><input type="checkbox" id="ex_Needs_Distributor"'+
+      ((x.needsDistributor===undefined?x.countsAsCentral:x.needsDistributor)?' checked':'')+'> '+
+      '<span><b>คนเดินส่งข้อสอบ</b><br><span class="hint">ไม่ติ๊ก = อาจารย์รับข้อสอบเอง</span></span></label>'+
     f('Reason','เหตุผล / ที่มา',x.reason)+
     '<div class="row dlgfoot"><button class="btn" onclick="saveExtra('+(id?'\''+esc(id)+'\'':'null')+')">บันทึก</button>'+
     '<button class="btn ghost" onclick="closeModal()">ยกเลิก</button></div>'+
@@ -2314,11 +2326,16 @@ function openExtra(id){
 }
 function saveExtra(id){
   var g=function(k){var e=$('ex_'+k);return e?e.value.trim():'';};
+  var ck=function(k){var e=$('ex_'+k);return !!(e&&e.checked);};
   var patch={Kind:g('Kind'),Course_Code:g('Course_Code'),Sec:g('Sec'),Lab:g('Lab')||'000',
     Course_Title:g('Course_Title'),Exam_Date:g('Exam_Date'),Start_Time:g('Start_Time'),
     End_Time:g('End_Time'),Responsible_Email:g('Responsible_Email'),
     Instructor_Name:g('Instructor_Name'),
-    Counts_As_Central:g('Counts_As_Central')==='TRUE',Reason:g('Reason')};
+    Needs_Invigilator:ck('Needs_Invigilator'),
+    Needs_Distributor:ck('Needs_Distributor'),
+    /* นับเป็นภาระของคณะ ถ้าขออย่างใดอย่างหนึ่ง */
+    Counts_As_Central:ck('Needs_Invigilator')||ck('Needs_Distributor'),
+    Reason:g('Reason')};
   if(g('Students_Onsite')!=='') patch.Students_Onsite=Number(g('Students_Onsite'));
   if(!patch.Course_Code){ toast('ต้องใส่รหัสวิชา',true); return; }
   closeModal();

@@ -72,33 +72,31 @@ const OPT = {
    *
    * หน่วยเทียบกับ FAIR_WEIGHT.cell = 40 (= ความเหลื่อม 1 ใบในช่องเดียวกัน)
    *
-   * ลำดับที่ต้องการ เรียงจากแย่สุด:
-   *   1. เสียวันหยุดสองสุดสัปดาห์      140 + 220 = 360
-   *   2. เสาร์ชนอาทิตย์ในก้อนเดียวกัน  140 + 100 = 240 (วันที่สองคิดเพิ่ม 100)
-   *   3. วันธรรมดาติดกัน                          80
+   * ลำดับที่ต้องการ (มติล่าสุด) เรียงจากแย่สุด:
+   *   1. เสาร์ชนอาทิตย์ในก้อนเดียวกัน   140 + 260 = 400  ⟵ หนักสุด
+   *   2. เสียวันหยุดสองสุดสัปดาห์      140 + 140 + 60 = 340
+   *   3. เย็นแล้วเช้าวันถัดไป           80 + 120 = 200
+   *   4. วันธรรมดาติดกันเฉย ๆ                     80
    *
-   * ⚠️ ทำไมวันที่สองของสุดสัปดาห์เดิมถึง "ถูกกว่า" วันแรกของสุดสัปดาห์ใหม่ (100 < 140)
-   *    ทั้งที่ข้อ 2 แย่กว่าในภาพรวม — เพราะตัวจ่ายเวรตัดสินทีละช่อง ไม่มองอนาคต
-   *    ถ้าวันอาทิตย์เลือกคนที่ยังไม่เคยแตะวันหยุด (ถูกกว่าในตอนนั้น) ทุกคนจะโดน
-   *    คนละ 1 วันหยุดจนหมดโควตา พอถึงสุดสัปดาห์ที่สองก็ไม่เหลือใครที่ยังว่างทั้งก้อน
-   *    ทุกคนเลยตกไปอยู่เคสที่ 1 ซึ่งแย่ที่สุด — วัดจริงแล้วได้ 12 คนจาก 33
-   *    ตั้งให้ "รับต่อให้จบก้อน" ถูกกว่า "เปิดก้อนใหม่" จึงเป็นการกันเคสที่ 1 ตั้งแต่ต้น
+   * ⚠️ ข้อ 1 ต้องแพงกว่าข้อ 2 "เมื่อคิดยอดรวมของคนคนนั้น" ไม่ใช่เทียบแต้มเดี่ยว ๆ
+   *    เพราะคนที่โดนสองสุดสัปดาห์จ่าย WEEKEND_NEW_BLOCK สองครั้ง
+   *    สูตร: NEW + SAME > NEW + NEW + CONSECUTIVE_WEEKEND
+   *          → SAME > NEW + CONSECUTIVE_WEEKEND (260 > 140 + 60 ✓)
    */
   PENALTY: {
     ADJACENT_PERIOD_SAME_DAY: 100,   // สองช่วงในวันเดียวกัน — ตอน optimize เป็นกฎแข็งอยู่แล้ว
                                      // ที่ MAX_DUTIES_PER_DAY_OPTIMIZE = 1 ค่านี้จึงมีผลกับการยกเวร
-    CONSECUTIVE_DAY: 80,             // ทำงานสองวันติด (วันธรรมดา หรือ ศ.→ส. / อา.→จ.)
+    CONSECUTIVE_DAY: 80,             // ทำงานสองวันติด (ทุกกรณี)
+    EVENING_TO_MORNING: 120,         // เมื่อวานได้เย็น แล้ววันนี้ได้เช้า — บวกทับ CONSECUTIVE_DAY
+                                     // เลิกงาน 18:30 แล้วต้องมาเปิดงาน 08:00 เหลือพักไม่ถึง 14 ชม.
+                                     // ถ้าเลี่ยงวันติดกันไม่ได้จริง ๆ อย่างน้อยอย่าให้เป็นคู่นี้
     WEEKEND_NEW_BLOCK: 140,          // วันแรกของสุดสัปดาห์ที่ยังไม่เคยเสีย
-    WEEKEND_SAME_BLOCK: 120,         // อีกวันของสุดสัปดาห์เดิม = เสาร์ชนอาทิตย์
-                                     // > CONSECUTIVE_DAY เพราะแย่กว่าวันธรรมดาติดกัน
-                                     // < WEEKEND_NEW_BLOCK เพราะต้องกันไม่ให้ไปเปิดก้อนใหม่
-    WEEKEND_SAME_BLOCK_OVER_CAP: 400,// เกินโควตาคนที่ยอมให้ได้เสาร์ชนอาทิตย์แล้ว
-                                     // ต้องแพงกว่า NEW_BLOCK + CONSECUTIVE_WEEKEND (=360)
-                                     // เพื่อให้พลิกไปใช้วิธีกระจายคนละสุดสัปดาห์แทน
-    WEEKEND_OVER_QUOTA: 400,         // เกินโควตาวันหยุดต่อคนของรอบนี้ — แพงกว่าทุกเคส
-                                     // กันคนที่โดนวันหยุด 3 จาก 4 วัน ทั้งที่ยังมีคนอื่นว่างอยู่
+    WEEKEND_SAME_BLOCK: 260,         // อีกวันของสุดสัปดาห์เดิม = เสาร์ชนอาทิตย์ — หนักสุดตามมติ
+    WEEKEND_SAME_BLOCK_OVER_CAP: 500,// เกินโควตาคนที่ยอมให้ได้เสาร์ชนอาทิตย์แล้ว
     WEEKEND_HEAVY: 40,               // สัดส่วนเสาร์-อาทิตย์ ≥ 40% ของประวัติสะสม
-    CONSECUTIVE_WEEKEND: 220         // เปิดสุดสัปดาห์ก้อนที่สอง — บวกทับ WEEKEND_NEW_BLOCK
+    WEEKEND_OVER_QUOTA: 600,         // เกินโควตาวันหยุดต่อคนของรอบนี้ — แพงกว่าทุกเคส
+                                     // กันคนที่โดนวันหยุด 3 จาก 4 วัน ทั้งที่ยังมีคนอื่นว่างอยู่
+    CONSECUTIVE_WEEKEND: 60          // เปิดสุดสัปดาห์ก้อนที่สอง — บวกทับ WEEKEND_NEW_BLOCK
   },
   WEEKEND_HEAVY_THRESHOLD: 0.40,
 
@@ -320,6 +318,10 @@ function mergeFacultySections_(sections, rooms) {
       Needs_Invigilation: list.some(function (s2) {
         return String(s2.Is_Extra) !== 'TRUE' ||
                String(s2.Needs_Invigilation).toUpperCase() === 'TRUE';
+      }) ? 'TRUE' : 'FALSE',
+      Needs_Distributor: list.some(function (s2) {
+        return String(s2.Is_Extra) !== 'TRUE' ||
+               String(s2.Needs_Distributor).toUpperCase() === 'TRUE';
       }) ? 'TRUE' : 'FALSE'
     });
     mergeMap[mergedKey] = list.map(function (s) { return String(s.Section_Key); });
@@ -578,7 +580,8 @@ function capFor_(st, baseCap) {
  *
  * @param {Object} st  สต๊อกที่ผ่าน attachGaps_ มาแล้ว
  * @param {Object} ctx { weekday, period, isWeekend, adjacentSameDay, consecutiveDay,
- *                       weekendSameBlock, consecutiveWeekend, pairsUsed, pairsAllowed,
+ *                       weekendSameBlock, consecutiveWeekend, eveningToMorning,
+ *                       pairsUsed, pairsAllowed,
  *                       teamRate }
  */
 function pickScore_(st, ctx) {
@@ -616,6 +619,9 @@ function pickScore_(st, ctx) {
   } else if (ctx.consecutiveDay) {
     penalty += OPT.PENALTY.CONSECUTIVE_DAY;
   }
+  // เย็นเมื่อวาน → เช้าวันนี้ (หรือเย็นวันนี้ → เช้าพรุ่งนี้) พักไม่ถึง 14 ชม.
+  // คิดเพิ่มจากโทษวันติดกันเสมอ ไม่ว่าจะเป็นวันธรรมดาหรือวันหยุด
+  if (ctx.eveningToMorning) penalty += OPT.PENALTY.EVENING_TO_MORNING;
   if (ctx.isWeekend && Number(st.weekendRatio || 0) >= OPT.WEEKEND_HEAVY_THRESHOLD) {
     penalty += OPT.PENALTY.WEEKEND_HEAVY;
   }

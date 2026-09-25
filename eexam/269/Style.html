@@ -608,6 +608,11 @@ b.over{color:var(--danger)} b.under{color:var(--ok)}
 
 /* รายตอนในการ์ดตัดสินใจรายวิชา */
 /* เทียบวันเวลาสองฝั่ง — ต้องเห็นพร้อมกัน ฝั่งที่ไม่ได้ใช้ก็คือคำตอบจริงของอาจารย์ */
+.ckrow{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;margin-top:6px;
+  border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.ckrow:hover{background:var(--navy-50)}
+.ckrow input{margin-top:2px;width:16px;height:16px;flex:none}
+.ckrow .hint{margin:0}
 .slotcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .slotside{padding:8px 11px;border-radius:9px;background:var(--navy-50);
   border:1px solid transparent}

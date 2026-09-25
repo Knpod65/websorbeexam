@@ -244,6 +244,9 @@ function apiGetState(sessionId) {
           start: String(r.Start_Time || ''), period: String(r.Period || ''),
           students: Number(r.Students_Onsite || 0),
           countsAsCentral: String(r.Counts_As_Central).toUpperCase() === 'TRUE',
+          // ขอคนคุม กับ ขอคนเดินส่งข้อสอบ แยกกัน — เว้นว่าง = ตาม Counts_As_Central
+          needsInvigilator: String(r.Needs_Invigilator || r.Counts_As_Central).toUpperCase() === 'TRUE',
+          needsDistributor: String(r.Needs_Distributor || r.Counts_As_Central).toUpperCase() === 'TRUE',
           active: String(r.Active).toUpperCase() === 'TRUE',
           reason: String(r.Reason || '')
         };

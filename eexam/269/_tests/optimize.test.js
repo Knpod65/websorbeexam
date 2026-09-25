@@ -352,7 +352,7 @@ const openerInvig = invig.filter(d => openerEmails.indexOf(d.email) >= 0);
 check(openerInvig.length === 0,
   'ผู้เปิดห้องที่ Invig_Eligible=FALSE ไม่มีทางถูกเลือกคุมสอบแบบ fallback (เจอ ' + openerInvig.length + ' ใบ)');
 
-console.log('\n── D2) fallback: ผู้เปิดห้องที่คุมสอบได้ รับคุมสอบเพิ่มเฉพาะตอนขาดคนจริง ๆ ──');
+console.log('\n── D2) คนเปิดห้องคุมสอบไม่ได้เลย แม้จะขาดคน ──');
 {
   // สร้าง ctx จิ๋วแยกต่างหาก: 1 ห้อง ต้องการคุม 2 คน แต่มีคนคุมสอบได้จริงแค่ 1
   // (อีกคนแจ้งไม่ว่าง) ผู้เปิดห้องของวันนั้น (Invig_Eligible=TRUE) ต้องถูกดึงมาคุมเพิ่มแทนการขาดคน
@@ -422,11 +422,16 @@ console.log('\n── D2) fallback: ผู้เปิดห้องที่�
     const inv2 = asg2.duties.filter(d => d.role === 'คุมสอบ');
     const open2 = asg2.duties.filter(d => d.role === 'เปิดห้อง')[0];
     const pulled = inv2.filter(d => d.email === 'opener.can@test.local');
-    check(pulled.length > 0,
-      'จิ๋ว2: คนละช่วงเวลา → ผู้เปิดห้องยังถูกดึงมาช่วยคุมได้เมื่อขาดคนจริง');
-    check(pulled.every(d => d.start !== open2.start),
-      'จิ๋ว2: และใบที่ถูกดึงต้องไม่ใช่ช่วงเดียวกับที่เขาเปิดห้อง (' +
-      pulled.map(d => d.start).join(',') + ' vs ' + open2.start + ')');
+    /* ⛔ กลับด้านจากเดิมโดยตั้งใจ (มติล่าสุด)
+       เดิม: ขาดคนจริง ๆ ให้ดึงผู้เปิดห้องมาคุมได้ ถ้าคนละช่วงเวลา
+       ใหม่: ห้ามเด็ดขาด — หน้าที่เขาคือดูความเรียบร้อยทั้งตึกทั้งวัน
+             เปิดห้องให้ทุกช่วง รับของ แก้ปัญหาหน้างาน
+             ถ้าเข้าไปยืนประจำห้องหนึ่ง ห้องที่เหลือก็ไม่มีคนดูแล */
+    check(pulled.length === 0,
+      'จิ๋ว2: ขาดคนก็ห้ามดึงผู้เปิดห้องมาคุม (เจอ ' + pulled.length + ' ใบ)');
+    check(asg2.shortages.some(x => x.code === 'STAFF_SHORT'),
+      'จิ๋ว2: ต้องฟ้อง STAFF_SHORT แทน ไม่ใช่ทำให้ตัวเลขครบด้วยการดึงเขาออกจากหน้าที่');
+    check(!!open2, 'จิ๋ว2: เขายังได้เวรเปิดห้องของเขาตามปกติ');
   }
 }
 
@@ -900,12 +905,48 @@ console.log('\n── L) ตอนเพิ่ม (Extra Sections) ──');
   check(!!mixL && String(mixL.Needs_Invigilation) === 'TRUE',
     'L: รวมตอนปกติเข้ากับตอนเพิ่ม → ยังต้องมีคนคุม ไม่ตัดเวรทิ้งเงียบ ๆ');
 
+  /* ⭐ "ขอคนคุม" กับ "ขอคนเดินส่งข้อสอบ" เป็นคนละคำขอ
+     เคสจริง 140104: สอบออนไลน์ ขอแค่ห้องเผื่อคนมาสอบ อาจารย์ดูแลเองทั้งสองอย่าง */
+  {
+    const roomsN = [{ code: 'BIG', seats: 90, zone: 'PS', active: true }];
+    const secN = [{ Section_Key: 'EXTRA|EXT-9001', Course_Code: '140104', Sec: '014', Lab: '000',
+      Exam_Date: '2026-10-20', Start_Time: '12:00', End_Time: '15:00',
+      Students: 50, Responsible_Email: 'prof@x', Include: 'TRUE',
+      Is_Extra: 'TRUE', Extra_Kind: 'ที่นั่ง onsite เพิ่ม',
+      Needs_Invigilation: 'FALSE', Needs_Distributor: 'FALSE' }];
+    const ctxN = { sections: secN, rooms: roomsN, slotMap: {}, settings: {},
+                   contacts: { 'prof@x': { Email: 'prof@x', Name: 'prof', Type: 'faculty' } },
+                   roster: {}, unavail: {} };
+    const rpN = planRooms_(ctxN);
+    check(rpN.allocations.length === 1, 'L: ไม่ขอคนเลย → ยังได้ห้องจริง (กันที่นั่งให้)');
+    check(rpN.allocations[0].staffNeeded === 0, 'L: แต่ไม่ต้องใช้พนักงานคุมสักคน');
+    check(rpN.allocations[0].hasFaculty === true,
+      'L: และยังบันทึกว่าอาจารย์เจ้าของวิชาอยู่ห้องนั้น — เหลือแค่อาจารย์ตามที่ขอ');
+    const slN = planDistributors_(rpN.allocations);
+    const kN = '2026-10-20|12:00|15:00';
+    check(slN[kN].distributorsNeeded === 0, 'L: ไม่ต้องมีคนเดินส่งข้อสอบให้เลย');
+    check(slN[kN].zoneList[0].rooms.length === 1,
+      'L: ห้องยังอยู่ในสายพาน ไม่ได้หายไปจากการจัด');
+
+    // ขอคนคุม แต่ไม่ขอคนส่งข้อสอบ — ต้องแยกกันได้จริง
+    const secN2 = [Object.assign({}, secN[0],
+      { Needs_Invigilation: 'TRUE', Responsible_Email: '' })];
+    const rpN2 = planRooms_(Object.assign({}, ctxN, { sections: secN2 }));
+    check(rpN2.allocations[0].staffNeeded > 0, 'L: ขอคนคุมอย่างเดียว → ต้องมีพนักงานคุม');
+    check(planDistributors_(rpN2.allocations)[kN].distributorsNeeded === 0,
+      'L: แต่ยังไม่ต้องมีคนเดินส่งข้อสอบ');
+  }
+
   const slotsL = planDistributors_(rpL.allocations);
   const kL = '2026-10-20|12:00|15:00';
   const distRooms = [];
   slotsL[kL].zoneList.forEach(z => z.rooms.forEach(r => distRooms.push(r.sectionKey)));
-  check(distRooms.indexOf('EXTRA|EXT-0002') === -1,
-    'L: ห้องที่ไม่นับเป็นภาระของคณะ ไม่ต้องมีคนเดินจ่ายข้อสอบให้');
+  const distOnly = [];
+  slotsL[kL].zoneList.forEach(z => (z.distRooms || []).forEach(r => distOnly.push(r.sectionKey)));
+  check(distOnly.indexOf('EXTRA|EXT-0002') === -1,
+    'L: ห้องที่ไม่ขอคนส่งข้อสอบ ไม่ถูกนับตอนหาคนเดินส่ง');
+  check(distRooms.indexOf('EXTRA|EXT-0002') >= 0,
+    'L: แต่ยังอยู่ในสายพาน — ห้องนั้นยังต้องมีคนคุมและยังบันทึกอาจารย์ได้');
   check(distRooms.indexOf('EXTRA|EXT-0001') >= 0,
     'L: ห้อง onsite ที่ยังเป็นภาระของคณะ ยังต้องมีคนจ่ายข้อสอบตามปกติ');
 }
@@ -934,17 +975,31 @@ console.log('\n── M) ลำดับความแรงของโทษ�
   const twoWeekends = (w({}) - plain) +
                       (w({ consecutiveWeekend: true }) - plain);
 
-  check(twoWeekends > satSunPair,
-    'M: เสียสองสุดสัปดาห์ติด แย่กว่าเสาร์ชนอาทิตย์ (' + twoWeekends + ' > ' + satSunPair + ')');
-  check(satSunPair > weekdayPair,
-    'M: เสาร์ชนอาทิตย์ แย่กว่าวันธรรมดาติดกัน — ไม่มีใครแฮปปี้ที่ได้ทั้งคู่ (' +
-    satSunPair + ' > ' + weekdayPair + ')');
+  check(satSunPair > twoWeekends,
+    'M: เสาร์ชนอาทิตย์ แย่กว่าเสียสองสุดสัปดาห์ (มติล่าสุด) (' +
+    satSunPair + ' > ' + twoWeekends + ')');
+  check(twoWeekends > weekdayPair,
+    'M: เสียสองสุดสัปดาห์ แย่กว่าวันธรรมดาติดกัน (' + twoWeekends + ' > ' + weekdayPair + ')');
+
+  /* เย็นแล้วเช้าวันถัดไป — ถ้าเลี่ยงวันติดกันไม่ได้ อย่างน้อยอย่าให้เป็นคู่นี้
+     เลิก 18:30 แล้วต้องมา 08:00 เหลือพักไม่ถึง 14 ชั่วโมง */
+  const evMorn = d({ consecutiveDay: true, eveningToMorning: true }) - plain;
+  check(evMorn > weekdayPair,
+    'M: เย็นชนเช้า แย่กว่าวันติดกันธรรมดา (' + evMorn + ' > ' + weekdayPair + ')');
+  check(evMorn === P.CONSECUTIVE_DAY + P.EVENING_TO_MORNING,
+    'M: เย็นชนเช้าบวกทับวันติดกัน ไม่ใช่คิดแทน (' + evMorn + ')');
+  check(twoWeekends > evMorn,
+    'M: แต่ยังไม่หนักเท่าเสียสองสุดสัปดาห์ (' + twoWeekends + ' > ' + evMorn + ')');
 
   // ตัวจ่ายเวรตัดสินทีละช่อง จึงต้องให้ "รับต่อให้จบก้อน" ถูกกว่า "เปิดก้อนใหม่"
   // ไม่งั้นทุกคนจะโดนคนละ 1 วันหยุด แล้วสุดสัปดาห์ที่สองไม่เหลือใครที่ยังว่างทั้งก้อน
-  check(P.WEEKEND_SAME_BLOCK < P.WEEKEND_NEW_BLOCK,
-    'M: เติมวันในก้อนเดิม ถูกกว่าเปิดก้อนใหม่ (' +
-    P.WEEKEND_SAME_BLOCK + ' < ' + P.WEEKEND_NEW_BLOCK + ') — กันไม่ให้ทุกคนเสียคนละก้อน');
+  /* ⚠️ กลับด้านจากมติเดิมโดยตั้งใจ
+     เดิม: รวบให้จบสุดสัปดาห์เดียวดีกว่า → ก้อนเดิมถูกกว่าก้อนใหม่
+     ใหม่: เสาร์ชนอาทิตย์คือสิ่งที่แย่ที่สุด → ก้อนเดิมต้องแพงกว่าก้อนใหม่
+     ผลคือระบบจะกระจายวันหยุดให้คนละวัน แล้วยอมให้บางคนโดนสองสุดสัปดาห์แทน */
+  check(P.WEEKEND_SAME_BLOCK > P.WEEKEND_NEW_BLOCK,
+    'M: เติมวันในก้อนเดิม แพงกว่าเปิดก้อนใหม่ (' +
+    P.WEEKEND_SAME_BLOCK + ' > ' + P.WEEKEND_NEW_BLOCK + ') — เลี่ยงเสาร์ชนอาทิตย์ก่อน');
   check(P.WEEKEND_SAME_BLOCK > P.CONSECUTIVE_DAY,
     'M: แต่ยังแพงกว่าวันธรรมดาติดกัน (' +
     P.WEEKEND_SAME_BLOCK + ' > ' + P.CONSECUTIVE_DAY + ')');
@@ -970,12 +1025,12 @@ console.log('\n── M) ลำดับความแรงของโทษ�
     { weekendSameBlock: true, pairsUsed: 10, pairsAllowed: 10 }));
   const newBlockSecond = pickScore_(base, Object.assign({}, wkFull,
     { weekendSameBlock: false, consecutiveWeekend: true, pairsUsed: 10, pairsAllowed: 10 }));
-  check(sameUnder < newBlockSecond,
-    'M: ยังไม่เต็มโควตา → รับต่อในก้อนเดิมถูกกว่าเปิดก้อนที่สอง (' +
-    sameUnder + ' < ' + newBlockSecond + ')');
-  check(sameOver > newBlockSecond,
-    'M: เต็มโควตาแล้ว → พลิกไปกระจายคนละสุดสัปดาห์แทน (' +
-    sameOver + ' > ' + newBlockSecond + ')');
+  check(sameUnder > newBlockSecond,
+    'M: เสาร์ชนอาทิตย์แพงกว่าเปิดสุดสัปดาห์ที่สองตั้งแต่ต้น (' +
+    sameUnder + ' > ' + newBlockSecond + ')');
+  check(sameOver > sameUnder,
+    'M: เต็มโควตาแล้วยิ่งแพงขึ้นไปอีก เป็นเพดานกันเคสสุดวิสัย (' +
+    sameOver + ' > ' + sameUnder + ')');
   check(OPT.WEEKEND_PAIR_CAP_RATIO >= 0 && OPT.WEEKEND_PAIR_CAP_RATIO <= 1,
     'M: สัดส่วนโควตาอยู่ในช่วง 0-1 (' + OPT.WEEKEND_PAIR_CAP_RATIO + ')');
 
