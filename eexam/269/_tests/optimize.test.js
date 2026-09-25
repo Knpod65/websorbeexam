@@ -27,7 +27,7 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function pickRooms_',
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
@@ -1526,6 +1526,24 @@ console.log('\n── U) ตอนที่ไม่ขอคนคุม ต้
   const b = run(45, true);
   check(b.allocations.length >= 1, 'U: ตอนที่ขอคนคุม ยังทำงานเหมือนเดิม');
 
+  // 57 คน — ห้องใหญ่ 60 ที่ มีที่เผื่อ 2 เหลือ 58 → ยังพอแบบไม่ต้องกินที่เผื่อ
+  const f0 = run(57, false);
+  check(f0.allocations[0].squeeze === 0, 'U: ยังพอแบบที่เผื่อครบ → ไม่กินที่เผื่อ');
+
+  // 59 คน — เกินที่เผื่อแต่ไม่เกินความจุ 60 → ยอมกินที่เผื่อ 1 ที่ และต้องบันทึกไว้
+  const f1 = run(59, false);
+  check(f1.allocations.length === 1 && f1.allocations[0].room === 'BIG',
+    'U: ไม่มีห้องไหนพอแบบมีที่เผื่อ → ยอมกินที่เผื่อ แทนที่จะแยกห้อง');
+  check(f1.allocations[0].squeeze === 1, 'U: บอกได้ว่ากินที่เผื่อไปกี่ที่');
+  check(f1.allocations[0].students <= f1.allocations[0].seatsMax,
+    'U: ⛔ ห้ามเกินความจุห้องเด็ดขาด');
+  check(f1.problems.some(function (p) { return p.code === 'SEAT_BUFFER_USED'; }),
+    'U: ทุกครั้งที่กินที่เผื่อ ต้องขึ้นบันทึกให้เห็น ไม่ใช่เงียบ ๆ');
+
+  // 61 คน — เกินความจุจริง → ห้ามใช้ ต้องขึ้นปัญหา
+  const f2 = run(61, false);
+  check(f2.allocations.length === 0, 'U: เกินความจุห้อง → ไม่จัดให้');
+
   // 90 คน ไม่มีห้องเดียวที่พอ → ต้องขึ้นปัญหา ห้ามแยกเงียบ ๆ
   const c = run(90, false);
   check(c.allocations.length === 0, 'U: หาห้องเดียวไม่ได้ → ไม่จัดห้องให้เลย');
@@ -1533,6 +1551,14 @@ console.log('\n── U) ตอนที่ไม่ขอคนคุม ต้
     'U: ยก EXTRA_NEEDS_ONE_ROOM ขึ้นทะเบียนปัญหา');
   check(/ขาดอีก \d+ ที่นั่ง/.test(c.problems[0].detail),
     'U: บอกด้วยว่าขาดอีกกี่ที่นั่ง จะได้ตัดสินใจได้');
+
+  // กฎที่นั่งล้วน ๆ
+  check(seatSqueeze_(53, 55) === 0, 'U: 53 จาก 55 → ที่เผื่อยังครบ');
+  check(seatSqueeze_(54, 55) === 1, 'U: 54 จาก 55 → กินที่เผื่อ 1 ที่');
+  check(seatSqueeze_(55, 55) === 2, 'U: 55 จาก 55 → กินที่เผื่อหมดพอดี');
+  check(seatSqueeze_(56, 55) === -1, 'U: 56 จาก 55 → เกินความจุ ใช้ไม่ได้');
+  check(maxSeats_(55) - usableSeats_(55) === OPT.SEAT_BUFFER,
+    'U: ส่วนต่างระหว่างความจุจริงกับที่ใช้ปกติ = ที่เผื่อพอดี');
 
   // หลายตอนของอาจารย์คนเดียวกัน ช่วงเดียวกัน → รวมเป็นห้องเดียว
   const two = [

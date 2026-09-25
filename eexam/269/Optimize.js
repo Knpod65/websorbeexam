@@ -170,6 +170,7 @@ function planRooms_(ctx) {
       return;
     }
     let picked = pickRooms_(students, free);
+    let squeezed = 0;          // ที่เผื่อที่ต้องกินไป (0 = ที่เผื่อยังครบ)
 
     /* ⭐ ตอนที่ "ไม่ขอคนคุม" = อาจารย์ดูแลเองคนเดียว จึงต้องอยู่ห้องเดียวเท่านั้น
        ถ้าปล่อยให้แยกห้อง ห้องที่สองจะไม่มีใครอยู่เลย เพราะคนคนเดียวอยู่สองห้องไม่ได้
@@ -185,15 +186,31 @@ function planRooms_(ctx) {
       if (fits.length) {
         picked = [fits[0]];
       } else {
-        const best = free.reduce(function (m, r) {
-          return Math.max(m, usableSeats_(r.seats));
-        }, 0);
-        problems.push({ code: 'EXTRA_NEEDS_ONE_ROOM', key: key,
-          detail: 'ตอน ' + key + ' (' + students + ' คน) ' + date + ' ' + start + '–' + end +
-                  ' ไม่ขอคนคุม อาจารย์ดูแลเอง จึงต้องอยู่ห้องเดียว ' +
-                  'แต่ห้องว่างที่ใหญ่สุดตอนนั้นรับได้ ' + best + ' คน ขาดอีก ' +
-                  (students - best) + ' ที่นั่ง — ต้องย้ายเวลา ขยายห้อง หรือขอคนคุมเพิ่ม' });
-        return;
+        /* ทางสำรองชั้นสุดท้าย — ยอมกินที่เผื่อ แต่ห้ามเกินความจุห้อง
+           ใช้ต่อเมื่อไม่มีห้องไหนพอแบบมีที่เผื่อครบแล้วจริง ๆ เท่านั้น
+           เลือกห้องที่กินที่เผื่อน้อยที่สุดก่อน แล้วค่อยดูห้องที่เล็กที่สุด
+           เพื่อไม่ไปกินห้องใหญ่ที่ตอนอื่นยังต้องใช้ */
+        const tight = free.map(function (r) {
+          return { room: r, squeeze: seatSqueeze_(students, r.seats) };
+        }).filter(function (x) { return x.squeeze >= 0; })
+          .sort(function (a, b) {
+            if (a.squeeze !== b.squeeze) return a.squeeze - b.squeeze;
+            return maxSeats_(a.room.seats) - maxSeats_(b.room.seats);
+          });
+        if (tight.length) {
+          picked = [tight[0].room];
+          squeezed = tight[0].squeeze;
+        } else {
+          const best = free.reduce(function (m, r) {
+            return Math.max(m, maxSeats_(r.seats));
+          }, 0);
+          problems.push({ code: 'EXTRA_NEEDS_ONE_ROOM', key: key,
+            detail: 'ตอน ' + key + ' (' + students + ' คน) ' + date + ' ' + start + '–' + end +
+                    ' ไม่ขอคนคุม อาจารย์ดูแลเอง จึงต้องอยู่ห้องเดียว ' +
+                    'แต่ห้องว่างที่ใหญ่สุดตอนนั้นจุได้ ' + best + ' คน (นับเต็มความจุแล้ว) ' +
+                    'ขาดอีก ' + (students - best) + ' ที่นั่ง — ต้องย้ายเวลา เพิ่มห้อง หรือขอคนคุมเพิ่ม' });
+          return;
+        }
       }
     }
 
@@ -247,6 +264,9 @@ function planRooms_(ctx) {
         hasFaculty: hasFaculty, facultyEmail: hasFaculty ? owner : '',
         hasRealIds: hasRealIds,
         borrowed: !!room.borrowed,
+        // กินที่เผื่อไปกี่ที่ — ต้องเห็นในรายงาน ไม่ใช่หายไปเงียบ ๆ
+        squeeze: squeezed, seatsMax: maxSeats_(room.seats),
+        seatsUsable: usableSeats_(room.seats),
         isExtra: String(sec.Is_Extra) === 'TRUE',
         extraKind: String(sec.Extra_Kind || ''),
         noDuty: noDuty, noDist: noDist,
@@ -254,6 +274,16 @@ function planRooms_(ctx) {
         staffNeeded: noDuty ? 0 : staffNeeded_(inRoom, hasFaculty ? 1 : 0, 0)
       });
     });
+  });
+
+  out.forEach(function (a) {
+    if (!a.squeeze) return;
+    problems.push({ code: 'SEAT_BUFFER_USED', key: a.sectionKey + '@' + a.room,
+      detail: 'ห้อง ' + a.room + ' ' + a.date + ' ' + a.start + '–' + a.end +
+              ' นั่ง ' + a.students + ' คน จากความจุ ' + a.seatsMax +
+              ' (ปกติใช้ ' + a.seatsUsable + ' เผื่อไว้ ' + OPT.SEAT_BUFFER + ')' +
+              ' — กินที่เผื่อไป ' + a.squeeze + ' ที่ ตามมติผู้ดูแล ' +
+              'เพราะไม่มีห้องอื่นที่พอในช่วงนั้น' });
   });
 
   return { allocations: out, problems: problems };
