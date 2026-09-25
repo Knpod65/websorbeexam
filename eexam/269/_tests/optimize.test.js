@@ -316,6 +316,17 @@ Object.keys(slots).forEach(k => openerDays.add(slots[k].date));
 check(openerDuties.length === openerDays.size,
   'ได้เวรเปิดห้องวันละ 1 ใบพอดี (' + openerDuties.length + '/' + openerDays.size + ' วัน)');
 
+/* ⚠️ กติกาการนับ: 1 วัน = 1 ใบ ลงที่ช่วงแรกของวัน
+   ตรึงไว้ด้วยเทสต์ เพราะเป็น "วิธีนับ" ไม่ใช่ "เวลาทำงานจริง"
+   ถ้าใครเผลอแก้ให้ลงหลายใบ/วัน stack ของคนเปิดห้องจะเฟ้อทันที */
+{
+  const perDay = {};
+  openerDuties.forEach(d => { perDay[d.date] = (perDay[d.date] || 0) + 1; });
+  const many = Object.keys(perDay).filter(k => perDay[k] > 1);
+  check(many.length === 0,
+    'เวรเปิดห้องนับวันละ 1 ใบเสมอ ไม่ว่าวันนั้นจะสอบกี่ช่วง (วันที่เกิน ' + many.length + ')');
+}
+
 /* ลงช่องตามเวลาเริ่มของรอบแรกของวันนั้นเท่านั้น */
 const firstSlotOfDay = {};
 Object.keys(slots).forEach(k => {
