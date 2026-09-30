@@ -325,8 +325,15 @@ for r in responses:
 
     cl, assumed, why = cluster_of(mode, dec, key)
     ovr = (admin_override.get(key) or {}).get('Override', '')
-    include = (ovr == 'เอาเข้า') if ovr else (
-        cl == CENTRAL and (dec['allCentral'] or (dec['needsChoice'] and dec['choice'] == CENTRAL)))
+    # ลำดับความสำคัญ: override รายตอน > คำตัดสินระดับวิชา > เงื่อนไขอัตโนมัติ
+    # คำตัดสินที่ผู้ดูแลบันทึกไว้ต้องมีผลเสมอ ไม่ใช่มีผลเฉพาะตอน needsChoice = TRUE
+    # (ดู includeOf_ ใน Etl.js — เคส 127303 ที่ไม่มีใครตอบเลย)
+    if ovr:
+        include = (ovr == 'เอาเข้า')
+    elif str(dec.get('choice') or '').strip():
+        include = dec['choice'] == CENTRAL
+    else:
+        include = cl == CENTRAL and dec['allCentral']
 
     # ช่องของวิชา: ตอนที่ถูกดึงเข้ามา หรือตอบ central แต่ไม่มีวันเลย
     inherited = ''

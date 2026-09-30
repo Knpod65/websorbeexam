@@ -124,10 +124,23 @@ function apiGetState(sessionId) {
     const clashes = readSheet_(dst, 'ETL_Student_Clashes')
       .filter(function (r) { return String(r.Session_ID).trim() === session; });
 
+    /* การ์ดที่ต้องให้ผู้ดูแลเลือก — ไม่ใช่แค่ Needs_Choice
+       เพิ่มอีกสองกลุ่ม ไม่งั้นผู้ดูแลจะไม่มีปุ่มให้กดเลยในเคสที่ต้องกดจริง ๆ
+         • วิชาที่ "ไม่มีใครตอบเลยสักตอน" — ไม่เข้าเงื่อนไขอัตโนมัติทางไหน
+           และ Needs_Choice เป็น FALSE เพราะไม่มีตอนไหนตอบ central
+           (127303 ยืนยันความรับผิดชอบแล้วแต่ไม่ได้ตอบ Exam_Mode)
+         • วิชาที่เคยถูกตัดสินไว้แล้ว — ต้องเห็นเพื่อกลับคำได้ ไม่ใช่หายไปจากหน้าจอ */
     const needsChoice = decisions.filter(function (r) {
-      return String(r.Needs_Choice).toUpperCase() === 'TRUE';
+      if (String(r.Needs_Choice).toUpperCase() === 'TRUE') return true;
+      if (String(r.Choice || '').trim()) return true;
+      const n = Number(r.Sections || 0);
+      return n > 0 && Number(r.Blank_Sections || 0) === n;
     });
-    const decided = needsChoice.filter(function (r) { return String(r.Choice || '').trim(); });
+    const mustChoose = needsChoice.filter(function (r) {
+      return String(r.Needs_Choice).toUpperCase() === 'TRUE' ||
+             Number(r.Blank_Sections || 0) === Number(r.Sections || 0);
+    });
+    const decided = mustChoose.filter(function (r) { return String(r.Choice || '').trim(); });
     const pendingAction = comments.filter(function (r) { return !String(r.Action || '').trim(); });
     const pendingSlot = slotConflicts.filter(function (r) { return !String(r.Decision || '').trim(); });
     const extraIncomplete = extras.filter(function (r) {
@@ -150,7 +163,7 @@ function apiGetState(sessionId) {
         sections: sections.length,
         courses: decisions.length,
         auto: decisions.filter(function (r) { return String(r.Verdict) === 'รับเข้าอัตโนมัติ'; }).length,
-        needsChoice: needsChoice.length,
+        needsChoice: mustChoose.length,
         decided: decided.length,
         noCentral: decisions.filter(function (r) { return String(r.Verdict) === 'ไม่มีสอบกลาง'; }).length,
         included: sections.filter(function (r) { return String(r.Include).toUpperCase() === 'TRUE'; }).length,

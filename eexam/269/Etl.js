@@ -648,10 +648,19 @@ function runExamEtl(sessionId) {
     return { cluster: dec.majority, assumed: true, why: 'เสียงส่วนใหญ่' };
   }
   function includeOf_(cl, dec) {
+    /* ⭐ คำตัดสินของคนมาก่อนเงื่อนไขอัตโนมัติเสมอ
+       เดิมอ่าน dec.choice เฉพาะตอน needsChoice = TRUE เท่านั้น
+       ซึ่งเป็นจริงก็ต่อเมื่อ "มีอย่างน้อย 1 ตอนตอบ central" — วิชาที่ไม่มีใครตอบเลย
+       จึงถูกมองข้ามคำตัดสินของผู้ดูแลแบบเงียบ ๆ กดไปก็ไม่มีอะไรเกิดขึ้น
+       (127303 Research Methodology — ยืนยันความรับผิดชอบแล้วแต่ไม่ได้ตอบ Exam_Mode
+        ตารางทะเบียนมีช่องให้ แต่สถานะยัง proposed จึงไม่เข้าเงื่อนไขอัตโนมัติสักทาง)
+       คำตัดสินที่ถูกบันทึกไว้แล้วต้องมีผลเสมอ ทั้งทาง "เอาเข้า" และ "ไม่เอา" */
+    const ch = String(dec.choice || '').trim();
+    if (ch) return ch === CENTRAL;
     if (cl.cluster !== CENTRAL) return false;
     if (dec.allCentral) return true;
     if (!dec.needsChoice) return false;
-    return dec.choice === CENTRAL;      // ยังไม่เลือก = ยังไม่ include
+    return false;                       // ต้องเลือกแต่ยังไม่เลือก = ยังไม่ include
   }
 
   // ── รอบที่ 2: แตกเป็นรายตอน ──

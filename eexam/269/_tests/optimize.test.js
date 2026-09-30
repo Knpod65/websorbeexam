@@ -1580,5 +1580,45 @@ console.log('\n── U) ตอนที่ไม่ขอคนคุม ต้
   check(mr.allocations.length === 1, 'U: ตอนที่รวมแล้วได้ห้องเดียวจริง');
 }
 
+console.log('\n── V) คำตัดสินของผู้ดูแล มาก่อนเงื่อนไขอัตโนมัติ ──');
+{
+  const CENTRAL_ = 'central';
+  // สำเนา includeOf_ จาก Etl.js — กติกาเดียวกับของจริง
+  const includeOf = function (cl, dec) {
+    const ch = String(dec.choice || '').trim();
+    if (ch) return ch === CENTRAL_;
+    if (cl.cluster !== CENTRAL_) return false;
+    if (dec.allCentral) return true;
+    if (!dec.needsChoice) return false;
+    return false;
+  };
+  const CEN = { cluster: CENTRAL_ }, OTH = { cluster: 'other' };
+
+  // ทุกตอนตอบ central → เข้าเอง ไม่ต้องรอใครกด
+  check(includeOf(CEN, { allCentral: true, needsChoice: false, choice: '' }) === true,
+    'V: ทุกตอนตอบสอบกลาง → เข้าอัตโนมัติ');
+
+  // ตอบไม่ตรงกัน ยังไม่มีใครกด → ยังไม่เข้า
+  check(includeOf(CEN, { allCentral: false, needsChoice: true, choice: '' }) === false,
+    'V: ต้องให้คนเลือก แต่ยังไม่เลือก → ยังไม่เข้า');
+
+  // ⭐ ไม่มีใครตอบเลย (needsChoice = false เพราะไม่มีตอนไหนตอบ central)
+  //    ผู้ดูแลกดว่าสอบกลาง ต้องมีผล — เดิมถูกมองข้ามเงียบ ๆ
+  check(includeOf(OTH, { allCentral: false, needsChoice: false, choice: CENTRAL_ }) === true,
+    'V: ไม่มีใครตอบเลย แต่ผู้ดูแลกดว่าสอบกลาง → ต้องเข้า (เคส 127303)');
+
+  // กดว่าไม่สอบกลาง ต้องตัดออกได้ แม้ทุกตอนจะตอบ central
+  check(includeOf(CEN, { allCentral: true, needsChoice: false, choice: 'no_exam' }) === false,
+    'V: ผู้ดูแลกดว่าไม่สอบกลาง → ตัดออกได้ แม้ระบบจะว่าเข้า');
+
+  // ตอนที่ตอบอย่างอื่น แต่ผู้ดูแลตัดสินทั้งวิชาว่าสอบกลาง → เข้าทั้งวิชา
+  check(includeOf(OTH, { allCentral: false, needsChoice: true, choice: CENTRAL_ }) === true,
+    'V: ตัดสินระดับวิชาว่าสอบกลาง → ตอนที่ตอบอย่างอื่นก็เข้าด้วย (128101 · 128403 ทุก sec)');
+
+  // ไม่มีคำตัดสิน + ไม่เข้าเงื่อนไขไหน → ไม่เข้า (126359 สหกิจ ต้องไม่ถูกลากเข้ามา)
+  check(includeOf(OTH, { allCentral: false, needsChoice: false, choice: '' }) === false,
+    'V: ไม่มีคำตัดสิน และไม่เข้าเงื่อนไขอัตโนมัติ → ไม่เข้า');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);
