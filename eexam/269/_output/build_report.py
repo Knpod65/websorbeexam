@@ -511,6 +511,18 @@ for em, when in sorted(ext_prev.items()):
 df_extrisk = pd.DataFrame(risk_rows, columns=['อีเมล', 'ชื่อ', 'เคยคุมสอบระบบอื่นเมื่อ',
                                               'รอบนี้บันทึกวันไม่ว่างแล้วหรือยัง', 'เวรที่ได้รับรอบนี้'])
 
+# ── คำขอยกเวร — คนละชั้นกับการจัดร่าง ──────────────────────────────────────
+# ยกเวรเกิด "หลัง" ประกาศร่างแล้ว อยู่ชั้นตารางงานจริง (Final_Snapshot)
+# ไม่ใช่ชั้น stack ร่าง จึงต้องไม่เอามาจัดร่างใหม่ ไม่งั้นคนที่รู้เวรตัวเองแล้วจะถูกสลับยกแผง
+ho_rows = []
+for r in inp.get('handovers', []):
+    ho_rows.append({'วันที่': r['Exam_Date'], 'เวลา': r.get('Start_Time', ''),
+                    'ช่วง': r['Period'], 'ผู้ขอยกเวร': r['From_Name'],
+                    'เวรที่ขอยก': r['Duty'], 'เสนอให้รับแทน': r.get('To_Name', ''),
+                    'สถานะ': r['Status'], 'ที่มา': r['Source']})
+df_hand = pd.DataFrame(ho_rows, columns=['วันที่', 'เวลา', 'ช่วง', 'ผู้ขอยกเวร', 'เวรที่ขอยก',
+                                         'เสนอให้รับแทน', 'สถานะ', 'ที่มา'])
+
 df_open = pd.DataFrame({'เรื่องที่ยังค้าง ต้องมีคนตอบ': inp['meta'].get('open_questions', [])})
 
 # ── ความเป็นธรรมเรื่องวันหยุด: วันติดกัน · เสาร์ชนอาทิตย์ · สองสุดสัปดาห์ติด ──
@@ -621,6 +633,7 @@ with pd.ExcelWriter(XLSX, engine='openpyxl') as w:
     df_adminlog.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False)
     df_open.to_excel(w, sheet_name='บันทึกสิ่งที่ผู้ดูแลกด', index=False,
                      startrow=len(df_adminlog) + 3)
+    df_hand.to_excel(w, sheet_name='คำขอยกเวร(ไม่เข้า optimize)', index=False)
     df_unavail.to_excel(w, sheet_name='วันไม่ว่าง-เวรระบบอื่น', index=False)
     df_extrisk.to_excel(w, sheet_name='วันไม่ว่าง-เวรระบบอื่น', index=False,
                         startrow=len(df_unavail) + 3)

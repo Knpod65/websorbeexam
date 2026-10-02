@@ -698,6 +698,8 @@ out = {
     'zone_locks': SC.get('zone_locks', []),
     'room_locks': admin_rooms,
     'staff_locks': admin_staff,
+    # ⛔ คำขอยกเวร ไม่ใช่ข้อมูลเข้า optimize — ส่งต่อให้รายงานอย่างเดียว
+    'handovers': ADMIN.get('handovers', []),
     'sections': sections_out,
     'roster': roster_out,
     # เวรจากตารางสอบ "ระบบอื่น" ที่เคยเกิดขึ้นจริง — ดูจาก src ที่ไม่ใช่รหัสรอบของระบบเรา
