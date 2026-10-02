@@ -12,7 +12,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thannapat.j@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-19",
@@ -27,7 +28,8 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-19",
@@ -41,7 +43,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-20",
@@ -56,7 +59,9 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 0,
+   "merged": "จ่ายข้อสอบช่วงเดียวกัน"
   },
   {
    "date": "2026-10-20",
@@ -70,7 +75,8 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "chanintorn.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-20",
@@ -85,7 +91,8 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-20",
@@ -99,7 +106,8 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -114,7 +122,8 @@
    "src": "ร่าง",
    "email": "ketsinee.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -131,7 +140,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "wachirawit.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -145,7 +155,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pran.jin@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-21",
@@ -160,7 +171,8 @@
    "src": "ร่าง",
    "email": "araya.fa@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -175,7 +187,8 @@
    "src": "ร่าง",
    "email": "napaksurang.t@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -189,7 +202,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pichaarpa.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-21",
@@ -206,7 +220,8 @@
    "role": "จ่ายข้อสอบ",
    "pending": false,
    "swappedFrom": "pornchanok.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -220,7 +235,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -235,7 +251,8 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -249,7 +266,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "malinee.k@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-21",
@@ -264,7 +282,8 @@
    "src": "ร่าง",
    "email": "phatlapha.o@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -278,7 +297,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "patamawadee.j@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-21",
@@ -293,7 +313,8 @@
    "src": "ร่าง",
    "email": "chaitri.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -307,7 +328,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "sasipatch.c@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-21",
@@ -324,7 +346,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "sapanyu.wong@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-21",
@@ -338,7 +361,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "kraiwuth.j@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -353,7 +377,8 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -367,7 +392,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pichaarpa.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -384,7 +410,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "ratchaneewan.p@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -399,7 +426,8 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -413,7 +441,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "wanpat.young@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -428,7 +457,8 @@
    "src": "ร่าง",
    "email": "rungtiwa.p@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -442,7 +472,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "supitcha.pu@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -457,7 +488,8 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -471,7 +503,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pornchanok.rueng@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -486,7 +519,8 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -500,7 +534,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -514,7 +549,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "malinee.k@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -529,7 +565,8 @@
    "src": "ร่าง",
    "email": "kotchakarn.th@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -543,7 +580,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "kraiwuth.j@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -558,7 +596,8 @@
    "src": "ร่าง",
    "email": "wachiravut.ya@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-22",
@@ -572,7 +611,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "siripong.lad@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -586,7 +626,8 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "ext.phumis@local",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-22",
@@ -600,7 +641,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thannapat.j@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-24",
@@ -615,7 +657,8 @@
    "src": "ร่าง",
    "email": "araya.fa@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -630,7 +673,9 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 0,
+   "merged": "จ่ายข้อสอบช่วงเดียวกัน"
   },
   {
    "date": "2026-10-24",
@@ -644,7 +689,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pornchanok.rueng@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-24",
@@ -659,7 +705,8 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -673,7 +720,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -688,7 +736,8 @@
    "src": "ร่าง",
    "email": "thitaree.b@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -705,7 +754,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "ratchaneewan.p@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -720,7 +770,8 @@
    "src": "ร่าง",
    "email": "chaitri.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -734,7 +785,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pinsuda.w@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-24",
@@ -751,7 +803,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "sapanyu.wong@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -766,7 +819,8 @@
    "src": "ร่าง",
    "email": "isaree.ph@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -780,7 +834,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "ram.joti@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-24",
@@ -795,7 +850,8 @@
    "src": "ร่าง",
    "email": "waricha.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -810,7 +866,8 @@
    "src": "ร่าง",
    "email": "nattaya.siri@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -825,7 +882,8 @@
    "src": "ร่าง",
    "email": "wachirawit.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -839,7 +897,9 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 0,
+   "merged": "เปิดห้องใบแรกของวัน"
   },
   {
    "date": "2026-10-24",
@@ -856,7 +916,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "supheerutai.b@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -870,7 +931,8 @@
    "sec": "003",
    "src": "ร่าง",
    "email": "nisanee.c@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-24",
@@ -885,7 +947,8 @@
    "src": "ร่าง",
    "email": "ketsinee.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -900,7 +963,8 @@
    "src": "ร่าง",
    "email": "phatlapha.o@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -917,7 +981,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "napaksurang.t@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-24",
@@ -931,7 +996,8 @@
    "sec": "004",
    "src": "ร่าง",
    "email": "nuttakorn.vit@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -946,7 +1012,8 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -960,7 +1027,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "matthew.r@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -975,7 +1043,8 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -989,7 +1058,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "atchareeya.s@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1004,7 +1074,8 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1018,7 +1089,8 @@
    "sec": "003",
    "src": "ร่าง",
    "email": "kamonphorn.k@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1035,7 +1107,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "kotchakarn.th@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1049,7 +1122,8 @@
    "sec": "004",
    "src": "ร่าง",
    "email": "pran.jin@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1064,7 +1138,8 @@
    "src": "ร่าง",
    "email": "sarat.khattiya@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1078,7 +1153,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "benjamas.n@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1095,7 +1171,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "wachiravut.ya@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1109,7 +1186,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "panuwat.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1126,7 +1204,8 @@
    "role": "จ่ายข้อสอบ",
    "pending": false,
    "swappedFrom": "rungtiwa.p@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1140,7 +1219,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1157,7 +1237,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "pornchanok.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1171,7 +1252,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thanyawat.r@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1186,7 +1268,8 @@
    "src": "ร่าง",
    "email": "veeraphat.han@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1200,7 +1283,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "panom.gunawong@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1217,7 +1301,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "wipawee.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1231,7 +1316,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "worrapong.t@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1246,7 +1332,8 @@
    "src": "ร่าง",
    "email": "sirima.ch@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1260,7 +1347,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thitiwut.boonya@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1274,7 +1362,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "nattapon.t@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1291,7 +1380,8 @@
    "role": "จ่ายข้อสอบ",
    "pending": false,
    "swappedFrom": "phatlapha.o@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1305,7 +1395,9 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 0,
+   "merged": "เปิดห้องใบแรกของวัน"
   },
   {
    "date": "2026-10-25",
@@ -1322,7 +1414,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "laddaporn.y@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1336,7 +1429,8 @@
    "sec": "801",
    "src": "ร่าง",
    "email": "panuwat.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1353,7 +1447,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "pitcharee.l@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1367,7 +1462,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pojjana.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-25",
@@ -1382,7 +1478,8 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1396,7 +1493,9 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 0,
+   "merged": "เปิดห้องใบแรกของวัน"
   },
   {
    "date": "2026-10-25",
@@ -1413,7 +1512,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "sakawkawin.kan@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-25",
@@ -1427,7 +1527,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "raweewan.patsamarn@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1444,7 +1545,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "napaksurang.t@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1459,7 +1561,8 @@
    "src": "ร่าง",
    "email": "ketsinee.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1473,7 +1576,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "wannapa.l@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1488,7 +1592,8 @@
    "src": "ร่าง",
    "email": "thanapat.p@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1502,7 +1607,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "kanyanattha.i@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1519,7 +1625,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "wachirawit.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1534,7 +1641,8 @@
    "src": "ร่าง",
    "email": "nattaya.siri@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1548,7 +1656,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "nattapon.t@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1563,7 +1672,8 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1577,7 +1687,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1594,7 +1705,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "sapanyu.wong@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1608,7 +1720,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "worrapong.t@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1623,7 +1736,8 @@
    "src": "ร่าง",
    "email": "chaitri.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1637,7 +1751,8 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "benjamas.n@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1654,7 +1769,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "sosittha.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1668,7 +1784,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "atchareeya.s@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1685,7 +1802,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "mathawee.m@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1699,7 +1817,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "sirada.khe@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1714,7 +1833,8 @@
    "src": "ร่าง",
    "email": "waricha.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1728,7 +1848,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "matthew.r@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1745,7 +1866,8 @@
    "role": "จ่ายข้อสอบ",
    "pending": false,
    "swappedFrom": "rungtiwa.p@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1759,7 +1881,9 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 0,
+   "merged": "เปิดห้องใบแรกของวัน"
   },
   {
    "date": "2026-10-26",
@@ -1774,7 +1898,8 @@
    "src": "ร่าง",
    "email": "thitaree.b@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1789,7 +1914,8 @@
    "src": "ร่าง",
    "email": "araya.fa@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1803,7 +1929,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "malinee.k@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-26",
@@ -1818,7 +1945,8 @@
    "src": "ร่าง",
    "email": "isaree.ph@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-26",
@@ -1832,7 +1960,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "ram.joti@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -1847,7 +1976,9 @@
    "src": "ร่าง",
    "email": "phatlapha.o@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 0,
+   "merged": "จ่ายข้อสอบช่วงเดียวกัน"
   },
   {
    "date": "2026-10-27",
@@ -1861,7 +1992,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "natthapong.pak@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -1876,7 +2008,8 @@
    "src": "ร่าง",
    "email": "phatlapha.o@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1890,7 +2023,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1905,7 +2039,8 @@
    "src": "ร่าง",
    "email": "nattaya.siri@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1919,7 +2054,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "pran.jin@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -1934,7 +2070,8 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1949,7 +2086,8 @@
    "src": "ร่าง",
    "email": "pitcharee.l@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1964,7 +2102,8 @@
    "src": "ร่าง",
    "email": "veeraphat.han@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1979,7 +2118,8 @@
    "src": "ร่าง",
    "email": "kotchakarn.th@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -1993,7 +2133,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "achara.b@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2008,7 +2149,8 @@
    "src": "ร่าง",
    "email": "sosittha.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2022,7 +2164,8 @@
    "sec": "003",
    "src": "ร่าง",
    "email": "pichaarpa.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2037,7 +2180,8 @@
    "src": "ร่าง",
    "email": "wipawee.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2052,7 +2196,8 @@
    "src": "ร่าง",
    "email": "isaree.ph@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2067,7 +2212,8 @@
    "src": "ร่าง",
    "email": "sapanyu.wong@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2081,7 +2227,8 @@
    "sec": "004",
    "src": "ร่าง",
    "email": "paruedee.ngui@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2096,7 +2243,8 @@
    "src": "ร่าง",
    "email": "araya.fa@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2111,7 +2259,8 @@
    "src": "ร่าง",
    "email": "waricha.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2126,7 +2275,8 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2140,7 +2290,9 @@
    "sec": "004",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 0,
+   "merged": "เปิดห้องใบแรกของวัน"
   },
   {
    "date": "2026-10-27",
@@ -2155,7 +2307,8 @@
    "src": "ร่าง",
    "email": "chaitri.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2170,7 +2323,8 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2185,7 +2339,8 @@
    "src": "ร่าง",
    "email": "ketsinee.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2200,7 +2355,8 @@
    "src": "ร่าง",
    "email": "wachirawit.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2215,7 +2371,8 @@
    "src": "ร่าง",
    "email": "rungtiwa.p@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2229,7 +2386,8 @@
    "sec": "005",
    "src": "ร่าง",
    "email": "atchareeya.s@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2244,7 +2402,8 @@
    "src": "ร่าง",
    "email": "thanapat.p@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2258,7 +2417,8 @@
    "sec": "006",
    "src": "ร่าง",
    "email": "kanyanattha.i@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2273,7 +2433,8 @@
    "src": "ร่าง",
    "email": "wachiravut.ya@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2288,7 +2449,8 @@
    "src": "ร่าง",
    "email": "laddaporn.y@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2303,7 +2465,8 @@
    "src": "ร่าง",
    "email": "thitaree.b@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2318,7 +2481,8 @@
    "src": "ร่าง",
    "email": "napaksurang.t@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2333,7 +2497,8 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2347,7 +2512,8 @@
    "sec": "007",
    "src": "ร่าง",
    "email": "sirada.khe@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2362,7 +2528,8 @@
    "src": "ร่าง",
    "email": "supheerutai.b@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2377,7 +2544,8 @@
    "src": "ร่าง",
    "email": "sirima.ch@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2392,7 +2560,8 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2406,7 +2575,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "natthapong.pak@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2423,7 +2593,8 @@
    "role": "คุมสอบ",
    "pending": true,
    "swappedFrom": "ratchaneewan.p@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2437,7 +2608,8 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "matthew.r@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-27",
@@ -2452,7 +2624,8 @@
    "src": "ร่าง",
    "email": "pornchanok.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": true
+   "pending": true,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2467,7 +2640,8 @@
    "src": "ร่าง",
    "email": "sarat.khattiya@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": true
+   "pending": true,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2482,7 +2656,8 @@
    "src": "ร่าง",
    "email": "sakawkawin.kan@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": true
+   "pending": true,
+   "count": 1
   },
   {
    "date": "2026-10-27",
@@ -2496,7 +2671,8 @@
    "sec": "702",
    "src": "ร่าง",
    "email": "kiancheng.lee@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2513,7 +2689,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "supheerutai.b@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2527,7 +2704,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "benjamas.n@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2542,7 +2720,8 @@
    "src": "ร่าง",
    "email": "isaree.ph@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2556,7 +2735,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "kamonphorn.k@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2571,7 +2751,8 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2585,7 +2766,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2600,7 +2782,8 @@
    "src": "ร่าง",
    "email": "sarat.khattiya@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2614,7 +2797,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "panom.gunawong@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2628,7 +2812,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thitiwut.boonya@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2643,7 +2828,8 @@
    "src": "ร่าง",
    "email": "veeraphat.han@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2657,7 +2843,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "siripong.lad@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2674,7 +2861,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "wipawee.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2688,7 +2876,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "raweewan.patsamarn@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2703,7 +2892,8 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2717,7 +2907,9 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 0,
+   "merged": "เปิดห้องใบแรกของวัน"
   },
   {
    "date": "2026-10-28",
@@ -2732,7 +2924,8 @@
    "src": "ร่าง",
    "email": "sirima.ch@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2747,7 +2940,8 @@
    "src": "ร่าง",
    "email": "thanapat.p@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2761,7 +2955,8 @@
    "sec": "003",
    "src": "ร่าง",
    "email": "pikul.i@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-28",
@@ -2778,7 +2973,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "pornchanok.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2795,7 +2991,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "kotchakarn.th@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-28",
@@ -2809,7 +3006,8 @@
    "sec": "004",
    "src": "ร่าง",
    "email": "orachorn.s@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-29",
@@ -2824,7 +3022,8 @@
    "src": "ร่าง",
    "email": "araya.fa@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-29",
@@ -2841,7 +3040,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "sapanyu.wong@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-29",
@@ -2855,7 +3055,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "nuttakorn.vit@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-29",
@@ -2870,7 +3071,8 @@
    "src": "ร่าง",
    "email": "rungtiwa.p@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-29",
@@ -2884,7 +3086,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-29",
@@ -2899,7 +3102,8 @@
    "src": "ร่าง",
    "email": "pitcharee.l@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-29",
@@ -2913,7 +3117,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "udomchoke.a@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-29",
@@ -2928,7 +3133,8 @@
    "src": "ร่าง",
    "email": "thitaree.b@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-29",
@@ -2942,7 +3148,8 @@
    "sec": "701",
    "src": "ร่าง",
    "email": "witchuda.s@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-30",
@@ -2957,7 +3164,9 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 0,
+   "merged": "จ่ายข้อสอบช่วงเดียวกัน"
   },
   {
    "date": "2026-10-30",
@@ -2971,7 +3180,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "natthapong.pak@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-30",
@@ -2986,7 +3196,8 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-30",
@@ -3000,7 +3211,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "chanachon.th@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-31",
@@ -3015,7 +3227,8 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-31",
@@ -3029,7 +3242,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "achara.b@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-31",
@@ -3044,7 +3258,8 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-31",
@@ -3058,7 +3273,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-10-31",
@@ -3073,7 +3289,8 @@
    "src": "ร่าง",
    "email": "veeraphat.han@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-10-31",
@@ -3087,7 +3304,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "manita.n@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-10-31",
@@ -3104,7 +3322,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "wachiravut.ya@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-10-31",
@@ -3118,7 +3337,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "wanpat.young@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3133,7 +3353,8 @@
    "src": "ร่าง",
    "email": "napaksurang.t@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3147,7 +3368,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "kiancheng.lee@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3162,7 +3384,8 @@
    "src": "ร่าง",
    "email": "sarat.khattiya@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3176,7 +3399,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "kamonphorn.k@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3193,7 +3417,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "ratchaneewan.p@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3207,7 +3432,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "sirada.khe@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3222,7 +3448,8 @@
    "src": "ร่าง",
    "email": "chaitri.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3236,7 +3463,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "panuwat.p@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3253,7 +3481,8 @@
    "role": "จ่ายข้อสอบ",
    "pending": false,
    "swappedFrom": "pornchanok.s@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3267,7 +3496,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3282,7 +3512,8 @@
    "src": "ร่าง",
    "email": "isaree.ph@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3296,7 +3527,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "supitcha.pu@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3311,7 +3543,8 @@
    "src": "ร่าง",
    "email": "nattaya.siri@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3325,7 +3558,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "thanyawat.r@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-01",
@@ -3340,7 +3574,8 @@
    "src": "ร่าง",
    "email": "thitaree.b@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-01",
@@ -3354,7 +3589,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "pikul.i@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-02",
@@ -3369,7 +3605,8 @@
    "src": "ร่าง",
    "email": "sakawkawin.kan@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-02",
@@ -3383,7 +3620,8 @@
    "sec": "001",
    "src": "ร่าง",
    "email": "supitcha.pu@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-02",
@@ -3400,7 +3638,8 @@
    "role": "คุมสอบ",
    "pending": false,
    "swappedFrom": "laddaporn.y@cmu.ac.th",
-   "swapped": true
+   "swapped": true,
+   "count": 1
   },
   {
    "date": "2026-11-02",
@@ -3414,7 +3653,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "pinsuda.w@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "date": "2026-11-02",
@@ -3429,7 +3669,8 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-02",
@@ -3443,7 +3684,8 @@
    "sec": "002",
    "src": "ร่าง",
    "email": "thiraphan.y@cmu.ac.th",
-   "role": "เปิดห้อง"
+   "role": "เปิดห้อง",
+   "count": 1
   },
   {
    "date": "2026-11-02",
@@ -3458,7 +3700,8 @@
    "src": "ร่าง",
    "email": "pitcharee.l@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "date": "2026-11-02",
@@ -3472,7 +3715,8 @@
    "sec": "003",
    "src": "ร่าง",
    "email": "manita.n@cmu.ac.th",
-   "role": "อาจารย์คุมวิชาตนเอง"
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "count": 0
   },
   {
    "email": "sosittha.s@cmu.ac.th",
@@ -3489,7 +3733,8 @@
    "added": true,
    "course": "",
    "sec": "",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "email": "thanapat.p@cmu.ac.th",
@@ -3506,7 +3751,8 @@
    "added": true,
    "course": "",
    "sec": "",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "email": "sirima.ch@cmu.ac.th",
@@ -3523,7 +3769,8 @@
    "added": true,
    "course": "",
    "sec": "",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "email": "pinsuda.w@cmu.ac.th",
@@ -3540,7 +3787,8 @@
    "added": true,
    "course": "",
    "sec": "",
-   "pending": false
+   "pending": false,
+   "count": 0
   },
   {
    "email": "ketsinee.s@cmu.ac.th",
@@ -3557,7 +3805,8 @@
    "added": true,
    "course": "",
    "sec": "",
-   "pending": false
+   "pending": false,
+   "count": 1
   },
   {
    "email": "raweewan.patsamarn@cmu.ac.th",
@@ -3574,7 +3823,8 @@
    "added": true,
    "course": "",
    "sec": "",
-   "pending": false
+   "pending": false,
+   "count": 0
   }
  ],
  "applied": [

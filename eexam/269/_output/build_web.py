@@ -40,7 +40,7 @@ for e in emails:
         wd, p = k.split('|'); before[cell(int(wd), p)] += v
     after = list(before)
     for d in fin['duties']:
-        if d['email'] == e and d['role'] != 'อาจารย์คุมวิชาตนเอง':
+        if d['email'] == e and d.get('count'):
             after[cell(d['weekday'], d['period'])] += 1
     row = {'id': pid[e], 'name': c.get('Name', e), 'kind':
            'teacher' if c.get('Type') == 'faculty' else 'staff',
@@ -68,7 +68,10 @@ duties = []
 for d in fin['duties']:
     row = {'pid': pid[d['email']], 'date': d['date'],
            'time': d['start'] + '-' + d['end'], 'p': d['period'],
-           'role': ROLE.get(d['role'], d['role']), 'room': d['room'] or None}
+           'role': ROLE.get(d['role'], d['role']), 'room': d['room'] or None,
+           'count': d.get('count', 0)}
+    # ใบที่ไม่นับซ้ำ บอกด้วยว่าไปรวมกับเวรใด จะได้ไม่ดูเหมือนเวรหาย
+    if d.get('merged'): row['merged'] = d['merged']
     # เวรที่เกิดจากตอนที่เพิ่มเข้ามาหลังประกาศร่าง
     if '%s|%s|%s' % (d['date'], d['start'], d['room'] or '') in added_rooms:
         row['added'] = True
@@ -137,7 +140,9 @@ for d in fin['duties']:
 DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and 'session' in inp['meta'] else '1/2569-FINAL',
         'generated': datetime.date.today().isoformat(),
         'summary': {'rooms': len(out['allocations']), 'slots': len(slots),
-                    'duties': len(fin['duties']), 'cap': out['baseCap'],
+                    'duties': len(fin['duties']),
+                    'counted': sum(d.get('count', 0) for d in fin['duties']),
+                    'cap': out['baseCap'],
                     'swaps': sum(1 for s in swaps if s['done']),
                     'added': sum(1 for d in duties if d.get('added'))},
         'addedSections': sorted({(a['course'], a['sec'],

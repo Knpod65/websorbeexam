@@ -111,10 +111,44 @@ for _round in range(5):
     pending_h = [h for h, _ in again]
     refused = again
 
+# ── ④ นับเป็น "ภาระเวร" กี่เวร ──
+# เวรทุกใบยังอยู่ครบและยังแสดงผลครบ — ที่ทำตรงนี้คือทำเครื่องหมายว่าใบไหน "นับ" บ้าง
+# กติกาที่ใช้อ่านภาระเวรของพนักงาน:
+#   ก. เปิดห้อง = วันละ 1 เวร ไม่ว่าวันนั้นจะมีสอบกี่ช่วง
+#   ข. ช่วงที่มีสอบห้องเดียว คนกระจายข้อสอบลงไปช่วยคุมด้วย = ยังนับ 1 เวร
+#   ค. คนที่วันนั้นทั้งคุมสอบและเปิดห้อง = นับ 1 เวร
+# ผลคือ "วันหนึ่งคนหนึ่งนับได้มากสุดเท่ากับจำนวนช่วงที่เขาลงเวรจริง" ไม่บวกซ้ำจากบทบาทที่ซ้อนกัน
+OWN = 'อาจารย์คุมวิชาตนเอง'
+byday = collections.defaultdict(list)
+for d in duties:
+    d['count'] = 0 if d['role'] == OWN else 1
+    if d['role'] != OWN: byday[(d['email'], d['date'])].append(d)
+
+for (_e, _dt), rows in byday.items():
+    # ข. ในช่วงเดียวกัน ถ้าได้ทั้งจ่ายข้อสอบและคุมสอบ ให้ใบคุมสอบไม่นับซ้ำ
+    byslot = collections.defaultdict(list)
+    for d in rows: byslot[d['start']].append(d)
+    for slot in byslot.values():
+        if any(d['role'] == 'จ่ายข้อสอบ' for d in slot):
+            for d in slot:
+                if d['role'] == 'คุมสอบ':
+                    d['count'] = 0; d['merged'] = 'จ่ายข้อสอบช่วงเดียวกัน'
+    # ก.+ค. เปิดห้องยุบเหลือวันละ 1 และถ้าวันนั้นมีเวรอื่นอยู่แล้ว ไม่นับเพิ่ม
+    op = sorted((d for d in rows if d['role'] == 'เปิดห้อง'), key=lambda d: d['start'])
+    if op:
+        other = any(d['count'] for d in rows if d['role'] != 'เปิดห้อง')
+        for d in op[1:]:
+            d['count'] = 0; d['merged'] = 'เปิดห้องใบแรกของวัน'
+        if other:
+            op[0]['count'] = 0; op[0]['merged'] = 'เวรคุมสอบในวันเดียวกัน'
+
 json.dump({'duties': duties,
            'applied': [h['From_Email'] + '|' + h['Exam_Date'] + '|' + h['Period'] for h in applied],
            'refused': [{'h': h, 'why': w} for h, w in refused]},
           open('final_duties.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('นับเป็นภาระเวร %d ใบ จากใบเวรทั้งหมด %d ใบ (ยุบซ้อน %d)'
+      % (sum(d['count'] for d in duties), len(duties),
+         sum(1 for d in duties if d.get('merged'))))
 print('เวรจากร่าง %d · เพิ่มหลังประกาศ %d · ยกเวรสำเร็จ %d · ทำไม่ได้ %d'
       % (sum(1 for d in duties if d.get('src') == 'ร่าง'),
          sum(1 for d in duties if d.get('added')), len(applied), len(refused)))
