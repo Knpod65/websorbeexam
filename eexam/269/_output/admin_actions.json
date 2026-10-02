@@ -6,6 +6,7 @@
     "  section_overrides -> ETL_Sections.Override              (ปุ่ม 'เอาเข้า' / 'ไม่เอา' รายตอน)",
     "  slot_decisions    -> ETL_Slot_Conflicts.Decision        (การ์ด 'วันเวลาไม่ตรงกัน')",
     "  extra_sections    -> ETL_Extra_Sections                 (ฟอร์ม 'เพิ่มตอนเอง')",
+    "  room_locks           -> ห้องที่ผู้ดูแลล็อกให้รายตอน (ระบบไม่เลือกห้องใหม่ให้)",
     "  instructor_overrides -> ETL_Sections.Responsible_Email  (ช่อง อาจารย์ผู้รับผิดชอบ รายตอน)",
     "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง"
   ],
@@ -1024,6 +1025,29 @@
       "Reason": "ต้นทางลง ไพลิน ภู่จีนาพันธุ์ เป็นผู้รับผิดชอบ และ พินสุดา วงศ์อนันต์ เป็นผู้สอนร่วม (Coinstructors_Raw) — ผู้ดูแลยืนยันว่าคนคุมสอบคือ อ.ดร.พินสุดา",
       "Decided_By": "pungpoundpound@gmail.com",
       "Decided_At": "2026-09-30 09:20"
+    }
+  ],
+  "room_locks": [
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Section_Key": "1/2569-FINAL|126212|001|000",
+      "Rooms": [
+        "AUD50"
+      ],
+      "Reason": "ห้องประชุมใหญ่ อาคาร 50 ปีฯ เป็นห้องที่ประกาศในร่างไปแล้ว — ไม่ให้ขยับ",
+      "Decided_By": "pungpoundpound@gmail.com",
+      "Decided_At": "2026-10-02 15:40"
+    },
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Section_Key": "1/2569-FINAL|127303|001|000",
+      "Rooms": [
+        "PSB1205",
+        "PSB1206"
+      ],
+      "Reason": "21 ต.ค. 12:00 มี 3 ตอนขนาดใหญ่ (103/82/81) แต่ห้องที่รับ 80+ ได้มี 2 ห้อง ต้องมีตอนหนึ่งแยกห้อง — ผู้ดูแลเลือกให้ 127303 ซึ่งเป็นตอนที่เพิ่งเพิ่ม เป็นตอนที่แยก เพื่อไม่ขยับห้องที่ประกาศไปแล้ว · 41+41 คน",
+      "Decided_By": "pungpoundpound@gmail.com",
+      "Decided_At": "2026-10-02 15:40"
     }
   ]
 }

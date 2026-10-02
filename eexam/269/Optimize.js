@@ -172,13 +172,47 @@ function planRooms_(ctx) {
     let picked = pickRooms_(students, free);
     let squeezed = 0;          // ที่เผื่อที่ต้องกินไป (0 = ที่เผื่อยังครบ)
 
+    /* ⭐ ผู้ดูแลล็อกห้องให้ตอนนี้ไว้เอง — ใช้ตามนั้น ไม่ให้ระบบเลือกใหม่
+       มีไว้เพราะคนรู้เรื่องที่ระบบไม่รู้ เช่น ห้องที่ประกาศไปแล้วและไม่อยากให้ขยับ
+       หรือการแลกห้องกันของสองตอนที่ตัวเลขออกมาเท่า ๆ กันจนระบบตัดสินแทนไม่ได้
+       ⚠️ ล็อกแล้วไม่ใช่ว่าเชื่อตาบอด — ยังเช็กว่าห้องว่างจริงและที่นั่งพอ
+          ไม่พอเมื่อไหร่ต้องยกขึ้นทะเบียนปัญหา ไม่ใช่เงียบแล้วให้คนไปเจอหน้างาน */
+    const lockRooms = (ctx.roomLocks || {})[key];
+    if (lockRooms && lockRooms.length) {
+      const byCode = {};
+      ctx.rooms.forEach(function (r) { byCode[r.code] = r; });
+      const want = [], missing = [];
+      lockRooms.forEach(function (code) {
+        const r = byCode[code];
+        if (!r) { missing.push(code + ' (ไม่มีห้องนี้ในรอบ)'); return; }
+        if (!roomFreeFor_(ctx, r.code, date, start, end) || taken(r.code, date, w)) {
+          missing.push(code + ' (ไม่ว่างช่วงนั้น)'); return;
+        }
+        want.push(r);
+      });
+      const cap = want.reduce(function (n, r) { return n + maxSeats_(r.seats); }, 0);
+      if (missing.length || cap < students) {
+        problems.push({ code: 'ROOM_LOCK_UNUSABLE', key: key,
+          detail: 'ผู้ดูแลล็อกห้อง ' + lockRooms.join(' + ') + ' ให้ตอน ' + key +
+                  ' (' + students + ' คน) ' + date + ' ' + start + '–' + end +
+                  ' แต่ใช้ไม่ได้: ' +
+                  (missing.length ? missing.join(' · ') : 'ที่นั่งรวมได้แค่ ' + cap + ' คน') });
+        return;
+      }
+      picked = want;
+      squeezed = want.reduce(function (m, r) {
+        return Math.max(m, Math.max(0, usableSeats_(r.seats) ? 0 : 0));
+      }, 0);
+    }
+
     /* ⭐ ตอนที่ "ไม่ขอคนคุม" = อาจารย์ดูแลเองคนเดียว จึงต้องอยู่ห้องเดียวเท่านั้น
        ถ้าปล่อยให้แยกห้อง ห้องที่สองจะไม่มีใครอยู่เลย เพราะคนคนเดียวอยู่สองห้องไม่ได้
        ไม่ใช่กฎใหม่ที่ตั้งขึ้นมา แต่เป็นผลที่ตามมาจากธง Needs_Invigilator = ไม่
        (เช่น 213362 ตอน 701+702 ที่ ผศ.ดร.ภูมิศร์ คุมเอง · 140104 ที่อาจารย์ดูแลเอง)
        หาห้องเดียวที่พอไม่ได้ ต้องยกขึ้นทะเบียนปัญหาให้คนตัดสิน
        ไม่ใช่แยกห้องเงียบ ๆ แล้วได้ตารางที่ดูครบแต่ของจริงไม่มีคนเฝ้า */
-    const mustBeOneRoom = String(sec.Is_Extra) === 'TRUE' &&
+    const mustBeOneRoom = !(lockRooms && lockRooms.length) &&
+      String(sec.Is_Extra) === 'TRUE' &&
       String(sec.Needs_Invigilation).toUpperCase() !== 'TRUE';
     if (mustBeOneRoom && picked && picked.length > 1) {
       const fits = free.filter(function (r) { return usableSeats_(r.seats) >= students; })

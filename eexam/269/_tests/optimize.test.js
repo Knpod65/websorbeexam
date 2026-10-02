@@ -1663,5 +1663,53 @@ console.log('\n── W) ตอนที่ถูกดึงเข้า ต้
     'W: ตอนที่เกาะกลุ่ม central ก็ถูกดึงเข้า — แต่ถ้าตอบ central เอง จะไม่เข้าบล็อกยืมช่อง');
 }
 
+console.log('\n── X) ผู้ดูแลล็อกห้องให้รายตอน ──');
+{
+  const R = [{ code: 'BIG', seats: 60, zone: 'PS' }, { code: 'A', seats: 44, zone: 'PS' },
+             { code: 'B', seats: 44, zone: 'PS' }, { code: 'TINY', seats: 10, zone: 'PS' }];
+  const sec = function (n) {
+    return [{ Section_Key: 'K', Course_Code: '127303', Sec: '001', Lab: '000',
+              Course_Title: 'ล็อกห้อง', Exam_Date: '2027-01-04',
+              Start_Time: '12:00', End_Time: '15:00', Students: n,
+              Responsible_Email: 'own@test.local', Include: 'TRUE' }];
+  };
+  const run = function (n, locks) {
+    return planRooms_({ sections: sec(n), rooms: R, roster: {}, slotMap: {},
+                        roomLocks: locks || {},
+                        contacts: { 'own@test.local': { Type: 'faculty' } } });
+  };
+
+  // ไม่ล็อก 82 คน → ระบบเลือกเอง
+  const free = run(82);
+  check(free.allocations.length > 0, 'X: ไม่ล็อก → ระบบเลือกห้องเอง');
+
+  // ล็อก A+B → ต้องได้ A กับ B เท่านั้น แม้ BIG จะว่างและใหญ่กว่า
+  const lk = run(82, { K: ['A', 'B'] });
+  check(lk.allocations.map(function (a) { return a.room; }).sort().join(',') === 'A,B',
+    'X: ล็อกห้องไหน ต้องได้ห้องนั้น แม้มีห้องที่ระบบชอบกว่าว่างอยู่');
+  check(lk.allocations.reduce(function (n, a) { return n + a.students; }, 0) === 82,
+    'X: คนครบทุกคน');
+  check(lk.problems.length === 0, 'X: ล็อกที่ใช้ได้ ไม่ขึ้นปัญหา');
+
+  // ⛔ ล็อกแล้วที่นั่งไม่พอ → ต้องขึ้นปัญหา ไม่ใช่เงียบ
+  const bad = run(82, { K: ['TINY'] });
+  check(bad.allocations.length === 0, 'X: ล็อกห้องที่เล็กเกิน → ไม่จัดให้');
+  check(bad.problems.length === 1 && bad.problems[0].code === 'ROOM_LOCK_UNUSABLE',
+    'X: ยก ROOM_LOCK_UNUSABLE ขึ้นทะเบียนปัญหา');
+
+  // ⛔ ล็อกห้องที่ไม่มีอยู่จริง → ต้องขึ้นปัญหา
+  const ghost = run(40, { K: ['NOPE'] });
+  check(ghost.problems.length === 1 && ghost.problems[0].code === 'ROOM_LOCK_UNUSABLE',
+    'X: ล็อกห้องที่ไม่มีในรอบ → ขึ้นปัญหา ไม่ใช่เงียบแล้วไปเลือกห้องอื่นให้');
+  check(/NOPE/.test(ghost.problems[0].detail), 'X: บอกชื่อห้องที่มีปัญหาด้วย');
+
+  // ตอนอื่นไม่ถูกกระทบ
+  const other = planRooms_({ sections: sec(40), rooms: R, roster: {}, slotMap: {},
+                             roomLocks: { OTHER: ['TINY'] },
+                             contacts: { 'own@test.local': { Type: 'faculty' } } });
+  check(other.allocations.length > 0 && other.problems.length === 0,
+    'X: ล็อกของตอนอื่น ไม่กระทบตอนนี้');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

@@ -188,6 +188,8 @@ admin_slot = {str(x['Section_Key']): x for x in ADMIN.get('slot_decisions', [])}
 # อาจารย์ผู้รับผิดชอบที่ผู้ดูแลกรอกให้ — ต้นทางบางตอนไม่มีชื่ออาจารย์มาเลย
 # ถ้าปล่อยว่าง ตอนนั้นจะไม่มี "อาจารย์คุมวิชาตนเอง" แล้วต้องใช้พนักงานเต็มโควตา
 admin_instructor = {str(x['Section_Key']): x for x in ADMIN.get('instructor_overrides', [])}
+# ห้องที่ผู้ดูแลล็อกให้ตอนนั้นเอง — ระบบจะไม่เลือกห้องใหม่ให้
+admin_rooms = {str(x['Section_Key']): list(x['Rooms']) for x in ADMIN.get('room_locks', [])}
 
 # ทางเลือกที่กำลังเทียบกันอยู่ — ทับคำตัดสินปกติเฉพาะตอนที่ระบุ
 SC = (ADMIN.get('scenarios', {}) or {}).get(SCENARIO, {}) if SCENARIO else {}
@@ -691,6 +693,7 @@ out = {
     },
     'rooms': ADMIN.get('rooms', []) + ADMIN.get('borrowed_rooms', []),
     'zone_locks': SC.get('zone_locks', []),
+    'room_locks': admin_rooms,
     'sections': sections_out,
     'roster': roster_out,
     # เวรจากตารางสอบ "ระบบอื่น" ที่เคยเกิดขึ้นจริง — ดูจาก src ที่ไม่ใช่รหัสรอบของระบบเรา

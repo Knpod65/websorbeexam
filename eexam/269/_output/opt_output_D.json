@@ -6000,7 +6000,7 @@
    "course": "127303",
    "sec": "001",
    "lab": "000",
-   "room": "AUD50",
+   "room": "PSB1205",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -6012,9 +6012,9 @@
     "to": 900
    },
    "period": "P2",
-   "students": 82,
+   "students": 41,
    "idFrom": "651910004",
-   "idTo": "681910035",
+   "idTo": "671910043",
    "seats": [
     {
      "id": "651910004",
@@ -6179,7 +6179,42 @@
     {
      "id": "671910043",
      "name": "บุญยานุช"
-    },
+    }
+   ],
+   "hasFaculty": true,
+   "facultyEmail": "pinsuda.w@cmu.ac.th",
+   "hasRealIds": true,
+   "borrowed": false,
+   "squeeze": 0,
+   "seatsMax": 44,
+   "seatsUsable": 42,
+   "isExtra": false,
+   "extraKind": "",
+   "noDuty": false,
+   "noDist": false,
+   "staffNeeded": 1
+  },
+  {
+   "sectionKey": "1/2569-FINAL|127303|001|000",
+   "course": "127303",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1206",
+   "zone": "PS",
+   "ownerFaculty": "",
+   "seq": 2,
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "window": {
+    "from": 720,
+    "to": 900
+   },
+   "period": "P2",
+   "students": 41,
+   "idFrom": "671910044",
+   "idTo": "681910035",
+   "seats": [
     {
      "id": "671910044",
      "name": "ปพิชญา"
@@ -6345,13 +6380,13 @@
      "name": "ธีรภัทร"
     }
    ],
-   "hasFaculty": true,
-   "facultyEmail": "pinsuda.w@cmu.ac.th",
+   "hasFaculty": false,
+   "facultyEmail": "",
    "hasRealIds": true,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 175,
-   "seatsUsable": 173,
+   "seatsMax": 44,
+   "seatsUsable": 42,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
@@ -6761,7 +6796,7 @@
    "course": "126212",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1205",
+   "room": "AUD50",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -6773,9 +6808,9 @@
     "to": 900
    },
    "period": "P2",
-   "students": 41,
+   "students": 81,
    "idFrom": "661810010",
-   "idTo": "681910196",
+   "idTo": "681910245",
    "seats": [
     {
      "id": "661810010",
@@ -6940,42 +6975,7 @@
     {
      "id": "681910196",
      "name": "ธนภูมิ"
-    }
-   ],
-   "hasFaculty": true,
-   "facultyEmail": "pran.jin@cmu.ac.th",
-   "hasRealIds": true,
-   "borrowed": false,
-   "squeeze": 0,
-   "seatsMax": 44,
-   "seatsUsable": 42,
-   "isExtra": false,
-   "extraKind": "",
-   "noDuty": false,
-   "noDist": false,
-   "staffNeeded": 1
-  },
-  {
-   "sectionKey": "1/2569-FINAL|126212|001|000",
-   "course": "126212",
-   "sec": "001",
-   "lab": "000",
-   "room": "PSB1206",
-   "zone": "PS",
-   "ownerFaculty": "",
-   "seq": 2,
-   "date": "2026-10-21",
-   "start": "12:00",
-   "end": "15:00",
-   "window": {
-    "from": 720,
-    "to": 900
-   },
-   "period": "P2",
-   "students": 40,
-   "idFrom": "681910197",
-   "idTo": "681910245",
-   "seats": [
+    },
     {
      "id": "681910197",
      "name": "ธัญชะนก"
@@ -7137,13 +7137,13 @@
      "name": "อัฑฒ์ภูวิศ"
     }
    ],
-   "hasFaculty": false,
-   "facultyEmail": "",
+   "hasFaculty": true,
+   "facultyEmail": "pran.jin@cmu.ac.th",
    "hasRealIds": true,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 44,
-   "seatsUsable": 42,
+   "seatsMax": 175,
+   "seatsUsable": 173,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
@@ -21181,7 +21181,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|127303|001|000",
-   "room": "AUD50",
+   "room": "PSB1206",
    "zone": "PS"
   },
   {
@@ -21193,19 +21193,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|127303|001|000",
-   "room": "AUD50",
-   "zone": "PS"
-  },
-  {
-   "email": "pinsuda.w@cmu.ac.th",
-   "date": "2026-10-21",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 3,
-   "role": "อาจารย์คุมวิชาตนเอง",
-   "sectionKey": "1/2569-FINAL|127303|001|000",
-   "room": "AUD50",
+   "room": "PSB1206",
    "zone": "PS"
   },
   {
@@ -21217,7 +21205,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|126212|001|000",
-   "room": "PSB1206",
+   "room": "AUD50",
    "zone": "PS"
   },
   {
@@ -21229,19 +21217,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|126212|001|000",
-   "room": "PSB1206",
-   "zone": "PS"
-  },
-  {
-   "email": "laddaporn.y@cmu.ac.th",
-   "date": "2026-10-21",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 3,
-   "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126212|001|000",
-   "room": "PSB1205",
+   "room": "AUD50",
    "zone": "PS"
   },
   {
@@ -21253,6 +21229,30 @@
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "1/2569-FINAL|126212|001|000",
+   "room": "AUD50",
+   "zone": "PS"
+  },
+  {
+   "email": "laddaporn.y@cmu.ac.th",
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "weekday": 3,
+   "role": "คุมสอบ",
+   "sectionKey": "1/2569-FINAL|127303|001|000",
+   "room": "PSB1205",
+   "zone": "PS"
+  },
+  {
+   "email": "pinsuda.w@cmu.ac.th",
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "weekday": 3,
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "sectionKey": "1/2569-FINAL|127303|001|000",
    "room": "PSB1205",
    "zone": "PS"
   },
