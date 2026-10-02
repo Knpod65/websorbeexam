@@ -320,9 +320,11 @@
    "course": "128434",
    "sec": "001",
    "src": "ร่าง",
-   "email": "sapanyu.wong@cmu.ac.th",
+   "email": "atikant.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "swappedFrom": "sapanyu.wong@cmu.ac.th",
+   "swapped": true
   },
   {
    "date": "2026-10-21",
@@ -745,9 +747,11 @@
    "course": "127101",
    "sec": "002",
    "src": "ร่าง",
-   "email": "sapanyu.wong@cmu.ac.th",
+   "email": "pitcha.k@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "swappedFrom": "sapanyu.wong@cmu.ac.th",
+   "swapped": true
   },
   {
    "date": "2026-10-24",
@@ -1586,9 +1590,11 @@
    "course": "128431",
    "sec": "001",
    "src": "ร่าง",
-   "email": "sapanyu.wong@cmu.ac.th",
+   "email": "kotchakarn.th@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "swappedFrom": "sapanyu.wong@cmu.ac.th",
+   "swapped": true
   },
   {
    "date": "2026-10-26",
@@ -2831,9 +2837,11 @@
    "course": "127317",
    "sec": "001",
    "src": "ร่าง",
-   "email": "sapanyu.wong@cmu.ac.th",
+   "email": "warinthorn.s@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": false
+   "pending": false,
+   "swappedFrom": "sapanyu.wong@cmu.ac.th",
+   "swapped": true
   },
   {
    "date": "2026-10-29",
@@ -3572,9 +3580,11 @@
  "applied": [
   "pornchanok.s@cmu.ac.th|2026-10-21|P2",
   "wachirawit.s@cmu.ac.th|2026-10-21|P2",
+  "sapanyu.wong@cmu.ac.th|2026-10-21|P2",
   "ratchaneewan.p@cmu.ac.th|2026-10-22|P2",
   "napaksurang.t@cmu.ac.th|2026-10-24|P3",
   "ratchaneewan.p@cmu.ac.th|2026-10-24|P3",
+  "sapanyu.wong@cmu.ac.th|2026-10-24|P3",
   "supheerutai.b@cmu.ac.th|2026-10-24|P3",
   "kotchakarn.th@cmu.ac.th|2026-10-25|P1",
   "wipawee.s@cmu.ac.th|2026-10-25|P1",
@@ -3587,6 +3597,7 @@
   "sakawkawin.kan@cmu.ac.th|2026-10-25|P3",
   "napaksurang.t@cmu.ac.th|2026-10-26|P1",
   "wachirawit.s@cmu.ac.th|2026-10-26|P1",
+  "sapanyu.wong@cmu.ac.th|2026-10-26|P1",
   "rungtiwa.p@cmu.ac.th|2026-10-26|P3",
   "supheerutai.b@cmu.ac.th|2026-10-26|P3",
   "sosittha.s@cmu.ac.th|2026-10-26|P3",
@@ -3595,92 +3606,12 @@
   "kotchakarn.th@cmu.ac.th|2026-10-28|P3",
   "wipawee.s@cmu.ac.th|2026-10-28|P3",
   "pornchanok.s@cmu.ac.th|2026-10-28|P3",
+  "sapanyu.wong@cmu.ac.th|2026-10-29|P2",
   "wachiravut.ya@cmu.ac.th|2026-10-31|P3",
   "pornchanok.s@cmu.ac.th|2026-11-01|P3",
   "ratchaneewan.p@cmu.ac.th|2026-11-01|P3",
   "laddaporn.y@cmu.ac.th|2026-11-02|P1",
   "mathawee.m@cmu.ac.th|2026-10-26|P3"
  ],
- "refused": [
-  {
-   "h": {
-    "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
-    "Exam_Date": "2026-10-21",
-    "Start_Time": "12:00",
-    "Period": "P2",
-    "Duty": "คุมสอบ 128434/001",
-    "To_Name": "อติกานต์",
-    "Status": "ขอยกเวร — เจ้าตัวว่างช่วงนั้น และตกลงรับ 127303 แทนแล้ว",
-    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
-    "Created_At": "2026-10-02 11:00",
-    "Matched": true,
-    "Duty_Role": "คุมสอบ",
-    "Duty_Room": "PSB1205",
-    "To_Email": "atikant.s@cmu.ac.th"
-   },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
-  },
-  {
-   "h": {
-    "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
-    "Exam_Date": "2026-10-24",
-    "Start_Time": "15:30",
-    "Period": "P3",
-    "Duty": "คุมสอบ 127101/002",
-    "To_Name": "พีชชา",
-    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
-    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
-    "Created_At": "2026-10-02 11:00",
-    "Matched": false,
-    "Duty_Role": "",
-    "Duty_Room": "",
-    "To_Email": "pitcha.k@cmu.ac.th"
-   },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
-  },
-  {
-   "h": {
-    "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
-    "Exam_Date": "2026-10-26",
-    "Start_Time": "08:00",
-    "Period": "P1",
-    "Duty": "คุมสอบ 128431/001",
-    "To_Name": "กชกานต์",
-    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
-    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
-    "Created_At": "2026-10-02 11:00",
-    "Matched": false,
-    "Duty_Role": "",
-    "Duty_Room": "",
-    "To_Email": "kotchakarn.th@cmu.ac.th"
-   },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
-  },
-  {
-   "h": {
-    "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
-    "Exam_Date": "2026-10-29",
-    "Start_Time": "12:00",
-    "Period": "P2",
-    "Duty": "คุมสอบ 127317/001",
-    "To_Name": "วรินทร",
-    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
-    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
-    "Created_At": "2026-10-02 11:00",
-    "Matched": false,
-    "Duty_Role": "",
-    "Duty_Room": "",
-    "To_Email": "warinthorn.s@cmu.ac.th"
-   },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
-  }
- ]
+ "refused": []
 }
