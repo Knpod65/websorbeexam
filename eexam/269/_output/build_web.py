@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""สร้าง DATA ของหน้าเว็บ "เวรคุมสอบของฉัน" จากผลล่าสุด + การยกเวรที่อนุมัติแล้ว
+ชั้นข้อมูล: ร่าง (optimize)  +  การยกเวร (ชั้นตารางงานจริง) → ติดธง swapped ให้ใบที่เปลี่ยนมือ"""
+import json, collections, datetime, sys
+
+inp = json.load(open('opt_input_D.json', encoding='utf-8'))
+out = json.load(open('opt_output_D.json', encoding='utf-8'))
+fin = json.load(open('final_duties.json', encoding='utf-8'))
+ad  = json.load(open('admin_actions.json', encoding='utf-8'))
+
+contacts = inp['contacts']; settings = inp['settings']
+ROLE = {'คุมสอบ': 'proctor', 'จ่ายข้อสอบ': 'dist', 'เปิดห้อง': 'opener',
+        'อาจารย์คุมวิชาตนเอง': 'own'}
+PER = {'P1': 'เช้า', 'P2': 'บ่าย', 'P3': 'เย็น'}
+
+emails = sorted({d['email'] for d in fin['duties']} |
+                {e for e, s in settings.items() if s.get('Active') == 'TRUE'})
+pid = {e: 'p%d' % n for n, e in enumerate(emails)}
+
+SKIP = {'kanokwan.pribwai@cmu.ac.th': 'หัวหน้างานบริหารงานบุคคล — ไม่ทำเวรสอบเลย',
+        'kraipol.p@cmu.ac.th': 'หัวหน้างานยุทธศาสตร์ฯ — ไม่ทำเวรสอบเลย',
+        'napaporn.ph@cmu.ac.th': 'หัวหน้างานหลักสูตรฯ — ไม่ทำเวรสอบเลย',
+        'rapattra.h@cmu.ac.th': 'หัวหน้างานวิจัย — ไม่ทำเวรสอบเลย',
+        'paweena.t@cmu.ac.th': 'เลขานุการคณะฯ — ไม่ทำเวรสอบเลย'}
+
+stk = {p['email']: p for p in inp['stack_people']}
+COLS = ['จ.-P1','จ.-P2','จ.-P3','อ.-P1','อ.-P2','อ.-P3','พ.-P1','พ.-P2','พ.-P3',
+        'พฤ.-P1','พฤ.-P2','พฤ.-P3','ศ.-P1','ศ.-P2','ศ.-P3','ส.-P1','ส.-P2','ส.-P3',
+        'อา.-P1','อา.-P2','อา.-P3']
+def cell(wd, p): return (wd - 1) * 3 + int(p[1]) - 1
+
+people = []
+for e in emails:
+    c = contacts.get(e, {})
+    before = [0] * 21
+    for k, v in (stk.get(e, {}).get('byCell') or {}).items():
+        wd, p = k.split('|'); before[cell(int(wd), p)] += v
+    after = list(before)
+    for d in fin['duties']:
+        if d['email'] == e and d['role'] != 'อาจารย์คุมวิชาตนเอง':
+            after[cell(d['weekday'], d['period'])] += 1
+    row = {'id': pid[e], 'name': c.get('Name', e), 'kind':
+           'teacher' if c.get('Type') == 'faculty' else 'staff',
+           'canProctor': settings.get(e, {}).get('Invig_Eligible') == 'TRUE',
+           'inDistPool': settings.get(e, {}).get('Distributor_Pool') == 'TRUE',
+           'before': before, 'after': after}
+    if e in SKIP: row['note'] = SKIP[e]
+    people.append(row)
+people.sort(key=lambda r: (r['kind'] != 'staff', r['name']))
+
+duties = []
+for d in fin['duties']:
+    row = {'pid': pid[d['email']], 'date': d['date'],
+           'time': d['start'] + '-' + d['end'], 'p': d['period'],
+           'role': ROLE.get(d['role'], d['role']), 'room': d['room'] or None}
+    if d.get('swapped'):
+        row['swapped'] = True
+        row['fromPid'] = pid.get(d['swappedFrom'], '')
+        row['fromName'] = contacts.get(d['swappedFrom'], {}).get('Name', d['swappedFrom'])
+    duties.append(row)
+
+rooms = collections.defaultdict(list)
+title = {}
+for s in inp['sections']:
+    title[s['Section_Key']] = s.get('Course_Title', '')
+for a in out['allocations']:
+    k = '%s|%s-%s|%s' % (a['date'], a['start'], a['end'], a['room'])
+    cap = a.get('seatsUsable') or 1
+    rooms[k].append({'code': a['course'], 'sec': a['sec'],
+        'name': title.get(a['sectionKey'], ''), 'room': a['room'], 'n': a['students'],
+        'full': round(100 * a['students'] / cap, 1) if cap else 0,
+        'teacher': contacts.get(a.get('facultyEmail') or '', {}).get('Name', ''),
+        'need': a['staffNeeded'],
+        'distHelp': contacts.get(a.get('distHelps') or '', {}).get('Name') if a.get('distHelps') else None,
+        'range': (a['idFrom'] + ' - ' + a['idTo']) if a.get('idFrom') else '(ไม่มีรายชื่อจริง)',
+        'squeeze': a.get('squeeze') or 0,
+        'key': a['sectionKey']})
+
+slots = []
+for k in sorted({(d['date'], d['start'] + '-' + d['end'], d['period']) for d in fin['duties']}):
+    slots.append({'date': k[0], 'time': k[1], 'p': k[2]})
+days = sorted({s['date'] for s in slots})
+d0, d1 = datetime.date.fromisoformat(days[0]), datetime.date.fromisoformat(days[-1])
+days = [(d0 + datetime.timedelta(days=n)).isoformat() for n in range((d1 - d0).days + 1)]
+
+unavail = []
+for r in ad.get('unavailability', []):
+    if r['Exam_Date'] == '*WEEKEND*':
+        for s in slots:
+            if datetime.date.fromisoformat(s['date']).isoweekday() >= 6:
+                unavail.append({'pid': pid.get(r['Email'], ''), 'date': s['date'],
+                                'reason': r['Reason']})
+    elif r['Email'] in pid:
+        unavail.append({'pid': pid[r['Email']], 'date': r['Exam_Date'], 'reason': r['Reason']})
+
+swaps = []
+for h in ad.get('handovers', []):
+    key = h['From_Email'] + '|' + h['Exam_Date'] + '|' + h['Period']
+    swaps.append({'date': h['Exam_Date'], 'p': h['Period'], 'duty': h['Duty'],
+                  'fromName': h['From_Name'], 'toName': h.get('To_Name', ''),
+                  'done': key in fin['applied'],
+                  'why': next((x['why'] for x in fin['refused']
+                               if x['h']['From_Email'] == h['From_Email']
+                               and x['h']['Exam_Date'] == h['Exam_Date']
+                               and x['h']['Period'] == h['Period']), '')})
+
+distBldg = {}
+for d in fin['duties']:
+    if d['role'] == 'จ่ายข้อสอบ' and d.get('zone'):
+        distBldg['%s|%s-%s|%s' % (d['date'], d['start'], d['end'],
+                                  contacts.get(d['email'], {}).get('Name', d['email']))] = d['zone']
+
+DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and 'session' in inp['meta'] else '1/2569-FINAL',
+        'generated': datetime.date.today().isoformat(),
+        'summary': {'rooms': len(out['allocations']), 'slots': len(slots),
+                    'duties': len(fin['duties']), 'cap': out['baseCap'],
+                    'swaps': sum(1 for s in swaps if s['done'])},
+        'days': days, 'slots': slots, 'stackCols': COLS, 'people': people,
+        'duties': duties, 'rooms': rooms,
+        'problems': [p['detail'] for p in out['roomProblems']] + [s['detail'] for s in out['shortages']],
+        'roomBldg': {r['code']: r.get('zone', '') for r in inp['rooms'] if r.get('borrowed')},
+        'distBldg': distBldg, 'unavail': unavail, 'swaps': swaps}
+json.dump(DATA, open('web_data.json', 'w', encoding='utf-8'), ensure_ascii=False)
+print('people %d · duties %d (ยกเวร %d) · rooms %d · slots %d' %
+      (len(people), len(duties), DATA['summary']['swaps'], len(rooms), len(slots)))

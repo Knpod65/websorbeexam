@@ -545,6 +545,19 @@ function assignDuties_(ctx, slots) {
     return openerOfDay[date] === email;
   };
 
+  /* ข้อยกเว้นรายกรณีที่ผู้ดูแลอนุมัติ: วันนั้นคนเปิดห้อง "จ่ายข้อสอบ" ได้
+     เป็นการยกเว้นให้เป็นกรณี ๆ ไม่ใช่การแก้กฎ — ต้องระบุทั้งคนและวันให้ชัด
+     ที่ยอมได้เฉพาะจ่ายข้อสอบ เพราะเดินส่งของแล้วเดินต่อ ไม่ต้องยืนประจำห้อง
+     จึงไม่ขัดกับหน้าที่ "ดูความเรียบร้อยทั้งตึก"
+     ⛔ คุมสอบยังห้ามเด็ดขาด ไม่มีข้อยกเว้น */
+  const openerDistOk = {};
+  (ctx.openerDistExceptions || []).forEach(function (x) {
+    openerDistOk[String(x.Email).toLowerCase() + '|' + String(x.Exam_Date)] = true;
+  });
+  const openerMayDist = function (email, date) {
+    return !!openerDistOk[String(email).toLowerCase() + '|' + date];
+  };
+
   const busyAt = function (email, date, start, end) {
     const list = (live[email] && live[email].windows[date]) || [];
     const from = mins_(start), to = mins_(end);
@@ -559,12 +572,23 @@ function assignDuties_(ctx, slots) {
     Object.keys(live).forEach(function (e) {
       const p = live[e], st = ctx.settings[e];
       if (need === 'invig' && String(st.Invig_Eligible).toUpperCase() === 'FALSE') return;
-      if (need === 'dist' && String(st.Distributor_Pool).toUpperCase() !== 'TRUE') return;
+      /* ยกเว้นรายกรณีของคนเปิดห้อง ข้ามเงื่อนไข "ต้องอยู่ pool จ่ายข้อสอบ" ด้วย
+         เพราะผู้ดูแลระบุตัวคนและวันมาชัดเจนแล้ว และคนเปิดห้องคือคนที่รู้ทางในตึกดีที่สุด
+         ไม่ได้แปลว่าเขาเข้า pool ถาวร — ใช้ได้เฉพาะวันที่ระบุไว้เท่านั้น */
+      if (need === 'dist' && String(st.Distributor_Pool).toUpperCase() !== 'TRUE' &&
+          !(isOpenerToday(e, ctxSlot.date) && openerMayDist(e, ctxSlot.date))) return;
       if (isBlocked_(ctx, e, ctxSlot.date, ctxSlot.period)) return;     // กฎแข็ง
       if (ctxSlot.busy[e]) return;                                      // ได้เวรในช่วงนี้ไปแล้ว
       if (busyAt(e, ctxSlot.date, ctxSlot.start, ctxSlot.end)) return;  // ชนเวลาจริงกับเวรใบอื่น
-      if (isOpenerToday(e, ctxSlot.date)) return;                        // วันนี้เขาเป็นคนเปิดห้อง
-      if (!canTakeMoreToday_('support', p.jobsToday[ctxSlot.date] || 0, true)) return;
+      // วันนี้เขาเป็นคนเปิดห้อง → รับเวรอื่นไม่ได้ ยกเว้นที่ผู้ดูแลอนุมัติให้จ่ายข้อสอบ
+      const openerExempt = isOpenerToday(e, ctxSlot.date) &&
+                           need === 'dist' && openerMayDist(e, ctxSlot.date);
+      if (isOpenerToday(e, ctxSlot.date) && !openerExempt) return;
+      /* เพดาน 1 งาน/วัน — ข้ามให้เฉพาะคนเปิดห้องที่ได้รับยกเว้น
+         เพราะใบ "เปิดห้อง" ของเขาเป็นแค่กติกาการนับ ไม่ใช่งานที่กินช่วงเวลาไปหนึ่งช่วง
+         (ดูข้อ "เวรเปิดห้อง — วิธีนับ ≠ เวลาทำงานจริง") */
+      if (!openerExempt &&
+          !canTakeMoreToday_('support', p.jobsToday[ctxSlot.date] || 0, true)) return;
       if (p.round >= capFor_(p, baseCap)) return;
       cands.push(p);
     });
@@ -755,7 +779,20 @@ function assignDuties_(ctx, slots) {
     // ── C1) คนกระจายข้อสอบ — โซนละ 1 คน ──
     s.zoneList.forEach(function (z) {
       if (!z.distRooms.length) return;   // ทั้งโซนไม่มีห้องไหนขอคนส่งข้อสอบ
-      const p = choose(slotCtx, 'dist',
+      /* ผู้ดูแลยกเว้นให้คนเปิดห้องจ่ายข้อสอบวันนี้ → ใช้เขาก่อน
+         เพราะเหตุผลของการยกเว้นคือ "ประหยัดคนในวันที่คนไม่พอ"
+         ถ้ายกเว้นแล้วไม่ได้ใช้ ก็ไม่ได้ช่วยอะไรเลย */
+      const opener = openerOfDay[s.date];
+      let p = null;
+      /* เงื่อนไขที่ยังต้องผ่าน: ต้องว่างจริง ไม่ถูกจองในช่วงนี้ไปแล้ว และยังทำงานอยู่
+         ⚠️ ไม่เช็ก Invig_Eligible เพราะ "จ่ายข้อสอบ" ไม่ใช่ "คุมสอบ" คนละหน้าที่กัน
+            คนเปิดห้องบางคนถูกตั้งไว้ว่าคุมสอบไม่ได้ แต่เดินส่งข้อสอบได้ */
+      if (opener && openerMayDist(opener, s.date) && live[opener] &&
+          !slotCtx.busy[opener] && !isBlocked_(ctx, opener, s.date, s.period) &&
+          String((ctx.settings[opener] || {}).Active).toUpperCase() !== 'FALSE') {
+        p = live[opener];
+      }
+      if (!p) p = choose(slotCtx, 'dist',
         { zone: z.zone, borrowed: z.distRooms.some(function (r) { return r.borrowed; }) });
       if (!p) {
         shortages.push({ code: 'DIST_POOL_SHORT',

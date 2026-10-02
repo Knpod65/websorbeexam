@@ -29,7 +29,6 @@
    "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
    "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา",
    "ผศ.ดร.ภูมิศร์ ทับทิมแดง ยังใช้อีเมลชั่วคราว ext.phumis@local (ตั้งไว้ตั้งแต่ตอนแกะ PDF กลางภาค) — ต้องเปลี่ยนเป็นอีเมลจริงเมื่อรู้ ไม่งั้นเขาจะไม่ได้รับแจ้งเตือนใด ๆ จากระบบ",
-   "นายวชิรวิทย์ สิทธิอาษา และ นางสาวภัทรลภา อุพพา ยังใช้อีเมลชั่วคราว a@/b@cmu.ac.th — แบบฟอร์มยืนยันชื่อจริงแล้ว ต้องเปลี่ยนเป็นอีเมลจริงทั้งใน Contacts และ Etl.js",
    "ร่างตารางอังกฤษ 19 ต.ค. พิมพ์ชื่อ \"ณภัคสุรางค์\" ไว้ที่ HB7701 ทั้งช่วง 08:00-11:00 และ 15:30-18:30 — ผู้ดูแลยืนยันว่าช่วง 15:30 ไม่ใช่เธอ ถอดแถวนั้นออกแล้ว เหลือเฉพาะ 08:00 ควรให้เจ้าของตารางอังกฤษแก้เอกสารด้วย ว่าช่วง 15:30 HB7701 เป็นใคร",
    "คำขอยกเวร 34 รายการจากแบบฟอร์ม 1 รออยู่ที่ชั้น \"ตารางงานจริง\" — ต้องจับคู่กับใบเวรจริง หลังล็อกร่างแล้ว ผ่านหน้ายกเวรของแต่ละคน ไม่ใช่เอามาจัดร่างใหม่"
   ],
@@ -47,15 +46,15 @@
    "rapattra.h@cmu.ac.th"
   ],
   "no_exam_duty_settings": {
-   "paweena.t@cmu.ac.th": {
-    "Email": "paweena.t@cmu.ac.th",
+   "napaporn.ph@cmu.ac.th": {
+    "Email": "napaporn.ph@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "rapattra.h@cmu.ac.th": {
-    "Email": "rapattra.h@cmu.ac.th",
+   "paweena.t@cmu.ac.th": {
+    "Email": "paweena.t@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -75,8 +74,8 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "napaporn.ph@cmu.ac.th": {
-    "Email": "napaporn.ph@cmu.ac.th",
+   "rapattra.h@cmu.ac.th": {
+    "Email": "rapattra.h@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -273,6 +272,17 @@
    "sirima.ch@cmu.ac.th"
   ]
  },
+ "opener_dist_exceptions": [
+  {
+   "Session_ID": "1/2569-FINAL",
+   "Email": "thiraphan.y@cmu.ac.th",
+   "Name": "นางธีราภัณฑ์ ยะโสภา",
+   "Exam_Date": "2026-10-27",
+   "Reason": "⚠️ ยกเว้นให้เป็นกรณีชั่วคราวเท่านั้น ไม่ใช่การแก้กฎ — ปกติคนเปิดห้องรับเวรอื่นไม่ได้ · 27 ต.ค. ช่วง 08:00 มีห้องสอบห้องเดียวและอาจารย์คุมเอง งานจ่ายข้อสอบจึงเบามาก ให้คนเปิดห้องเดินส่งเองได้ เพื่อปลดภัทรลภาไปคุมสอบช่วง 12:00 ซึ่งขาดคนอยู่ · คุมสอบยังห้ามเด็ดขาด",
+   "Approved_By": "pungpoundpound@gmail.com",
+   "Approved_At": "2026-10-02 17:20"
+  }
+ ],
  "handovers": [
   {
    "Session_ID": "1/2569-FINAL",
@@ -289,7 +299,7 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "a@cmu.ac.th",
+   "From_Email": "wachirawit.s@cmu.ac.th",
    "From_Name": "วชิรวิทย์",
    "Exam_Date": "2026-10-21",
    "Start_Time": "12:00",
@@ -445,7 +455,7 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "b@cmu.ac.th",
+   "From_Email": "phatlapha.o@cmu.ac.th",
    "From_Name": "ภัทรลภา",
    "Exam_Date": "2026-10-25",
    "Start_Time": "12:00",
@@ -510,7 +520,7 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "a@cmu.ac.th",
+   "From_Email": "wachirawit.s@cmu.ac.th",
    "From_Name": "วชิรวิทย์",
    "Exam_Date": "2026-10-26",
    "Start_Time": "08:00",
@@ -20136,14 +20146,14 @@
    "Unit": "อาจารย์ต่างคณะ",
    "Type": "faculty"
   },
-  "a@cmu.ac.th": {
-   "Email": "a@cmu.ac.th",
+  "wachirawit.s@cmu.ac.th": {
+   "Email": "wachirawit.s@cmu.ac.th",
    "Name": "นายวชิรวิทย์ สิทธิอาษา",
    "Unit": "พนักงานใหม่",
    "Type": "support"
   },
-  "b@cmu.ac.th": {
-   "Email": "b@cmu.ac.th",
+  "phatlapha.o@cmu.ac.th": {
+   "Email": "phatlapha.o@cmu.ac.th",
    "Name": "นางสาวภัทรลภา อุพพา",
    "Unit": "พนักงานใหม่",
    "Type": "support"
@@ -20731,15 +20741,15 @@
    "Distributor_Pool": "FALSE",
    "Opener_Rotation": "FALSE"
   },
-  "a@cmu.ac.th": {
-   "Email": "a@cmu.ac.th",
+  "wachirawit.s@cmu.ac.th": {
+   "Email": "wachirawit.s@cmu.ac.th",
    "Active": "TRUE",
    "Invig_Eligible": "TRUE",
    "Distributor_Pool": "TRUE",
    "Opener_Rotation": "FALSE"
   },
-  "b@cmu.ac.th": {
-   "Email": "b@cmu.ac.th",
+  "phatlapha.o@cmu.ac.th": {
+   "Email": "phatlapha.o@cmu.ac.th",
    "Active": "TRUE",
    "Invig_Eligible": "TRUE",
    "Distributor_Pool": "TRUE",
@@ -21694,7 +21704,7 @@
    "stillActive": true
   },
   {
-   "email": "a@cmu.ac.th",
+   "email": "wachirawit.s@cmu.ac.th",
    "byCell": {},
    "total": 0,
    "weekend": 0,
@@ -21702,7 +21712,7 @@
    "stillActive": true
   },
   {
-   "email": "b@cmu.ac.th",
+   "email": "phatlapha.o@cmu.ac.th",
    "byCell": {},
    "total": 0,
    "weekend": 0,
@@ -23649,14 +23659,14 @@
    "rounds": 0
   },
   {
-   "email": "a@cmu.ac.th",
+   "email": "wachirawit.s@cmu.ac.th",
    "byCell": {},
    "total": 0,
    "weekend": 0,
    "rounds": 0
   },
   {
-   "email": "b@cmu.ac.th",
+   "email": "phatlapha.o@cmu.ac.th",
    "byCell": {},
    "total": 0,
    "weekend": 0,
@@ -24054,7 +24064,8 @@
    "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง",
    "  handovers            -> คำขอยกเวรจากแบบฟอร์ม 1 — ⛔ ไม่ใช่ข้อมูลเข้า optimize",
    "     ยกเวรเกิดหลังประกาศร่างแล้ว อยู่ชั้น \"ตารางงานจริง\" (Final_Snapshot)",
-   "     ไม่ใช่ชั้น \"stack ร่าง\" จึงต้องไม่ถูกแปลงเป็น Unavailability แล้วจัดร่างใหม่"
+   "     ไม่ใช่ชั้น \"stack ร่าง\" จึงต้องไม่ถูกแปลงเป็น Unavailability แล้วจัดร่างใหม่",
+   "  opener_dist_exceptions -> ยกเว้นรายกรณี: คนเปิดห้องจ่ายข้อสอบได้วันนั้น (คุมสอบยังห้าม)"
   ],
   "session": "1/2569-FINAL",
   "actor": "pungpoundpound@gmail.com",
@@ -24209,7 +24220,6 @@
    "ห้องที่คณะเศรษฐศาสตร์ยังเป็นชื่อสมมติ (ECON-A 80 ที่ · ECON-B 90 ที่) ต้องยืนยันเลขห้องและที่นั่งจริง",
    "PSB1301 ยืนยันว่างดใช้รอบนี้ ไม่นำกลับมา",
    "ผศ.ดร.ภูมิศร์ ทับทิมแดง ยังใช้อีเมลชั่วคราว ext.phumis@local (ตั้งไว้ตั้งแต่ตอนแกะ PDF กลางภาค) — ต้องเปลี่ยนเป็นอีเมลจริงเมื่อรู้ ไม่งั้นเขาจะไม่ได้รับแจ้งเตือนใด ๆ จากระบบ",
-   "นายวชิรวิทย์ สิทธิอาษา และ นางสาวภัทรลภา อุพพา ยังใช้อีเมลชั่วคราว a@/b@cmu.ac.th — แบบฟอร์มยืนยันชื่อจริงแล้ว ต้องเปลี่ยนเป็นอีเมลจริงทั้งใน Contacts และ Etl.js",
    "ร่างตารางอังกฤษ 19 ต.ค. พิมพ์ชื่อ \"ณภัคสุรางค์\" ไว้ที่ HB7701 ทั้งช่วง 08:00-11:00 และ 15:30-18:30 — ผู้ดูแลยืนยันว่าช่วง 15:30 ไม่ใช่เธอ ถอดแถวนั้นออกแล้ว เหลือเฉพาะ 08:00 ควรให้เจ้าของตารางอังกฤษแก้เอกสารด้วย ว่าช่วง 15:30 HB7701 เป็นใคร",
    "คำขอยกเวร 34 รายการจากแบบฟอร์ม 1 รออยู่ที่ชั้น \"ตารางงานจริง\" — ต้องจับคู่กับใบเวรจริง หลังล็อกร่างแล้ว ผ่านหน้ายกเวรของแต่ละคน ไม่ใช่เอามาจัดร่างใหม่"
   ],
@@ -24753,7 +24763,7 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "a@cmu.ac.th",
+    "From_Email": "wachirawit.s@cmu.ac.th",
     "From_Name": "วชิรวิทย์",
     "Exam_Date": "2026-10-21",
     "Start_Time": "12:00",
@@ -24909,7 +24919,7 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "b@cmu.ac.th",
+    "From_Email": "phatlapha.o@cmu.ac.th",
     "From_Name": "ภัทรลภา",
     "Exam_Date": "2026-10-25",
     "Start_Time": "12:00",
@@ -24974,7 +24984,7 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "a@cmu.ac.th",
+    "From_Email": "wachirawit.s@cmu.ac.th",
     "From_Name": "วชิรวิทย์",
     "Exam_Date": "2026-10-26",
     "Start_Time": "08:00",
@@ -25179,6 +25189,17 @@
     "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
     "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
     "Created_At": "2026-10-02 11:00"
+   }
+  ],
+  "opener_dist_exceptions": [
+   {
+    "Session_ID": "1/2569-FINAL",
+    "Email": "thiraphan.y@cmu.ac.th",
+    "Name": "นางธีราภัณฑ์ ยะโสภา",
+    "Exam_Date": "2026-10-27",
+    "Reason": "⚠️ ยกเว้นให้เป็นกรณีชั่วคราวเท่านั้น ไม่ใช่การแก้กฎ — ปกติคนเปิดห้องรับเวรอื่นไม่ได้ · 27 ต.ค. ช่วง 08:00 มีห้องสอบห้องเดียวและอาจารย์คุมเอง งานจ่ายข้อสอบจึงเบามาก ให้คนเปิดห้องเดินส่งเองได้ เพื่อปลดภัทรลภาไปคุมสอบช่วง 12:00 ซึ่งขาดคนอยู่ · คุมสอบยังห้ามเด็ดขาด",
+    "Approved_By": "pungpoundpound@gmail.com",
+    "Approved_At": "2026-10-02 17:20"
    }
   ]
  },

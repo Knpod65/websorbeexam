@@ -498,10 +498,9 @@ DISTRIBUTOR_POOL_FULL = [
     'pitcha.k@cmu.ac.th', 'pornchanok.s@cmu.ac.th', 'phusanisa.sai@cmu.ac.th',
     'mathawee.m@cmu.ac.th', 'rungtiwa.p@cmu.ac.th', 'warinthorn.s@cmu.ac.th',
     'atikant.s@cmu.ac.th', 'ketdao.l@cmu.ac.th',
-    # พนักงานใหม่ 2 คน — ยังไม่มีอีเมลจริง ใช้ a@/b@cmu.ac.th ชั่วคราวตามที่สั่งไว้ตรง ๆ
-    # ⚠️ ต้องกลับมาแก้เป็นอีเมลจริงทันทีที่รู้ ทั้งที่นี่และใน Etl.js ของจริง
-    'a@cmu.ac.th',   # นายวชิรวิทย์ สิทธิอาษา
-    'b@cmu.ac.th',   # นางสาวภัทรลภา อุพพา
+    # พนักงานใหม่ 2 คน — ได้อีเมลจริงแล้ว 2 ต.ค. 69
+    'wachirawit.s@cmu.ac.th',   # นายวชิรวิทย์ สิทธิอาษา
+    'phatlapha.o@cmu.ac.th',    # นางสาวภัทรลภา อุพพา
 ]
 KETDAO = 'ketdao.l@cmu.ac.th'
 DISTRIBUTOR_POOL = [e for e in DISTRIBUTOR_POOL_FULL if e != KETDAO]  # <<< คำขอ: ตัดเกตุดาวออก
@@ -522,9 +521,9 @@ EXTRA_PEOPLE = [
     ['ext.boonsuchada@local', 'อ.บุญสุชาดา', 'อาจารย์ต่างคณะ', 'faculty', True],
     ['ext.phumis@local', 'อ.ภูมิศร์', 'อาจารย์ต่างคณะ', 'faculty', True],
     ['ext.alice@local', 'รศ.ดร.อลิส ชาร์ป', 'อาจารย์ต่างคณะ', 'faculty', True],
-    # พนักงานใหม่ 2 คน — เข้า pool จ่ายข้อสอบทันทีตามที่สั่ง อีเมลจริงยังไม่มา ใช้ a@/b@cmu.ac.th ชั่วคราว
-    ['a@cmu.ac.th', 'นายวชิรวิทย์ สิทธิอาษา', 'พนักงานใหม่', 'support', True],
-    ['b@cmu.ac.th', 'นางสาวภัทรลภา อุพพา', 'พนักงานใหม่', 'support', True],
+    # พนักงานใหม่ 2 คน — เข้า pool จ่ายข้อสอบทันทีตามที่สั่ง · อีเมลจริงมาแล้ว 2 ต.ค. 69
+    ['wachirawit.s@cmu.ac.th', 'นายวชิรวิทย์ สิทธิอาษา', 'พนักงานใหม่', 'support', True],
+    ['phatlapha.o@cmu.ac.th', 'นางสาวภัทรลภา อุพพา', 'พนักงานใหม่', 'support', True],
 ]
 
 contacts_out = {}
@@ -698,6 +697,7 @@ out = {
     'zone_locks': SC.get('zone_locks', []),
     'room_locks': admin_rooms,
     'staff_locks': admin_staff,
+    'opener_dist_exceptions': ADMIN.get('opener_dist_exceptions', []),
     # ⛔ คำขอยกเวร ไม่ใช่ข้อมูลเข้า optimize — ส่งต่อให้รายงานอย่างเดียว
     'handovers': ADMIN.get('handovers', []),
     'sections': sections_out,

@@ -1763,5 +1763,50 @@ console.log('\n── Y) ผู้ดูแลล็อกตัวคนคุ�
   check(got2.length > 0, 'Y: ล็อกใช้ไม่ได้ ก็ยังต้องหาคนมาคุมห้องนั้นให้ครบ');
 }
 
+console.log('\n── Z) ยกเว้นให้คนเปิดห้องจ่ายข้อสอบ (รายกรณี) ──');
+{
+  const mk = function (exc) {
+    const c = {
+      sections: sections, rooms: ROOMS, slotMap: {}, settings: settings, contacts: contacts,
+      roster: roster, unavail: {}, openerDistExceptions: exc || [],
+      stacks: { people: people.map(p => JSON.parse(JSON.stringify(p))), teamRate, shares },
+      distStacks: { people: distPeople.map(p => JSON.parse(JSON.stringify(p))), teamRate, shares },
+    };
+    c.stacks.people.forEach(p => attachGaps_(p, shares, teamRate));
+    c.distStacks.people.forEach(p => attachGaps_(p, shares, teamRate));
+    const rp = planRooms_(c);
+    return assignDuties_(c, planDistributors_(rp.allocations));
+  };
+  const base = mk();
+  const openerDuty = base.duties.filter(d => d.role === 'เปิดห้อง')[0];
+  check(!!openerDuty, 'Z: มีเวรเปิดห้องให้ทดสอบ');
+  const op = openerDuty.email, day = openerDuty.date;
+
+  const otherSame = base.duties.filter(d =>
+    d.email === op && d.date === day && d.role !== 'เปิดห้อง');
+  check(otherSame.length === 0, 'Z: ปกติคนเปิดห้องไม่ได้เวรอื่นในวันเดียวกันเลย');
+
+  const exc = mk([{ Email: op, Exam_Date: day }]);
+  const now = exc.duties.filter(d => d.email === op && d.date === day);
+  const roles = now.map(d => d.role);
+  check(roles.indexOf('จ่ายข้อสอบ') >= 0,
+    'Z: ยกเว้นแล้ว คนเปิดห้องรับเวรจ่ายข้อสอบได้ในวันที่ระบุ');
+  check(roles.indexOf('คุมสอบ') === -1,
+    'Z: ⛔ ยกเว้นเฉพาะจ่ายข้อสอบ — คุมสอบยังห้ามเด็ดขาด');
+
+  // ต้องเป็นรายวัน ไม่ใช่เปิดทิ้งไว้ทุกวัน
+  const otherDay = exc.duties.filter(d =>
+    d.email === op && d.date !== day && d.role !== 'เปิดห้อง');
+  const openerDays = new Set(exc.duties.filter(d => d.role === 'เปิดห้อง' && d.email === op)
+    .map(d => d.date));
+  check(otherDay.filter(d => openerDays.has(d.date)).length === 0,
+    'Z: วันอื่นที่เขาเปิดห้อง ยังรับเวรอื่นไม่ได้ — ยกเว้นผูกกับวันที่ระบุเท่านั้น');
+
+  // ยกเว้นให้คนที่ไม่ได้เปิดห้องวันนั้น ต้องไม่มีผล
+  const noop = mk([{ Email: 'nobody@test.local', Exam_Date: day }]);
+  check(noop.duties.filter(d => d.email === op && d.date === day).length === 1,
+    'Z: ยกเว้นให้คนอื่น ไม่กระทบคนเปิดห้อง');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

@@ -2200,7 +2200,9 @@ const DISTRIBUTOR_POOL = [
   'mathawee.m@cmu.ac.th',      // มาธวี เมืองศรี
   'rungtiwa.p@cmu.ac.th',      // รุ่งทิวา ปาลี
   'warinthorn.s@cmu.ac.th',    // วรินทร สมฟอง
-  'atikant.s@cmu.ac.th'        // อติกานต์ แสงวิลัย
+  'atikant.s@cmu.ac.th',       // อติกานต์ แสงวิลัย
+  'wachirawit.s@cmu.ac.th',    // วชิรวิทย์ สิทธิอาษา (พนักงานใหม่ · อีเมลจริง 2 ต.ค. 69)
+  'phatlapha.o@cmu.ac.th'      // ภัทรลภา อุพพา (พนักงานใหม่ · อีเมลจริง 2 ต.ค. 69)
   // เดิมมี 'ketdao.l@cmu.ac.th' (เกตุดาว หลงลืม) — ลาออกแล้ว เอาออกจาก pool ถาวร
   // ตัดออกวันที่ 23 ก.ย. 2569 · ⚠️ ไม่ย้อนแก้ประวัติเก่าใน stack_frequency.csv/Stack_Baseline
 ];
