@@ -715,10 +715,20 @@ function runExamEtl(sessionId) {
     }
     if (mode !== CENTRAL && dec && dec.centralSlot) {
       const cs = dec.centralSlot;
-      const pulledIn = (prevOverride[key] === 'เอาเข้า') ||
-                       (!mode && dec.choice === CENTRAL) ||
-                       (!mode && dec.allCentral) ||
-                       (cl.cluster === CENTRAL && cl.why === 'ช่องเดียวกับวิชา');
+      /* "ถูกดึงเข้า" = สุดท้ายแล้วตอนนี้เข้าสอบกลาง ทั้งที่ตัวเองไม่ได้ตอบ central
+         (เงื่อนไข mode !== CENTRAL ถูกเช็กไปแล้วที่ if ข้างบน)
+
+         ⚠️ เดิมเขียนเป็น 4 เงื่อนไขย่อย ซึ่ง 2 อันบังคับว่า "ต้องไม่ตอบอะไรเลย" (!mode)
+            ตอนที่ตอบ self_arranged แล้วถูกคำตัดสินระดับวิชาดึงเข้ามา จึงหลุดทุกข้อ
+            ผลคือมันเก็บวันเวลาเดิมของตัวเองไว้ แยกไปสอบอีกวันคนละวันกับเพื่อนในวิชา
+            (128403 ตอน 001 อ.รวีวรรณ ตอบ self_arranged ไม่ได้กรอกวันเลย
+             ทะเบียนเสนอ 1 พ.ย. 15:30 ไว้แบบ proposed → ไปโผล่ที่ 1 พ.ย.
+             ทั้งที่ ตอน 002 อ.อุดมโชค สอบ 29 ต.ค. 12:00 ซึ่งเป็นช่องของวิชา)
+
+         ใช้ผลการ include ตัวจริงเป็นคำตอบ จะได้ไม่มีทางหลุดอีก */
+      const pulledIn = prevOverride[key] === 'เอาเข้า' ? true
+                     : prevOverride[key] === 'ไม่เอา' ? false
+                     : includeOf_(cl, dec);
       // Admin สั่งชัดว่าให้ยึดของอาจารย์ → ไม่ลากกลับเข้าช่องของวิชา
       const pinned = (pick === SLOT_PICK_INS);
       if (pulledIn && !pinned && (!date || date !== cs.date || st !== cs.start || en !== cs.end)) {

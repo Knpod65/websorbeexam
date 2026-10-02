@@ -339,8 +339,10 @@ for r in responses:
     inherited = ''
     cs = dec['centralSlot']
     if cs:
-        pulled = (ovr == 'เอาเข้า') or (not mode and dec['choice'] == CENTRAL) or \
-                 (not mode and dec['allCentral']) or (cl == CENTRAL and why == 'ช่องเดียวกับวิชา')
+        # "ถูกดึงเข้า" = สุดท้ายแล้วเข้าสอบกลาง ทั้งที่ตัวเองไม่ได้ตอบ central
+        # ใช้ผล include ตัวจริง ไม่ใช่เงื่อนไขย่อยที่บังคับว่าต้องไม่ตอบอะไรเลย
+        # (ดู pulledIn ใน Etl.js — เคส 128403 ตอน 001 ที่ตอบ self_arranged)
+        pulled = include
         pinned = pick in (SLOT_PICK_INS, SLOT_PICK_OWN)
         if mode == CENTRAL and not date:
             inherited = '(ไม่มีตาราง)'

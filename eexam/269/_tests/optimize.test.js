@@ -1620,5 +1620,44 @@ console.log('\n── V) คำตัดสินของผู้ดูแล 
     'V: ไม่มีคำตัดสิน และไม่เข้าเงื่อนไขอัตโนมัติ → ไม่เข้า');
 }
 
+console.log('\n── W) ตอนที่ถูกดึงเข้า ต้องใช้ช่องสอบของวิชา ──');
+{
+  const CENTRAL_ = 'central';
+  const includeOf = function (cl, dec) {
+    const ch = String(dec.choice || '').trim();
+    if (ch) return ch === CENTRAL_;
+    if (cl.cluster !== CENTRAL_) return false;
+    if (dec.allCentral) return true;
+    if (!dec.needsChoice) return false;
+    return false;
+  };
+  // สำเนา pulledIn จาก Etl.js
+  const pulledIn = function (ovr, cl, dec) {
+    return ovr === 'เอาเข้า' ? true : ovr === 'ไม่เอา' ? false : includeOf(cl, dec);
+  };
+  const OTH = { cluster: 'other' }, CEN = { cluster: CENTRAL_ };
+
+  // ⭐ 128403 ตอน 001 — ตอบ self_arranged · คำตัดสินระดับวิชา = central
+  //    ต้องถือว่า "ถูกดึงเข้า" แล้วไปใช้ช่องของวิชา ไม่ใช่เก็บวันของตัวเองไว้
+  check(pulledIn('', OTH, { choice: CENTRAL_, needsChoice: true, allCentral: false }) === true,
+    'W: ตอบ self_arranged แต่คำตัดสินระดับวิชาว่าสอบกลาง → นับว่าถูกดึงเข้า');
+
+  // ตอนที่ไม่ตอบอะไรเลย ก็ยังต้องถูกดึงเข้าเหมือนเดิม (พฤติกรรมเดิมต้องไม่หาย)
+  check(pulledIn('', OTH, { choice: CENTRAL_, needsChoice: false, allCentral: false }) === true,
+    'W: ไม่ตอบอะไรเลย + คำตัดสินว่าสอบกลาง → ถูกดึงเข้า');
+  check(pulledIn('เอาเข้า', OTH, { choice: '', needsChoice: false, allCentral: false }) === true,
+    'W: ผู้ดูแลกด "เอาเข้า" รายตอน → ถูกดึงเข้า');
+
+  // ตอนที่ไม่ได้เข้าสอบกลาง ต้องไม่ถูกลากช่องของวิชามาใส่
+  check(pulledIn('', OTH, { choice: '', needsChoice: false, allCentral: false }) === false,
+    'W: ไม่ได้เข้าสอบกลาง → ไม่ยืมช่องของวิชา (126359 สหกิจ)');
+  check(pulledIn('ไม่เอา', CEN, { choice: CENTRAL_, needsChoice: true, allCentral: false }) === false,
+    'W: ผู้ดูแลกด "ไม่เอา" → ไม่ยืมช่องของวิชา แม้วิชาจะสอบกลาง');
+
+  // ตอนที่ตอบ central เองและมีวันของตัวเอง ไม่เข้าบล็อกนี้เลย (ถูกกันด้วย mode !== CENTRAL)
+  check(pulledIn('', CEN, { choice: CENTRAL_, needsChoice: true, allCentral: false }) === true,
+    'W: ตอนที่เกาะกลุ่ม central ก็ถูกดึงเข้า — แต่ถ้าตอบ central เอง จะไม่เข้าบล็อกยืมช่อง');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

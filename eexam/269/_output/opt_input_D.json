@@ -33,12 +33,8 @@
   ],
   "assumption_2_ketdao_removed_from_pool": true,
   "sections_total_responses": 178,
-  "sections_included": 88,
-  "skipped_no_schedule": [
-   "1/2569-FINAL|127759|801|000",
-   "1/2569-FINAL|127716|801|000",
-   "1/2569-FINAL|127711|801|000"
-  ],
+  "sections_included": 91,
+  "skipped_no_schedule": [],
   "skipped_no_students": [],
   "missing_pool_contacts": [],
   "no_exam_duty_emails": [
@@ -49,15 +45,8 @@
    "rapattra.h@cmu.ac.th"
   ],
   "no_exam_duty_settings": {
-   "napaporn.ph@cmu.ac.th": {
-    "Email": "napaporn.ph@cmu.ac.th",
-    "Active": "TRUE",
-    "Invig_Eligible": "FALSE",
-    "Distributor_Pool": "FALSE",
-    "Opener_Rotation": "FALSE"
-   },
-   "kraipol.p@cmu.ac.th": {
-    "Email": "kraipol.p@cmu.ac.th",
+   "kanokwan.pribwai@cmu.ac.th": {
+    "Email": "kanokwan.pribwai@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -70,8 +59,8 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "kanokwan.pribwai@cmu.ac.th": {
-    "Email": "kanokwan.pribwai@cmu.ac.th",
+   "kraipol.p@cmu.ac.th": {
+    "Email": "kraipol.p@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -79,6 +68,13 @@
    },
    "rapattra.h@cmu.ac.th": {
     "Email": "rapattra.h@cmu.ac.th",
+    "Active": "TRUE",
+    "Invig_Eligible": "FALSE",
+    "Distributor_Pool": "FALSE",
+    "Opener_Rotation": "FALSE"
+   },
+   "napaporn.ph@cmu.ac.th": {
+    "Email": "napaporn.ph@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -926,6 +922,25 @@
    "_zone_reason": ""
   },
   {
+   "Section_Key": "1/2569-FINAL|127759|801|000",
+   "Course_Code": "127759",
+   "Sec": "801",
+   "Lab": "000",
+   "Course_Title": "Politics of Environment and Natural Management",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "13:00",
+   "End_Time": "16:00",
+   "Students": 16,
+   "Responsible_Email": "thannapat.j@cmu.ac.th",
+   "_instructor_from_admin": false,
+   "Include": "TRUE",
+   "_own_mode": "self_arranged",
+   "_assumed": false,
+   "_date_source": "ช่องสอบของวิชาเดียวกัน",
+   "Room_Zone": "",
+   "_zone_reason": ""
+  },
+  {
    "Section_Key": "1/2569-FINAL|127207|001|000",
    "Course_Code": "127207",
    "Sec": "001",
@@ -1178,16 +1193,16 @@
    "Sec": "001",
    "Lab": "000",
    "Course_Title": "Project Management",
-   "Exam_Date": "2026-11-01",
-   "Start_Time": "15:30",
-   "End_Time": "18:30",
+   "Exam_Date": "2026-10-29",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
    "Students": 38,
    "Responsible_Email": "raweewan.patsamarn@cmu.ac.th",
    "_instructor_from_admin": false,
    "Include": "TRUE",
    "_own_mode": "self_arranged",
    "_assumed": false,
-   "_date_source": "Schedules",
+   "_date_source": "ช่องสอบของวิชาเดียวกัน",
    "Room_Zone": "",
    "_zone_reason": ""
   },
@@ -1245,6 +1260,25 @@
    "_own_mode": "central",
    "_assumed": false,
    "_date_source": "Schedules",
+   "Room_Zone": "",
+   "_zone_reason": ""
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127716|801|000",
+   "Course_Code": "127716",
+   "Sec": "801",
+   "Lab": "000",
+   "Course_Title": "Politics and Government of Thailand and Foreign Lessons",
+   "Exam_Date": "2026-10-19",
+   "Start_Time": "13:00",
+   "End_Time": "16:00",
+   "Students": 16,
+   "Responsible_Email": "supitcha.pu@cmu.ac.th",
+   "_instructor_from_admin": false,
+   "Include": "TRUE",
+   "_own_mode": "no_exam",
+   "_assumed": false,
+   "_date_source": "ช่องสอบของวิชาเดียวกัน",
    "Room_Zone": "",
    "_zone_reason": ""
   },
@@ -1663,6 +1697,25 @@
    "_own_mode": "central",
    "_assumed": false,
    "_date_source": "อาจารย์กรอกเอง",
+   "Room_Zone": "",
+   "_zone_reason": ""
+  },
+  {
+   "Section_Key": "1/2569-FINAL|127711|801|000",
+   "Course_Code": "127711",
+   "Sec": "801",
+   "Lab": "000",
+   "Course_Title": "Social Sciences Philosophy and Methodology",
+   "Exam_Date": "2026-10-22",
+   "Start_Time": "12:00",
+   "End_Time": "15:00",
+   "Students": 16,
+   "Responsible_Email": "malinee.k@cmu.ac.th",
+   "_instructor_from_admin": false,
+   "Include": "TRUE",
+   "_own_mode": "no_exam",
+   "_assumed": false,
+   "_date_source": "ช่องสอบของวิชาเดียวกัน",
    "Room_Zone": "",
    "_zone_reason": ""
   },
@@ -9407,6 +9460,72 @@
     "name": "ZIN BO OO"
    }
   ],
+  "1/2569-FINAL|127759|801|000": [
+   {
+    "id": "691932029",
+    "name": "ชัชนันท์"
+   },
+   {
+    "id": "691932030",
+    "name": "ณัฏฐา"
+   },
+   {
+    "id": "691932032",
+    "name": "สถิตคุณ"
+   },
+   {
+    "id": "691932026",
+    "name": "กมลภพ"
+   },
+   {
+    "id": "691932028",
+    "name": "จิรายุทธ"
+   },
+   {
+    "id": "691932045",
+    "name": "ณภัทร"
+   },
+   {
+    "id": "691932044",
+    "name": "ชัชชญานุช"
+   },
+   {
+    "id": "691932047",
+    "name": "พงศ์ปณต"
+   },
+   {
+    "id": "691932048",
+    "name": "ภูมินทร์"
+   },
+   {
+    "id": "691932072",
+    "name": "สิรินดา"
+   },
+   {
+    "id": "691932063",
+    "name": "เชวงศักดิ์"
+   },
+   {
+    "id": "691932065",
+    "name": "ณัชร์ฐพงศ์"
+   },
+   {
+    "id": "691932066",
+    "name": "ธีรวัฒน์"
+   },
+   {
+    "id": "691932069",
+    "name": "ภูดิศ"
+   },
+   {
+    "id": "691932071",
+    "name": "ศศิวิมล"
+   },
+   {
+    "id": "691932073",
+    "name": "อมรา"
+   }
+  ],
   "1/2569-FINAL|127207|001|000": [
    {
     "id": "681910072",
@@ -11787,6 +11906,72 @@
    {
     "id": "691910184",
     "name": "ญาณิศา"
+   }
+  ],
+  "1/2569-FINAL|127716|801|000": [
+   {
+    "id": "691932029",
+    "name": "ชัชนันท์"
+   },
+   {
+    "id": "691932030",
+    "name": "ณัฏฐา"
+   },
+   {
+    "id": "691932032",
+    "name": "สถิตคุณ"
+   },
+   {
+    "id": "691932026",
+    "name": "กมลภพ"
+   },
+   {
+    "id": "691932028",
+    "name": "จิรายุทธ"
+   },
+   {
+    "id": "691932045",
+    "name": "ณภัทร"
+   },
+   {
+    "id": "691932044",
+    "name": "ชัชชญานุช"
+   },
+   {
+    "id": "691932047",
+    "name": "พงศ์ปณต"
+   },
+   {
+    "id": "691932048",
+    "name": "ภูมินทร์"
+   },
+   {
+    "id": "691932072",
+    "name": "สิรินดา"
+   },
+   {
+    "id": "691932063",
+    "name": "เชวงศักดิ์"
+   },
+   {
+    "id": "691932065",
+    "name": "ณัชร์ฐพงศ์"
+   },
+   {
+    "id": "691932066",
+    "name": "ธีรวัฒน์"
+   },
+   {
+    "id": "691932069",
+    "name": "ภูดิศ"
+   },
+   {
+    "id": "691932071",
+    "name": "ศศิวิมล"
+   },
+   {
+    "id": "691932073",
+    "name": "อมรา"
    }
   ],
   "1/2569-FINAL|127207|003|000": [
@@ -16687,6 +16872,72 @@
    {
     "id": "691931004",
     "name": "จิรัชญา"
+   }
+  ],
+  "1/2569-FINAL|127711|801|000": [
+   {
+    "id": "691932029",
+    "name": "ชัชนันท์"
+   },
+   {
+    "id": "691932030",
+    "name": "ณัฏฐา"
+   },
+   {
+    "id": "691932032",
+    "name": "สถิตคุณ"
+   },
+   {
+    "id": "691932026",
+    "name": "กมลภพ"
+   },
+   {
+    "id": "691932028",
+    "name": "จิรายุทธ"
+   },
+   {
+    "id": "691932045",
+    "name": "ณภัทร"
+   },
+   {
+    "id": "691932044",
+    "name": "ชัชชญานุช"
+   },
+   {
+    "id": "691932047",
+    "name": "พงศ์ปณต"
+   },
+   {
+    "id": "691932048",
+    "name": "ภูมินทร์"
+   },
+   {
+    "id": "691932072",
+    "name": "สิรินดา"
+   },
+   {
+    "id": "691932063",
+    "name": "เชวงศักดิ์"
+   },
+   {
+    "id": "691932065",
+    "name": "ณัชร์ฐพงศ์"
+   },
+   {
+    "id": "691932066",
+    "name": "ธีรวัฒน์"
+   },
+   {
+    "id": "691932069",
+    "name": "ภูดิศ"
+   },
+   {
+    "id": "691932071",
+    "name": "ศศิวิมล"
+   },
+   {
+    "id": "691932073",
+    "name": "อมรา"
    }
   ],
   "1/2569-FINAL|126348|701|000": [
@@ -23113,6 +23364,38 @@
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00"
+  },
+  {
+   "section_key": "1/2569-FINAL|127759|801|000",
+   "course": "127759",
+   "was": "(ไม่มีตาราง)",
+   "date": "2026-10-22",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "section_key": "1/2569-FINAL|128403|001|000",
+   "course": "128403",
+   "was": "2026-11-01 15:30-18:30",
+   "date": "2026-10-29",
+   "start": "12:00",
+   "end": "15:00"
+  },
+  {
+   "section_key": "1/2569-FINAL|127716|801|000",
+   "course": "127716",
+   "was": "(ไม่มีตาราง)",
+   "date": "2026-10-19",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "section_key": "1/2569-FINAL|127711|801|000",
+   "course": "127711",
+   "was": "(ไม่มีตาราง)",
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00"
   }
  ],
  "slot_conflict_log": [
@@ -23197,6 +23480,22 @@
    "include": true
   },
   {
+   "section_key": "1/2569-FINAL|127759|801|000",
+   "course": "127759",
+   "sec": "801",
+   "title": "Politics of Environment and Natural Management",
+   "mode": "self_arranged",
+   "confirmed": "(ไม่ได้เลือก)",
+   "registrar": "(ไม่มี)",
+   "instructor": "(ไม่มี)",
+   "used": "2026-10-22 13:00-16:00",
+   "used_source": "ช่องสอบของวิชาเดียวกัน",
+   "why": "ถูกดึงเข้าสอบกลาง จึงใช้ช่องของวิชา",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
    "section_key": "1/2569-FINAL|128427|001|000",
    "course": "128427",
    "sec": "001",
@@ -23229,6 +23528,22 @@
    "include": true
   },
   {
+   "section_key": "1/2569-FINAL|128403|001|000",
+   "course": "128403",
+   "sec": "001",
+   "title": "Project Management",
+   "mode": "self_arranged",
+   "confirmed": "(ไม่ได้เลือก)",
+   "registrar": "2026-11-01 15:30-18:30",
+   "instructor": "(ไม่มี)",
+   "used": "2026-10-29 12:00-15:00",
+   "used_source": "ช่องสอบของวิชาเดียวกัน",
+   "why": "ถูกดึงเข้าสอบกลาง จึงใช้ช่องของวิชา",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
    "section_key": "1/2569-FINAL|128334|001|000",
    "course": "128334",
    "sec": "001",
@@ -23240,6 +23555,38 @@
    "used": "2026-10-22 12:00-15:00",
    "used_source": "อาจารย์กรอกเอง",
    "why": "อาจารย์เลือกวัน/เวลาเอง",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|127716|801|000",
+   "course": "127716",
+   "sec": "801",
+   "title": "Politics and Government of Thailand and Foreign Lessons",
+   "mode": "no_exam",
+   "confirmed": "(ไม่ได้เลือก)",
+   "registrar": "(ไม่มี)",
+   "instructor": "(ไม่มี)",
+   "used": "2026-10-19 13:00-16:00",
+   "used_source": "ช่องสอบของวิชาเดียวกัน",
+   "why": "ถูกดึงเข้าสอบกลาง จึงใช้ช่องของวิชา",
+   "admin_decision": "",
+   "admin_reason": "",
+   "include": true
+  },
+  {
+   "section_key": "1/2569-FINAL|127711|801|000",
+   "course": "127711",
+   "sec": "801",
+   "title": "Social Sciences Philosophy and Methodology",
+   "mode": "no_exam",
+   "confirmed": "(ไม่ได้เลือก)",
+   "registrar": "(ไม่มี)",
+   "instructor": "(ไม่มี)",
+   "used": "2026-10-22 12:00-15:00",
+   "used_source": "ช่องสอบของวิชาเดียวกัน",
+   "why": "ถูกดึงเข้าสอบกลาง จึงใช้ช่องของวิชา",
    "admin_decision": "",
    "admin_reason": "",
    "include": true
