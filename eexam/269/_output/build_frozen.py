@@ -77,11 +77,15 @@ duties = uniq
 def is_added(a):
     return all((c, s) not in PUBLISHED
                for c, s in zip(a['course'].split('+'), a['sec'].split('+')))
-added_rooms = {(a['date'], a['start'], a['room']) for a in out['allocations'] if is_added(a)}
+# เก็บวิชา/ตอนของห้องไว้ด้วย ไม่งั้นใบยกเวรที่อ้างรหัสวิชาจะหาเวรนี้ไม่เจอ
+added_rooms = {(a['date'], a['start'], a['room']): a
+               for a in out['allocations'] if is_added(a)}
 for d in out['duties']:
-    if (d['date'], d['start'], d['room']) in added_rooms:
+    a = added_rooms.get((d['date'], d['start'], d['room']))
+    if a:
         duties.append(dict(d, src='เพิ่มหลังประกาศ', added=True,
-                           course='', sec='', pending=False))
+                           course=a['course'], sec=a['sec'],
+                           sectionKey=a['sectionKey'], pending=False))
 
 # ── ③ ยกเวร — ซ้อนทับบนร่าง ──
 busy = collections.defaultdict(set)

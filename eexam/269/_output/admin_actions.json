@@ -1277,6 +1277,21 @@
       "Duty_Role": "คุมสอบ",
       "Duty_Room": "PSB1307",
       "To_Email": "warinthorn.s@cmu.ac.th"
+    },
+    {
+      "Session_ID": "1/2569-FINAL",
+      "From_Email": "sosittha.s@cmu.ac.th",
+      "From_Name": "โศศิษฐา",
+      "Exam_Date": "2026-10-21",
+      "Start_Time": "12:00",
+      "Period": "P2",
+      "Duty": "คุมสอบ 127303/001",
+      "To_Name": "ฐิตารีย์",
+      "To_Email": "thitaree.b@cmu.ac.th",
+      "Status": "ขอยกเวร",
+      "Source": "ผู้ดูแลแจ้งโดยตรง 2 ต.ค. 69 (ตอนที่เพิ่มหลังประกาศร่าง)",
+      "Created_By": "pungpoundpound@gmail.com",
+      "Created_At": "2026-10-02 12:00"
     }
   ],
   "opener_dist_exceptions": [
