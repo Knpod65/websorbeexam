@@ -72,6 +72,12 @@ for d in fin['duties']:
            'count': d.get('count', 0)}
     # ใบที่ไม่นับซ้ำ บอกด้วยว่าไปรวมกับเวรใด จะได้ไม่ดูเหมือนเวรหาย
     if d.get('merged'): row['merged'] = d['merged']
+    # เวรของอีกระบบ (กลุ่มวิชาภาษาอังกฤษ) — แสดงรวมเพื่อให้เห็นภาระจริงและจุดที่ชนกัน
+    if d.get('ext'):
+        row['ext'] = d['ext']
+        row['course'] = d['course'] + (('/' + d['sec']) if d['sec'] else '')
+    if d.get('pending'):
+        row['pending'] = True; row['pendingWhy'] = d.get('pendingWhy', '')
     # เวรที่เกิดจากตอนที่เพิ่มเข้ามาหลังประกาศร่าง
     if '%s|%s|%s' % (d['date'], d['start'], d['room'] or '') in added_rooms:
         row['added'] = True
@@ -144,7 +150,8 @@ DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and
                     'counted': sum(d.get('count', 0) for d in fin['duties']),
                     'cap': out['baseCap'],
                     'swaps': sum(1 for s in swaps if s['done']),
-                    'added': sum(1 for d in duties if d.get('added'))},
+                    'added': sum(1 for d in duties if d.get('added')),
+                    'ext': sum(1 for d in duties if d.get('ext'))},
         'addedSections': sorted({(a['course'], a['sec'],
                                   title.get(a['sectionKey'], ''))
                                  for a in out['allocations'] if is_added(a)}),

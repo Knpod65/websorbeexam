@@ -111,6 +111,39 @@ for _round in range(5):
     pending_h = [h for h, _ in again]
     refused = again
 
+# ── ③½ ตารางคุมสอบกลุ่มวิชาภาษาอังกฤษ — คนละระบบ แต่คนคุมชุดเดียวกัน ──
+# ไม่ใช่เวรที่คณะจัด จึงไม่เข้าไปยุ่งกับการยกเวรหรือร่าง แต่ต้องเห็นในภาระเวร
+# ไม่งั้นจะไม่รู้ว่าใครชนกัน (ของเดิมบันทึกไว้เป็น "แจ้งไม่สะดวก" ซึ่งบอกแค่ว่าว่างไม่ว่าง)
+eng = json.load(open('../_data/english_roster.json', encoding='utf-8'))
+PERIOD = {'08:00': 'P1', '12:00': 'P2', '15:30': 'P3'}
+eng_unknown = collections.Counter()
+seen_opener = set()
+for r in eng['rows']:
+    wd = datetime.date.fromisoformat(r['date']).isoweekday()
+    def add(who, role):
+        e = staff_email(who)
+        if not e: eng_unknown[who] += 1; return
+        duties.append({'email': e, 'date': r['date'], 'start': r['start'],
+                       'end': r['end'], 'period': PERIOD.get(r['start'], 'P2'),
+                       'weekday': wd, 'role': role, 'room': r['room'],
+                       'course': r['course'], 'sec': r['sec'],
+                       'sectionKey': r['course'] + '/' + (r['sec'] or '-'),
+                       'src': 'ภาษาอังกฤษ', 'ext': 'กลุ่มวิชาภาษาอังกฤษ'})
+    for who in r['invigilators']: add(who, 'คุมสอบ')
+    # ผู้เปิดห้องคนเดียวกันทั้งช่วง — ลงใบเดียวต่อช่วง ไม่ใช่ต่อห้อง
+    if r['opener'] and (r['date'], r['start'], r['opener']) not in seen_opener:
+        seen_opener.add((r['date'], r['start'], r['opener']))
+        add(r['opener'], 'เปิดห้อง')
+if eng_unknown: print('⚠️ ชื่อในตารางภาษาอังกฤษที่จับคู่ไม่ได้:', dict(eng_unknown))
+
+# ช่องที่ผู้ดูแลทักว่ายังไม่ถูก — ติดธงไว้ ไม่ลบทิ้ง
+for note in ad.get('english_notes', []):
+    for d in duties:
+        if d.get('src') == 'ภาษาอังกฤษ' and d['date'] == note['Exam_Date'] \
+           and d['start'] == note['Start_Time'] and d['room'] == note.get('Room') \
+           and contacts.get(d['email'], {}).get('Name', '').find(note['Name']) >= 0:
+            d['pending'] = True; d['pendingWhy'] = note['Note']
+
 # ── ④ นับเป็น "ภาระเวร" กี่เวร ──
 # เวรทุกใบยังอยู่ครบและยังแสดงผลครบ — ที่ทำตรงนี้คือทำเครื่องหมายว่าใบไหน "นับ" บ้าง
 # กติกาที่ใช้อ่านภาระเวรของพนักงาน:
@@ -118,11 +151,13 @@ for _round in range(5):
 #   ข. ช่วงที่มีสอบห้องเดียว คนกระจายข้อสอบลงไปช่วยคุมด้วย = ยังนับ 1 เวร
 #   ค. คนที่วันนั้นทั้งคุมสอบและเปิดห้อง = นับ 1 เวร
 # ผลคือ "วันหนึ่งคนหนึ่งนับได้มากสุดเท่ากับจำนวนช่วงที่เขาลงเวรจริง" ไม่บวกซ้ำจากบทบาทที่ซ้อนกัน
+# เวรของกลุ่มวิชาภาษาอังกฤษไม่บวกเพิ่มที่นี่ — สต๊อกเดิมนับรวมไว้ตั้งแต่แรกแล้ว
+# แสดงให้เห็นว่าวันนั้นเขาติดอะไรอยู่ก็พอ ถ้านับซ้ำจะกลายเป็นภาระสองเท่า
 OWN = 'อาจารย์คุมวิชาตนเอง'
 byday = collections.defaultdict(list)
 for d in duties:
-    d['count'] = 0 if d['role'] == OWN else 1
-    if d['role'] != OWN: byday[(d['email'], d['date'])].append(d)
+    d['count'] = 0 if (d['role'] == OWN or d.get('ext')) else 1
+    if d['role'] != OWN and not d.get('ext'): byday[(d['email'], d['date'])].append(d)
 
 for (_e, _dt), rows in byday.items():
     # ข. ในช่วงเดียวกัน ถ้าได้ทั้งจ่ายข้อสอบและคุมสอบ ให้ใบคุมสอบไม่นับซ้ำ
@@ -149,6 +184,8 @@ json.dump({'duties': duties,
 print('นับเป็นภาระเวร %d ใบ จากใบเวรทั้งหมด %d ใบ (ยุบซ้อน %d)'
       % (sum(d['count'] for d in duties), len(duties),
          sum(1 for d in duties if d.get('merged'))))
+print('เวรภาษาอังกฤษ %d ใบ (คนละระบบ)'
+      % sum(1 for d in duties if d.get('src') == 'ภาษาอังกฤษ'))
 print('เวรจากร่าง %d · เพิ่มหลังประกาศ %d · ยกเวรสำเร็จ %d · ทำไม่ได้ %d'
       % (sum(1 for d in duties if d.get('src') == 'ร่าง'),
          sum(1 for d in duties if d.get('added')), len(applied), len(refused)))

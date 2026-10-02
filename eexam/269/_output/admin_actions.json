@@ -1290,5 +1290,17 @@
       "Approved_By": "pungpoundpound@gmail.com",
       "Approved_At": "2026-10-02 17:20"
     }
+  ],
+  "english_notes": [
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Exam_Date": "2026-10-19",
+      "Start_Time": "15:30",
+      "Room": "HB7701",
+      "Name": "ณภัคสุรางค์",
+      "Note": "ผู้ดูแลแจ้งว่าชื่อนี้ในช่อง 15:30 ไม่ถูกต้อง — เธอคุม 08:00 HB7701 อยู่แล้ว รอกลุ่มวิชาภาษาอังกฤษยืนยันว่าใครคุมช่วงนี้",
+      "Created_By": "pungpoundpound@gmail.com",
+      "Created_At": "2026-10-02 11:40"
+    }
   ]
 }
