@@ -1,5 +1,5 @@
 {
- "source": "(ร่าง)ตารางสอบปลายภาค_1-2569.pdf",
+ "source": "ร่างตารางคุมสอบ_1-2569(1).xlsx (ต้นฉบับของ PDF ที่ประกาศ)",
  "rows": [
   {
    "date": "2026-10-19",
@@ -295,15 +295,15 @@
    "end": "15:00",
    "code": "126212",
    "sec": "001",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 81,
    "teacher": "อ.ดร.ปราน",
    "invigilators": [
     "สิรินภัทร",
     "วชิรวิทย์"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "พรชนก",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -319,8 +319,8 @@
     "อารยา",
     "ณภัคสุรางค์"
    ],
-   "distributor": "พรชนก",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -399,8 +399,8 @@
    "invigilators": [
     "ภูษณิศา"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "พีชชา",
+   "opener": "ธีราภัณฑ์",
    "pending": false
   },
   {
@@ -442,14 +442,14 @@
    "end": "15:00",
    "code": "127416",
    "sec": "001",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 60,
    "teacher": "อ.ดร.พรชนก",
    "invigilators": [
     "วรินทร"
    ],
-   "distributor": "พีชชา",
-   "opener": "ธีราภัณฑ์",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -570,8 +570,8 @@
     "ฐิตารีย์",
     "รัชนีวรรณ"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "วชิรวิทย์",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -620,8 +620,8 @@
     "วริชา",
     "ณัฐธยาน์"
    ],
-   "distributor": "วชิรวิทย์",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -662,7 +662,7 @@
    "end": "18:30",
    "code": "127101",
    "sec": "004",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 169,
    "teacher": "ผศ.ดร.ณัฐกร",
    "invigilators": [
@@ -686,8 +686,8 @@
    "invigilators": [
     "อติกานต์"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "รุ่งทิวา",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -766,8 +766,8 @@
    "invigilators": [
     "วชิราวุธ"
    ],
-   "distributor": "รุ่งทิวา",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -792,7 +792,7 @@
    "end": "11:00",
    "code": "128204",
    "sec": "002",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 56,
    "teacher": "รศ.ดร.พนม",
    "invigilators": [
@@ -909,8 +909,8 @@
     "ณภัคสุรางค์",
     "สิรินภัทร"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "วรินทร",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -935,15 +935,15 @@
    "end": "11:00",
    "code": "127316",
    "sec": "001",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 97,
    "teacher": "ผศ.ดร.ณัฐพล",
    "invigilators": [
     "วชิรวิทย์",
     "ณัฐธยาน์"
    ],
-   "distributor": "วรินทร",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -990,8 +990,8 @@
    "invigilators": [
     "โศศิษฐา"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "รุ่งทิวา",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -1038,8 +1038,8 @@
    "invigilators": [
     "วริชา"
    ],
-   "distributor": "รุ่งทิวา",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -1065,7 +1065,7 @@
    "end": "18:30",
    "code": "127417",
    "sec": "001",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 67,
    "teacher": "ผศ.ราม",
    "invigilators": [
@@ -1103,8 +1103,8 @@
    "invigilators": [
     "ณัฐธยาน์"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "อติกานต์",
+   "opener": "ธีราภัณฑ์",
    "pending": false
   },
   {
@@ -1130,7 +1130,7 @@
    "end": "15:00",
    "code": "126101",
    "sec": "002",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 83,
    "teacher": "ผศ.ดร.อัจฉรา",
    "invigilators": [
@@ -1217,8 +1217,8 @@
     "อารยา",
     "วริชา"
    ],
-   "distributor": "อติกานต์",
-   "opener": "ธีราภัณฑ์",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -1415,8 +1415,8 @@
    "invigilators": [
     "สุภีฤทัย"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "พีชชา",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -1431,8 +1431,8 @@
    "invigilators": [
     "อิสรีย์"
    ],
-   "distributor": "พีชชา",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -1477,8 +1477,8 @@
    "invigilators": [
     "วีรภัทร์"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "ภูษณิศา",
+   "opener": "ชนะชล",
    "pending": false
   },
   {
@@ -1493,8 +1493,8 @@
    "invigilators": [
     "ณัฏฐพัชร"
    ],
-   "distributor": "ภูษณิศา",
-   "opener": "ชนะชล",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -1503,7 +1503,7 @@
    "end": "18:30",
    "code": "128101",
    "sec": "003",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 80,
    "teacher": "อ.พิกุล",
    "invigilators": [
@@ -1656,8 +1656,8 @@
    "invigilators": [
     "ณภัคสุรางค์"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "พรชนก",
+   "opener": "ธีราภัณฑ์",
    "pending": false
   },
   {
@@ -1698,14 +1698,14 @@
    "end": "18:30",
    "code": "127337",
    "sec": "001",
-   "room": "ห้องประชุมใหญ่",
+   "room": "AUD50",
    "n": 63,
    "teacher": "ผศ.ดร.ภาณุวัฒน์",
    "invigilators": [
     "ชัยตรี"
    ],
-   "distributor": "พรชนก",
-   "opener": "ธีราภัณฑ์",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -1768,8 +1768,8 @@
    "invigilators": [
     "สกาวกวิน"
    ],
-   "distributor": "",
-   "opener": "",
+   "distributor": "มาธวี",
+   "opener": "ธีราภัณฑ์",
    "pending": false
   },
   {
@@ -1784,8 +1784,8 @@
    "invigilators": [
     "ลัดดาภรณ์"
    ],
-   "distributor": "มาธวี",
-   "opener": "ธีราภัณฑ์",
+   "distributor": "",
+   "opener": "",
    "pending": false
   },
   {
@@ -1800,6 +1800,20 @@
    "invigilators": [
     "พิชชารีย์"
    ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "",
+   "room": "PSB1310",
+   "n": 50,
+   "teacher": "",
+   "invigilators": [],
    "distributor": "",
    "opener": "",
    "pending": false
