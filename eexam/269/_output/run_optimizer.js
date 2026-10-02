@@ -106,6 +106,7 @@ const distStacks = buildStackSet_(input.dist_stack_people, input.dist_stack_cell
 const ctx = {
   sections, rooms: ROOMS.filter(r => r.active !== false), slotMap: {}, settings, contacts, roster,
   roomLocks: input.room_locks || {},
+  staffLocks: input.staff_locks || {},
   unavail: input.unavail || {},   // ธนภัทร+โศศิษฐา ไม่ว่างเสาร์-อาทิตย์รอบนี้ (เรียน ป.โท) — อื่นๆ ยังไม่มีใครกรอก
   stacks, distStacks,
 };

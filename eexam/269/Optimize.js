@@ -827,9 +827,40 @@ function assignDuties_(ctx, slots) {
       return b.staffNeeded - a.staffNeeded;
     });
 
+    /* ⭐ คนที่ผู้ดูแล "ตกลงไว้แล้ว" กับตอนนั้น — ต้องได้ลงตามนั้น ไม่ให้ระบบเลือกใหม่
+       มีไว้เพราะบางครั้งมีการคุยกับเจ้าตัวไปแล้วนอกระบบ ถ้าระบบจ่ายให้คนอื่น
+       คำที่ให้ไว้กับเขาจะเสียเปล่า และคนที่เตรียมใจไว้แล้วจะงง
+       ⚠️ ล็อกคนไม่ลบกฎเหล็ก — ยังต้องว่างจริง ไม่ติดเวรอื่น ไม่ใช่คนเปิดห้องวันนั้น
+          ติดข้อไหนต้องยกขึ้นทะเบียนปัญหา ไม่ใช่เงียบแล้วหาคนอื่นแทน */
+    const lockLeft = {};
+    Object.keys(ctx.staffLocks || {}).forEach(function (sk) {
+      lockLeft[sk] = (ctx.staffLocks[sk] || []).slice();
+    });
+    const takeLocked = function (r) {
+      const q = lockLeft[r.sectionKey];
+      if (!q || !q.length) return null;
+      while (q.length) {
+        const email = String(q.shift()).toLowerCase();
+        const p = live[email];
+        const why = !p ? 'ไม่อยู่ในกลุ่มที่รับเวรได้'
+          : isBlocked_(ctx, email, s.date, s.period) ? 'แจ้งไม่ว่างช่วงนี้ไว้'
+          : slotCtx.busy[email] ? 'ได้เวรอื่นในช่วงนี้ไปแล้ว'
+          : isOpenerToday(email, s.date) ? 'วันนี้เป็นคนเปิดห้อง'
+          : busyAt(email, s.date, s.start, s.end) ? 'ชนเวลากับเวรใบอื่น'
+          : String((ctx.settings[email] || {}).Invig_Eligible).toUpperCase() === 'FALSE'
+            ? 'ไม่ได้อยู่ในกลุ่มคุมสอบ' : '';
+        if (!why) return p;
+        shortages.push({ code: 'STAFF_LOCK_UNUSABLE', key: r.sectionKey + '@' + email,
+          detail: 'ผู้ดูแลล็อก ' + email + ' ไว้กับ ' + r.sectionKey + ' ' +
+                  s.date + ' ' + s.start + '–' + s.end + ' แต่ลงให้ไม่ได้: ' + why });
+      }
+      return null;
+    };
+
     allRooms.forEach(function (r) {
       for (let i = 0; i < r.staffNeeded; i++) {
-        const p = choose(slotCtx, 'invig', { zone: r.zone, borrowed: !!r.borrowed });
+        const p = takeLocked(r) ||
+                  choose(slotCtx, 'invig', { zone: r.zone, borrowed: !!r.borrowed });
         if (!p) {
           shortages.push({ code: 'STAFF_SHORT',
             key: r.sectionKey + '@' + r.room,

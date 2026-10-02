@@ -47,8 +47,8 @@
    "rapattra.h@cmu.ac.th"
   ],
   "no_exam_duty_settings": {
-   "paweena.t@cmu.ac.th": {
-    "Email": "paweena.t@cmu.ac.th",
+   "rapattra.h@cmu.ac.th": {
+    "Email": "rapattra.h@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -61,13 +61,6 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "napaporn.ph@cmu.ac.th": {
-    "Email": "napaporn.ph@cmu.ac.th",
-    "Active": "TRUE",
-    "Invig_Eligible": "FALSE",
-    "Distributor_Pool": "FALSE",
-    "Opener_Rotation": "FALSE"
-   },
    "kraipol.p@cmu.ac.th": {
     "Email": "kraipol.p@cmu.ac.th",
     "Active": "TRUE",
@@ -75,8 +68,15 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "rapattra.h@cmu.ac.th": {
-    "Email": "rapattra.h@cmu.ac.th",
+   "napaporn.ph@cmu.ac.th": {
+    "Email": "napaporn.ph@cmu.ac.th",
+    "Active": "TRUE",
+    "Invig_Eligible": "FALSE",
+    "Distributor_Pool": "FALSE",
+    "Opener_Rotation": "FALSE"
+   },
+   "paweena.t@cmu.ac.th": {
+    "Email": "paweena.t@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -264,6 +264,13 @@
   "1/2569-FINAL|127303|001|000": [
    "PSB1205",
    "PSB1206"
+  ]
+ },
+ "staff_locks": {
+  "1/2569-FINAL|127303|001|000": [
+   "sosittha.s@cmu.ac.th",
+   "thanapat.p@cmu.ac.th",
+   "sirima.ch@cmu.ac.th"
   ]
  },
  "sections": [
@@ -18893,9 +18900,6 @@
   "a@cmu.ac.th|2026-10-26": [
    "P1"
   ],
-  "sirima.ch@cmu.ac.th|2026-10-21": [
-   "P2"
-  ],
   "sirima.ch@cmu.ac.th|2026-10-24": [
    "P3"
   ],
@@ -19311,16 +19315,6 @@
    "Exam_Date": "2026-10-26",
    "Period": "P1",
    "Reason": "ยื่นแบบฟอร์มขอเปลี่ยนกรรมการ (คุมสอบ 127316/001 08:00 น.) — เสนอให้ มาธวี รับแทน",
-   "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
-   "Created_By": "pungpoundpound@gmail.com",
-   "Created_At": "2026-10-02 11:00"
-  },
-  {
-   "Email": "sirima.ch@cmu.ac.th",
-   "Name": "สิริมา",
-   "Exam_Date": "2026-10-21",
-   "Period": "P2",
-   "Reason": "ยื่นแบบฟอร์มขอเปลี่ยนกรรมการ (คุมสอบ 128434/001 12:00 น.) — เสนอให้ อติกานต์ รับแทน",
    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
    "Created_By": "pungpoundpound@gmail.com",
    "Created_At": "2026-10-02 11:00"
@@ -24040,6 +24034,7 @@
    "  slot_decisions    -> ETL_Slot_Conflicts.Decision        (การ์ด 'วันเวลาไม่ตรงกัน')",
    "  extra_sections    -> ETL_Extra_Sections                 (ฟอร์ม 'เพิ่มตอนเอง')",
    "  room_locks           -> ห้องที่ผู้ดูแลล็อกให้รายตอน (ระบบไม่เลือกห้องใหม่ให้)",
+   "  staff_locks          -> คนคุมสอบที่ผู้ดูแลตกลงกับเจ้าตัวไว้แล้ว (ระบบไม่เลือกใหม่ให้)",
    "  instructor_overrides -> ETL_Sections.Responsible_Email  (ช่อง อาจารย์ผู้รับผิดชอบ รายตอน)",
    "ไฟล์นี้ก๊อปลงชีตจริงได้ตรง ๆ คอลัมน์ตรงกันทุกช่อง"
   ],
@@ -24709,17 +24704,6 @@
     "Session_ID": "1/2569-FINAL",
     "Email": "sirima.ch@cmu.ac.th",
     "Name": "สิริมา",
-    "Exam_Date": "2026-10-21",
-    "Period": "P2",
-    "Reason": "ยื่นแบบฟอร์มขอเปลี่ยนกรรมการ (คุมสอบ 128434/001 12:00 น.) — เสนอให้ อติกานต์ รับแทน",
-    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
-    "Created_By": "pungpoundpound@gmail.com",
-    "Created_At": "2026-10-02 11:00"
-   },
-   {
-    "Session_ID": "1/2569-FINAL",
-    "Email": "sirima.ch@cmu.ac.th",
-    "Name": "สิริมา",
     "Exam_Date": "2026-10-24",
     "Period": "P3",
     "Reason": "ยื่นแบบฟอร์มขอเปลี่ยนกรรมการ (คุมสอบ 127101/002 15:30 น.) — เสนอให้ พีชชา รับแทน",
@@ -25081,6 +25065,21 @@
     "Reason": "21 ต.ค. 12:00 มี 3 ตอนขนาดใหญ่ (103/82/81) แต่ห้องที่รับ 80+ ได้มี 2 ห้อง ต้องมีตอนหนึ่งแยกห้อง — ผู้ดูแลเลือกให้ 127303 ซึ่งเป็นตอนที่เพิ่งเพิ่ม เป็นตอนที่แยก เพื่อไม่ขยับห้องที่ประกาศไปแล้ว · 41+41 คน",
     "Decided_By": "pungpoundpound@gmail.com",
     "Decided_At": "2026-10-02 15:40"
+   }
+  ],
+  "staff_locks": [
+   {
+    "Session_ID": "1/2569-FINAL",
+    "Section_Key": "1/2569-FINAL|127303|001|000",
+    "Staff": [
+     "sosittha.s@cmu.ac.th",
+     "thanapat.p@cmu.ac.th",
+     "sirima.ch@cmu.ac.th"
+    ],
+    "Names": "โศศิษฐา ศรีสุข · ธนภัทร ปัญญาวุฒิ · สิริมา ชินสมุทร",
+    "Reason": "ผู้ดูแลคุยกับทั้งสามคนเรียบร้อยแล้ว — ต้องลงตามนี้ ไม่ให้ระบบเลือกใหม่ · สิริมาถอนแถวไม่ว่าง 21 ต.ค. ออก เพราะใบฟอร์มของเธอคือ \"ไม่ขอคุม 128434/001\" ไม่ใช่ \"ไม่ว่างทั้งช่วง\" และตกลงรับ 127303 แทนแล้ว",
+    "Decided_By": "pungpoundpound@gmail.com",
+    "Decided_At": "2026-10-02 16:10"
    }
   ]
  },

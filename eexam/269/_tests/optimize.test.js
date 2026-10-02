@@ -1711,5 +1711,57 @@ console.log('\n── X) ผู้ดูแลล็อกห้องให้�
     'X: ล็อกของตอนอื่น ไม่กระทบตอนนี้');
 }
 
+console.log('\n── Y) ผู้ดูแลล็อกตัวคนคุมสอบ ──');
+{
+  const mk = function (locks, unavail) {
+    const ctx2 = {
+      sections: sections, rooms: ROOMS, slotMap: {}, settings: settings, contacts: contacts,
+      roster: roster, unavail: unavail || {}, staffLocks: locks || {},
+      stacks: { people: people.map(p => JSON.parse(JSON.stringify(p))), teamRate, shares },
+      distStacks: { people: distPeople.map(p => JSON.parse(JSON.stringify(p))), teamRate, shares },
+    };
+    ctx2.stacks.people.forEach(p => attachGaps_(p, shares, teamRate));
+    ctx2.distStacks.people.forEach(p => attachGaps_(p, shares, teamRate));
+    const rp2 = planRooms_(ctx2);
+    return { asg: assignDuties_(ctx2, planDistributors_(rp2.allocations)), rp: rp2 };
+  };
+
+  // หาตอนหนึ่งที่มีคนคุมจริง แล้วล็อกคนที่ไม่ได้ถูกเลือกตามปกติเข้าไป
+  const base = mk();
+  const anyInvig = base.asg.duties.filter(d => d.role === 'คุมสอบ')[0];
+  check(!!anyInvig, 'Y: มีเวรคุมสอบให้ทดสอบ');
+  const target = anyInvig.sectionKey;
+  // ต้องเลือกคนที่ "ว่างจริงในช่วงนั้น" ไม่ใช่แค่ไม่ได้คุมตอนนี้
+  // คนที่ติดเวรห้องอื่นในช่วงเดียวกันอยู่แล้ว ล็อกไปก็ลงไม่ได้ ซึ่งถูกต้องตามกฎ
+  const slot0 = base.asg.duties.filter(d => d.sectionKey === target)[0];
+  const busyThen = new Set(base.asg.duties
+    .filter(d => d.date === slot0.date && d.start === slot0.start).map(d => d.email));
+  const outsider = Object.keys(settings).filter(e =>
+    String(settings[e].Invig_Eligible).toUpperCase() !== 'FALSE' && !busyThen.has(e))[0];
+  check(!!outsider, 'Y: มีคนว่างในช่วงนั้นให้ล็อกทดสอบ');
+
+  const locked = mk({ [target]: [outsider] });
+  const got = locked.asg.duties
+    .filter(d => d.sectionKey === target && d.role === 'คุมสอบ').map(d => d.email);
+  check(got.indexOf(outsider) >= 0,
+    'Y: คนที่ถูกล็อก ได้ลงตอนนั้นจริง แม้ปกติระบบจะไม่เลือกเขา');
+  check(locked.asg.shortages.filter(x => x.code === 'STAFF_LOCK_UNUSABLE').length === 0,
+    'Y: ล็อกที่ใช้ได้ ไม่ขึ้นปัญหา');
+
+  // ⛔ ล็อกคนที่แจ้งไม่ว่าง → ห้ามฝ่าฝืน ต้องขึ้นปัญหาแทน
+  const blocked = mk({ [target]: [outsider] }, { [outsider + '|' + slot0.date]: [''] });
+  const got2 = blocked.asg.duties
+    .filter(d => d.sectionKey === target && d.role === 'คุมสอบ').map(d => d.email);
+  check(got2.indexOf(outsider) === -1,
+    'Y: ⛔ ล็อกไม่ลบกฎ "วันไม่ว่าง" — คนที่แจ้งไม่ว่างยังห้ามถูกจ่ายเวร');
+  check(blocked.asg.shortages.some(x => x.code === 'STAFF_LOCK_UNUSABLE'),
+    'Y: ล็อกที่ลงให้ไม่ได้ ต้องขึ้นทะเบียนปัญหา ไม่ใช่เงียบแล้วหาคนอื่นแทน');
+  check(blocked.asg.shortages.some(x =>
+    x.code === 'STAFF_LOCK_UNUSABLE' && /ไม่ว่าง/.test(x.detail)),
+    'Y: บอกเหตุผลด้วยว่าทำไมลงไม่ได้');
+  // แต่ห้องนั้นต้องยังมีคนคุมครบ — ระบบหาคนอื่นมาแทนต่อได้
+  check(got2.length > 0, 'Y: ล็อกใช้ไม่ได้ ก็ยังต้องหาคนมาคุมห้องนั้นให้ครบ');
+}
+
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
 process.exit(failed ? 1 : 0);

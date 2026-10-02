@@ -190,6 +190,9 @@ admin_slot = {str(x['Section_Key']): x for x in ADMIN.get('slot_decisions', [])}
 admin_instructor = {str(x['Section_Key']): x for x in ADMIN.get('instructor_overrides', [])}
 # ห้องที่ผู้ดูแลล็อกให้ตอนนั้นเอง — ระบบจะไม่เลือกห้องใหม่ให้
 admin_rooms = {str(x['Section_Key']): list(x['Rooms']) for x in ADMIN.get('room_locks', [])}
+# คนคุมสอบที่ผู้ดูแลตกลงกับเจ้าตัวไว้แล้ว — ระบบต้องลงตามนั้น
+admin_staff = {str(x['Section_Key']): [str(e).lower() for e in x['Staff']]
+               for x in ADMIN.get('staff_locks', [])}
 
 # ทางเลือกที่กำลังเทียบกันอยู่ — ทับคำตัดสินปกติเฉพาะตอนที่ระบุ
 SC = (ADMIN.get('scenarios', {}) or {}).get(SCENARIO, {}) if SCENARIO else {}
@@ -694,6 +697,7 @@ out = {
     'rooms': ADMIN.get('rooms', []) + ADMIN.get('borrowed_rooms', []),
     'zone_locks': SC.get('zone_locks', []),
     'room_locks': admin_rooms,
+    'staff_locks': admin_staff,
     'sections': sections_out,
     'roster': roster_out,
     # เวรจากตารางสอบ "ระบบอื่น" ที่เคยเกิดขึ้นจริง — ดูจาก src ที่ไม่ใช่รหัสรอบของระบบเรา
