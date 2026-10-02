@@ -2,6 +2,7 @@
  "source": "ร่างตารางคุมสอบ_1-2569(1).xlsx (ต้นฉบับของ PDF ที่ประกาศ)",
  "rows": [
   {
+   "table": "main",
    "date": "2026-10-19",
    "start": "13:00",
    "end": "16:00",
@@ -16,6 +17,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -32,6 +34,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -46,6 +49,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -60,6 +64,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -76,6 +81,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -90,6 +96,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -104,6 +111,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -118,6 +126,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -132,6 +141,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -146,6 +156,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -160,6 +171,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -174,6 +186,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -188,6 +201,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -202,6 +216,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -216,6 +231,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -230,6 +246,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -246,6 +263,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -260,6 +278,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",
@@ -274,6 +293,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-20",
    "start": "15:30",
    "end": "18:30",
@@ -290,6 +310,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -307,6 +328,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -324,6 +346,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -340,6 +363,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -356,6 +380,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -372,6 +397,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -388,6 +414,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -404,6 +431,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -421,6 +449,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -437,6 +466,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -453,6 +483,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -467,6 +498,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -483,6 +515,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -499,6 +532,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -513,6 +547,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "12:00",
    "end": "15:00",
@@ -527,6 +562,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-22",
    "start": "13:00",
    "end": "16:00",
@@ -541,6 +577,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "12:00",
    "end": "13:30",
@@ -558,6 +595,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -575,6 +613,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -591,6 +630,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -608,6 +648,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -625,6 +666,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -641,6 +683,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -657,6 +700,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-24",
    "start": "15:30",
    "end": "18:30",
@@ -675,6 +719,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -691,6 +736,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -707,6 +753,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -723,6 +770,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -739,6 +787,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -755,6 +804,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -771,6 +821,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -787,6 +838,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -803,6 +855,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -819,6 +872,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "08:00",
    "end": "11:00",
@@ -835,6 +889,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "12:00",
    "end": "15:00",
@@ -849,6 +904,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "12:00",
    "end": "15:00",
@@ -865,6 +921,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "15:30",
    "end": "18:30",
@@ -881,6 +938,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-25",
    "start": "15:30",
    "end": "18:30",
@@ -897,6 +955,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "08:00",
    "end": "11:00",
@@ -914,6 +973,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "08:00",
    "end": "11:00",
@@ -930,6 +990,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "08:00",
    "end": "11:00",
@@ -947,6 +1008,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "08:00",
    "end": "11:00",
@@ -963,6 +1025,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "08:00",
    "end": "11:00",
@@ -979,6 +1042,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "15:30",
    "end": "18:30",
@@ -995,6 +1059,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "15:30",
    "end": "18:30",
@@ -1011,6 +1076,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "15:30",
    "end": "18:30",
@@ -1027,6 +1093,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "15:30",
    "end": "18:30",
@@ -1043,6 +1110,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "15:30",
    "end": "18:30",
@@ -1060,6 +1128,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-26",
    "start": "15:30",
    "end": "18:30",
@@ -1076,6 +1145,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "08:00",
    "end": "11:00",
@@ -1092,6 +1162,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1108,6 +1179,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1125,6 +1197,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1142,6 +1215,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1158,6 +1232,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1175,6 +1250,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1191,6 +1267,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1205,6 +1282,7 @@
    "pending": true
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1222,6 +1300,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1239,6 +1318,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1256,6 +1336,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1272,6 +1353,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1288,6 +1370,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1305,6 +1388,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1322,6 +1406,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1338,6 +1423,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1354,6 +1440,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1371,6 +1458,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1387,6 +1475,7 @@
    "pending": true
   },
   {
+   "table": "main",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1404,6 +1493,7 @@
    "pending": true
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -1420,6 +1510,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -1436,6 +1527,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -1452,6 +1544,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -1466,6 +1559,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -1482,6 +1576,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -1498,6 +1593,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -1515,6 +1611,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -1532,6 +1629,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -1549,6 +1647,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -1565,6 +1664,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -1581,6 +1681,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-30",
    "start": "12:00",
    "end": "15:00",
@@ -1597,6 +1698,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-31",
    "start": "15:30",
    "end": "18:30",
@@ -1613,6 +1715,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-31",
    "start": "15:30",
    "end": "18:30",
@@ -1629,6 +1732,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-10-31",
    "start": "15:30",
    "end": "18:30",
@@ -1645,6 +1749,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1661,6 +1766,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1677,6 +1783,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1693,6 +1800,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1709,6 +1817,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1725,6 +1834,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1741,6 +1851,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -1757,6 +1868,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00",
@@ -1773,6 +1885,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00",
@@ -1789,6 +1902,7 @@
    "pending": false
   },
   {
+   "table": "main",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00",
@@ -1805,6 +1919,7 @@
    "pending": false
   },
   {
+   "table": "140104",
    "date": "2026-10-20",
    "start": "12:00",
    "end": "15:00",

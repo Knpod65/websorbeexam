@@ -45,7 +45,8 @@ def staff_email(name):
 # ── ① เวรจากร่างที่ประกาศ ──
 duties = []
 for r in draft:
-    if not r['date'] or r['room'] in (None, 'online'): continue
+    # 140104 เป็นตารางของอีกหน่วยงาน (ออนไลน์เกือบทั้งหมด) — ไปเข้าชั้น "ไม่นับเวร" ข้างล่าง
+    if not r['date'] or r['room'] in (None, 'online') or r['code'] == '140104': continue
     room = ROOMFIX.get(r['room'], r['room'])
     base = {'date': r['date'], 'start': r['start'], 'end': r['end'],
             'period': 'P1' if r['start'] < '12:00' else ('P2' if r['start'] < '15:30' else 'P3'),
@@ -134,7 +135,22 @@ for r in eng['rows']:
     if r['opener'] and (r['date'], r['start'], r['opener']) not in seen_opener:
         seen_opener.add((r['date'], r['start'], r['opener']))
         add(r['opener'], 'เปิดห้อง')
-if eng_unknown: print('⚠️ ชื่อในตารางภาษาอังกฤษที่จับคู่ไม่ได้:', dict(eng_unknown))
+# วิชา 140104 ก็เป็นตารางแยกของอีกหน่วยงานเหมือนกัน (ออนไลน์เป็นหลัก + ห้อง on-site 1 ห้อง)
+# ผู้ดูแลสั่งว่า "ไม่นับเป็นเวร แต่ขอให้ขึ้นตารางไว้ไม่ให้ลืม"
+for r in draft:
+    if r['code'] != '140104' or not r['date']: continue
+    wd140 = datetime.date.fromisoformat(r['date']).isoweekday()
+    for who in r['invigilators']:
+        e = staff_email(who)
+        if not e: eng_unknown[who] += 1; continue
+        duties.append({'email': e, 'date': r['date'], 'start': r['start'],
+                       'end': r['end'], 'period': PERIOD.get(r['start'], 'P2'),
+                       'weekday': wd140, 'role': 'คุมสอบ', 'room': r['room'],
+                       'course': r['code'], 'sec': r['sec'],
+                       'sectionKey': r['code'] + '/' + (r['sec'] or '-'),
+                       'src': '140104', 'ext': 'ตารางวิชา 140104'})
+
+if eng_unknown: print('⚠️ ชื่อในตารางที่จับคู่ไม่ได้:', dict(eng_unknown))
 
 # ช่องที่ผู้ดูแลทักว่ายังไม่ถูก — ติดธงไว้ ไม่ลบทิ้ง
 for note in ad.get('english_notes', []):

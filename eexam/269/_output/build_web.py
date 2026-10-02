@@ -143,6 +143,23 @@ for d in fin['duties']:
         distBldg['%s|%s-%s|%s' % (d['date'], d['start'], d['end'],
                                   contacts.get(d['email'], {}).get('Name', d['email']))] = d['zone']
 
+# ── ห้องของตารางอื่น (ภาษาอังกฤษ / 140104) ──
+# ผู้เปิดห้องต้องรู้ว่าวันนั้นช่วงนั้นมีห้องไหนเป็นของตารางอื่นบ้าง รวมห้องที่ยังไม่มีชื่อผู้คุม
+engr = json.load(open('../_data/english_roster.json', encoding='utf-8'))
+extRooms = []
+for r in engr['rows']:
+    if not r['room']: continue
+    extRooms.append({'date': r['date'], 'time': r['start'] + '-' + r['end'],
+                     'room': r['room'], 'code': r['course'], 'sec': r['sec'],
+                     'n': r['n'], 'who': r['invigilators'],
+                     'system': engr['system'].split(' (')[0]})
+for r in draft_rows:
+    if r['code'] != '140104' or not r['date']: continue
+    extRooms.append({'date': r['date'], 'time': r['start'] + '-' + r['end'],
+                     'room': r['room'], 'code': r['code'], 'sec': r['sec'],
+                     'n': r['n'], 'who': r['invigilators'], 'system': 'วิชา 140104'})
+extRooms.sort(key=lambda x: (x['date'], x['time'], x['room']))
+
 DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and 'session' in inp['meta'] else '1/2569-FINAL',
         'generated': datetime.date.today().isoformat(),
         'summary': {'rooms': len(out['allocations']), 'slots': len(slots),
@@ -159,7 +176,8 @@ DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and
         'duties': duties, 'rooms': rooms,
         'problems': [p['detail'] for p in out['roomProblems']] + [s['detail'] for s in out['shortages']],
         'roomBldg': {r['code']: r.get('zone', '') for r in inp['rooms'] if r.get('borrowed')},
-        'distBldg': distBldg, 'unavail': unavail, 'swaps': swaps}
+        'distBldg': distBldg, 'unavail': unavail, 'swaps': swaps,
+        'extRooms': extRooms}
 json.dump(DATA, open('web_data.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print('people %d · duties %d (ยกเวร %d) · rooms %d · slots %d' %
       (len(people), len(duties), DATA['summary']['swaps'], len(rooms), len(slots)))

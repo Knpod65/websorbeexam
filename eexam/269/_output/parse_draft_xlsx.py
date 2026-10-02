@@ -86,7 +86,7 @@ for x in rows:
 main = [x for x in rows if x['table'] != 'english']
 eng  = [x for x in rows if x['table'] == 'english']
 json.dump({'source': SRC.split('/')[-1] + ' (ต้นฉบับของ PDF ที่ประกาศ)',
-           'rows': [{k: v for k, v in x.items() if k != 'table'} for x in main]},
+           'rows': main},   # คง 'table' ไว้ เพราะวิชา 140104 เป็นตารางแยกของอีกหน่วยงาน
           open('draft_roster.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump({'source': SRC.split('/')[-1] + ' (ต้นฉบับของ PDF ที่ประกาศ)',
            'system': 'กลุ่มวิชาภาษาอังกฤษ (คนละระบบกับของคณะ)',
