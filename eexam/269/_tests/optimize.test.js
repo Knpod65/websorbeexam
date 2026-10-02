@@ -1586,11 +1586,9 @@ console.log('\n── V) คำตัดสินของผู้ดูแล 
   // สำเนา includeOf_ จาก Etl.js — กติกาเดียวกับของจริง
   const includeOf = function (cl, dec) {
     const ch = String(dec.choice || '').trim();
-    if (ch) return ch === CENTRAL_;
+    if (ch && ch !== CENTRAL_) return false;
     if (cl.cluster !== CENTRAL_) return false;
-    if (dec.allCentral) return true;
-    if (!dec.needsChoice) return false;
-    return false;
+    return dec.allCentral || ch === CENTRAL_;
   };
   const CEN = { cluster: CENTRAL_ }, OTH = { cluster: 'other' };
 
@@ -1604,16 +1602,22 @@ console.log('\n── V) คำตัดสินของผู้ดูแล 
 
   // ⭐ ไม่มีใครตอบเลย (needsChoice = false เพราะไม่มีตอนไหนตอบ central)
   //    ผู้ดูแลกดว่าสอบกลาง ต้องมีผล — เดิมถูกมองข้ามเงียบ ๆ
-  check(includeOf(OTH, { allCentral: false, needsChoice: false, choice: CENTRAL_ }) === true,
+  //    ตอนที่ไม่ตอบอะไรจะเกาะกลุ่มตาม majority ของวิชา จึงเป็น CEN
+  check(includeOf(CEN, { allCentral: false, needsChoice: false, choice: CENTRAL_ }) === true,
     'V: ไม่มีใครตอบเลย แต่ผู้ดูแลกดว่าสอบกลาง → ต้องเข้า (เคส 127303)');
+
+  // ⛔ แต่คำตัดสินระดับวิชา ลบคำตอบของรายตอนไม่ได้
+  check(includeOf(OTH, { allCentral: false, needsChoice: true, choice: CENTRAL_ }) === false,
+    'V: ตอนที่ตอบ no_exam ไว้ชัด ไม่ถูกลากเข้าเพราะคำตัดสินระดับวิชา (127711/127716 ตอน 801)');
 
   // กดว่าไม่สอบกลาง ต้องตัดออกได้ แม้ทุกตอนจะตอบ central
   check(includeOf(CEN, { allCentral: true, needsChoice: false, choice: 'no_exam' }) === false,
     'V: ผู้ดูแลกดว่าไม่สอบกลาง → ตัดออกได้ แม้ระบบจะว่าเข้า');
 
-  // ตอนที่ตอบอย่างอื่น แต่ผู้ดูแลตัดสินทั้งวิชาว่าสอบกลาง → เข้าทั้งวิชา
-  check(includeOf(OTH, { allCentral: false, needsChoice: true, choice: CENTRAL_ }) === true,
-    'V: ตัดสินระดับวิชาว่าสอบกลาง → ตอนที่ตอบอย่างอื่นก็เข้าด้วย (128101 · 128403 ทุก sec)');
+  // อยากดึงตอนที่ตอบค้านเข้ามา ต้องกดทับ "รายตอน" ซึ่งตรงจุดกว่า
+  // (128403 ตอน 001 ตอบ self_arranged → ใช้ Override เอาเข้า)
+  check(includeOf(CEN, { allCentral: false, needsChoice: true, choice: CENTRAL_ }) === true,
+    'V: ตอนที่ยังเกาะกลุ่ม central + คำตัดสินว่าสอบกลาง → เข้า (128101 ตอน 002 ช่องเดียวกับวิชา)');
 
   // ไม่มีคำตัดสิน + ไม่เข้าเงื่อนไขไหน → ไม่เข้า (126359 สหกิจ ต้องไม่ถูกลากเข้ามา)
   check(includeOf(OTH, { allCentral: false, needsChoice: false, choice: '' }) === false,

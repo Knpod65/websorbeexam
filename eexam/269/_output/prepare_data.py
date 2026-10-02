@@ -328,12 +328,14 @@ for r in responses:
     # ลำดับความสำคัญ: override รายตอน > คำตัดสินระดับวิชา > เงื่อนไขอัตโนมัติ
     # คำตัดสินที่ผู้ดูแลบันทึกไว้ต้องมีผลเสมอ ไม่ใช่มีผลเฉพาะตอน needsChoice = TRUE
     # (ดู includeOf_ ใน Etl.js — เคส 127303 ที่ไม่มีใครตอบเลย)
+    ch = str(dec.get('choice') or '').strip()
     if ovr:
         include = (ovr == 'เอาเข้า')
-    elif str(dec.get('choice') or '').strip():
-        include = dec['choice'] == CENTRAL
+    elif ch and ch != CENTRAL:
+        include = False
     else:
-        include = cl == CENTRAL and dec['allCentral']
+        # คำตัดสินระดับวิชาลบคำตอบของรายตอนไม่ได้ — ต้องยังเกาะกลุ่ม central อยู่
+        include = cl == CENTRAL and (dec['allCentral'] or ch == CENTRAL)
 
     # ช่องของวิชา: ตอนที่ถูกดึงเข้ามา หรือตอบ central แต่ไม่มีวันเลย
     inherited = ''
