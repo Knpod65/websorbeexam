@@ -1786,11 +1786,24 @@ console.log('\n── Z) ยกเว้นให้คนเปิดห้อ�
     d.email === op && d.date === day && d.role !== 'เปิดห้อง');
   check(otherSame.length === 0, 'Z: ปกติคนเปิดห้องไม่ได้เวรอื่นในวันเดียวกันเลย');
 
+  // ⚠️ ยกเว้นผูกกับช่วงเวลาได้ด้วย ไม่ใช่แค่วัน
+  const slotsOfDay = [...new Set(base.duties.filter(d => d.date === day && d.start).map(d => d.start))].sort();
+  if (slotsOfDay.length > 1) {
+    const only = mk([{ Email: op, Exam_Date: day, Start_Time: slotsOfDay[0] }]);
+    const gotTimes = only.duties
+      .filter(d => d.email === op && d.date === day && d.role === 'จ่ายข้อสอบ')
+      .map(d => d.start);
+    check(gotTimes.every(t => t === slotsOfDay[0]),
+      'Z: ระบุช่วงเวลาไว้ → ได้เฉพาะช่วงนั้น ไม่กวาดงานจ่ายข้อสอบทั้งวัน');
+  } else {
+    check(true, 'Z: (วันนี้มีช่วงเดียว ข้ามการทดสอบช่วงเวลา)');
+  }
+
   const exc = mk([{ Email: op, Exam_Date: day }]);
   const now = exc.duties.filter(d => d.email === op && d.date === day);
   const roles = now.map(d => d.role);
   check(roles.indexOf('จ่ายข้อสอบ') >= 0,
-    'Z: ยกเว้นแล้ว คนเปิดห้องรับเวรจ่ายข้อสอบได้ในวันที่ระบุ');
+    'Z: เว้น Start_Time ว่าง = ทั้งวัน รับเวรจ่ายข้อสอบได้');
   check(roles.indexOf('คุมสอบ') === -1,
     'Z: ⛔ ยกเว้นเฉพาะจ่ายข้อสอบ — คุมสอบยังห้ามเด็ดขาด');
 

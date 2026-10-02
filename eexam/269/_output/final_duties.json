@@ -341,7 +341,7 @@
    "zone": "PS"
   },
   {
-   "email": "atikant.s@cmu.ac.th",
+   "email": "sirima.ch@cmu.ac.th",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -350,9 +350,7 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|127303|001|000",
    "room": "PSB1205",
-   "zone": "PS",
-   "swappedFrom": "sirima.ch@cmu.ac.th",
-   "swapped": true
+   "zone": "PS"
   },
   {
    "email": "pinsuda.w@cmu.ac.th",
@@ -1621,7 +1619,7 @@
    "zone": "PS"
   },
   {
-   "email": "thiraphan.y@cmu.ac.th",
+   "email": "atikant.s@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1633,7 +1631,7 @@
    "zone": "PS"
   },
   {
-   "email": "atikant.s@cmu.ac.th",
+   "email": "pornchanok.s@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1753,7 +1751,7 @@
    "zone": "PS"
   },
   {
-   "email": "pornchanok.s@cmu.ac.th",
+   "email": "kotchakarn.th@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1777,18 +1775,6 @@
    "zone": "PS"
   },
   {
-   "email": "kotchakarn.th@cmu.ac.th",
-   "date": "2026-10-27",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 2,
-   "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|006|000",
-   "room": "PSB1206",
-   "zone": "PS"
-  },
-  {
    "email": "wachiravut.ya@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
@@ -1808,8 +1794,8 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|001|000",
-   "room": "PSB1309",
+   "sectionKey": "1/2569-FINAL|126101|006|000",
+   "room": "PSB1206",
    "zone": "PS"
   },
   {
@@ -1832,8 +1818,8 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|005|000",
-   "room": "PSB1307",
+   "sectionKey": "1/2569-FINAL|126101|001|000",
+   "room": "PSB1309",
    "zone": "PS"
   },
   {
@@ -1856,8 +1842,8 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|003|000",
-   "room": "PSB1204",
+   "sectionKey": "1/2569-FINAL|126101|005|000",
+   "room": "PSB1307",
    "zone": "PS"
   },
   {
@@ -1880,8 +1866,8 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|007|000",
-   "room": "PSB1208",
+   "sectionKey": "1/2569-FINAL|126101|003|000",
+   "room": "PSB1204",
    "zone": "PS"
   },
   {
@@ -1904,8 +1890,8 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "sectionKey": "1/2569-FINAL|126101|004|000",
-   "room": "PSB1311",
+   "sectionKey": "1/2569-FINAL|126101|007|000",
+   "room": "PSB1208",
    "zone": "PS"
   },
   {
@@ -1929,7 +1915,7 @@
    "weekday": 2,
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|126101|004|000",
-   "room": "PSB1312",
+   "room": "PSB1311",
    "zone": "PS"
   },
   {
@@ -1946,6 +1932,18 @@
   },
   {
    "email": "chaitri.s@cmu.ac.th",
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "weekday": 2,
+   "role": "คุมสอบ",
+   "sectionKey": "1/2569-FINAL|126101|004|000",
+   "room": "PSB1312",
+   "zone": "PS"
+  },
+  {
+   "email": "pitcha.k@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1969,7 +1967,7 @@
    "zone": "PS"
   },
   {
-   "email": "pitcha.k@cmu.ac.th",
+   "email": "nattaya.siri@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -1993,7 +1991,7 @@
    "zone": "PS"
   },
   {
-   "email": "nattaya.siri@cmu.ac.th",
+   "email": "rungtiwa.p@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -2017,7 +2015,7 @@
    "zone": "PS"
   },
   {
-   "email": "rungtiwa.p@cmu.ac.th",
+   "email": "thanapat.p@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -2041,7 +2039,7 @@
    "zone": "PS"
   },
   {
-   "email": "thanapat.p@cmu.ac.th",
+   "email": "warinthorn.s@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -2065,7 +2063,7 @@
    "zone": "PS"
   },
   {
-   "email": "warinthorn.s@cmu.ac.th",
+   "email": "supheerutai.b@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -2077,7 +2075,7 @@
    "zone": "PS"
   },
   {
-   "email": "supheerutai.b@cmu.ac.th",
+   "email": "sosittha.s@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -2101,7 +2099,7 @@
    "zone": "PS"
   },
   {
-   "email": "sosittha.s@cmu.ac.th",
+   "email": "sapanyu.wong@cmu.ac.th",
    "date": "2026-10-27",
    "start": "12:00",
    "end": "15:00",
@@ -2125,7 +2123,7 @@
    "zone": "PS"
   },
   {
-   "email": "sapanyu.wong@cmu.ac.th",
+   "email": "isaree.ph@cmu.ac.th",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -2149,7 +2147,7 @@
    "zone": "PS"
   },
   {
-   "email": "isaree.ph@cmu.ac.th",
+   "email": "thiraphan.y@cmu.ac.th",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -2158,7 +2156,9 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|126427|001|000",
    "room": "PSB1307",
-   "zone": "PS"
+   "zone": "PS",
+   "swappedFrom": "supheerutai.b@cmu.ac.th",
+   "swapped": true
   },
   {
    "email": "benjamas.n@cmu.ac.th",
@@ -2173,7 +2173,7 @@
    "zone": "PS"
   },
   {
-   "email": "thiraphan.y@cmu.ac.th",
+   "email": "sarat.khattiya@cmu.ac.th",
    "date": "2026-10-28",
    "start": "12:00",
    "end": "15:00",
@@ -2182,9 +2182,7 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|128355|001|000",
    "room": "PSB1207",
-   "zone": "PS",
-   "swappedFrom": "supheerutai.b@cmu.ac.th",
-   "swapped": true
+   "zone": "PS"
   },
   {
    "email": "panom.gunawong@cmu.ac.th",
@@ -2261,7 +2259,7 @@
    "zone": "PS"
   },
   {
-   "email": "sarat.khattiya@cmu.ac.th",
+   "email": "phusanisa.sai@cmu.ac.th",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -2273,7 +2271,7 @@
    "zone": "PS"
   },
   {
-   "email": "phusanisa.sai@cmu.ac.th",
+   "email": "chaitri.s@cmu.ac.th",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -2282,7 +2280,9 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|128101|003|000",
    "room": "AUD50",
-   "zone": "PS"
+   "zone": "PS",
+   "swappedFrom": "wipawee.s@cmu.ac.th",
+   "swapped": true
   },
   {
    "email": "pikul.i@cmu.ac.th",
@@ -2297,7 +2297,7 @@
    "zone": "PS"
   },
   {
-   "email": "chaitri.s@cmu.ac.th",
+   "email": "veeraphat.han@cmu.ac.th",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -2306,9 +2306,7 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|128101|002|000",
    "room": "PSB1201",
-   "zone": "PS",
-   "swappedFrom": "wipawee.s@cmu.ac.th",
-   "swapped": true
+   "zone": "PS"
   },
   {
    "email": "raweewan.patsamarn@cmu.ac.th",
@@ -2323,7 +2321,7 @@
    "zone": "PS"
   },
   {
-   "email": "veeraphat.han@cmu.ac.th",
+   "email": "sakawkawin.kan@cmu.ac.th",
    "date": "2026-10-28",
    "start": "15:30",
    "end": "18:30",
@@ -2347,7 +2345,7 @@
    "zone": "PS"
   },
   {
-   "email": "pornchanok.s@cmu.ac.th",
+   "email": "phatlapha.o@cmu.ac.th",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -2371,7 +2369,7 @@
    "zone": "PS"
   },
   {
-   "email": "ketsinee.s@cmu.ac.th",
+   "email": "sapanyu.wong@cmu.ac.th",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -2395,7 +2393,7 @@
    "zone": "PS"
   },
   {
-   "email": "thitaree.b@cmu.ac.th",
+   "email": "ketsinee.s@cmu.ac.th",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -2419,7 +2417,7 @@
    "zone": "PS"
   },
   {
-   "email": "pitcharee.l@cmu.ac.th",
+   "email": "thitaree.b@cmu.ac.th",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -2443,7 +2441,7 @@
    "zone": "PS"
   },
   {
-   "email": "phatlapha.o@cmu.ac.th",
+   "email": "pitcharee.l@cmu.ac.th",
    "date": "2026-10-29",
    "start": "12:00",
    "end": "15:00",
@@ -2503,7 +2501,7 @@
    "zone": "PS"
   },
   {
-   "email": "mathawee.m@cmu.ac.th",
+   "email": "wachiravut.ya@cmu.ac.th",
    "date": "2026-10-31",
    "start": "15:30",
    "end": "18:30",
@@ -2512,9 +2510,7 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|126331|001|000",
    "room": "PSB1201",
-   "zone": "PS",
-   "swappedFrom": "wachiravut.ya@cmu.ac.th",
-   "swapped": true
+   "zone": "PS"
   },
   {
    "email": "achara.b@cmu.ac.th",
@@ -2553,7 +2549,7 @@
    "zone": "PS"
   },
   {
-   "email": "sakawkawin.kan@cmu.ac.th",
+   "email": "laddaporn.y@cmu.ac.th",
    "date": "2026-10-31",
    "start": "15:30",
    "end": "18:30",
@@ -2685,7 +2681,7 @@
    "zone": "PS"
   },
   {
-   "email": "veeraphat.han@cmu.ac.th",
+   "email": "ratchaneewan.p@cmu.ac.th",
    "date": "2026-11-01",
    "start": "15:30",
    "end": "18:30",
@@ -2694,9 +2690,7 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|128401|002|000",
    "room": "PSB1302",
-   "zone": "PS",
-   "swappedFrom": "ratchaneewan.p@cmu.ac.th",
-   "swapped": true
+   "zone": "PS"
   },
   {
    "email": "pikul.i@cmu.ac.th",
@@ -2771,7 +2765,7 @@
    "zone": "PS"
   },
   {
-   "email": "warinthorn.s@cmu.ac.th",
+   "email": "sirima.ch@cmu.ac.th",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00",
@@ -2780,9 +2774,7 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|127207|002|000",
    "room": "PSB1307",
-   "zone": "PS",
-   "swappedFrom": "laddaporn.y@cmu.ac.th",
-   "swapped": true
+   "zone": "PS"
   },
   {
    "email": "pinsuda.w@cmu.ac.th",
@@ -2797,7 +2789,7 @@
    "zone": "PS"
   },
   {
-   "email": "sirima.ch@cmu.ac.th",
+   "email": "pitcharee.l@cmu.ac.th",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00",
@@ -2821,7 +2813,7 @@
    "zone": "PS"
   },
   {
-   "email": "pitcharee.l@cmu.ac.th",
+   "email": "warinthorn.s@cmu.ac.th",
    "date": "2026-11-02",
    "start": "08:00",
    "end": "11:00",
@@ -2830,7 +2822,9 @@
    "role": "คุมสอบ",
    "sectionKey": "1/2569-FINAL|127207|003|000",
    "room": "PSB1207",
-   "zone": "PS"
+   "zone": "PS",
+   "swappedFrom": "laddaporn.y@cmu.ac.th",
+   "swapped": true
   },
   {
    "email": "manita.n@cmu.ac.th",
@@ -2848,7 +2842,6 @@
  "applied": [
   "pornchanok.s@cmu.ac.th|2026-10-21|P2",
   "wachirawit.s@cmu.ac.th|2026-10-21|P2",
-  "sirima.ch@cmu.ac.th|2026-10-21|P2",
   "ratchaneewan.p@cmu.ac.th|2026-10-22|P2",
   "napaksurang.t@cmu.ac.th|2026-10-24|P3",
   "ratchaneewan.p@cmu.ac.th|2026-10-24|P3",
@@ -2867,11 +2860,29 @@
   "supheerutai.b@cmu.ac.th|2026-10-28|P2",
   "kotchakarn.th@cmu.ac.th|2026-10-28|P3",
   "wipawee.s@cmu.ac.th|2026-10-28|P3",
-  "wachiravut.ya@cmu.ac.th|2026-10-31|P3",
-  "ratchaneewan.p@cmu.ac.th|2026-11-01|P3",
   "laddaporn.y@cmu.ac.th|2026-11-02|P1"
  ],
  "refused": [
+  {
+   "h": {
+    "Session_ID": "1/2569-FINAL",
+    "From_Email": "sirima.ch@cmu.ac.th",
+    "From_Name": "สิริมา",
+    "Exam_Date": "2026-10-21",
+    "Start_Time": "12:00",
+    "Period": "P2",
+    "Duty": "คุมสอบ 128434/001",
+    "To_Name": "อติกานต์",
+    "Status": "ขอยกเวร — เจ้าตัวว่างช่วงนั้น และตกลงรับ 127303 แทนแล้ว",
+    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
+    "Created_At": "2026-10-02 11:00",
+    "Matched": true,
+    "Duty_Role": "คุมสอบ",
+    "Duty_Room": "PSB1205",
+    "To_Email": "atikant.s@cmu.ac.th"
+   },
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
+  },
   {
    "h": {
     "Session_ID": "1/2569-FINAL",
@@ -2890,7 +2901,7 @@
     "Duty_Room": "",
     "To_Email": "pitcha.k@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -2930,7 +2941,7 @@
     "Duty_Room": "",
     "To_Email": "araya.fa@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -2950,7 +2961,7 @@
     "Duty_Room": "",
     "To_Email": "kotchakarn.th@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -2970,7 +2981,7 @@
     "Duty_Room": "",
     "To_Email": "wachirawit.s@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -2990,7 +3001,7 @@
     "Duty_Room": "",
     "To_Email": "mathawee.m@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -3030,7 +3041,7 @@
     "Duty_Room": "",
     "To_Email": "warinthorn.s@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -3050,7 +3061,27 @@
     "Duty_Room": "",
     "To_Email": "warinthorn.s@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
+  },
+  {
+   "h": {
+    "Session_ID": "1/2569-FINAL",
+    "From_Email": "wachiravut.ya@cmu.ac.th",
+    "From_Name": "วชิราวุธ",
+    "Exam_Date": "2026-10-31",
+    "Start_Time": "15:30",
+    "Period": "P3",
+    "Duty": "คุมสอบ 127432/001",
+    "To_Name": "มาธวี เมืองศรี",
+    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
+    "Created_At": "2026-10-02 11:00",
+    "Matched": true,
+    "Duty_Role": "คุมสอบ",
+    "Duty_Room": "PSB1201",
+    "To_Email": "mathawee.m@cmu.ac.th"
+   },
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   },
   {
    "h": {
@@ -3070,7 +3101,27 @@
     "Duty_Room": "",
     "To_Email": "warinthorn.s@cmu.ac.th"
    },
-   "why": "ไม่มีใบเวรนี้ในร่าง"
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
+  },
+  {
+   "h": {
+    "Session_ID": "1/2569-FINAL",
+    "From_Email": "ratchaneewan.p@cmu.ac.th",
+    "From_Name": "รัชนีวรรณ",
+    "Exam_Date": "2026-11-01",
+    "Start_Time": "15:30",
+    "Period": "P3",
+    "Duty": "คุมสอบ 126433/001",
+    "To_Name": "วีรภัทร์ หาญสุข",
+    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
+    "Created_At": "2026-10-02 11:00",
+    "Matched": true,
+    "Duty_Role": "คุมสอบ",
+    "Duty_Room": "PSB1302",
+    "To_Email": "veeraphat.han@cmu.ac.th"
+   },
+   "why": "ไม่มีใบเวรนี้ในตารางที่จัดได้"
   }
  ]
 }

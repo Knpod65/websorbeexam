@@ -4,6 +4,9 @@
 import json, collections, datetime, sys
 
 inp = json.load(open('opt_input_D.json', encoding='utf-8'))
+# ร่างที่ "ประกาศออกไปแล้ว" — ใช้เทียบว่าตอนไหนเพิ่มเข้ามาทีหลัง
+pub = json.load(open('../_data/draft_published.json', encoding='utf-8'))
+PUBLISHED = {tuple(x) for x in pub['sections']}
 out = json.load(open('opt_output_D.json', encoding='utf-8'))
 fin = json.load(open('final_duties.json', encoding='utf-8'))
 ad  = json.load(open('admin_actions.json', encoding='utf-8'))
@@ -48,11 +51,27 @@ for e in emails:
     people.append(row)
 people.sort(key=lambda r: (r['kind'] != 'staff', r['name']))
 
+title = {}
+for s in inp['sections']:
+    title[s['Section_Key']] = s.get('Course_Title', '')
+def is_added(alloc):
+    """ตอนนี้ไม่มีอยู่ในร่างที่ประกาศออกไป = เพิ่มเข้ามาทีหลัง
+    ตอนที่ถูกรวมห้อง (code มี '+') นับว่าเพิ่ม ก็ต่อเมื่อทุกส่วนไม่อยู่ในร่าง"""
+    parts = list(zip(alloc['course'].split('+'), alloc['sec'].split('+')))
+    return all(t not in PUBLISHED for t in parts)
+
+added_rooms = {'%s|%s|%s' % (a['date'], a['start'], a['room'])
+               for a in out['allocations'] if is_added(a)}
+added_keys = {a['sectionKey'] for a in out['allocations'] if is_added(a)}
+
 duties = []
 for d in fin['duties']:
     row = {'pid': pid[d['email']], 'date': d['date'],
            'time': d['start'] + '-' + d['end'], 'p': d['period'],
            'role': ROLE.get(d['role'], d['role']), 'room': d['room'] or None}
+    # เวรที่เกิดจากตอนที่เพิ่มเข้ามาหลังประกาศร่าง
+    if '%s|%s|%s' % (d['date'], d['start'], d['room'] or '') in added_rooms:
+        row['added'] = True
     if d.get('swapped'):
         row['swapped'] = True
         row['fromPid'] = pid.get(d['swappedFrom'], '')
@@ -60,9 +79,6 @@ for d in fin['duties']:
     duties.append(row)
 
 rooms = collections.defaultdict(list)
-title = {}
-for s in inp['sections']:
-    title[s['Section_Key']] = s.get('Course_Title', '')
 for a in out['allocations']:
     k = '%s|%s-%s|%s' % (a['date'], a['start'], a['end'], a['room'])
     cap = a.get('seatsUsable') or 1
@@ -74,6 +90,7 @@ for a in out['allocations']:
         'distHelp': contacts.get(a.get('distHelps') or '', {}).get('Name') if a.get('distHelps') else None,
         'range': (a['idFrom'] + ' - ' + a['idTo']) if a.get('idFrom') else '(ไม่มีรายชื่อจริง)',
         'squeeze': a.get('squeeze') or 0,
+        'added': is_added(a),
         'key': a['sectionKey']})
 
 slots = []
@@ -114,7 +131,11 @@ DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and
         'generated': datetime.date.today().isoformat(),
         'summary': {'rooms': len(out['allocations']), 'slots': len(slots),
                     'duties': len(fin['duties']), 'cap': out['baseCap'],
-                    'swaps': sum(1 for s in swaps if s['done'])},
+                    'swaps': sum(1 for s in swaps if s['done']),
+                    'added': sum(1 for d in duties if d.get('added'))},
+        'addedSections': sorted({(a['course'], a['sec'],
+                                  title.get(a['sectionKey'], ''))
+                                 for a in out['allocations'] if is_added(a)}),
         'days': days, 'slots': slots, 'stackCols': COLS, 'people': people,
         'duties': duties, 'rooms': rooms,
         'problems': [p['detail'] for p in out['roomProblems']] + [s['detail'] for s in out['shortages']],

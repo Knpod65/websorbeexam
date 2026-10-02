@@ -550,12 +550,21 @@ function assignDuties_(ctx, slots) {
      ที่ยอมได้เฉพาะจ่ายข้อสอบ เพราะเดินส่งของแล้วเดินต่อ ไม่ต้องยืนประจำห้อง
      จึงไม่ขัดกับหน้าที่ "ดูความเรียบร้อยทั้งตึก"
      ⛔ คุมสอบยังห้ามเด็ดขาด ไม่มีข้อยกเว้น */
+  /* ⚠️ ต้องผูกกับ "ช่วงเวลา" ด้วย ไม่ใช่แค่วัน
+     เหตุผลที่ผู้ดูแลยกเว้นให้มักผูกกับช่วงใดช่วงหนึ่ง (เช่น เช้ามีห้องเดียว งานเบา)
+     ถ้าผูกแค่วัน คนเปิดห้องจะกวาดงานจ่ายข้อสอบของทุกช่วงในวันนั้นไปด้วย
+     รวมช่วงที่มี 17 ห้อง ซึ่งขัดกับหน้าที่ "ดูความเรียบร้อยทั้งตึก" ของเขาเอง
+     เว้น Start_Time ว่าง = ทั้งวัน (ต้องตั้งใจเว้นจริง ๆ) */
   const openerDistOk = {};
   (ctx.openerDistExceptions || []).forEach(function (x) {
-    openerDistOk[String(x.Email).toLowerCase() + '|' + String(x.Exam_Date)] = true;
+    const e = String(x.Email).toLowerCase(), d = String(x.Exam_Date);
+    const t = String(x.Start_Time || '').trim();
+    openerDistOk[e + '|' + d + '|' + (t || '*')] = true;
   });
-  const openerMayDist = function (email, date) {
-    return !!openerDistOk[String(email).toLowerCase() + '|' + date];
+  const openerMayDist = function (email, date, start) {
+    const e = String(email).toLowerCase();
+    return !!(openerDistOk[e + '|' + date + '|' + String(start || '')] ||
+              openerDistOk[e + '|' + date + '|*']);
   };
 
   const busyAt = function (email, date, start, end) {
@@ -576,13 +585,13 @@ function assignDuties_(ctx, slots) {
          เพราะผู้ดูแลระบุตัวคนและวันมาชัดเจนแล้ว และคนเปิดห้องคือคนที่รู้ทางในตึกดีที่สุด
          ไม่ได้แปลว่าเขาเข้า pool ถาวร — ใช้ได้เฉพาะวันที่ระบุไว้เท่านั้น */
       if (need === 'dist' && String(st.Distributor_Pool).toUpperCase() !== 'TRUE' &&
-          !(isOpenerToday(e, ctxSlot.date) && openerMayDist(e, ctxSlot.date))) return;
+          !(isOpenerToday(e, ctxSlot.date) && openerMayDist(e, ctxSlot.date, ctxSlot.start))) return;
       if (isBlocked_(ctx, e, ctxSlot.date, ctxSlot.period)) return;     // กฎแข็ง
       if (ctxSlot.busy[e]) return;                                      // ได้เวรในช่วงนี้ไปแล้ว
       if (busyAt(e, ctxSlot.date, ctxSlot.start, ctxSlot.end)) return;  // ชนเวลาจริงกับเวรใบอื่น
       // วันนี้เขาเป็นคนเปิดห้อง → รับเวรอื่นไม่ได้ ยกเว้นที่ผู้ดูแลอนุมัติให้จ่ายข้อสอบ
       const openerExempt = isOpenerToday(e, ctxSlot.date) &&
-                           need === 'dist' && openerMayDist(e, ctxSlot.date);
+                           need === 'dist' && openerMayDist(e, ctxSlot.date, ctxSlot.start);
       if (isOpenerToday(e, ctxSlot.date) && !openerExempt) return;
       /* เพดาน 1 งาน/วัน — ข้ามให้เฉพาะคนเปิดห้องที่ได้รับยกเว้น
          เพราะใบ "เปิดห้อง" ของเขาเป็นแค่กติกาการนับ ไม่ใช่งานที่กินช่วงเวลาไปหนึ่งช่วง
@@ -787,7 +796,7 @@ function assignDuties_(ctx, slots) {
       /* เงื่อนไขที่ยังต้องผ่าน: ต้องว่างจริง ไม่ถูกจองในช่วงนี้ไปแล้ว และยังทำงานอยู่
          ⚠️ ไม่เช็ก Invig_Eligible เพราะ "จ่ายข้อสอบ" ไม่ใช่ "คุมสอบ" คนละหน้าที่กัน
             คนเปิดห้องบางคนถูกตั้งไว้ว่าคุมสอบไม่ได้ แต่เดินส่งข้อสอบได้ */
-      if (opener && openerMayDist(opener, s.date) && live[opener] &&
+      if (opener && openerMayDist(opener, s.date, s.start) && live[opener] &&
           !slotCtx.busy[opener] && !isBlocked_(ctx, opener, s.date, s.period) &&
           String((ctx.settings[opener] || {}).Active).toUpperCase() !== 'FALSE') {
         p = live[opener];
