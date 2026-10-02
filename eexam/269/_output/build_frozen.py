@@ -1,0 +1,124 @@
+# -*- coding: utf-8 -*-
+"""ตารางเวร "ของจริง" = ร่างที่ประกาศ (ตรึง) + ยกเวร + ตอนที่เพิ่มหลังประกาศ
+
+⛔ ไม่ optimize ทับ — ร่างประกาศไปแล้ว ทุกคนรู้เวรตัวเองแล้ว
+   การ optimize ใหม่จะสลับคนที่ไม่ได้ขออะไรไปทั้งตาราง
+"""
+import json, collections, datetime, re
+
+draft = json.load(open('draft_roster.json', encoding='utf-8'))['rows']
+inp   = json.load(open('opt_input_D.json', encoding='utf-8'))
+out   = json.load(open('opt_output_D.json', encoding='utf-8'))
+ad    = json.load(open('admin_actions.json', encoding='utf-8'))
+pub   = json.load(open('../_data/draft_published.json', encoding='utf-8'))
+PUBLISHED = {tuple(x) for x in pub['sections']}
+contacts, settings = inp['contacts'], inp['settings']
+
+TITLES = ('ผศ.ดร.', 'รศ.ดร.', 'อ.ดร.', 'ผศ.', 'รศ.', 'อ.', 'ดร.')
+def short(n):
+    for p in ('นางสาว', 'นาง', 'นาย') + TITLES: n = n.replace(p, '')
+    return n.strip().split(' ')[0]
+
+# ชื่อต้นซ้ำกันได้ (พรชนก มี 2 คน — อาจารย์กับพนักงาน คนละคนกัน)
+# คอลัมน์กรรมการในร่างเขียนชื่อพนักงานเสมอ จึงจับคู่เฉพาะฝั่งพนักงาน
+STAFF = {}; FACULTY = {}
+for e, c in contacts.items():
+    (FACULTY if c.get('Type') == 'faculty' else STAFF).setdefault(short(c.get('Name', '')), e)
+amb = collections.Counter(short(c.get('Name', '')) for c in contacts.values())
+AMBIGUOUS = {k for k, v in amb.items() if v > 1}
+
+ROOMFIX = {'ห้องประชุมใหญ่': 'AUD50'}
+unknown = collections.Counter()
+def staff_email(name):
+    """ชื่อในเอกสารพิมพ์ไม่ตรงกับฐานรายชื่อได้ เช่น 'วีรภัทร' กับ 'วีรภัทร์'
+    จึงลองตัดไม้ทัณฑฆาต/สระท้ายออกก่อนจะยอมแพ้ — แต่ต้องเหลือคู่ที่ตรงเพียงคู่เดียว"""
+    n = short(str(name))        # ฟอร์มเขียนเต็มชื่อ-นามสกุลก็ได้ ตัดให้เหลือชื่อต้น
+    if not n: return None
+    e = STAFF.get(n)
+    if e: return e
+    base = n.rstrip('์')
+    hit = [v for k, v in STAFF.items() if k.rstrip('์') == base]
+    if len(hit) == 1: return hit[0]
+    unknown[n] += 1
+    return None
+
+# ── ① เวรจากร่างที่ประกาศ ──
+duties = []
+for r in draft:
+    if not r['date'] or r['room'] in (None, 'online'): continue
+    room = ROOMFIX.get(r['room'], r['room'])
+    base = {'date': r['date'], 'start': r['start'], 'end': r['end'],
+            'period': 'P1' if r['start'] < '12:00' else ('P2' if r['start'] < '15:30' else 'P3'),
+            'weekday': datetime.date.fromisoformat(r['date']).isoweekday(),
+            'room': room, 'sectionKey': '%s|%s' % (r['code'], r['sec']),
+            'course': r['code'], 'sec': r['sec'], 'src': 'ร่าง'}
+    for who in r['invigilators']:
+        e = staff_email(who)
+        if e: duties.append(dict(base, email=e, role='คุมสอบ', pending=r['pending']))
+    if r['teacher']:
+        e = FACULTY.get(short(r['teacher']))
+        if e: duties.append(dict(base, email=e, role='อาจารย์คุมวิชาตนเอง'))
+    if r['distributor']:
+        e = staff_email(r['distributor'])
+        if e: duties.append(dict(base, email=e, role='จ่ายข้อสอบ', room='', pending=r['pending']))
+    if r['opener']:
+        e = staff_email(r['opener'])
+        if e: duties.append(dict(base, email=e, role='เปิดห้อง', room=''))
+# ซ้ำซ้อน: คนจ่าย/คนเปิดถูกเขียนซ้ำในหลายแถวของช่วงเดียวกัน
+seen = set(); uniq = []
+for d in duties:
+    k = (d['email'], d['date'], d['start'], d['role'], d['room'])
+    if k in seen: continue
+    seen.add(k); uniq.append(d)
+duties = uniq
+
+# ── ② ตอนที่เพิ่มหลังประกาศร่าง — เอาเวรจากผล optimize มาเติม ──
+def is_added(a):
+    return all((c, s) not in PUBLISHED
+               for c, s in zip(a['course'].split('+'), a['sec'].split('+')))
+added_rooms = {(a['date'], a['start'], a['room']) for a in out['allocations'] if is_added(a)}
+for d in out['duties']:
+    if (d['date'], d['start'], d['room']) in added_rooms:
+        duties.append(dict(d, src='เพิ่มหลังประกาศ', added=True,
+                           course='', sec='', pending=False))
+
+# ── ③ ยกเวร — ซ้อนทับบนร่าง ──
+busy = collections.defaultdict(set)
+for d in duties: busy[(d['email'], d['date'])].add(d['period'])
+applied, refused = [], []
+# การยกเวรต่อกันเป็นทอด ๆ ได้ (ก→ข แล้ว ข→ค) ถ้าทำรอบเดียวตามลำดับในแฟ้ม
+# ใบที่สองจะหาเวรไม่เจอ เพราะตอนนั้นยังไม่ได้ย้ายมาถึงมือเขา จึงวนจนกว่าจะนิ่ง
+pending_h = list(ad['handovers'])
+for _round in range(5):
+    again = []
+    for h in pending_h:
+        frm, to = h['From_Email'], h.get('To_Email')
+        if not to:
+            to = staff_email(h.get('To_Name', '')) or ''
+        want = re.search(r'(\d{6})/(\d{3})', h['Duty'])
+        cand = [d for d in duties if d['email'] == frm and d['date'] == h['Exam_Date']
+                and d['period'] == h['Period'] and d['role'] != 'อาจารย์คุมวิชาตนเอง']
+        if want:  cand = [d for d in cand if d['course'] == want.group(1)]
+        elif 'จ่ายข้อสอบ' in h['Duty']: cand = [d for d in cand if d['role'] == 'จ่ายข้อสอบ']
+        if not cand: again.append((h, 'ไม่มีใบเวรนี้ในร่าง')); continue
+        if not to:   again.append((h, 'ไม่รู้อีเมลผู้รับ')); continue
+        if h['Period'] in busy[(to, h['Exam_Date'])]:
+            again.append((h, 'ผู้รับติดเวรอื่นในช่วงเดียวกัน')); continue
+        d = cand[0]; d['swappedFrom'] = frm; d['email'] = to; d['swapped'] = True
+        busy[(to, h['Exam_Date'])].add(h['Period']); busy[(frm, h['Exam_Date'])].discard(h['Period'])
+        applied.append(h)
+    if len(again) == len(pending_h): refused = again; break
+    pending_h = [h for h, _ in again]
+    refused = again
+
+json.dump({'duties': duties,
+           'applied': [h['From_Email'] + '|' + h['Exam_Date'] + '|' + h['Period'] for h in applied],
+           'refused': [{'h': h, 'why': w} for h, w in refused]},
+          open('final_duties.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('เวรจากร่าง %d · เพิ่มหลังประกาศ %d · ยกเวรสำเร็จ %d · ทำไม่ได้ %d'
+      % (sum(1 for d in duties if d.get('src') == 'ร่าง'),
+         sum(1 for d in duties if d.get('added')), len(applied), len(refused)))
+if unknown: print('⚠️ ชื่อในร่างที่จับคู่ไม่ได้:', dict(unknown))
+if AMBIGUOUS: print('ℹ️ ชื่อต้นซ้ำ (ใช้ฝั่งพนักงาน):', sorted(AMBIGUOUS))
+for h, w in refused: print('   ✗ %s %s %-10s %-22s → %-16s %s'
+                           % (h['Exam_Date'], h['Period'], h['From_Name'], h['Duty'], h.get('To_Name'), w))

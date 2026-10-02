@@ -12,7 +12,8 @@
    "teacher": "รศ.ดร.ธัญณ์ณภัทร์",
    "invigilators": [],
    "distributor": "ภูษณิศา",
-   "opener": "ชนะชล"
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -27,7 +28,8 @@
     "อารยา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -40,7 +42,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -53,7 +56,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -68,7 +72,8 @@
     "สกาวกวิน"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -81,7 +86,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -94,7 +100,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -107,7 +114,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -120,7 +128,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -133,7 +142,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -146,7 +156,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -159,7 +170,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -172,7 +184,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -185,7 +198,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -198,7 +212,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -211,7 +226,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -226,7 +242,8 @@
     "สัพพัญญู"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -239,7 +256,8 @@
    "teacher": "รศ.ดร.ไพลิน",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -252,7 +270,8 @@
    "teacher": "ผศ.ดร.ชนินทร",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-20",
@@ -267,7 +286,8 @@
     "อติกานต์"
    ],
    "distributor": "อติกานต์",
-   "opener": "ธีราภัณฑ์"
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-10-21",
@@ -283,7 +303,8 @@
     "วชิรวิทย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-21",
@@ -298,8 +319,9 @@
     "อารยา",
     "ณภัคสุรางค์"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "พรชนก",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-21",
@@ -314,7 +336,8 @@
     "มาธวี"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-21",
@@ -329,7 +352,8 @@
     "ภัทรลภา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-21",
@@ -344,7 +368,8 @@
     "ชัยตรี"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-21",
@@ -359,7 +384,8 @@
     "สัพพัญญู"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -374,7 +400,8 @@
     "ภูษณิศา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -390,7 +417,8 @@
     "อติกานต์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -405,7 +433,8 @@
     "รุ่งทิวา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -419,8 +448,9 @@
    "invigilators": [
     "วรินทร"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "พีชชา",
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -433,7 +463,8 @@
    "teacher": "ผศ.ดร.มาลินี",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -448,7 +479,8 @@
     "กชกานต์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -463,7 +495,8 @@
     "วชิราวุธ"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -476,7 +509,8 @@
    "teacher": "อ.ภูมิศร์",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -489,7 +523,8 @@
    "teacher": "อ.ภูมิศร์",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-22",
@@ -502,7 +537,8 @@
    "teacher": "รศ.ดร.ธัญณ์ณภัทร์",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -518,7 +554,8 @@
     "วรินทร"
    ],
    "distributor": "วรินทร",
-   "opener": "ชนะชล"
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -528,10 +565,14 @@
    "sec": "001",
    "room": "PSB1204",
    "n": 37,
-   "teacher": ",รัชนีวรรณ",
-   "invigilators": [],
-   "distributor": "ฐิตารีย์",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "ฐิตารีย์",
+    "รัชนีวรรณ"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -546,7 +587,8 @@
     "ชัยตรี"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -562,7 +604,8 @@
     "อิสรีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -572,10 +615,14 @@
    "sec": "002",
    "room": "PSB1201",
    "n": 39,
-   "teacher": ",ณัฐธยาน์",
-   "invigilators": [],
-   "distributor": "วริชา",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "วริชา",
+    "ณัฐธยาน์"
+   ],
+   "distributor": "วชิรวิทย์",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -590,7 +637,8 @@
     "สุภีฤทัย"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -605,7 +653,8 @@
     "สุภีฤทัย"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-24",
@@ -622,7 +671,8 @@
     "ณภัคสุรางค์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -637,7 +687,8 @@
     "อติกานต์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -652,7 +703,8 @@
     "พีชชา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -667,7 +719,8 @@
     "ภูษณิศา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -682,7 +735,8 @@
     "กชกานต์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -697,7 +751,8 @@
     "สารัตถ์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -711,8 +766,9 @@
    "invigilators": [
     "วชิราวุธ"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "รุ่งทิวา",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -727,7 +783,8 @@
     "พรชนก"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -742,7 +799,8 @@
     "วีรภัทร์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -757,7 +815,8 @@
     "ณัฏฐพัชร"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -772,7 +831,8 @@
     "สิริมา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -784,8 +844,9 @@
    "n": 4,
    "teacher": "ผศ.ดร.ณัฐพล",
    "invigilators": [],
-   "distributor": "",
-   "opener": ""
+   "distributor": "ภัทรลภา",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -800,7 +861,8 @@
     "ลัดดาภรณ์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -814,8 +876,9 @@
    "invigilators": [
     "พิชชารีย์"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "มาธวี",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-25",
@@ -830,7 +893,8 @@
     "สกาวกวิน"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -846,7 +910,8 @@
     "สิรินภัทร"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -861,7 +926,8 @@
     "ธนภัทร"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -877,7 +943,8 @@
     "ณัฐธยาน์"
    ],
    "distributor": "วรินทร",
-   "opener": "ชนะชล"
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -892,7 +959,8 @@
     "สัพพัญญู"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -907,7 +975,8 @@
     "ชัยตรี"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -922,7 +991,8 @@
     "โศศิษฐา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -937,7 +1007,8 @@
     "สุภีฤทัย"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -952,7 +1023,8 @@
     "วริชา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -966,8 +1038,9 @@
    "invigilators": [
     "วริชา"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "รุ่งทิวา",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -983,7 +1056,8 @@
     "อารยา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-26",
@@ -998,7 +1072,8 @@
     "อิสรีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1013,7 +1088,8 @@
     "ภัทรลภา"
    ],
    "distributor": "ภัทรลภา",
-   "opener": "ธีราภัณฑ์"
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1028,7 +1104,8 @@
     "ณัฐธยาน์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1038,10 +1115,14 @@
    "sec": "001",
    "room": "PSB1309",
    "n": 41,
-   "teacher": ",พิชชารีย์",
-   "invigilators": [],
-   "distributor": "มาธวี",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "มาธวี",
+    "พิชชารีย์"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1057,7 +1138,8 @@
     "กชกานต์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1072,7 +1154,8 @@
     "โศศิษฐา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1082,10 +1165,14 @@
    "sec": "003",
    "room": "PSB1204",
    "n": 34,
-   "teacher": ",อิสรีย์",
-   "invigilators": [],
-   "distributor": "ณัฏฐพัชร",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "ณัฏฐพัชร",
+    "อิสรีย์"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1100,7 +1187,8 @@
     "สัพพัญญู"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1112,8 +1200,9 @@
    "n": 8,
    "teacher": "",
    "invigilators": [],
-   "distributor": "**",
-   "opener": ""
+   "distributor": "",
+   "opener": "",
+   "pending": true
   },
   {
    "date": "2026-10-27",
@@ -1123,10 +1212,14 @@
    "sec": "004",
    "room": "PSB1311",
    "n": 22,
-   "teacher": ",วริชา",
-   "invigilators": [],
-   "distributor": "อารยา",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "อารยา",
+    "วริชา"
+   ],
+   "distributor": "อติกานต์",
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1136,10 +1229,14 @@
    "sec": "004",
    "room": "PSB1312",
    "n": 22,
-   "teacher": ",พีชชา",
-   "invigilators": [],
-   "distributor": "ชัยตรี",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "ชัยตรี",
+    "พีชชา"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1149,10 +1246,14 @@
    "sec": "005",
    "room": "PSB1307",
    "n": 29,
-   "teacher": ",วชิรวิทย์",
-   "invigilators": [],
-   "distributor": "สิรินภัทร",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "สิรินภัทร",
+    "วชิรวิทย์"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1167,7 +1268,8 @@
     "รุ่งทิวา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1182,7 +1284,8 @@
     "ธนภัทร"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1192,10 +1295,14 @@
    "sec": "006",
    "room": "PSB1206",
    "n": 41,
-   "teacher": ",ลัดดาภรณ์",
-   "invigilators": [],
-   "distributor": "วชิราวุธ",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "วชิราวุธ",
+    "ลัดดาภรณ์"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1205,10 +1312,14 @@
    "sec": "007",
    "room": "PSB1208",
    "n": 21,
-   "teacher": ",ณภัคสุรางค์",
-   "invigilators": [],
-   "distributor": "ฐิตารีย์",
-   "opener": ""
+   "teacher": "",
+   "invigilators": [
+    "ฐิตารีย์",
+    "ณภัคสุรางค์"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1223,7 +1334,8 @@
     "วรินทร"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1234,9 +1346,12 @@
    "room": "PSB1303",
    "n": 7,
    "teacher": "",
-   "invigilators": [],
-   "distributor": "สุภีฤทัย",
-   "opener": ""
+   "invigilators": [
+    "สุภีฤทัย"
+   ],
+   "distributor": "",
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1252,7 +1367,8 @@
     "ภูษณิศา"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-27",
@@ -1264,10 +1380,11 @@
    "n": 64,
    "teacher": "อ.ดร.Matthew",
    "invigilators": [
-    "รัชนีวรรณ**"
+    "รัชนีวรรณ"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "พรชนก",
+   "opener": "ธีราภัณฑ์",
+   "pending": true
   },
   {
    "date": "2026-10-27",
@@ -1280,10 +1397,11 @@
    "teacher": "รศ.ดร.LEE",
    "invigilators": [
     "สารัตถ์",
-    "สกาวกวิน**"
+    "สกาวกวิน"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": true
   },
   {
    "date": "2026-10-28",
@@ -1298,7 +1416,8 @@
     "สุภีฤทัย"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1312,8 +1431,9 @@
    "invigilators": [
     "อิสรีย์"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "พีชชา",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1328,7 +1448,8 @@
     "สารัตถ์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1341,7 +1462,8 @@
    "teacher": "รศ.ดร.ฐิติวุฒิ",
    "invigilators": [],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1356,7 +1478,8 @@
     "วีรภัทร์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1370,8 +1493,9 @@
    "invigilators": [
     "ณัฏฐพัชร"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "ภูษณิศา",
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1387,7 +1511,8 @@
     "ธนภัทร"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-28",
@@ -1403,7 +1528,8 @@
     "กชกานต์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-29",
@@ -1418,8 +1544,9 @@
     "อารยา",
     "สัพพัญญู"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "รุ่งทิวา",
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-10-29",
@@ -1434,7 +1561,8 @@
     "พิชชารีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-29",
@@ -1449,7 +1577,8 @@
     "ฐิตารีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-30",
@@ -1464,7 +1593,8 @@
     "อติกานต์"
    ],
    "distributor": "อติกานต์",
-   "opener": "ชนะชล"
+   "opener": "ชนะชล",
+   "pending": false
   },
   {
    "date": "2026-10-31",
@@ -1478,8 +1608,9 @@
    "invigilators": [
     "วรินทร"
    ],
-   "distributor": "",
-   "opener": ""
+   "distributor": "พีชชา",
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-10-31",
@@ -1494,7 +1625,8 @@
     "วีรภัทร์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-10-31",
@@ -1509,7 +1641,8 @@
     "วชิราวุธ"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1524,7 +1657,8 @@
     "ณภัคสุรางค์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1539,7 +1673,8 @@
     "สารัตถ์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1554,7 +1689,8 @@
     "รัชนีวรรณ"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1569,7 +1705,8 @@
     "ชัยตรี"
    ],
    "distributor": "พรชนก",
-   "opener": "ธีราภัณฑ์"
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1584,7 +1721,8 @@
     "อิสรีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1599,7 +1737,8 @@
     "ณัฐธยาน์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-01",
@@ -1614,7 +1753,8 @@
     "ฐิตารีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-02",
@@ -1629,7 +1769,8 @@
     "สกาวกวิน"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   },
   {
    "date": "2026-11-02",
@@ -1644,7 +1785,8 @@
     "ลัดดาภรณ์"
    ],
    "distributor": "มาธวี",
-   "opener": "ธีราภัณฑ์"
+   "opener": "ธีราภัณฑ์",
+   "pending": false
   },
   {
    "date": "2026-11-02",
@@ -1659,7 +1801,8 @@
     "พิชชารีย์"
    ],
    "distributor": "",
-   "opener": ""
+   "opener": "",
+   "pending": false
   }
  ]
 }

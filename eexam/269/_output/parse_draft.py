@@ -37,19 +37,21 @@ for pg in range(4):
     # ── บรรทัดที่มีพิกัด ──
     lines = {}
     for y, x, t in pos: lines.setdefault(round(y), []).append((x, t))
-    heads = []          # (y, วันที่) ของหัววัน
-    body = []           # (y, เวลา, กลาง, ขวา)
+    heads, body = [], []
     for y in sorted(lines, reverse=True):
         toks = sorted(lines[y])
         joined = ''.join(t for _, t in toks)
         m = re.search(r'วัน\S*ที่(\d+)(\S+?)(\d{4})', joined)
         if m and 'ตารางคุมสอบ' not in joined:
             heads.append((y, '2026-%02d-%02d' % (TH[m.group(2)], int(m.group(1))))); continue
+        mid = ''.join(t for x, t in toks if COL_INV <= x < COL_RIGHT)
+        right = ''.join(t for x, t in toks if x >= COL_RIGHT)
         tm_ = [t for x, t in toks if re.match(r'^\d{2}:\d{2}-\d{2}:\d{2}$', t)]
-        if not tm_: continue
-        body.append((y, tm_[0],
-                     ''.join(t for x, t in toks if COL_INV <= x < COL_RIGHT),
-                     ''.join(t for x, t in toks if x >= COL_RIGHT)))
+        if not tm_:
+            # บรรทัดที่มีแต่คอลัมน์ขวา (จ่าย-เปิด) ของช่วงก่อนหน้า — ผูกกับแถวล่าสุด
+            if right and body: body[-1][3] = (body[-1][3] + right)
+            continue
+        body.append([y, tm_[0], mid, right])
 
     # ── ชั้น y = 0: ไล่เป็นแถวตามลำดับอ่าน ──
     toks = [t for _, _, t in flat]
@@ -68,22 +70,38 @@ for pg in range(4):
     if len(cells) != len(body):
         print('⚠️ หน้า %d จำนวนแถวไม่ตรง: ตาราง %d · บรรทัด %d' % (pg+1, len(cells), len(body)))
     for k, (y, tm_, mid, right) in enumerate(body):
-        # หัววันที่ "ใกล้ที่สุดที่อยู่เหนือแถวนี้" ไม่ใช่หัวแรกของหน้า
-        above = [(hy, d) for hy, d in heads if hy > y]
+        above = [(hy, dd) for hy, dd in heads if hy > y]
         date = min(above)[1] if above else None
         c = cells[k] if k < len(cells) else {}
         extra = list(c.get('extra', []))
         title = extra.pop(0) if extra and extra[0] in TITLES else ''
-        inst, invig = (mid.split('-', 1) + [''])[:2] if mid else ('', '')
-        dist_tail, opener = (right.split('-', 1) + [''])[:2] if right else ('', '')
-        # ชื่อคนจ่ายข้อสอบมักตกอยู่ชั้น y = 0 ส่วนคนเปิดห้องอยู่ชั้นมีพิกัด
-        dist = (''.join(extra) + dist_tail).strip()
+
+        """ชื่อในเซลล์หนึ่งถูกวาดสองชั้น: ตัวต้นอยู่ชั้น y = 0 ส่วนที่เหลืออยู่ชั้นมีพิกัด
+           ดูว่าชั้นมีพิกัดของเซลล์นั้น "ขึ้นต้นด้วยตัวคั่น" ไหม ถ้าใช่ แปลว่าชื่อแรกตกอยู่ชั้น y = 0
+             มิดขึ้นต้นด้วย ','  → ชื่อผู้คุมสอบคนแรกอยู่ใน y = 0
+             ขวาขึ้นต้นด้วย '-' → ชื่อผู้จ่ายข้อสอบอยู่ใน y = 0
+           ถ้าไม่ดูตรงนี้ ชื่อผู้คุมสอบจะถูกนับเป็นผู้จ่ายข้อสอบทั้งแถว"""
+        dist_in_flat = bool(right) and right.lstrip().startswith('-')
+        dist = ''
+        if dist_in_flat and extra:
+            dist = extra.pop()                      # ตัวท้ายสุดคือเซลล์ขวา
+        inst, inv_pos = (mid.split('-', 1) + [''])[:2] if '-' in mid else ((mid, '') if mid else ('', ''))
+        if mid.lstrip().startswith(','):
+            inst, inv_pos = '', mid
+        inv = [s.strip() for s in re.split(r'[,،]', ''.join(extra) + inv_pos) if s.strip()]
+        if not dist_in_flat and right:
+            dist = right.split('-', 1)[0].strip()
+        opener = right.split('-', 1)[1].strip() if '-' in right else ''
+
+        pending = any('*' in x for x in inv + [dist, opener])
+        clean = lambda s: s.replace('*', '').strip()
         rows.append({'date': date, 'start': tm_.split('-')[0], 'end': tm_.split('-')[1],
                      'code': c.get('code'), 'sec': c.get('sec'), 'room': c.get('room'),
                      'n': c.get('n'),
                      'teacher': (title + inst).strip(),
-                     'invigilators': [s for s in re.split(r'[,،]', invig) if s.strip()],
-                     'distributor': dist, 'opener': opener.strip()})
+                     'invigilators': [clean(x) for x in inv if clean(x)],
+                     'distributor': clean(dist), 'opener': clean(opener),
+                     'pending': pending})
 
 json.dump({'source': SRC.split('/')[-1], 'rows': rows},
           open('draft_roster.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

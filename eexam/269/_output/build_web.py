@@ -79,7 +79,14 @@ for d in fin['duties']:
     duties.append(row)
 
 rooms = collections.defaultdict(list)
+draft_rows = json.load(open('draft_roster.json', encoding='utf-8'))['rows']
+DRAFT_ROOM = {('%s|%s|%s' % (r['date'], r['start'],
+               {'ห้องประชุมใหญ่': 'AUD50'}.get(r['room'], r['room'])))
+              for r in draft_rows if r['date'] and r['room'] not in (None, 'online')}
 for a in out['allocations']:
+    # เอาเฉพาะห้องที่อยู่ในร่าง หรือเป็นตอนที่เพิ่มหลังประกาศ
+    if '%s|%s|%s' % (a['date'], a['start'], a['room']) not in DRAFT_ROOM and not is_added(a):
+        continue
     k = '%s|%s-%s|%s' % (a['date'], a['start'], a['end'], a['room'])
     cap = a.get('seatsUsable') or 1
     rooms[k].append({'code': a['course'], 'sec': a['sec'],
