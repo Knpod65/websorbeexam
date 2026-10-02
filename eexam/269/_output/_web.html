@@ -8,7 +8,10 @@
   --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef1f5; --line:#dde2e9; --line-soft:#e9edf2;
   --ink:#141a22; --ink-2:#4a5463; --ink-3:#77818f;
   --accent:#1f4fa8; --accent-soft:#e3ebfa;
-  --proctor:#2a78d6; --dist:#eb6834; --opener:#1baf7a; --swap:#8a4fcf;
+  --proctor:#2a78d6; --dist:#eb6834; --opener:#1baf7a;
+  /* เวรที่เปลี่ยนมือ = สีขั้วตรงข้ามของบทบาทนั้น (น้ำเงิน↔ทอง · ส้ม↔เขียวหัวเป็ด · เขียว↔ม่วงแดง)
+     เลือกคู่ตรงข้ามที่ไม่ไปชนสีของบทบาทอื่น จะได้แยกออกครบทั้ง 6 สี */
+  --proctor-sw:#b8860b; --dist-sw:#157f87; --opener-sw:#a8359a;
   --s1:#cde2fb; --s2:#9ec5f4; --s3:#6da7ec; --s4:#3987e5; --s5:#256abf; --s6:#184f95; --s7:#0d366b;
   --p1:#86b6ef; --p2:#2a78d6; --p3:#104281;
   --warn-bg:#fff4e0; --warn-ink:#8a5200; --warn-line:#f0c987;
@@ -24,7 +27,8 @@
     --bg:#0f1318; --surface:#171c23; --surface-2:#1f262f; --line:#2c3440; --line-soft:#232a33;
     --ink:#eef2f7; --ink-2:#b4bdc9; --ink-3:#8791a0;
     --accent:#8fb4ff; --accent-soft:#1c2a45;
-    --proctor:#3987e5; --dist:#d95926; --opener:#199e70; --swap:#b78ce6; --swap:#b78ce6;
+    --proctor:#3987e5; --dist:#d95926; --opener:#199e70;
+    --proctor-sw:#e0b23a; --dist-sw:#45c3cb; --opener-sw:#e07ad4; --swap:#b78ce6;
     --s1:#1a2a40; --s2:#1c3d66; --s3:#1c5cab; --s4:#2a78d6; --s5:#5598e7; --s6:#86b6ef; --s7:#cde2fb;
     --p1:#184f95; --p2:#3987e5; --p3:#9ec5f4;
     --warn-bg:#2e2310; --warn-ink:#f3c779; --warn-line:#5d4518;
@@ -144,13 +148,26 @@ tr.me td{background:var(--accent-soft)}
 .role{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
 .role::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
 .role.proctor,.role.own{--c:var(--proctor)}.role.dist{--c:var(--dist)}.role.opener{--c:var(--opener)}
-/* เวรที่เปลี่ยนมือจากการยกเวร — ต้องแยกออกจากเวรที่ระบบจัดให้ตั้งแต่แรก */
+/* เวรที่เปลี่ยนมือจากการยกเวร — แยกสีรายบทบาท ไม่ใช่สีเดียวรวมทุกอย่าง
+   เพราะยังต้องอ่านออกว่าเวรที่แลกมานั้นเป็นคุมสอบ จ่ายข้อสอบ หรือเปิดห้อง */
 .swaptag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;
-  color:var(--surface);background:var(--swap);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
-.sw.swap{background:var(--swap)}
-.cell .bar.swap{background:var(--swap)}
+  color:var(--surface);background:var(--c,var(--ink-2));border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.swaptag.proctor,.swaptag.own{--c:var(--proctor-sw)}
+.swaptag.dist{--c:var(--dist-sw)}.swaptag.opener{--c:var(--opener-sw)}
+.sw.sw-proctor{background:var(--proctor-sw)}
+.sw.sw-dist{background:var(--dist-sw)}
+.sw.sw-opener{background:var(--opener-sw)}
+.cell .bar.proctor.swap{background:var(--proctor-sw)}
+.cell .bar.dist.swap{background:var(--dist-sw)}
+.cell .bar.opener.swap{background:var(--opener-sw)}
+.lb .proctor.swap{background:var(--proctor-sw)}
+.lb .dist.swap{background:var(--dist-sw)}
+.lb .opener.swap{background:var(--opener-sw)}
+.role.proctor.swap,.role.own.swap{--c:var(--proctor-sw)}
+.role.dist.swap{--c:var(--dist-sw)}.role.opener.swap{--c:var(--opener-sw)}
 .swapnote{font-size:12.5px;color:var(--ink-2);display:block;margin-top:2px}
-.swapnote b{color:var(--swap)}
+.swapnote b{color:var(--ink)}
+.legend .lgrp{display:inline-flex;align-items:center;gap:10px;padding-left:10px;border-left:1px solid var(--line)}
 .course b{font-family:var(--font-mono);font-weight:500}
 .course .cn{display:block;color:var(--ink-2);font-size:13px}
 .ppl{color:var(--ink-2);font-size:13.5px}
@@ -403,11 +420,16 @@ function personStats(pid){
   let consec = 0;
   for (let i=1;i<dates.length;i++) if ((dObj(dates[i]) - dObj(dates[i-1])) === 864e5) consec++;
   const byRole = {proctor:0,dist:0,opener:0,own:0};
-  ds.forEach(d => byRole[d.role]++);
-  return {ds, dates, we, consec, byRole, total: ds.length};
+  // แยกนับส่วนที่ได้มาจากการยกเวร เพื่อให้กราฟภาระเวรแสดงสีต่างกันได้
+  const bySwap = {proctor:0,dist:0,opener:0,own:0};
+  ds.forEach(d => { byRole[d.role]++; if (d.swapped) bySwap[d.role]++; });
+  return {ds, dates, we, consec, byRole, bySwap, total: ds.length};
 }
 const roleLegend = () => ['proctor','dist','opener'].map(r => `<span><i class="sw ${r}"></i>${W().role[r]}</span>`).join('')
-  + (DATA.summary.swaps ? `<span><i class="sw swap"></i>${EN()?'swapped in (handed over)':'ได้จากการแลก (ยกเวร)'}</span>` : '');
+  + (DATA.summary.swaps
+      ? `<span class="lgrp">${EN()?'handed over:':'ได้จากการแลก:'}${['proctor','dist','opener']
+          .map(r => `<span><i class="sw sw-${r}"></i>${W().role[r]}</span>`).join('')}</span>`
+      : '');
 
 // ---------- tooltip ----------
 const tip = document.getElementById('tip');
@@ -542,10 +564,12 @@ function renderCal(){
       if (mine){
         const ds = myD.filter(x => x.date===d && x.p===per.p);
         if (!ds.length){ h += `<div class="cell exam${we}${un}" data-tip="${esc(dayShort(d)+' '+perName(per.p)+' ('+has.join(', ')+')<br>'+(en?'Exam scheduled, no duty for you':'มีการสอบ แต่ไม่มีเวรของท่าน'))}"></div>`; return; }
-        const roles = [...new Set(ds.map(x => x.role==='own'?'proctor':x.role))];
-        const anySwap = ds.some(x => x.swapped);
+        /* รวมเป็นแถบต่อบทบาท แต่ต้องรู้ว่าบทบาทนั้นแลกมาหรือไม่ จึงเก็บแยกเป็นคู่ */
+        const roleKeys = [...new Set(ds.map(x => (x.role==='own'?'proctor':x.role) + (x.swapped?'|s':'')))];
+        const roles = roleKeys.map(k => k.split('|')[0]);
+        const swapOf = roleKeys.map(k => k.endsWith('|s'));
         const tipTxt = `<b>${dayShort(d)} · ${perName(per.p)}</b><br>` + ds.map(x => `${w.role[x.role]} ${x.time}${x.room?' · '+esc(roomText(x.room)):''}${x.swapped?(en?' · swapped in from '+esc(firstName(x.fromName||'')):' · ได้จากการแลกกับ '+esc(firstName(x.fromName||''))):''}`).join('<br>');
-        h += `<div class="cell${we}${un}" data-tip="${esc(tipTxt)}">${roles.map(r => `<div class="bar ${r}${anySwap?' swap':''}">${w.roleShort[r]}</div>`).join('')}</div>`;
+        h += `<div class="cell${we}${un}" data-tip="${esc(tipTxt)}">${roles.map((r,ri) => `<div class="bar ${r}${swapOf[ri]?' swap':''}">${w.roleShort[r]}</div>`).join('')}</div>`;
       } else {
         const c = counts[key]||0;
         const lvl = c ? Math.min(7, 1 + Math.round((c/maxC)*5)) : 0;
@@ -677,7 +701,7 @@ function renderMyTable(){
       const dist = [...new Set(DATA.duties.filter(x=>x.date===d.date&&x.role==='dist').map(x=>byId[x.pid].name))];
       ppl = `${en?'Distribution today':'ผู้จ่ายข้อสอบวันนี้'}: ${namesHtml(dist)}`;
     }
-    h += `<tr><td data-l="${H[0]}">${dayShort(d.date)}</td><td data-l="${H[1]}" class="num">${time}</td><td data-l="${H[2]}"><span class="role ${d.role}">${w.role[d.role]}</span>${d.swapped?`<span class="swaptag">${en?'swapped in':'ได้จากการแลก'}</span><span class="swapnote">${en?'handed over by':'รับต่อจาก'} <b>${esc(firstName(d.fromName||''))}</b></span>`:''}</td><td data-l="${H[3]}">${course}</td><td data-l="${H[4]}">${room}</td><td data-l="${H[5]}" class="num">${n||''}</td><td data-l="" class="ppl">${ppl}</td></tr>`;
+    h += `<tr><td data-l="${H[0]}">${dayShort(d.date)}</td><td data-l="${H[1]}" class="num">${time}</td><td data-l="${H[2]}"><span class="role ${d.role}${d.swapped?' swap':''}">${w.role[d.role]}</span>${d.swapped?`<span class="swaptag ${d.role}">${en?'swapped in':'ได้จากการแลก'}</span><span class="swapnote">${en?'handed over by':'รับต่อจาก'} <b>${esc(firstName(d.fromName||''))}</b></span>`:''}</td><td data-l="${H[3]}">${course}</td><td data-l="${H[4]}">${room}</td><td data-l="${H[5]}" class="num">${n||''}</td><td data-l="" class="ppl">${ppl}</td></tr>`;
   });
   el.innerHTML = h + '</tbody></table>';
 }
@@ -714,7 +738,15 @@ function renderLoad(){
   el.classList.toggle('focus', current !== 'all' && byId[current].kind === 'staff');
   el.innerHTML = rows.map(({p, st}) => {
     const b = st.byRole;
-    const seg = ['proctor','dist','opener'].filter(r => b[r]).map(r => `<span class="${r}" style="width:calc(${b[r]/max*100}% - 2px)" data-tip="${esc(`${shortName(p)}<br>${w.role[r]} ${b[r]} ${w.duties}`)}"></span>`).join('');
+    const sw = st.bySwap;
+    /* แต่ละบทบาทแบ่งเป็นสองท่อน: ที่ระบบจัดให้ กับ ที่ได้มาจากการยกเวร
+       ถ้ารวมเป็นท่อนเดียวจะมองไม่ออกว่าภาระที่เห็นมาจากไหน */
+    const seg = ['proctor','dist','opener'].flatMap(r => {
+      const own = (b[r]||0) - (sw[r]||0), got = sw[r]||0, out = [];
+      if (own) out.push(`<span class="${r}" style="width:calc(${own/max*100}% - 2px)" data-tip="${esc(`${shortName(p)}<br>${w.role[r]} ${own} ${w.duties}`)}"></span>`);
+      if (got) out.push(`<span class="${r} swap" style="width:calc(${got/max*100}% - 2px)" data-tip="${esc(`${shortName(p)}<br>${w.role[r]} ${got} ${w.duties} · ${en?'swapped in':'ได้จากการแลก'}`)}"></span>`);
+      return out;
+    }).join('');
     return `<button type="button" class="lrow${p.id===current?' sel':''}" data-id="${p.id}"><span class="ln">${esc(shortName(p))}</span><span class="lb">${seg}</span><span class="lv">${st.total}</span></button>`;
   }).join('') + `<div class="axis"><span></span><span class="ticks">${ticks.map(x=>`<span style="left:${x/max*100}%">${x}</span>`).join('')}</span><span></span></div>` +
   `<p class="small muted" style="margin:6px 0 0">${en ? `Median ${teamMedian} duties per person · base cap ${DATA.summary.cap} duties (room openers count one duty per day and may exceed the cap).`
