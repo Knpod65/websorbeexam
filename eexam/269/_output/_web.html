@@ -192,17 +192,6 @@ tr.me td{background:var(--accent-soft)}
 .extfill{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
 .cell .bar.ext,.lb .ext{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
 .sw.ext{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 3px,transparent 3px 7px)}
-/* รายการห้องของตารางอื่น — เรียงเป็นชิปไหลตามความกว้าง ไม่ใช่คอลัมน์ผอม ๆ */
-tr.extrow td{background:var(--surface-2);padding:10px 12px 12px;border-bottom:1px solid var(--line-soft)}
-.exthead{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
-.extgrp{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:baseline;margin-top:4px}
-@media (max-width:560px){.extgrp{grid-template-columns:1fr;gap:2px}}
-.extt{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2)}
-.extchips{display:flex;flex-wrap:wrap;gap:4px 6px}
-.chip{font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap;color:var(--ink-2)}
-.chip b{font-family:var(--font-mono);font-weight:600;color:var(--ink)}
-.chip.bare{border-style:dashed;color:var(--warn-ink);background:var(--warn-bg);border-color:var(--warn-line)}
-.chip.bare b{color:var(--warn-ink)}
 .exttag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;
   color:var(--ink-2);background:var(--surface-2);border:1px dashed var(--line);
   border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap}
@@ -731,7 +720,7 @@ function renderMyTable(){
   ds.forEach(d => {
     const we = isWE(d.date) ? ' we' : '';
     if (d.date !== lastDate){ h += `<tr class="dayhead${we}"><td colspan="7">${dayLong(d.date)}</td></tr>`; lastDate = d.date; }
-    let course='', room='', n='', ppl='', time=d.time, extAfter = null;
+    let course='', room='', n='', ppl='', time=d.time;
     if (d.ext){
       /* ตารางของอีกระบบ เรารู้แค่ที่เขาประกาศมา ไม่มีรายละเอียดห้อง/นศ.ฝั่งเรา */
       const mates = DATA.duties.filter(x => x.ext && x.date===d.date && x.time===d.time
@@ -774,18 +763,9 @@ function renderMyTable(){
       room = `<span class="mono">${esc(uniq.join(', '))}</span>`;
       const dist = [...new Set(DATA.duties.filter(x=>x.date===d.date&&x.role==='dist').map(x=>byId[x.pid].name))];
       ppl = `${en?'Distribution today':'ผู้จ่ายข้อสอบวันนี้'}: ${namesHtml(dist)}`;
-      /* ห้องของตารางอื่นในวันเดียวกัน — ผู้เปิดห้องต้องไปเปิดให้ด้วย
-         ยาวเกินกว่าจะยัดในคอลัมน์แคบ จึงต่อเป็นแถวเต็มความกว้างใต้แถวนี้ */
-      extAfter = extRoomsAt(d.date).filter(r => r.room && r.room !== 'online');
+
     }
     h += `<tr><td data-l="${H[0]}">${dayShort(d.date)}</td><td data-l="${H[1]}" class="num">${time}</td><td data-l="${H[2]}"><span class="role ${d.role}${d.swapped?' swap':''}${d.added?' nw':''}${d.ext?' ext':''}">${w.role[d.role]}</span>${d.swapped?`<span class="swaptag ${d.role}">${en?'swapped in':'ได้จากการแลก'}</span><span class="swapnote">${en?'handed over by':'รับต่อจาก'} <b>${esc(firstName(d.fromName||''))}</b></span>`:''}${d.added?`<span class="newtag ${d.role}">${en?'added after the draft':'เพิ่มหลังประกาศร่าง'}</span>`:''}${d.ext?`<span class="exttag">${esc(d.ext)} · ${en?'not counted':'ไม่นับเป็นเวร'}</span>`:''}${d.pending?`<span class="pendtag">${en?'to be confirmed':'รอยืนยัน'}</span>`:''}${d.pendingWhy?`<span class="swapnote">${esc(d.pendingWhy)}</span>`:''}${d.merged?`<span class="swapnote">${en?'counted together with the duty in the same slot — not a separate duty':`นับรวมเป็นเวรเดียวกับ<b>${esc(d.merged)}</b> ไม่นับซ้ำ`}</span>`:''}</td><td data-l="${H[3]}">${course}</td><td data-l="${H[4]}">${room}</td><td data-l="${H[5]}" class="num">${n||''}</td><td data-l="" class="ppl">${ppl}</td></tr>`;
-    if (extAfter && extAfter.length){
-      const times = [...new Set(extAfter.map(r=>r.time))];
-      h += `<tr class="extrow"><td colspan="7"><div class="exthead">${en?'Rooms from the other schedules today':'ห้องของตารางอื่นที่ต้องเปิดด้วยในวันนี้'} · ${esc([...new Set(extAfter.map(r=>r.system))].join(' · '))}</div>`
-         + times.map(t => `<div class="extgrp"><span class="extt">${t}</span><span class="extchips">${
-             extAfter.filter(r=>r.time===t).map(r => `<span class="chip${r.who.length?'':' bare'}"><b>${esc(r.room)}</b> ${esc(r.code)}${r.sec?' ตอน '+esc(r.sec):''}${r.n?' · '+r.n:''}${r.who.length?' · '+esc(r.who.join(', ')):` · ${en?'no name yet':'ยังไม่มีชื่อผู้คุม'}`}</span>`).join('')
-           }</span></div>`).join('') + `</td></tr>`;
-    }
   });
   el.innerHTML = h + '</tbody></table>';
 }
