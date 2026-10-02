@@ -1,0 +1,1665 @@
+{
+ "source": "(ร่าง)ตารางสอบปลายภาค_1-2569.pdf",
+ "rows": [
+  {
+   "date": "2026-10-19",
+   "start": "13:00",
+   "end": "16:00",
+   "code": "127716",
+   "sec": "001",
+   "room": "PSB1303",
+   "n": 4,
+   "teacher": "รศ.ดร.ธัญณ์ณภัทร์",
+   "invigilators": [],
+   "distributor": "ภูษณิศา",
+   "opener": "ชนะชล"
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "001",
+   "room": "online",
+   "n": 420,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [
+    "อารยา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "002",
+   "room": "online",
+   "n": 352,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "003",
+   "room": "online",
+   "n": 425,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "004",
+   "room": "online",
+   "n": 406,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [
+    "สกาวกวิน"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "005",
+   "room": "online",
+   "n": 384,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "006",
+   "room": "online",
+   "n": 357,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "007",
+   "room": "online",
+   "n": 346,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "008",
+   "room": "online",
+   "n": 355,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "009",
+   "room": "online",
+   "n": 294,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "010",
+   "room": "online",
+   "n": 287,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "011",
+   "room": "online",
+   "n": 291,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "012",
+   "room": "online",
+   "n": 290,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "013",
+   "room": "online",
+   "n": 283,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "014",
+   "room": "online",
+   "n": 288,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "015",
+   "room": "online",
+   "n": 326,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "701",
+   "room": "online",
+   "n": 112,
+   "teacher": "ผศ.ดร.ภาณุวัฒน์",
+   "invigilators": [
+    "สัพพัญญู"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "802",
+   "room": "online",
+   "n": 58,
+   "teacher": "รศ.ดร.ไพลิน",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "140104",
+   "sec": "803",
+   "room": "online",
+   "n": 221,
+   "teacher": "ผศ.ดร.ชนินทร",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-20",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "131101",
+   "sec": "701",
+   "room": "PSB1101",
+   "n": 56,
+   "teacher": "รศ.ดร.ชนินทร",
+   "invigilators": [
+    "อติกานต์"
+   ],
+   "distributor": "อติกานต์",
+   "opener": "ธีราภัณฑ์"
+  },
+  {
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126212",
+   "sec": "001",
+   "room": "ห้องประชุมใหญ่",
+   "n": 81,
+   "teacher": "อ.ดร.ปราน",
+   "invigilators": [
+    "สิรินภัทร",
+    "วชิรวิทย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126328",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 103,
+   "teacher": "ผศ.ดร.พิชญ์อาภา",
+   "invigilators": [
+    "อารยา",
+    "ณภัคสุรางค์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127428",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 22,
+   "teacher": "ผศ.ดร.มาลินี",
+   "invigilators": [
+    "มาธวี"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128202",
+   "sec": "001",
+   "room": "PSB1201",
+   "n": 46,
+   "teacher": "รศ.ดร.ปฐมาวดี",
+   "invigilators": [
+    "ภัทรลภา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128202",
+   "sec": "002",
+   "room": "PSB1310",
+   "n": 43,
+   "teacher": "อ.ดร.ศศิพัชร์",
+   "invigilators": [
+    "ชัยตรี"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-21",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128434",
+   "sec": "001",
+   "room": "PSB1307",
+   "n": 24,
+   "teacher": "ผศ.ดร.ไกรวุฒิ",
+   "invigilators": [
+    "สัพพัญญู"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126346",
+   "sec": "001",
+   "room": "PSB1201",
+   "n": 43,
+   "teacher": "ผศ.ดร.พิชญ์อาภา",
+   "invigilators": [
+    "ภูษณิศา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127202",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 77,
+   "teacher": "ผศ.ดร.วันพัฒน์",
+   "invigilators": [
+    "รัชนีวรรณ",
+    "อติกานต์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127327",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 21,
+   "teacher": "ผศ.ดร.สุพิชฌาย์",
+   "invigilators": [
+    "รุ่งทิวา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127416",
+   "sec": "001",
+   "room": "ห้องประชุมใหญ่",
+   "n": 60,
+   "teacher": "อ.ดร.พรชนก",
+   "invigilators": [
+    "วรินทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127711",
+   "sec": "001",
+   "room": "PSB1303",
+   "n": 4,
+   "teacher": "ผศ.ดร.มาลินี",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128334",
+   "sec": "001",
+   "room": "PSB1208",
+   "n": 12,
+   "teacher": "ผศ.ดร.ไกรวุฒิ",
+   "invigilators": [
+    "กชกานต์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128425",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 38,
+   "teacher": "รศ.ศิริพงษ์",
+   "invigilators": [
+    "วชิราวุธ"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "213362",
+   "sec": "701",
+   "room": "PSB1302",
+   "n": 19,
+   "teacher": "อ.ภูมิศร์",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "213362",
+   "sec": "702",
+   "room": "PSB1302",
+   "n": 35,
+   "teacher": "อ.ภูมิศร์",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-22",
+   "start": "13:00",
+   "end": "16:00",
+   "code": "127759",
+   "sec": "001",
+   "room": "PSB1306",
+   "n": 4,
+   "teacher": "รศ.ดร.ธัญณ์ณภัทร์",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "12:00",
+   "end": "13:30",
+   "code": "127100",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 135,
+   "teacher": "อ.ดร.พรชนก",
+   "invigilators": [
+    "อารยา",
+    "วรินทร"
+   ],
+   "distributor": "วรินทร",
+   "opener": "ชนะชล"
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 37,
+   "teacher": ",รัชนีวรรณ",
+   "invigilators": [],
+   "distributor": "ฐิตารีย์",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "001",
+   "room": "PSB1205",
+   "n": 40,
+   "teacher": "อ.ดร.พินสุดา",
+   "invigilators": [
+    "ชัยตรี"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "002",
+   "room": "PSB1101",
+   "n": 122,
+   "teacher": "ผศ.ราม",
+   "invigilators": [
+    "สัพพัญญู",
+    "อิสรีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "002",
+   "room": "PSB1201",
+   "n": 39,
+   "teacher": ",ณัฐธยาน์",
+   "invigilators": [],
+   "distributor": "วริชา",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "003",
+   "room": "PSB1310",
+   "n": 28,
+   "teacher": "อ.ณิศนีญ์",
+   "invigilators": [
+    "สุภีฤทัย"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "701",
+   "room": "PSB1310",
+   "n": 23,
+   "teacher": "อ.ณิศนีญ์",
+   "invigilators": [
+    "สุภีฤทัย"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-24",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127101",
+   "sec": "004",
+   "room": "ห้องประชุมใหญ่",
+   "n": 169,
+   "teacher": "ผศ.ดร.ณัฐกร",
+   "invigilators": [
+    "สิรินภัทร",
+    "ภัทรลภา",
+    "ณภัคสุรางค์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126216",
+   "sec": "001",
+   "room": "PSB1205",
+   "n": 26,
+   "teacher": "อ.ดร.Matthew",
+   "invigilators": [
+    "อติกานต์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126216",
+   "sec": "002",
+   "room": "PSB1208",
+   "n": 22,
+   "teacher": "ผศ.ดร.อัจฉรียา",
+   "invigilators": [
+    "พีชชา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126216",
+   "sec": "003",
+   "room": "PSB1312",
+   "n": 18,
+   "teacher": "ผศ.ดร.กมลพร",
+   "invigilators": [
+    "ภูษณิศา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126216",
+   "sec": "004",
+   "room": "PSB1311",
+   "n": 21,
+   "teacher": "อ.ดร.ปราน",
+   "invigilators": [
+    "กชกานต์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126338",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 26,
+   "teacher": "ผศ.ดร.เบญจมาศ",
+   "invigilators": [
+    "สารัตถ์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "127411",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 60,
+   "teacher": "ผศ.ดร.ภาณุวัฒน์",
+   "invigilators": [
+    "วชิราวุธ"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "128204",
+   "sec": "001",
+   "room": "PSB1307",
+   "n": 29,
+   "teacher": "รศ.ดร.ธันยวัฒน์",
+   "invigilators": [
+    "พรชนก"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "128204",
+   "sec": "002",
+   "room": "ห้องประชุมใหญ่",
+   "n": 56,
+   "teacher": "รศ.ดร.พนม",
+   "invigilators": [
+    "วีรภัทร์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "128354",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 22,
+   "teacher": "ผศ.ดร.วรพงศ์",
+   "invigilators": [
+    "ณัฏฐพัชร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "128357",
+   "sec": "001",
+   "room": "PSB1206",
+   "n": 14,
+   "teacher": "รศ.ดร.ฐิติวุฒิ",
+   "invigilators": [
+    "สิริมา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127717",
+   "sec": "001",
+   "room": "PSB1303",
+   "n": 4,
+   "teacher": "ผศ.ดร.ณัฐพล",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127717",
+   "sec": "801",
+   "room": "PSB1207",
+   "n": 18,
+   "teacher": "ผศ.ดร.ภาณุวัฒน์",
+   "invigilators": [
+    "ลัดดาภรณ์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128307",
+   "sec": "001",
+   "room": "PSB1205",
+   "n": 40,
+   "teacher": "ผศ.ดร.พจนา",
+   "invigilators": [
+    "พิชชารีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-25",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128307",
+   "sec": "002",
+   "room": "PSB1204",
+   "n": 36,
+   "teacher": "ผศ.ดร.รวีวรรณ",
+   "invigilators": [
+    "สกาวกวิน"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126321",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 98,
+   "teacher": "ผศ.ดร.วรรณภา",
+   "invigilators": [
+    "ณภัคสุรางค์",
+    "สิรินภัทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "126324",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 20,
+   "teacher": "ผศ.ดร.กัญญณัฏฐา",
+   "invigilators": [
+    "ธนภัทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "127316",
+   "sec": "001",
+   "room": "ห้องประชุมใหญ่",
+   "n": 97,
+   "teacher": "ผศ.ดร.ณัฐพล",
+   "invigilators": [
+    "วชิรวิทย์",
+    "ณัฐธยาน์"
+   ],
+   "distributor": "วรินทร",
+   "opener": "ชนะชล"
+  },
+  {
+   "date": "2026-10-26",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "128431",
+   "sec": "001",
+   "room": "PSB1307",
+   "n": 25,
+   "teacher": "ผศ.ดร.วรพงศ์",
+   "invigilators": [
+    "สัพพัญญู"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "131201",
+   "sec": "701",
+   "room": "PSB1204",
+   "n": 34,
+   "teacher": "ผศ.ดร.เบญจมาศ",
+   "invigilators": [
+    "ชัยตรี"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126339",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 22,
+   "teacher": "ผศ.ดร.อัจฉรียา",
+   "invigilators": [
+    "โศศิษฐา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126341",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 34,
+   "teacher": "อ.ดร.ศิรดา",
+   "invigilators": [
+    "สุภีฤทัย"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126348",
+   "sec": "001",
+   "room": "PSB1208",
+   "n": 10,
+   "teacher": "อ.ดร.Matthew",
+   "invigilators": [
+    "วริชา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126348",
+   "sec": "701",
+   "room": "PSB1208",
+   "n": 2,
+   "teacher": "อ.ดร.Matthew",
+   "invigilators": [
+    "วริชา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127312",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 121,
+   "teacher": "ผศ.ดร.มาลินี",
+   "invigilators": [
+    "ฐิตารีย์",
+    "อารยา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-26",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127417",
+   "sec": "001",
+   "room": "ห้องประชุมใหญ่",
+   "n": 67,
+   "teacher": "ผศ.ราม",
+   "invigilators": [
+    "อิสรีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "128427",
+   "sec": "001",
+   "room": "PSB1307",
+   "n": 29,
+   "teacher": "อ.ดร.นัทธพงศ์",
+   "invigilators": [
+    "ภัทรลภา"
+   ],
+   "distributor": "ภัทรลภา",
+   "opener": "ธีราภัณฑ์"
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "001",
+   "room": "PSB1308",
+   "n": 41,
+   "teacher": "อ.ดร.ปราน",
+   "invigilators": [
+    "ณัฐธยาน์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "001",
+   "room": "PSB1309",
+   "n": 41,
+   "teacher": ",พิชชารีย์",
+   "invigilators": [],
+   "distributor": "มาธวี",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "002",
+   "room": "ห้องประชุมใหญ่",
+   "n": 83,
+   "teacher": "ผศ.ดร.อัจฉรา",
+   "invigilators": [
+    "วีรภัทร์",
+    "กชกานต์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "003",
+   "room": "PSB1201",
+   "n": 44,
+   "teacher": "ผศ.ดร.พิชญ์อาภา",
+   "invigilators": [
+    "โศศิษฐา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "003",
+   "room": "PSB1204",
+   "n": 34,
+   "teacher": ",อิสรีย์",
+   "invigilators": [],
+   "distributor": "ณัฏฐพัชร",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "004",
+   "room": "PSB1207",
+   "n": 22,
+   "teacher": "รศ.ดร.พฤดี",
+   "invigilators": [
+    "สัพพัญญู"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "004",
+   "room": "PSB1306",
+   "n": 8,
+   "teacher": "",
+   "invigilators": [],
+   "distributor": "**",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "004",
+   "room": "PSB1311",
+   "n": 22,
+   "teacher": ",วริชา",
+   "invigilators": [],
+   "distributor": "อารยา",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "004",
+   "room": "PSB1312",
+   "n": 22,
+   "teacher": ",พีชชา",
+   "invigilators": [],
+   "distributor": "ชัยตรี",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "005",
+   "room": "PSB1307",
+   "n": 29,
+   "teacher": ",วชิรวิทย์",
+   "invigilators": [],
+   "distributor": "สิรินภัทร",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "005",
+   "room": "PSB1310",
+   "n": 50,
+   "teacher": "ผศ.ดร.อัจฉรียา",
+   "invigilators": [
+    "รุ่งทิวา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "006",
+   "room": "PSB1205",
+   "n": 41,
+   "teacher": "ผศ.ดร.กัญญณัฏฐา",
+   "invigilators": [
+    "ธนภัทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "006",
+   "room": "PSB1206",
+   "n": 41,
+   "teacher": ",ลัดดาภรณ์",
+   "invigilators": [],
+   "distributor": "วชิราวุธ",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "007",
+   "room": "PSB1208",
+   "n": 21,
+   "teacher": ",ณภัคสุรางค์",
+   "invigilators": [],
+   "distributor": "ฐิตารีย์",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "007",
+   "room": "PSB1302",
+   "n": 49,
+   "teacher": "อ.ดร.ศิรดา",
+   "invigilators": [
+    "วรินทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "007",
+   "room": "PSB1303",
+   "n": 7,
+   "teacher": "",
+   "invigilators": [],
+   "distributor": "สุภีฤทัย",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128203",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 88,
+   "teacher": "อ.ดร.นัทธพงศ์",
+   "invigilators": [
+    "สิริมา",
+    "ภูษณิศา"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "701",
+   "room": "ECON-A",
+   "n": 64,
+   "teacher": "อ.ดร.Matthew",
+   "invigilators": [
+    "รัชนีวรรณ**"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-27",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126101",
+   "sec": "702",
+   "room": "ECON-B",
+   "n": 79,
+   "teacher": "รศ.ดร.LEE",
+   "invigilators": [
+    "สารัตถ์",
+    "สกาวกวิน**"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126427",
+   "sec": "001",
+   "room": "PSB1307",
+   "n": 24,
+   "teacher": "ผศ.ดร.เบญจมาศ",
+   "invigilators": [
+    "สุภีฤทัย"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "126460",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 36,
+   "teacher": "ผศ.ดร.กมลพร",
+   "invigilators": [
+    "อิสรีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128355",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 19,
+   "teacher": "รศ.ดร.พนม",
+   "invigilators": [
+    "สารัตถ์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128462",
+   "sec": "001",
+   "room": "PSB1208",
+   "n": 9,
+   "teacher": "รศ.ดร.ฐิติวุฒิ",
+   "invigilators": [],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128101",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 34,
+   "teacher": "รศ.ศิริพงษ์",
+   "invigilators": [
+    "วีรภัทร์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128101",
+   "sec": "002",
+   "room": "PSB1201",
+   "n": 43,
+   "teacher": "ผศ.ดร.รวีวรรณ",
+   "invigilators": [
+    "ณัฏฐพัชร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128101",
+   "sec": "003",
+   "room": "ห้องประชุมใหญ่",
+   "n": 80,
+   "teacher": "อ.พิกุล",
+   "invigilators": [
+    "สิริมา",
+    "ธนภัทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-28",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128101",
+   "sec": "004",
+   "room": "PSB1101",
+   "n": 100,
+   "teacher": "ผศ.ดร.อรชร",
+   "invigilators": [
+    "พรชนก",
+    "กชกานต์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-29",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "127317",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 85,
+   "teacher": "ผศ.ดร.ณัฐกร",
+   "invigilators": [
+    "อารยา",
+    "สัพพัญญู"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-29",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128403",
+   "sec": "002",
+   "room": "PSB1205",
+   "n": 34,
+   "teacher": "ผศ.ดร.อุดมโชค",
+   "invigilators": [
+    "พิชชารีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-29",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "131204",
+   "sec": "701",
+   "room": "PSB1204",
+   "n": 34,
+   "teacher": "รศ.ดร.วิชชุดา",
+   "invigilators": [
+    "ฐิตารีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-30",
+   "start": "12:00",
+   "end": "15:00",
+   "code": "128324",
+   "sec": "001",
+   "room": "PSB1207",
+   "n": 22,
+   "teacher": "อ.ดร.นัทธพงศ์",
+   "invigilators": [
+    "อติกานต์"
+   ],
+   "distributor": "อติกานต์",
+   "opener": "ชนะชล"
+  },
+  {
+   "date": "2026-10-31",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126331",
+   "sec": "001",
+   "room": "PSB1201",
+   "n": 45,
+   "teacher": "ผศ.ดร.อัจฉรา",
+   "invigilators": [
+    "วรินทร"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-31",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127338",
+   "sec": "001",
+   "room": "PSB1307",
+   "n": 26,
+   "teacher": "อ.ดร.มานิตา",
+   "invigilators": [
+    "วีรภัทร์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-10-31",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127432",
+   "sec": "001",
+   "room": "PSB1205",
+   "n": 40,
+   "teacher": "ผศ.ดร.วันพัฒน์",
+   "invigilators": [
+    "วชิราวุธ"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126218",
+   "sec": "001",
+   "room": "PSB1101",
+   "n": 70,
+   "teacher": "รศ.ดร.LEE",
+   "invigilators": [
+    "ณภัคสุรางค์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126336",
+   "sec": "001",
+   "room": "PSB1205",
+   "n": 39,
+   "teacher": "ผศ.ดร.กมลพร",
+   "invigilators": [
+    "สารัตถ์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "126433",
+   "sec": "001",
+   "room": "PSB1201",
+   "n": 46,
+   "teacher": "อ.ดร.ศิรดา",
+   "invigilators": [
+    "รัชนีวรรณ"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127337",
+   "sec": "001",
+   "room": "ห้องประชุมใหญ่",
+   "n": 63,
+   "teacher": "ผศ.ดร.ภาณุวัฒน์",
+   "invigilators": [
+    "ชัยตรี"
+   ],
+   "distributor": "พรชนก",
+   "opener": "ธีราภัณฑ์"
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "127426",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 33,
+   "teacher": "ผศ.ดร.สุพิชฌาย์",
+   "invigilators": [
+    "อิสรีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128401",
+   "sec": "001",
+   "room": "PSB1310",
+   "n": 44,
+   "teacher": "รศ.ดร.ธันยวัฒน์",
+   "invigilators": [
+    "ณัฐธยาน์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-01",
+   "start": "15:30",
+   "end": "18:30",
+   "code": "128401",
+   "sec": "002",
+   "room": "PSB1302",
+   "n": 43,
+   "teacher": "อ.พิกุล",
+   "invigilators": [
+    "ฐิตารีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-02",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "127207",
+   "sec": "001",
+   "room": "PSB1204",
+   "n": 26,
+   "teacher": "ผศ.ดร.สุพิชฌาย์",
+   "invigilators": [
+    "สกาวกวิน"
+   ],
+   "distributor": "",
+   "opener": ""
+  },
+  {
+   "date": "2026-11-02",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "127207",
+   "sec": "002",
+   "room": "PSB1307",
+   "n": 26,
+   "teacher": "อ.ดร.พินสุดา",
+   "invigilators": [
+    "ลัดดาภรณ์"
+   ],
+   "distributor": "มาธวี",
+   "opener": "ธีราภัณฑ์"
+  },
+  {
+   "date": "2026-11-02",
+   "start": "08:00",
+   "end": "11:00",
+   "code": "127207",
+   "sec": "003",
+   "room": "PSB1207",
+   "n": 21,
+   "teacher": "อ.ดร.มานิตา",
+   "invigilators": [
+    "พิชชารีย์"
+   ],
+   "distributor": "",
+   "opener": ""
+  }
+ ]
+}
