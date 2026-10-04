@@ -46,15 +46,15 @@
    "rapattra.h@cmu.ac.th"
   ],
   "no_exam_duty_settings": {
-   "napaporn.ph@cmu.ac.th": {
-    "Email": "napaporn.ph@cmu.ac.th",
+   "paweena.t@cmu.ac.th": {
+    "Email": "paweena.t@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "paweena.t@cmu.ac.th": {
-    "Email": "paweena.t@cmu.ac.th",
+   "kanokwan.pribwai@cmu.ac.th": {
+    "Email": "kanokwan.pribwai@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -74,8 +74,8 @@
     "Distributor_Pool": "FALSE",
     "Opener_Rotation": "FALSE"
    },
-   "kanokwan.pribwai@cmu.ac.th": {
-    "Email": "kanokwan.pribwai@cmu.ac.th",
+   "napaporn.ph@cmu.ac.th": {
+    "Email": "napaporn.ph@cmu.ac.th",
     "Active": "TRUE",
     "Invig_Eligible": "FALSE",
     "Distributor_Pool": "FALSE",
@@ -263,6 +263,9 @@
   "1/2569-FINAL|127303|001|000": [
    "PSB1205",
    "PSB1206"
+  ],
+  "1/2569-FINAL|128403|001|000": [
+   "PSB1206"
   ]
  },
  "staff_locks": {
@@ -321,20 +324,21 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "sirima.ch@cmu.ac.th",
-   "From_Name": "สิริมา",
+   "From_Email": "sapanyu.wong@cmu.ac.th",
+   "From_Name": "สัพพัญญู",
    "Exam_Date": "2026-10-21",
    "Start_Time": "12:00",
    "Period": "P2",
    "Duty": "คุมสอบ 128434/001",
    "To_Name": "อติกานต์",
-   "Status": "ขอยกเวร — เจ้าตัวว่างช่วงนั้น และตกลงรับ 127303 แทนแล้ว",
+   "Status": "ขอยกเวร",
    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
    "Created_At": "2026-10-02 11:00",
-   "Matched": true,
-   "Duty_Role": "คุมสอบ",
-   "Duty_Room": "PSB1205",
-   "To_Email": "atikant.s@cmu.ac.th"
+   "Matched": false,
+   "Duty_Role": "",
+   "Duty_Room": "",
+   "To_Email": "atikant.s@cmu.ac.th",
+   "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
   },
   {
    "Session_ID": "1/2569-FINAL",
@@ -389,20 +393,21 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "sirima.ch@cmu.ac.th",
-   "From_Name": "สิริมา",
+   "From_Email": "sapanyu.wong@cmu.ac.th",
+   "From_Name": "สัพพัญญู",
    "Exam_Date": "2026-10-24",
    "Start_Time": "15:30",
    "Period": "P3",
    "Duty": "คุมสอบ 127101/002",
    "To_Name": "พีชชา",
-   "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+   "Status": "ขอยกเวร",
    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
    "Created_At": "2026-10-02 11:00",
    "Matched": false,
    "Duty_Role": "",
    "Duty_Room": "",
-   "To_Email": "pitcha.k@cmu.ac.th"
+   "To_Email": "pitcha.k@cmu.ac.th",
+   "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
   },
   {
    "Session_ID": "1/2569-FINAL",
@@ -610,20 +615,21 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "sirima.ch@cmu.ac.th",
-   "From_Name": "สิริมา",
+   "From_Email": "sapanyu.wong@cmu.ac.th",
+   "From_Name": "สัพพัญญู",
    "Exam_Date": "2026-10-26",
    "Start_Time": "08:00",
    "Period": "P1",
    "Duty": "คุมสอบ 128431/001",
    "To_Name": "กชกานต์",
-   "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+   "Status": "ขอยกเวร",
    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
    "Created_At": "2026-10-02 11:00",
    "Matched": false,
    "Duty_Role": "",
    "Duty_Room": "",
-   "To_Email": "kotchakarn.th@cmu.ac.th"
+   "To_Email": "kotchakarn.th@cmu.ac.th",
+   "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
   },
   {
    "Session_ID": "1/2569-FINAL",
@@ -780,20 +786,21 @@
   },
   {
    "Session_ID": "1/2569-FINAL",
-   "From_Email": "sirima.ch@cmu.ac.th",
-   "From_Name": "สิริมา",
+   "From_Email": "sapanyu.wong@cmu.ac.th",
+   "From_Name": "สัพพัญญู",
    "Exam_Date": "2026-10-29",
    "Start_Time": "12:00",
    "Period": "P2",
    "Duty": "คุมสอบ 127317/001",
    "To_Name": "วรินทร",
-   "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+   "Status": "ขอยกเวร",
    "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
    "Created_At": "2026-10-02 11:00",
    "Matched": false,
    "Duty_Role": "",
    "Duty_Room": "",
-   "To_Email": "warinthorn.s@cmu.ac.th"
+   "To_Email": "warinthorn.s@cmu.ac.th",
+   "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
   },
   {
    "Session_ID": "1/2569-FINAL",
@@ -862,6 +869,36 @@
    "Duty_Role": "คุมสอบ",
    "Duty_Room": "PSB1307",
    "To_Email": "warinthorn.s@cmu.ac.th"
+  },
+  {
+   "Session_ID": "1/2569-FINAL",
+   "From_Email": "sosittha.s@cmu.ac.th",
+   "From_Name": "โศศิษฐา",
+   "Exam_Date": "2026-10-21",
+   "Start_Time": "12:00",
+   "Period": "P2",
+   "Duty": "คุมสอบ 127303/001",
+   "To_Name": "ฐิตารีย์",
+   "To_Email": "thitaree.b@cmu.ac.th",
+   "Status": "ขอยกเวร",
+   "Source": "ผู้ดูแลแจ้งโดยตรง 2 ต.ค. 69 (ตอนที่เพิ่มหลังประกาศร่าง)",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-10-02 12:00"
+  },
+  {
+   "Session_ID": "1/2569-FINAL",
+   "From_Email": "thitaree.b@cmu.ac.th",
+   "From_Name": "ฐิตารีย์",
+   "Exam_Date": "2026-10-21",
+   "Start_Time": "12:00",
+   "Period": "P2",
+   "Duty": "คุมสอบ 127303/001",
+   "To_Name": "พีชชา",
+   "To_Email": "pitcha.k@cmu.ac.th",
+   "Status": "ขอยกเวร — รับต่อมาจากโศศิษฐาแล้วส่งต่ออีกทอด",
+   "Source": "ผู้ดูแลแจ้งโดยตรง 4 ต.ค. 69",
+   "Created_By": "pungpoundpound@gmail.com",
+   "Created_At": "2026-10-04 09:00"
   }
  ],
  "sections": [
@@ -24867,6 +24904,16 @@
     "Reason": "21 ต.ค. 12:00 มี 3 ตอนขนาดใหญ่ (103/82/81) แต่ห้องที่รับ 80+ ได้มี 2 ห้อง ต้องมีตอนหนึ่งแยกห้อง — ผู้ดูแลเลือกให้ 127303 ซึ่งเป็นตอนที่เพิ่งเพิ่ม เป็นตอนที่แยก เพื่อไม่ขยับห้องที่ประกาศไปแล้ว · 41+41 คน",
     "Decided_By": "pungpoundpound@gmail.com",
     "Decided_At": "2026-10-02 15:40"
+   },
+   {
+    "Session_ID": "1/2569-FINAL",
+    "Section_Key": "1/2569-FINAL|128403|001|000",
+    "Rooms": [
+     "PSB1206"
+    ],
+    "Reason": "29 ต.ค. 12:00 ตอนนี้เพิ่มหลังประกาศร่าง และ optimize วางลง PSB1204 ซึ่งร่างใช้ให้ 131204/701 อยู่แล้ว ผู้ดูแลเลือก PSB1206 แทน เพื่อไม่ขยับห้องที่ประกาศไปแล้ว · 38 คน",
+    "Decided_By": "pungpoundpound@gmail.com",
+    "Decided_At": "2026-10-04 10:00"
    }
   ],
   "staff_locks": [
@@ -24921,20 +24968,21 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
+    "From_Email": "sapanyu.wong@cmu.ac.th",
+    "From_Name": "สัพพัญญู",
     "Exam_Date": "2026-10-21",
     "Start_Time": "12:00",
     "Period": "P2",
     "Duty": "คุมสอบ 128434/001",
     "To_Name": "อติกานต์",
-    "Status": "ขอยกเวร — เจ้าตัวว่างช่วงนั้น และตกลงรับ 127303 แทนแล้ว",
+    "Status": "ขอยกเวร",
     "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
     "Created_At": "2026-10-02 11:00",
-    "Matched": true,
-    "Duty_Role": "คุมสอบ",
-    "Duty_Room": "PSB1205",
-    "To_Email": "atikant.s@cmu.ac.th"
+    "Matched": false,
+    "Duty_Role": "",
+    "Duty_Room": "",
+    "To_Email": "atikant.s@cmu.ac.th",
+    "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
    },
    {
     "Session_ID": "1/2569-FINAL",
@@ -24989,20 +25037,21 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
+    "From_Email": "sapanyu.wong@cmu.ac.th",
+    "From_Name": "สัพพัญญู",
     "Exam_Date": "2026-10-24",
     "Start_Time": "15:30",
     "Period": "P3",
     "Duty": "คุมสอบ 127101/002",
     "To_Name": "พีชชา",
-    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+    "Status": "ขอยกเวร",
     "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
     "Created_At": "2026-10-02 11:00",
     "Matched": false,
     "Duty_Role": "",
     "Duty_Room": "",
-    "To_Email": "pitcha.k@cmu.ac.th"
+    "To_Email": "pitcha.k@cmu.ac.th",
+    "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
    },
    {
     "Session_ID": "1/2569-FINAL",
@@ -25210,20 +25259,21 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
+    "From_Email": "sapanyu.wong@cmu.ac.th",
+    "From_Name": "สัพพัญญู",
     "Exam_Date": "2026-10-26",
     "Start_Time": "08:00",
     "Period": "P1",
     "Duty": "คุมสอบ 128431/001",
     "To_Name": "กชกานต์",
-    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+    "Status": "ขอยกเวร",
     "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
     "Created_At": "2026-10-02 11:00",
     "Matched": false,
     "Duty_Role": "",
     "Duty_Room": "",
-    "To_Email": "kotchakarn.th@cmu.ac.th"
+    "To_Email": "kotchakarn.th@cmu.ac.th",
+    "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
    },
    {
     "Session_ID": "1/2569-FINAL",
@@ -25380,20 +25430,21 @@
    },
    {
     "Session_ID": "1/2569-FINAL",
-    "From_Email": "sirima.ch@cmu.ac.th",
-    "From_Name": "สิริมา",
+    "From_Email": "sapanyu.wong@cmu.ac.th",
+    "From_Name": "สัพพัญญู",
     "Exam_Date": "2026-10-29",
     "Start_Time": "12:00",
     "Period": "P2",
     "Duty": "คุมสอบ 127317/001",
     "To_Name": "วรินทร",
-    "Status": "ขอยกเวร — ยังไม่จับคู่กับใบเวรจริง",
+    "Status": "ขอยกเวร",
     "Source": "แบบฟอร์ม 1 \"แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569\" (รวม 16 ใบ ส่ง 1 ต.ค. 69)",
     "Created_At": "2026-10-02 11:00",
     "Matched": false,
     "Duty_Role": "",
     "Duty_Room": "",
-    "To_Email": "warinthorn.s@cmu.ac.th"
+    "To_Email": "warinthorn.s@cmu.ac.th",
+    "Note": "แก้ชื่อผู้ยื่น: อ่านใบสแกนผิดเป็น \"สิริมา\" ที่ถูกคือ \"สัพพัญญู วงศ์ชัย\" (แบบฟอร์ม 1 หน้า 3 ของแฟ้มรวม) ตรวจสอบกับร่างแล้วตรงทั้ง 4 แถว"
    },
    {
     "Session_ID": "1/2569-FINAL",
@@ -25462,6 +25513,36 @@
     "Duty_Role": "คุมสอบ",
     "Duty_Room": "PSB1307",
     "To_Email": "warinthorn.s@cmu.ac.th"
+   },
+   {
+    "Session_ID": "1/2569-FINAL",
+    "From_Email": "sosittha.s@cmu.ac.th",
+    "From_Name": "โศศิษฐา",
+    "Exam_Date": "2026-10-21",
+    "Start_Time": "12:00",
+    "Period": "P2",
+    "Duty": "คุมสอบ 127303/001",
+    "To_Name": "ฐิตารีย์",
+    "To_Email": "thitaree.b@cmu.ac.th",
+    "Status": "ขอยกเวร",
+    "Source": "ผู้ดูแลแจ้งโดยตรง 2 ต.ค. 69 (ตอนที่เพิ่มหลังประกาศร่าง)",
+    "Created_By": "pungpoundpound@gmail.com",
+    "Created_At": "2026-10-02 12:00"
+   },
+   {
+    "Session_ID": "1/2569-FINAL",
+    "From_Email": "thitaree.b@cmu.ac.th",
+    "From_Name": "ฐิตารีย์",
+    "Exam_Date": "2026-10-21",
+    "Start_Time": "12:00",
+    "Period": "P2",
+    "Duty": "คุมสอบ 127303/001",
+    "To_Name": "พีชชา",
+    "To_Email": "pitcha.k@cmu.ac.th",
+    "Status": "ขอยกเวร — รับต่อมาจากโศศิษฐาแล้วส่งต่ออีกทอด",
+    "Source": "ผู้ดูแลแจ้งโดยตรง 4 ต.ค. 69",
+    "Created_By": "pungpoundpound@gmail.com",
+    "Created_At": "2026-10-04 09:00"
    }
   ],
   "opener_dist_exceptions": [
@@ -25475,7 +25556,8 @@
     "Approved_By": "pungpoundpound@gmail.com",
     "Approved_At": "2026-10-02 17:20"
    }
-  ]
+  ],
+  "english_notes": []
  },
  "decision_table": {
   "126101": {
