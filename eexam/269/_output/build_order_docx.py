@@ -10,7 +10,7 @@
   • คุมสอบ / อาจารย์ประจำวิชา → ห้องของตัวเอง
   • จ่ายข้อสอบ               → ห้องที่มีนักศึกษามากที่สุดในช่วงนั้น (ในโซนเดียวกัน)
   • เปิดห้อง เฉพาะช่วงเช้า/เย็น → ห้องที่มีนักศึกษารองลงมา และต้องไม่ซ้ำกับห้องข้างบน
-    (ช่วงกลางวันเป็นเวลาทำงานปกติ ไม่นับ)
+    (ช่วงกลางวันเป็นเวลาทำงานปกติ ไม่นับ) ถ้าช่วงนั้นมีห้องสอบห้องเดียว ให้เข้าห้องเดียวกันได้
   ถ้าช่วงนั้นมีห้องของตัวเองอยู่แล้ว ใช้ห้องนั้น ไม่เพิ่มซ้ำ
 """
 import json, copy, re, shutil, zipfile, os, sys, datetime
@@ -96,7 +96,10 @@ for d in sorted(fin, key=lambda x: (x['email'], x['date'], x['start'])):
                       for x in fin if x['role'] == 'จ่ายข้อสอบ' and not x.get('ext')
                       and x['date'] == d['date'] and x['start'] == d['start']
                       and ranked(d['date'], d['start'], x.get('zone', ''))}
+        # ปกติเอาห้องที่รองลงมา แต่ถ้าช่วงนั้นมีห้องสอบห้องเดียว
+        # ก็ให้เข้าห้องเดียวกับคนกระจายข้อสอบได้ ไม่ต้องเว้นว่าง
         pick = next((r for r in order if r not in dist_rooms and r not in taken), None)
+        if not pick and len(order) == 1: pick = order[0]
         if pick: rows.setdefault(key, pick)
 
 # ── ประกอบเอกสาร ──
