@@ -659,9 +659,11 @@
    "course": "127100",
    "sec": "001",
    "src": "ร่าง",
-   "email": "araya.fa@cmu.ac.th",
+   "email": "sakawkawin.kan@cmu.ac.th",
    "role": "คุมสอบ",
    "pending": false,
+   "swappedFrom": "araya.fa@cmu.ac.th",
+   "swapped": true,
    "count": 1
   },
   {
@@ -4304,6 +4306,7 @@
   "laddaporn.y@cmu.ac.th|2026-11-02|P1",
   "sosittha.s@cmu.ac.th|2026-10-21|P2",
   "thitaree.b@cmu.ac.th|2026-10-21|P2",
+  "araya.fa@cmu.ac.th|2026-10-24|P2",
   "mathawee.m@cmu.ac.th|2026-10-26|P3"
  ],
  "refused": []

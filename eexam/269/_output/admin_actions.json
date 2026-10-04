@@ -1317,6 +1317,21 @@
       "Source": "ผู้ดูแลแจ้งโดยตรง 4 ต.ค. 69",
       "Created_By": "pungpoundpound@gmail.com",
       "Created_At": "2026-10-04 09:00"
+    },
+    {
+      "Session_ID": "1/2569-FINAL",
+      "From_Email": "araya.fa@cmu.ac.th",
+      "From_Name": "อารยา",
+      "Exam_Date": "2026-10-24",
+      "Start_Time": "12:00",
+      "Period": "P2",
+      "Duty": "คุมสอบ 127100/001",
+      "To_Name": "สกาวกวิน",
+      "To_Email": "sakawkawin.kan@cmu.ac.th",
+      "Status": "ขอยกเวร — แลกกันสองทางกับ 128307/001 วันที่ 25 ต.ค.",
+      "Source": "แบบฟอร์ม 1 “แบบตอบรับการยืนยัน/เปลี่ยนแปลงกรรมการคุมสอบปลายภาค 1/2569” (รวม 16 ใบ ส่ง 1 ต.ค. 69) — ใบของสกาวกวิน แถวที่ 2 (เวลาในใบเขียน 15.30-18.30 แต่ร่างจัด 127100/001 ไว้ 12.00-13.30)",
+      "Created_By": "pungpoundpound@gmail.com",
+      "Created_At": "2026-10-04 12:00"
     }
   ],
   "opener_dist_exceptions": [
