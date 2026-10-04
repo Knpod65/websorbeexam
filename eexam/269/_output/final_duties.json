@@ -3719,7 +3719,7 @@
    "count": 0
   },
   {
-   "email": "thitaree.b@cmu.ac.th",
+   "email": "pitcha.k@cmu.ac.th",
    "date": "2026-10-21",
    "start": "12:00",
    "end": "15:00",
@@ -3734,7 +3734,7 @@
    "course": "127303",
    "sec": "001",
    "pending": false,
-   "swappedFrom": "sosittha.s@cmu.ac.th",
+   "swappedFrom": "thitaree.b@cmu.ac.th",
    "swapped": true,
    "count": 1
   },
@@ -4280,6 +4280,7 @@
   "ratchaneewan.p@cmu.ac.th|2026-11-01|P3",
   "laddaporn.y@cmu.ac.th|2026-11-02|P1",
   "sosittha.s@cmu.ac.th|2026-10-21|P2",
+  "thitaree.b@cmu.ac.th|2026-10-21|P2",
   "mathawee.m@cmu.ac.th|2026-10-26|P3"
  ],
  "refused": []
