@@ -35,6 +35,9 @@ for em, rows in by_person.items():
         slot_people.setdefault((date, start), {}).setdefault(room, []).append(em)
 
 def is_faculty(e): return contacts.get(e, {}).get('Type') == 'faculty'
+# เครื่องหมาย * ในช่องหมายเหตุ = ช่วงนั้นเขาเป็นผู้จ่ายข้อสอบหรือผู้เปิดห้องด้วย
+starred = {(d['email'], d['date'], d['start']) for d in fin
+           if d['role'] in ('จ่ายข้อสอบ', 'เปิดห้อง') and not d.get('ext')}
 # ชื่อในสมุดรายชื่อมีวงเล็บตำแหน่งต่อท้ายบางคน — ใบเบิกไม่ต้องมีตำแหน่ง
 def pay_name(e): return re.sub(r'\s*\([^)]*\)\s*$', '', contacts.get(e, {}).get('Name', e)).strip()
 
@@ -56,12 +59,32 @@ def rich(parts, align='left', size=28):
 BORD = ('<w:tcBorders>' + ''.join(
         '<w:%s w:val="single" w:sz="6" w:space="0" w:color="000000"/>' % s
         for s in ('top','left','bottom','right')) + '</w:tcBorders>')
-def cell(w, text='', align='center', vmerge=None, bold=False, size=28):
+def cell(w, text='', align='center', vmerge=None, bold=False, size=28, span=0):
     vm = '' if vmerge is None else ('<w:vMerge w:val="restart"/>' if vmerge else '<w:vMerge/>')
+    sp = '<w:gridSpan w:val="%d"/>' % span if span else ''
     body = ('' if vmerge is False else para(text, align, bold, size))
-    return ('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s%s'
+    return ('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s%s%s'
             '<w:vAlign w:val="center"/></w:tcPr>%s</w:tc>'
-            % (w, vm, BORD, body or para('', align, bold, size)))
+            % (w, sp, vm, BORD, body or para('', align, bold, size)))
+
+# ── จำนวนเงินเป็นตัวหนังสือ ──
+_N = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า']
+_P = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน', 'ล้าน']
+def thai_int(n):
+    if n == 0: return 'ศูนย์'
+    if n >= 1000000: return thai_int(n // 1000000) + 'ล้าน' + (thai_int(n % 1000000) if n % 1000000 else '')
+    out, s = '', str(n)
+    for i, ch in enumerate(s):
+        d, pos = int(ch), len(s) - i - 1
+        if d == 0: continue
+        if pos == 1 and d == 1: out += 'สิบ'
+        elif pos == 1 and d == 2: out += 'ยี่สิบ'
+        elif pos == 0 and d == 1 and len(s) > 1: out += 'เอ็ด'
+        else: out += _N[d] + _P[pos]
+    return out
+def baht_text(amount):
+    b = int(round(amount * 100)); whole, satang = divmod(b, 100)
+    return thai_int(whole) + 'บาท' + ('ถ้วน' if not satang else thai_int(satang) + 'สตางค์')
 
 COLS = [620, 1500, 1500, 2850, 3900, 1150, 2000, 760]
 HEAD = ['ที่', 'กระบวนวิชา', 'ตอน', 'ห้องสอบ', 'ชื่อ – นามสกุล กรรมการคุมสอบ',
@@ -104,7 +127,15 @@ for (date, start) in sorted(slot_people):
                 + cell(COLS[3], room_text(b['room']) if first else '', 'center', vmerge=first)
                 + cell(COLS[4], pay_name(em), 'left')
                 + cell(COLS[5], '%.2f' % RATE, 'center')
-                + cell(COLS[6]) + cell(COLS[7]) + '</w:tr>')
+                + cell(COLS[6])
+                + cell(COLS[7], '*' if (em, date, start) in starred else '') + '</w:tr>')
+    amt = n * RATE
+    rows.append('<w:tr>'
+        + cell(sum(COLS[:5]), 'รวม %d คน  (%s)' % (n, baht_text(amt)), 'right', bold=True, span=5)
+        + cell(COLS[5], '%.2f' % amt, 'center', bold=True)
+        + cell(COLS[6] + COLS[7], '(ลงชื่อ) ...................................... ผู้จ่ายเงิน',
+               'center', size=26, span=2)
+        + '</w:tr>')
     tbl = ('<w:tbl><w:tblPr><w:tblW w:w="%d" w:type="dxa"/><w:jc w:val="center"/>'
            '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>%s</w:tblGrid>%s</w:tbl>'
            % (sum(COLS), ''.join('<w:gridCol w:w="%d"/>' % w for w in COLS), ''.join(rows)))
