@@ -1331,5 +1331,31 @@
       "Approved_At": "2026-10-02 17:20"
     }
   ],
-  "english_notes": []
+  "english_notes": [],
+  "staff_moves": [
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Exam_Date": "2026-10-27",
+      "Start_Time": "12:00",
+      "Name": "พีชชา",
+      "Email": "pitcha.k@cmu.ac.th",
+      "From_Room": "PSB1312",
+      "To_Room": "PSB1306",
+      "Reason": "ผู้ดูแลมอบหมายให้ลงห้อง PSB1306 ของวิชา 126101 ตอน 004 ซึ่งร่างยังไม่ได้ลงชื่อผู้คุม",
+      "Decided_By": "pungpoundpound@gmail.com",
+      "Decided_At": "2026-10-04 11:00"
+    },
+    {
+      "Session_ID": "1/2569-FINAL",
+      "Exam_Date": "2026-10-27",
+      "Start_Time": "12:00",
+      "Name": "สกาวกวิน",
+      "Email": "sakawkawin.kan@cmu.ac.th",
+      "From_Room": "ECON-B",
+      "To_Room": "PSB1312",
+      "Reason": "ย้ายลงมาแทนพีชชาที่ห้อง PSB1312 วิชา 126101 ตอน 004",
+      "Decided_By": "pungpoundpound@gmail.com",
+      "Decided_At": "2026-10-04 11:00"
+    }
+  ]
 }

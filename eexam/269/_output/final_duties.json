@@ -2329,7 +2329,7 @@
    "end": "15:00",
    "period": "P2",
    "weekday": 2,
-   "room": "PSB1312",
+   "room": "PSB1306",
    "sectionKey": "126101|004",
    "course": "126101",
    "sec": "004",
@@ -2337,6 +2337,7 @@
    "email": "pitcha.k@cmu.ac.th",
    "role": "คุมสอบ",
    "pending": false,
+   "movedFrom": "PSB1312",
    "count": 1
   },
   {
@@ -2663,14 +2664,15 @@
    "end": "15:00",
    "period": "P2",
    "weekday": 2,
-   "room": "ECON-B",
-   "sectionKey": "126101|702",
+   "room": "PSB1312",
+   "sectionKey": "126101|004",
    "course": "126101",
-   "sec": "702",
+   "sec": "004",
    "src": "ร่าง",
    "email": "sakawkawin.kan@cmu.ac.th",
    "role": "คุมสอบ",
-   "pending": true,
+   "pending": false,
+   "movedFrom": "ECON-B",
    "count": 1
   },
   {

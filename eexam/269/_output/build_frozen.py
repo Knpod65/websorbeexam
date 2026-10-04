@@ -122,6 +122,26 @@ for _round in range(5):
     pending_h = [h for h, _ in again]
     refused = again
 
+# ── ③¼ ย้ายห้องรายคนที่ผู้ดูแลสั่ง — คนเดิม ช่วงเดิม เปลี่ยนแค่ห้อง ──
+# เป็นการมอบหมายห้อง ไม่ใช่การยกเวร เวรจึงไม่หายไปไหน แค่ย้ายที่ยืน
+for mv in ad.get('staff_moves', []):
+    hit = [d for d in duties
+           if d['email'].lower() == str(mv['Email']).lower()
+           and d['date'] == mv['Exam_Date'] and d['start'] == mv['Start_Time']
+           and d['room'] == mv['From_Room'] and d['role'] == 'คุมสอบ']
+    if not hit:
+        print('⚠️ ย้ายห้องไม่สำเร็จ:', mv['Name'], mv['Exam_Date'], mv['From_Room']); continue
+    dest = next((r for r in draft if r['date'] == mv['Exam_Date']
+                 and r['start'] == mv['Start_Time']
+                 and ROOMFIX.get(r['room'], r['room']) == mv['To_Room']), None)
+    d = hit[0]
+    d['room'] = mv['To_Room']
+    d['movedFrom'] = mv['From_Room']
+    if dest:
+        d['course'], d['sec'] = dest['code'], dest['sec']
+        d['sectionKey'] = '%s|%s' % (dest['code'], dest['sec'])
+        d['pending'] = False          # ห้องนี้มีชื่อผู้คุมแล้ว
+
 # ── ③½ ตารางคุมสอบกลุ่มวิชาภาษาอังกฤษ — คนละระบบ แต่คนคุมชุดเดียวกัน ──
 # ไม่ใช่เวรที่คณะจัด จึงไม่เข้าไปยุ่งกับการยกเวรหรือร่าง แต่ต้องเห็นในภาระเวร
 # ไม่งั้นจะไม่รู้ว่าใครชนกัน (ของเดิมบันทึกไว้เป็น "แจ้งไม่สะดวก" ซึ่งบอกแค่ว่าว่างไม่ว่าง)
