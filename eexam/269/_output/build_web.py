@@ -89,25 +89,48 @@ for d in fin['duties']:
 
 rooms = collections.defaultdict(list)
 draft_rows = json.load(open('draft_roster.json', encoding='utf-8'))['rows']
-DRAFT_ROOM = {('%s|%s|%s' % (r['date'], r['start'],
-               {'ห้องประชุมใหญ่': 'AUD50'}.get(r['room'], r['room'])))
-              for r in draft_rows if r['date'] and r['room'] not in (None, 'online')}
+
+# ⚠️ การ์ดห้องยึดตามร่างที่ประกาศ ไม่ใช่ผล optimize
+# ตั้งแต่ตรึงร่าง ใบเวรใช้ห้องตามร่าง แต่ optimize ย้ายห้องของตัวเองไปแล้ว
+# ถ้าหยิบจาก optimize ตรง ๆ คนจะเห็นชื่อวิชาผิดห้อง (เคส 29 ต.ค. PSB1204/1205)
+# เอาเฉพาะรายละเอียดที่ร่างไม่มี (ความจุ ช่วงรหัส นศ. จำนวนคนที่ต้องใช้) มาจาก optimize
+ALLOC = {}
 for a in out['allocations']:
-    # เอาเฉพาะห้องที่อยู่ในร่าง หรือเป็นตอนที่เพิ่มหลังประกาศ
-    if '%s|%s|%s' % (a['date'], a['start'], a['room']) not in DRAFT_ROOM and not is_added(a):
-        continue
+    for cs in zip(a['course'].split('+'), a['sec'].split('+')):
+        ALLOC[(a['date'], a['start']) + cs] = a
+
+def card(date, start, end, room, code, sec, n, added):
+    a = ALLOC.get((date, start, code, sec)) or {}
+    cap = a.get('seatsUsable') or 0
+    return {'code': code, 'sec': sec, 'name': title.get(a.get('sectionKey', ''), ''),
+            'room': room, 'n': n,
+            'full': round(100 * n / cap, 1) if cap else 0,
+            'teacher': contacts.get(a.get('facultyEmail') or '', {}).get('Name', ''),
+            'need': a.get('staffNeeded', 0),
+            'distHelp': contacts.get(a.get('distHelps') or '', {}).get('Name') if a.get('distHelps') else None,
+            'range': (a['idFrom'] + ' - ' + a['idTo']) if a.get('idFrom') else '(ไม่มีรายชื่อจริง)',
+            'squeeze': a.get('squeeze') or 0, 'added': added,
+            'key': a.get('sectionKey', code + '/' + sec)}
+
+for r in draft_rows:
+    if not r['date'] or r['code'] == '140104' or r['room'] in (None, 'online', ''): continue
+    k = '%s|%s-%s|%s' % (r['date'], r['start'], r['end'], r['room'])
+    for sec in str(r['sec']).split('+'):
+        rooms[k].append(card(r['date'], r['start'], r['end'], r['room'],
+                             r['code'], sec, r['n'], False))
+for a in out['allocations']:          # ตอนที่เพิ่มหลังประกาศร่าง
+    if not is_added(a): continue
     k = '%s|%s-%s|%s' % (a['date'], a['start'], a['end'], a['room'])
-    cap = a.get('seatsUsable') or 1
-    rooms[k].append({'code': a['course'], 'sec': a['sec'],
-        'name': title.get(a['sectionKey'], ''), 'room': a['room'], 'n': a['students'],
-        'full': round(100 * a['students'] / cap, 1) if cap else 0,
-        'teacher': contacts.get(a.get('facultyEmail') or '', {}).get('Name', ''),
-        'need': a['staffNeeded'],
-        'distHelp': contacts.get(a.get('distHelps') or '', {}).get('Name') if a.get('distHelps') else None,
-        'range': (a['idFrom'] + ' - ' + a['idTo']) if a.get('idFrom') else '(ไม่มีรายชื่อจริง)',
-        'squeeze': a.get('squeeze') or 0,
-        'added': is_added(a),
-        'key': a['sectionKey']})
+    for code, sec in zip(a['course'].split('+'), a['sec'].split('+')):
+        rooms[k].append(card(a['date'], a['start'], a['end'], a['room'],
+                             code, sec, a['students'], True))
+
+# ห้องที่มีสองวิชาซ้อนกันในช่วงเดียว — บอกให้รู้ ไม่ใช่ซ่อน
+clash = [{'date': k.split('|')[0], 'time': k.split('|')[1], 'room': k.split('|')[2],
+          'what': sorted({'%s/%s' % (e['code'], e['sec']) for e in v})}
+         for k, v in rooms.items()
+         if len({(e['code'], e['sec']) for e in v}) > 1
+         and any(e['added'] for e in v) != all(e['added'] for e in v)]
 
 slots = []
 for k in sorted({(d['date'], d['start'] + '-' + d['end'], d['period']) for d in fin['duties']}):
@@ -176,8 +199,9 @@ DATA = {'round': inp['meta']['session'] if isinstance(inp.get('meta'), dict) and
         'duties': duties, 'rooms': rooms,
         'problems': [p['detail'] for p in out['roomProblems']] + [s['detail'] for s in out['shortages']],
         'roomBldg': {r['code']: r.get('zone', '') for r in inp['rooms'] if r.get('borrowed')},
-        'distBldg': distBldg, 'unavail': unavail, 'swaps': swaps,
+        'distBldg': distBldg, 'unavail': unavail, 'swaps': swaps, 'clash': clash,
         'extRooms': extRooms}
 json.dump(DATA, open('web_data.json', 'w', encoding='utf-8'), ensure_ascii=False)
+for c in clash: print('⚠️ ห้องซ้อน:', c['date'], c['time'], c['room'], ' + '.join(c['what']))
 print('people %d · duties %d (ยกเวร %d) · rooms %d · slots %d' %
       (len(people), len(duties), DATA['summary']['swaps'], len(rooms), len(slots)))
