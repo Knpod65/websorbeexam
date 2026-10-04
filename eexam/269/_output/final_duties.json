@@ -28,6 +28,7 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -91,6 +92,7 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -171,6 +173,7 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "swappedFrom": "pornchanok.s@cmu.ac.th",
    "swapped": true,
@@ -408,6 +411,7 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -705,6 +709,7 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -770,6 +775,7 @@
    "src": "ร่าง",
    "email": "wachirawit.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -1043,6 +1049,7 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "swappedFrom": "rungtiwa.p@cmu.ac.th",
    "swapped": true,
@@ -1378,6 +1385,7 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "swappedFrom": "phatlapha.o@cmu.ac.th",
    "swapped": true,
@@ -1478,6 +1486,7 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -1592,6 +1601,7 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -1800,6 +1810,7 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "swappedFrom": "rungtiwa.p@cmu.ac.th",
    "swapped": true,
@@ -2008,6 +2019,7 @@
    "src": "ร่าง",
    "email": "phatlapha.o@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -2070,6 +2082,7 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -2624,6 +2637,7 @@
    "src": "ร่าง",
    "email": "pornchanok.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "EC",
    "pending": true,
    "count": 1
   },
@@ -2720,6 +2734,7 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -2859,6 +2874,7 @@
    "src": "ร่าง",
    "email": "phusanisa.sai@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -3071,6 +3087,7 @@
    "src": "ร่าง",
    "email": "rungtiwa.p@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -3196,6 +3213,7 @@
    "src": "ร่าง",
    "email": "atikant.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -3258,6 +3276,7 @@
    "src": "ร่าง",
    "email": "pitcha.k@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },
@@ -3384,6 +3403,7 @@
    "src": "ร่าง",
    "email": "warinthorn.s@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "swappedFrom": "pornchanok.s@cmu.ac.th",
    "swapped": true,
@@ -3636,6 +3656,7 @@
    "src": "ร่าง",
    "email": "mathawee.m@cmu.ac.th",
    "role": "จ่ายข้อสอบ",
+   "zone": "PS",
    "pending": false,
    "count": 1
   },

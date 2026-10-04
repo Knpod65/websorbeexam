@@ -1,0 +1,164 @@
+# -*- coding: utf-8 -*-
+"""สร้าง "คำสั่งแต่งตั้งกรรมการคุมสอบ รายบุคคล" จากตารางเวรที่ตรึงไว้
+
+ใช้ไฟล์ .docx ที่ผู้ดูแลส่งมาเป็นแม่แบบ — คัดลอกบล็อกของคนหนึ่งคนมาทั้งก้อน
+แล้วเปลี่ยนแค่ชื่อกับแถวในตาราง ฟอนต์ ระยะ และการจัดหน้าชิดขอบสองข้างแบบไทย
+(w:jc = thaiDistribute ซึ่งเกลี่ยช่องไฟตามหลักการตัดคำไทย ไม่ใช่การเคาะเว้นวรรค)
+จึงเหมือนต้นฉบับทุกประการโดยไม่ต้องตั้งค่าใหม่
+
+วิธีแปลงเวรเป็น "ห้องที่คุมสอบ" (คำสั่งพูดถึงกรรมการคุมสอบอย่างเดียว ไม่มีบทบาทอื่น)
+  • คุมสอบ / อาจารย์ประจำวิชา → ห้องของตัวเอง
+  • จ่ายข้อสอบ               → ห้องที่มีนักศึกษามากที่สุดในช่วงนั้น (ในโซนเดียวกัน)
+  • เปิดห้อง เฉพาะช่วงเช้า/เย็น → ห้องที่มีนักศึกษารองลงมา และต้องไม่ซ้ำกับห้องข้างบน
+    (ช่วงกลางวันเป็นเวลาทำงานปกติ ไม่นับ)
+  ถ้าช่วงนั้นมีห้องของตัวเองอยู่แล้ว ใช้ห้องนั้น ไม่เพิ่มซ้ำ
+"""
+import json, copy, re, shutil, zipfile, os, sys, datetime
+import xml.etree.ElementTree as ET
+
+W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+ns = {'w': W}
+ET.register_namespace('w', W)
+TPL = sys.argv[1] if len(sys.argv) > 1 else \
+      '/Users/kinompungpound/Downloads/คำสั่งกรรมการคุมสอบรายบุคคล_ปลายภาค1-2569.docx'
+OUT = 'คำสั่งกรรมการคุมสอบรายบุคคล_ปลายภาค1-2569_ฉบับจัดทำ.docx'
+
+fin   = json.load(open('final_duties.json', encoding='utf-8'))['duties']
+inp   = json.load(open('opt_input_D.json', encoding='utf-8'))
+draft = json.load(open('draft_roster.json', encoding='utf-8'))['rows']
+contacts = inp['contacts']
+ZONE = {r['code']: r.get('zone', '') for r in inp['rooms']}
+
+THAI_DAY = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์']
+THAI_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+            'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
+PREFIX = ('ผศ.ดร.', 'รศ.ดร.', 'อ.ดร.', 'ศ.ดร.', 'ผศ.', 'รศ.', 'ศ.', 'อ.', 'ดร.',
+          'นางสาว', 'นาง', 'นาย')
+ROOMNAME = {'AUD50': 'ห้องประชุมใหญ่ อาคาร 50 ปีฯ'}
+
+def day_text(iso):
+    d = datetime.date.fromisoformat(iso)
+    return '%s %d %s %d' % (THAI_DAY[d.weekday()], d.day, THAI_MON[d.month - 1], d.year + 543)
+
+def room_text(code):
+    if code in ROOMNAME: return ROOMNAME[code]
+    m = re.match(r'^(PSB|HB)(\d+)$', code)
+    if m: return '%s %s' % (m.group(1), m.group(2))
+    if code.startswith('ECON'): return 'คณะเศรษฐศาสตร์'
+    return code
+
+def plain_name(full):
+    n = (full or '').strip()
+    for p in PREFIX:
+        if n.startswith(p): n = n[len(p):]; break
+    return n.strip()
+
+# ── ห้องของแต่ละช่วง: มีกี่คน และวิชาอะไรบ้าง ──
+slot_rooms = {}            # (วัน, เวลาเริ่ม) -> {ห้อง: {'n': นศ., 'secs': [(วิชา, ตอน)]}}
+for r in draft:
+    if not r['date'] or r['code'] == '140104' or r['room'] in (None, 'online', ''): continue
+    s = slot_rooms.setdefault((r['date'], r['start']), {})
+    e = s.setdefault(r['room'], {'n': 0, 'secs': []})
+    e['n'] += r['n']
+    for sec in str(r['sec']).split('+'): e['secs'].append((r['code'], sec))
+for d in fin:                                   # ตอนที่เพิ่มหลังประกาศร่าง
+    if d.get('ext') or not d.get('added') or not d['room']: continue
+    s = slot_rooms.setdefault((d['date'], d['start']), {})
+    e = s.setdefault(d['room'], {'n': 0, 'secs': []})
+    for sec in str(d['sec']).split('+'):
+        if (d['course'], sec) not in e['secs']: e['secs'].append((d['course'], sec))
+
+def ranked(date, start, zone):
+    """ห้องในช่วงนั้น เรียงจากคนมากไปน้อย — จำกัดเฉพาะโซนเดียวกันถ้ารู้โซน"""
+    rooms = slot_rooms.get((date, start), {})
+    items = [(rm, v) for rm, v in rooms.items() if not zone or ZONE.get(rm, '') == zone]
+    if not items: items = list(rooms.items())
+    return [rm for rm, v in sorted(items, key=lambda kv: (-kv[1]['n'], kv[0]))]
+
+# ── เวรของแต่ละคน → ห้องที่ต้องเขียนลงคำสั่ง ──
+by_person = {}
+for d in sorted(fin, key=lambda x: (x['email'], x['date'], x['start'])):
+    if d.get('ext'): continue
+    key = (d['date'], d['start'])
+    rows = by_person.setdefault(d['email'], {})
+    role, room = d['role'], d['room']
+    if role in ('คุมสอบ', 'อาจารย์คุมวิชาตนเอง'):
+        rows[key] = room                                   # ห้องของตัวเอง ชนะทุกกรณี
+    elif role == 'จ่ายข้อสอบ':
+        order = ranked(d['date'], d['start'], d.get('zone', ''))
+        if order: rows.setdefault(key, order[0])
+    elif role == 'เปิดห้อง' and d['period'] != 'P2':
+        order = ranked(d['date'], d['start'], '')
+        taken = {rows.get(key)} | {r for (dt, st), r in
+                 [(k, v) for k, v in rows.items()] if (dt, st) == key}
+        # ห้ามซ้ำกับห้องที่คนจ่ายข้อสอบของช่วงนั้นได้ไป
+        dist_rooms = {ranked(d['date'], d['start'], x.get('zone', ''))[0]
+                      for x in fin if x['role'] == 'จ่ายข้อสอบ' and not x.get('ext')
+                      and x['date'] == d['date'] and x['start'] == d['start']
+                      and ranked(d['date'], d['start'], x.get('zone', ''))}
+        pick = next((r for r in order if r not in dist_rooms and r not in taken), None)
+        if pick: rows.setdefault(key, pick)
+
+# ── ประกอบเอกสาร ──
+work = '/tmp/_order_build'
+shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
+with zipfile.ZipFile(TPL) as z: z.extractall(work)
+tree = ET.parse(os.path.join(work, 'word/document.xml'))
+body = tree.getroot().find('w:body', ns)
+els = list(body)
+BLOCK = [copy.deepcopy(e) for e in els[:26]]      # หนึ่งคน = 26 องค์ประกอบ
+sectPr = els[-1]
+NAME_I, TBL_I = 13, 15
+ROW_TPL = copy.deepcopy(BLOCK[TBL_I].findall('w:tr', ns)[1])
+
+def set_cell(tc, lines):
+    ps = tc.findall('w:p', ns)
+    base = copy.deepcopy(ps[0])
+    for p in ps: tc.remove(p)
+    for ln in (lines or ['']):
+        p = copy.deepcopy(base)
+        runs = p.findall('w:r', ns)
+        for r in runs[1:]: p.remove(r)
+        for tnode in runs[0].iter('{%s}t' % W):
+            tnode.text = ln
+            tnode.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+        tc.append(p)
+
+people = sorted(by_person, key=lambda e: (contacts.get(e, {}).get('Type') != 'faculty',
+                                          plain_name(contacts.get(e, {}).get('Name', e))))
+for e in body[:]: body.remove(e)
+made = 0
+for em in people:
+    rows = sorted(by_person[em].items())
+    if not rows: continue
+    blk = [copy.deepcopy(x) for x in BLOCK]
+    runs = blk[NAME_I].findall('w:r', ns)
+    for tnode in runs[-1].iter('{%s}t' % W):
+        tnode.text = plain_name(contacts.get(em, {}).get('Name', em))
+    tbl = blk[TBL_I]
+    for tr in tbl.findall('w:tr', ns)[1:]: tbl.remove(tr)
+    for i, ((date, start), room) in enumerate(rows, 1):
+        tr = copy.deepcopy(ROW_TPL)
+        tcs = tr.findall('w:tc', ns)
+        info = slot_rooms.get((date, start), {}).get(room, {'secs': []})
+        end = next((d['end'] for d in fin if d['date'] == date and d['start'] == start), '')
+        set_cell(tcs[0], [str(i)])
+        set_cell(tcs[1], [day_text(date)])
+        set_cell(tcs[2], ['%s - %s' % (start, end)])
+        set_cell(tcs[3], [room_text(room)])
+        set_cell(tcs[4], ['%s %s 000' % (c, s) for c, s in info['secs']] or ['-'])
+        tbl.append(tr)
+    for x in blk: body.append(x)
+    made += 1
+body.append(sectPr)
+tree.write(os.path.join(work, 'word/document.xml'), encoding='UTF-8', xml_declaration=True)
+
+with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
+    for root, _, files in os.walk(work):
+        for f in files:
+            full = os.path.join(root, f)
+            z.write(full, os.path.relpath(full, work))
+print('ออกคำสั่ง %d คน → %s' % (made, OUT))
+print('  อาจารย์ %d · พนักงาน %d'
+      % (sum(1 for e in people if contacts.get(e, {}).get('Type') == 'faculty'),
+         sum(1 for e in people if contacts.get(e, {}).get('Type') != 'faculty')))

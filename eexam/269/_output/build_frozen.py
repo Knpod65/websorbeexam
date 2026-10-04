@@ -27,6 +27,7 @@ for e, c in contacts.items():
 amb = collections.Counter(short(c.get('Name', '')) for c in contacts.values())
 AMBIGUOUS = {k for k, v in amb.items() if v > 1}
 
+ZONE = {x['code']: x.get('zone', '') for x in inp['rooms']}
 ROOMFIX = {'ห้องประชุมใหญ่': 'AUD50'}
 unknown = collections.Counter()
 def staff_email(name):
@@ -59,16 +60,21 @@ for r in draft:
     if r['teacher']:
         e = FACULTY.get(short(r['teacher']))
         if e: duties.append(dict(base, email=e, role='อาจารย์คุมวิชาตนเอง'))
+    # ช่วงหนึ่งมีผู้จ่ายข้อสอบได้โซนละคน ร่างเขียนชื่อไว้บนแถวของโซนนั้น
+    # ห้องของแถวจึงเป็นตัวบอกว่าเขารับผิดชอบโซนไหน (27 ต.ค. มี PS กับ EC พร้อมกัน)
+    zone = ZONE.get(room, '')
     if r['distributor']:
         e = staff_email(r['distributor'])
-        if e: duties.append(dict(base, email=e, role='จ่ายข้อสอบ', room='', pending=r['pending']))
+        if e: duties.append(dict(base, email=e, role='จ่ายข้อสอบ', room='',
+                                 zone=zone, pending=r['pending']))
     if r['opener']:
         e = staff_email(r['opener'])
+        # ผู้เปิดห้องเป็นคนเดียวทั้งวัน ไม่ได้แบ่งตามโซน จึงไม่ติดโซนให้
         if e: duties.append(dict(base, email=e, role='เปิดห้อง', room=''))
 # ซ้ำซ้อน: คนจ่าย/คนเปิดถูกเขียนซ้ำในหลายแถวของช่วงเดียวกัน
 seen = set(); uniq = []
 for d in duties:
-    k = (d['email'], d['date'], d['start'], d['role'], d['room'])
+    k = (d['email'], d['date'], d['start'], d['role'], d['room'], d.get('zone', ''))
     if k in seen: continue
     seen.add(k); uniq.append(d)
 duties = uniq
