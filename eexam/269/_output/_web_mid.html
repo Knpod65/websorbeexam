@@ -1,0 +1,1148 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>เวรคุมสอบของฉัน 2/2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef1f5; --line:#dde2e9; --line-soft:#e9edf2;
+  --ink:#141a22; --ink-2:#4a5463; --ink-3:#77818f;
+  --accent:#1f4fa8; --accent-soft:#e3ebfa;
+  --proctor:#2a78d6; --dist:#eb6834; --opener:#1baf7a;
+  /* เวรที่เปลี่ยนมือ = สีขั้วตรงข้ามของบทบาทนั้น (น้ำเงิน↔ทอง · ส้ม↔เขียวหัวเป็ด · เขียว↔ม่วงแดง)
+     เลือกคู่ตรงข้ามที่ไม่ไปชนสีของบทบาทอื่น จะได้แยกออกครบทั้ง 6 สี */
+  --proctor-sw:#b8860b; --dist-sw:#157f87; --opener-sw:#a8359a;
+  --s1:#cde2fb; --s2:#9ec5f4; --s3:#6da7ec; --s4:#3987e5; --s5:#256abf; --s6:#184f95; --s7:#0d366b;
+  --p1:#86b6ef; --p2:#2a78d6; --p3:#104281;
+  --warn-bg:#fff4e0; --warn-ink:#8a5200; --warn-line:#f0c987;
+  --weekend:#f7efe6;
+  --empty:#f0f2f5;
+  --font-body:"IBM Plex Sans Thai",system-ui,"Noto Sans Thai",sans-serif;
+  --font-display:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1318; --surface:#171c23; --surface-2:#1f262f; --line:#2c3440; --line-soft:#232a33;
+    --ink:#eef2f7; --ink-2:#b4bdc9; --ink-3:#8791a0;
+    --accent:#8fb4ff; --accent-soft:#1c2a45;
+    --proctor:#3987e5; --dist:#d95926; --opener:#199e70;
+    --proctor-sw:#e0b23a; --dist-sw:#45c3cb; --opener-sw:#e07ad4; --swap:#b78ce6;
+    --s1:#1a2a40; --s2:#1c3d66; --s3:#1c5cab; --s4:#2a78d6; --s5:#5598e7; --s6:#86b6ef; --s7:#cde2fb;
+    --p1:#184f95; --p2:#3987e5; --p3:#9ec5f4;
+    --warn-bg:#2e2310; --warn-ink:#f3c779; --warn-line:#5d4518;
+    --weekend:#221d18; --empty:#1b2129;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1318; --surface:#171c23; --surface-2:#1f262f; --line:#2c3440; --line-soft:#232a33;
+  --ink:#eef2f7; --ink-2:#b4bdc9; --ink-3:#8791a0;
+  --accent:#8fb4ff; --accent-soft:#1c2a45;
+  --proctor:#3987e5; --dist:#d95926; --opener:#199e70;
+  --s1:#1a2a40; --s2:#1c3d66; --s3:#1c5cab; --s4:#2a78d6; --s5:#5598e7; --s6:#86b6ef; --s7:#cde2fb;
+  --p1:#184f95; --p2:#3987e5; --p3:#9ec5f4;
+  --warn-bg:#2e2310; --warn-ink:#f3c779; --warn-line:#5d4518;
+  --weekend:#221d18; --empty:#1b2129;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 56px;display:flex;flex-direction:column;gap:22px}
+@media (max-width:520px){.wrap{padding-inline:16px}}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:600}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;font-weight:600}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.mono{font-family:var(--font-mono);font-size:.92em}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.top .title{display:flex;flex-direction:column;gap:6px}
+.draft{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;width:fit-content}
+
+/* picker */
+.picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;margin-block:-10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.picker label{font-weight:600}
+.picker select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:9px 38px 9px 14px;min-width:0;width:min(420px,100%);appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
+.picker select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-ghost{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn-ghost:hover{border-color:var(--ink-3);color:var(--ink)}
+
+/* who panel */
+.who{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:18px;align-items:stretch}
+@media (max-width:860px){.who{grid-template-columns:1fr}}
+.who-id{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.who-id .name{font-family:var(--font-display);font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.25}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);background:var(--surface-2);border-radius:6px;padding:2px 8px;width:fit-content}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:13px;color:var(--ink-2)}
+.tile .v{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:15px;font-weight:600;color:var(--ink-2);margin-left:4px}
+.tile .d{font-size:12.5px;color:var(--ink-3)}
+.tile .d b{color:var(--ink-2);font-weight:600}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.panel-head p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:62ch}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-2);align-items:center}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.sw.proctor{background:var(--proctor)}.sw.dist{background:var(--dist)}.sw.opener{background:var(--opener)}
+.sw.none{background:var(--empty);border:1px dashed var(--line)}
+.sw.unav{background:repeating-linear-gradient(135deg,var(--ink-3) 0 1.5px,transparent 1.5px 5px)}
+
+/* calendar strip */
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cal{display:grid;grid-template-columns:62px repeat(var(--days),minmax(44px,1fr));gap:3px;min-width:calc(62px + var(--days) * 47px)}
+.cal .ch{font-size:12px;text-align:center;color:var(--ink-2);line-height:1.25;padding-bottom:4px}
+.cal .ch b{display:block;font-family:var(--font-display);font-size:16px;color:var(--ink);font-weight:600}
+.cal .ch.we{color:var(--warn-ink)} .cal .ch.we b{color:var(--warn-ink)}
+.cal .rh{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.cal .rh b{color:var(--ink);font-weight:600;font-size:13px}
+.cell{height:48px;border-radius:6px;background:var(--empty);position:relative;display:flex;flex-direction:column;gap:2px;align-items:stretch;justify-content:center;padding:3px;font-size:11.5px;font-weight:600;color:#fff;cursor:default}
+.cell.noexam{background:transparent;border:1px dashed var(--line-soft)}
+.cell.exam{background:var(--surface-2)}
+.cell.we.noexam{background:var(--weekend);border-color:transparent}
+.cell .bar{flex:1;border-radius:3px;display:flex;align-items:center;justify-content:center;min-height:0;line-height:1}
+.cell .bar.proctor{background:var(--proctor)}.cell .bar.dist{background:var(--dist)}.cell .bar.opener{background:var(--opener)}
+.cell.heat{color:var(--ink);font-family:var(--font-display);font-size:15px;align-items:center}
+.cell.unav::after{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink-3) 55%,transparent) 0 1.5px,transparent 1.5px 6px);pointer-events:none}
+.cell[data-tip]{cursor:help}
+
+/* weekday heatmap */
+.hm{display:grid;grid-template-columns:52px repeat(7,minmax(34px,1fr));gap:3px}
+.hm .ch{font-size:12.5px;text-align:center;color:var(--ink-2)}
+.hm .ch.we{color:var(--warn-ink)}
+.hm .rh{font-size:12px;color:var(--ink-2);display:flex;align-items:center}
+.hcell{height:44px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1;gap:3px;font-variant-numeric:tabular-nums}
+.hcell .plus{font-family:var(--font-body);font-size:10.5px;font-weight:600;padding:1px 5px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.ramp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
+.ramp i{display:inline-block;width:18px;height:10px;border-radius:2px}
+
+/* period mix */
+.mix{display:flex;flex-direction:column;gap:12px}
+.mixrow{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.mixbar{display:flex;height:26px;border-radius:5px;overflow:hidden;gap:2px;background:var(--surface)}
+.mixbar span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.mixbar .P1{background:var(--p1);color:#0d2a4f}.mixbar .P2{background:var(--p2)}.mixbar .P3{background:var(--p3)}
+.sw.P1{background:var(--p1)}.sw.P2{background:var(--p2)}.sw.P3{background:var(--p3)}
+.insight{font-size:14px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0}
+
+/* table */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:12.5px;font-weight:600;color:var(--ink-2);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap;background:var(--surface);position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tr.dayhead td{background:var(--surface-2);font-family:var(--font-display);font-weight:600;font-size:14.5px;padding:7px 10px;border-bottom:none}
+tr.dayhead.we td{background:var(--weekend)}
+tr.me td{background:var(--accent-soft)}
+.role{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.role::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.role.proctor,.role.own{--c:var(--proctor)}.role.dist{--c:var(--dist)}.role.opener{--c:var(--opener)}
+/* ✨ เวรจากตอนที่ "เพิ่มเข้ามาหลังประกาศร่าง" — สีเรืองแสงของสีบทบาทเดิม
+   ยังเป็นสีตระกูลเดียวกับบทบาท เพราะมันคือเวรปกติ แค่เกิดทีหลัง ไม่ได้เปลี่ยนมือ */
+.sw.nw-proctor{background:#5ab9ff;box-shadow:0 0 6px #5ab9ff}
+.sw.nw-dist{background:#ff9142;box-shadow:0 0 6px #ff9142}
+.sw.nw-opener{background:#2fe6a0;box-shadow:0 0 6px #2fe6a0}
+.cell .bar.proctor.nw{background:#5ab9ff;box-shadow:inset 0 0 0 1.5px #fff,0 0 7px #5ab9ff}
+.cell .bar.dist.nw{background:#ff9142;box-shadow:inset 0 0 0 1.5px #fff,0 0 7px #ff9142}
+.cell .bar.opener.nw{background:#2fe6a0;box-shadow:inset 0 0 0 1.5px #fff,0 0 7px #2fe6a0}
+.lb .proctor.nw{background:#5ab9ff;box-shadow:0 0 6px #5ab9ff}
+.lb .dist.nw{background:#ff9142;box-shadow:0 0 6px #ff9142}
+.lb .opener.nw{background:#2fe6a0;box-shadow:0 0 6px #2fe6a0}
+.role.proctor.nw,.role.own.nw{--c:#5ab9ff}
+.role.dist.nw{--c:#ff9142}.role.opener.nw{--c:#2fe6a0}
+.newtag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;
+  color:#1b2430;background:var(--g,#5ab9ff);border-radius:999px;padding:1px 8px;margin-left:6px;
+  white-space:nowrap;box-shadow:0 0 8px var(--g,#5ab9ff)}
+.newtag.proctor,.newtag.own{--g:#5ab9ff}.newtag.dist{--g:#ff9142}.newtag.opener{--g:#2fe6a0}
+.pendtag{display:inline-flex;font-size:12px;font-weight:600;color:var(--warn-ink);
+  background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;
+  padding:0 8px;margin-left:6px;white-space:nowrap}
+
+/* เวรที่เปลี่ยนมือจากการยกเวร — แยกสีรายบทบาท ไม่ใช่สีเดียวรวมทุกอย่าง
+   เพราะยังต้องอ่านออกว่าเวรที่แลกมานั้นเป็นคุมสอบ จ่ายข้อสอบ หรือเปิดห้อง */
+.swaptag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;
+  color:var(--surface);background:var(--c,var(--ink-2));border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.swaptag.proctor,.swaptag.own{--c:var(--proctor-sw)}
+.swaptag.dist{--c:var(--dist-sw)}.swaptag.opener{--c:var(--opener-sw)}
+.sw.sw-proctor{background:var(--proctor-sw)}
+.sw.sw-dist{background:var(--dist-sw)}
+.sw.sw-opener{background:var(--opener-sw)}
+.cell .bar.proctor.swap{background:var(--proctor-sw)}
+.cell .bar.dist.swap{background:var(--dist-sw)}
+.cell .bar.opener.swap{background:var(--opener-sw)}
+.lb .proctor.swap{background:var(--proctor-sw)}
+.lb .dist.swap{background:var(--dist-sw)}
+.lb .opener.swap{background:var(--opener-sw)}
+.role.proctor.swap,.role.own.swap{--c:var(--proctor-sw)}
+.role.dist.swap{--c:var(--dist-sw)}.role.opener.swap{--c:var(--opener-sw)}
+/* เวรของอีกระบบ (กลุ่มวิชาภาษาอังกฤษ) — ใช้สีบทบาทเดิมแต่พาดลายทแยง
+   เพราะเป็นหน้าที่แบบเดียวกัน ต่างกันแค่ใครเป็นคนจัด จึงไม่ควรได้สีใหม่ทั้งชุด */
+.role.ext::before{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 2px,transparent 2px 5px)}
+.extfill{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.cell .bar.ext,.lb .ext{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.sw.ext{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 3px,transparent 3px 7px)}
+.exttag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;
+  color:var(--ink-2);background:var(--surface-2);border:1px dashed var(--line);
+  border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.swapnote{font-size:12.5px;color:var(--ink-2);display:block;margin-top:2px}
+.swapnote b{color:var(--ink)}
+.legend .lgrp{display:inline-flex;align-items:center;gap:10px;padding-left:10px;border-left:1px solid var(--line)}
+.course .guess{display:inline-block;font-size:11.5px;color:var(--warn-ink);background:var(--warn-bg);
+  border:1px solid var(--warn-line);border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.course b{font-family:var(--font-mono);font-weight:500}
+.course .cn{display:block;color:var(--ink-2);font-size:13px}
+.ppl{color:var(--ink-2);font-size:13.5px}
+.ppl .mine{color:var(--ink);font-weight:600;background:var(--accent-soft);border-radius:4px;padding:0 4px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:10px;padding:10px 12px;font-size:14px}
+.empty-note{padding:18px;text-align:center;color:var(--ink-2);background:var(--surface-2);border-radius:10px}
+.table-wrap{overflow-x:auto;max-height:none}
+@media (max-width:640px){
+  table.cards thead{display:none}
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:100%}
+  table.cards tr:not(.dayhead){padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+  table.cards td{border:none;padding:2px 8px}
+  table.cards td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font-size:12px}
+}
+
+
+/* ── สแตคสะสมรายคน ── */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hcard{background:var(--surface-2);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:3px}
+.hcard .k{font-size:12.5px;color:var(--ink-2)}
+.hcard .v{font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.hcard .d{font-size:12.5px;color:var(--ink-3)}
+.hcard .v small{font-size:14px;font-weight:600;color:var(--ink-2);margin-left:3px}
+.hsec{margin-top:16px}
+.hsec h3{font-family:var(--font-display);font-size:15px;font-weight:600;margin:0 0 3px}
+.hsec .cap{font-size:12.5px;color:var(--ink-2);margin:0 0 9px;max-width:72ch}
+/* เส้นแนวโน้ม ก่อน → หลัง */
+.slope{width:100%;height:auto;display:block;overflow:visible}
+.slope .band{fill:var(--accent-soft)}
+.slope .teamline{stroke:var(--ink-3);stroke-width:1.6;stroke-dasharray:4 3;fill:none}
+.slope .meline{stroke:var(--accent);stroke-width:2.6;fill:none}
+.slope .dot{fill:var(--accent)}
+.slope .tdot{fill:var(--ink-3);stroke:var(--surface);stroke-width:2}
+.slope text.team{fill:var(--ink-3);font-size:11.5px}
+.slope text{font-family:var(--font-body);font-size:12px;fill:var(--ink-2)}
+.slope text.val{font-family:var(--font-display);font-weight:700;font-size:14px;fill:var(--ink)}
+/* แถบกระจายทั้งทีม พร้อมหมุดของตัวเอง */
+.strip{position:relative;height:40px;margin:4px 0 2px}
+.strip .ax{position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.strip i{position:absolute;top:13px;width:9px;height:9px;border-radius:50%;background:var(--ink-3);opacity:.5;transform:translateX(-50%)}
+.strip i.me{background:var(--accent);opacity:1;width:15px;height:15px;top:10px;box-shadow:0 0 0 3px var(--accent-soft)}
+.strip i.med{background:none;border-left:2px dashed var(--ink-2);width:0;height:26px;top:5px;border-radius:0;opacity:.8}
+.strip .lab{position:absolute;top:28px;font-size:11.5px;color:var(--ink-3);transform:translateX(-50%);white-space:nowrap}
+.mtn{width:100%;height:auto;display:block;overflow:visible}
+.mtn .area{fill:var(--accent-soft)}
+.mtn .aline{stroke:var(--ink-3);stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+.mtn .bar{fill:var(--accent)}
+.mtn .sep{stroke:var(--line);stroke-width:1}
+.mtn .base{stroke:var(--line);stroke-width:1.4}
+.mtn text{font-family:var(--font-body);font-size:10.5px;fill:var(--ink-3)}
+.mtn text.d{font-size:12px;fill:var(--ink-2)}
+.mtn text.v{font-family:var(--font-display);font-size:11px;font-weight:700;fill:var(--accent)}
+.pbar{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;gap:9px;align-items:center;font-size:13px;margin:4px 0}
+.pbar .pn{color:var(--ink-2);white-space:nowrap}
+.pbar .tr{height:16px;border-radius:3px;background:var(--empty);position:relative}
+.pbar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.pbar .tr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink-2);opacity:.75}
+.pbar .pv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:2px}
+.cols .cw{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.cols .pair{display:flex;gap:3px;align-items:flex-end}
+.cols .col{width:17px;display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden;background:var(--empty)}
+.cols .col.ghost{opacity:.4}
+.cols .col i{display:block;width:100%}
+.cols .dn{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.cols .dn.we{color:var(--ink-3)}
+.cols .tot{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hbars{display:flex;flex-direction:column;gap:3px}
+.hbar{display:grid;grid-template-columns:86px minmax(0,1fr) 34px;gap:9px;align-items:center;font-size:13px}
+.hbar .bn{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .bb{height:14px;border-radius:3px;background:var(--s3)}
+.hbar.me .bb{background:var(--accent)}
+.hbar.me .bn{color:var(--ink);font-weight:600}
+.hbar .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+/* load chart */
+.load{display:flex;flex-direction:column;gap:3px}
+.lrow{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:13px;border-radius:6px;padding:1px 4px;cursor:pointer;background:none;border:0;font:inherit;color:inherit;text-align:left;width:100%}
+.lrow:hover{background:var(--surface-2)}
+.lrow .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.lrow .lb{display:flex;gap:2px;height:16px;position:relative}
+.lrow .lb span{border-radius:0;height:100%}
+.lrow .lb span:first-child{border-radius:3px 0 0 3px}
+.lrow .lb span:last-child{border-radius:0 4px 4px 0}
+.lrow .lb span:only-child{border-radius:3px 4px 4px 3px}
+.lrow .lv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.load.focus .lrow:not(.sel) .lb{opacity:.35}
+.lrow.sel{background:var(--accent-soft)}
+.lrow.sel .ln,.lrow.sel .lv{color:var(--ink);font-weight:600}
+.lb .proctor{background:var(--proctor)}.lb .dist{background:var(--dist)}.lb .opener{background:var(--opener)}
+.axis{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 28px;gap:10px;font-size:11.5px;color:var(--ink-3);padding:0 4px}
+.axis .ticks{position:relative;height:16px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.gridlines{position:absolute;inset:0;pointer-events:none}
+
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:8px;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+footer{font-size:13px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:no-preference){.lrow .lb span{transition:opacity .2s}}
+
+/* language toggle + notice */
+.top-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:640px){.top-actions{align-items:flex-start}}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--ink-2);padding:5px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.notice h2{font-size:16px}
+.notice ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;max-width:92ch}
+.pending{display:inline-block;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:6px;padding:0 6px;font-size:12.5px;font-weight:600}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="title">
+      <span class="eyebrow" id="roundLabel"></span>
+      <h1 data-t="h1"></h1>
+      <span class="draft" data-t="draft"></span>
+    </div>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="Language / ภาษา">
+        <button type="button" id="lang-th" aria-pressed="true">ไทย</button>
+        <button type="button" id="lang-en" aria-pressed="false">English</button>
+      </div>
+      <p class="muted small" style="margin:0;max-width:46ch" data-t="intro"></p>
+    </div>
+  </header>
+
+  <div class="picker">
+    <label for="who" data-t="iAm"></label>
+    <select id="who"></select>
+    <button class="btn-ghost" id="showAll" type="button" data-t="showAll"></button>
+  </div>
+
+  <section class="notice" id="notice" aria-labelledby="notice-title"></section>
+
+  <section class="who" id="whoPanel"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="calTitle"></h2>
+      <div class="legend" id="calLegend"></div>
+    </div>
+    <div class="scroll-x"><div class="cal" id="cal"></div></div>
+  </section>
+
+  <div class="grid-2" id="distRow">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="hmTitle"></h2>
+        <p id="hmSub"></p>
+      </div>
+      <div class="scroll-x"><div class="hm" id="hm"></div></div>
+      <div class="ramp" id="ramp"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <h2 data-t="mixTitle"></h2>
+        <p data-t="mixSub"></p>
+      </div>
+      <div class="mix" id="mix"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="tblTitle"></h2>
+      <div class="legend" id="roleLegend1"></div>
+    </div>
+    <div class="table-wrap" id="tbl"></div>
+  </section>
+
+  <section class="panel" id="histPanel" hidden>
+    <div class="panel-head">
+      <h2 id="histTitle"></h2>
+      <p id="histSub"></p>
+    </div>
+    <div id="histBody"></div>
+  </section>
+
+  <section class="panel" id="loadPanel">
+    <div class="panel-head">
+      <h2 data-t="loadTitle"></h2>
+      <p data-t="loadSub"></p>
+    </div>
+    <div class="legend" id="roleLegend2"></div>
+    <div class="load" id="load"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = {"round": "2/2569-MID", "generated": "2026-12-18", "cellHistory": false, "summary": {"rooms": 67, "slots": 24, "duties": 96, "counted": 96, "cap": 3, "swaps": 0, "added": 0, "ext": 0}, "addedSections": [], "days": ["2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22", "2027-01-23", "2027-01-24"], "slots": [{"date": "2027-01-18", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-18", "time": "12:00-15:00", "p": "P2"}, {"date": "2027-01-18", "time": "15:30-18:30", "p": "P3"}, {"date": "2027-01-19", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-19", "time": "12:00-15:00", "p": "P2"}, {"date": "2027-01-19", "time": "15:30-18:30", "p": "P3"}, {"date": "2027-01-20", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-20", "time": "12:00-15:00", "p": "P2"}, {"date": "2027-01-20", "time": "15:30-18:30", "p": "P3"}, {"date": "2027-01-21", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-21", "time": "12:00-15:00", "p": "P2"}, {"date": "2027-01-21", "time": "15:30-18:30", "p": "P3"}, {"date": "2027-01-22", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-22", "time": "09:00-12:00", "p": "P1"}, {"date": "2027-01-22", "time": "12:00-15:00", "p": "P2"}, {"date": "2027-01-22", "time": "15:30-18:30", "p": "P3"}, {"date": "2027-01-23", "time": "08:00-10:00", "p": "P1"}, {"date": "2027-01-23", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-23", "time": "10:00-12:00", "p": "P1"}, {"date": "2027-01-23", "time": "12:00-14:00", "p": "P2"}, {"date": "2027-01-23", "time": "12:00-15:00", "p": "P2"}, {"date": "2027-01-23", "time": "15:30-18:30", "p": "P3"}, {"date": "2027-01-24", "time": "08:00-11:00", "p": "P1"}, {"date": "2027-01-24", "time": "12:00-15:00", "p": "P2"}], "stackCols": ["จ.-P1", "จ.-P2", "จ.-P3", "อ.-P1", "อ.-P2", "อ.-P3", "พ.-P1", "พ.-P2", "พ.-P3", "พฤ.-P1", "พฤ.-P2", "พฤ.-P3", "ศ.-P1", "ศ.-P2", "ศ.-P3", "ส.-P1", "ส.-P2", "ส.-P3", "อา.-P1", "อา.-P2", "อา.-P3"], "people": [{"id": "p18", "name": "กชกานต์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p6", "name": "ชนะชล", "kind": "staff", "canProctor": false, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0], "isNew": false, "stackBefore": 16, "stackAfter": 20, "distBefore": null, "distAfter": null, "roundProctor": 0, "roundDist": 0, "roundOpener": 4, "roundTotal": 4}, {"id": "p15", "name": "ชัยตรี", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p21", "name": "ฐิตารีย์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p20", "name": "ณภัคสุรางค์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p0", "name": "ณัฏฐพัชร", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 10, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 4, "roundDist": 0, "roundOpener": 0, "roundTotal": 4}, {"id": "p2", "name": "ณัฐธยาน์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 4, "roundDist": 0, "roundOpener": 0, "roundTotal": 4}, {"id": "p3", "name": "ธนภัทร", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 4, "roundDist": 0, "roundOpener": 0, "roundTotal": 4}, {"id": "p24", "name": "ธีราภัณฑ์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 18, "stackAfter": 21, "distBefore": null, "distAfter": null, "roundProctor": 0, "roundDist": 0, "roundOpener": 3, "roundTotal": 3}, {"id": "p19", "name": "พรชนก", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": 6, "distAfter": 8, "roundProctor": 1, "roundDist": 2, "roundOpener": 0, "roundTotal": 3}, {"id": "p17", "name": "พิชชา", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": 7, "distAfter": 9, "roundProctor": 1, "roundDist": 2, "roundOpener": 0, "roundTotal": 3}, {"id": "p4", "name": "พิชชารีย์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 4, "roundDist": 0, "roundOpener": 0, "roundTotal": 4}, {"id": "p9", "name": "ภัทรลภา", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": true, "stackBefore": 4, "stackAfter": 7, "distBefore": 2, "distAfter": 4, "roundProctor": 1, "roundDist": 2, "roundOpener": 0, "roundTotal": 3}, {"id": "p16", "name": "ภูษณิศา", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": 6, "distAfter": 8, "roundProctor": 1, "roundDist": 2, "roundOpener": 0, "roundTotal": 3}, {"id": "p22", "name": "มาธวี", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 15, "distBefore": 5, "distAfter": 8, "roundProctor": 0, "roundDist": 3, "roundOpener": 0, "roundTotal": 3}, {"id": "p1", "name": "รัชนีวรรณ", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 4, "roundDist": 0, "roundOpener": 0, "roundTotal": 4}, {"id": "p30", "name": "รุ่งทิวา", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "isNew": false, "stackBefore": 13, "stackAfter": 15, "distBefore": 7, "distAfter": 9, "roundProctor": 0, "roundDist": 2, "roundOpener": 0, "roundTotal": 2}, {"id": "p5", "name": "ลัดดาภรณ์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 4, "roundDist": 0, "roundOpener": 0, "roundTotal": 4}, {"id": "p8", "name": "วชิรวิทย์", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0], "isNew": true, "stackBefore": 4, "stackAfter": 7, "distBefore": 1, "distAfter": 3, "roundProctor": 1, "roundDist": 2, "roundOpener": 0, "roundTotal": 3}, {"id": "p11", "name": "วชิราวุธ", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p26", "name": "วริชา", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 2, "roundDist": 0, "roundOpener": 0, "roundTotal": 2}, {"id": "p23", "name": "วรินทร", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "isNew": false, "stackBefore": 13, "stackAfter": 16, "distBefore": 5, "distAfter": 8, "roundProctor": 0, "roundDist": 3, "roundOpener": 0, "roundTotal": 3}, {"id": "p10", "name": "วีรภัทร์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p12", "name": "สกาวกวิน", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p31", "name": "สัพพัญญู", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], "isNew": false, "stackBefore": 13, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 2, "roundDist": 0, "roundOpener": 0, "roundTotal": 2}, {"id": "p14", "name": "สารัตถ์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p7", "name": "สิรินภัทร", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "isNew": true, "stackBefore": 4, "stackAfter": 7, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p13", "name": "สิริมา", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 11, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 3, "roundDist": 0, "roundOpener": 0, "roundTotal": 3}, {"id": "p25", "name": "สุภีฤทัย", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 2, "roundDist": 0, "roundOpener": 0, "roundTotal": 2}, {"id": "p28", "name": "อติกานต์", "kind": "staff", "canProctor": true, "inDistPool": true, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "isNew": false, "stackBefore": 13, "stackAfter": 15, "distBefore": 6, "distAfter": 8, "roundProctor": 0, "roundDist": 2, "roundOpener": 0, "roundTotal": 2}, {"id": "p29", "name": "อารยา", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 13, "stackAfter": 15, "distBefore": null, "distAfter": null, "roundProctor": 2, "roundDist": 0, "roundOpener": 0, "roundTotal": 2}, {"id": "p27", "name": "อิสรีย์", "kind": "staff", "canProctor": true, "inDistPool": false, "before": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "after": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], "isNew": false, "stackBefore": 12, "stackAfter": 14, "distBefore": null, "distAfter": null, "roundProctor": 2, "roundDist": 0, "roundOpener": 0, "roundTotal": 2}], "duties": [{"pid": "p3", "date": "2027-01-18", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126326", "sec": "001"}, {"pid": "p20", "date": "2027-01-18", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1307", "count": 1, "course": "126345", "sec": "001"}, {"pid": "p2", "date": "2027-01-18", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1205", "count": 1, "course": "128305", "sec": "001"}, {"pid": "p4", "date": "2027-01-18", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1207", "count": 1, "course": "128447", "sec": "001"}, {"pid": "p0", "date": "2027-01-18", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "AUD50", "count": 1, "course": "126428", "sec": "001"}, {"pid": "p3", "date": "2027-01-19", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "126211", "sec": "001"}, {"pid": "p20", "date": "2027-01-19", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "126211", "sec": "001"}, {"pid": "p1", "date": "2027-01-19", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1307", "count": 1, "course": "126351", "sec": "001"}, {"pid": "p5", "date": "2027-01-19", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "127330", "sec": "001"}, {"pid": "p7", "date": "2027-01-19", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1205", "count": 1, "course": "128304", "sec": "001"}, {"pid": "p10", "date": "2027-01-19", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1201", "count": 1, "course": "128304", "sec": "002"}, {"pid": "p11", "date": "2027-01-19", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1204", "count": 1, "course": "128306", "sec": "001"}, {"pid": "p14", "date": "2027-01-19", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126456", "sec": "001"}, {"pid": "p13", "date": "2027-01-19", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1307", "count": 1, "course": "128201", "sec": "001"}, {"pid": "p18", "date": "2027-01-19", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1201", "count": 1, "course": "128201", "sec": "002"}, {"pid": "p3", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "126303", "sec": "001"}, {"pid": "p20", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "126303", "sec": "001"}, {"pid": "p21", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1201", "count": 1, "course": "127202", "sec": "001"}, {"pid": "p12", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1205", "count": 1, "course": "127202", "sec": "001"}, {"pid": "p5", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1205", "count": 1, "course": "127202", "sec": "001"}, {"pid": "p2", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1206", "count": 1, "course": "127205", "sec": "001"}, {"pid": "p0", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1308", "count": 1, "course": "127205", "sec": "001"}, {"pid": "p4", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1308", "count": 1, "course": "127205", "sec": "001"}, {"pid": "p7", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1302", "count": 1, "course": "127318", "sec": "001"}, {"pid": "p1", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1310", "count": 1, "course": "127318", "sec": "001"}, {"pid": "p15", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1310", "count": 1, "course": "127318", "sec": "001"}, {"pid": "p10", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1309", "count": 1, "course": "128423", "sec": "001"}, {"pid": "p3", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "126324", "sec": "001"}, {"pid": "p26", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1310", "count": 1, "course": "126324", "sec": "002"}, {"pid": "p0", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126444", "sec": "001"}, {"pid": "p13", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1206", "count": 1, "course": "127339", "sec": "001"}, {"pid": "p25", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1201", "count": 1, "course": "128305", "sec": "002"}, {"pid": "p15", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1205", "count": 1, "course": "128306", "sec": "002"}, {"pid": "p11", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "AUD50", "count": 1, "course": "126101", "sec": "001"}, {"pid": "p31", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "AUD50", "count": 1, "course": "126101", "sec": "001"}, {"pid": "p29", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1310", "count": 1, "course": "126101", "sec": "002"}, {"pid": "p14", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1208", "count": 1, "course": "126101", "sec": "004"}, {"pid": "p4", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1201", "count": 1, "course": "126101", "sec": "005"}, {"pid": "p27", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1205", "count": 1, "course": "126101", "sec": "006"}, {"pid": "p1", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126101", "sec": "701"}, {"pid": "p12", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1207", "count": 1, "course": "126347", "sec": "001"}, {"pid": "p2", "date": "2027-01-22", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "126102", "sec": "001"}, {"pid": "p21", "date": "2027-01-22", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "126102", "sec": "001"}, {"pid": "p5", "date": "2027-01-22", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1307", "count": 1, "course": "126436", "sec": "001"}, {"pid": "p7", "date": "2027-01-22", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1207", "count": 1, "course": "126460", "sec": "001"}, {"pid": "p10", "date": "2027-01-22", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126461", "sec": "001"}, {"pid": "p18", "date": "2027-01-22", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "127314", "sec": "001"}, {"pid": "p8", "date": "2027-01-22", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "127314", "sec": "001"}, {"pid": "p26", "date": "2027-01-22", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1208", "count": 1, "course": "128334", "sec": "001"}, {"pid": "p0", "date": "2027-01-22", "time": "15:30-18:30", "p": "P3", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126450", "sec": "001"}, {"pid": "p13", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1201", "count": 1, "course": "127100", "sec": "001"}, {"pid": "p14", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1201", "count": 1, "course": "127100", "sec": "001"}, {"pid": "p25", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1205", "count": 1, "course": "127100", "sec": "001"}, {"pid": "p4", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1205", "count": 1, "course": "127100", "sec": "001"}, {"pid": "p29", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1310", "count": 1, "course": "127100", "sec": "001"}, {"pid": "p11", "date": "2027-01-23", "time": "08:00-10:00", "p": "P1", "role": "proctor", "room": "PSB1207", "count": 1, "course": "127100", "sec": "701"}, {"pid": "p9", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "127100", "sec": "801"}, {"pid": "p12", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "127100", "sec": "801"}, {"pid": "p27", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "AUD50", "count": 1, "course": "127100", "sec": "801"}, {"pid": "p18", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1302", "count": 1, "course": "127100", "sec": "801"}, {"pid": "p1", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "proctor", "room": "PSB1302", "count": 1, "course": "127100", "sec": "801"}, {"pid": "p5", "date": "2027-01-23", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1307", "count": 1, "course": "126330", "sec": "001"}, {"pid": "p2", "date": "2027-01-23", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1207", "count": 1, "course": "126330", "sec": "002"}, {"pid": "p17", "date": "2027-01-23", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1205", "count": 1, "course": "126330", "sec": "003"}, {"pid": "p21", "date": "2027-01-23", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126452", "sec": "001"}, {"pid": "p16", "date": "2027-01-24", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1204", "count": 1, "course": "126441", "sec": "001"}, {"pid": "p15", "date": "2027-01-24", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "127312", "sec": "001"}, {"pid": "p31", "date": "2027-01-24", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "AUD50", "count": 1, "course": "127312", "sec": "001"}, {"pid": "p19", "date": "2027-01-24", "time": "12:00-15:00", "p": "P2", "role": "proctor", "room": "PSB1207", "count": 1, "course": "128448", "sec": "001"}, {"pid": "p23", "date": "2027-01-18", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p22", "date": "2027-01-18", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p9", "date": "2027-01-18", "time": "15:30-18:30", "p": "P3", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p8", "date": "2027-01-19", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p19", "date": "2027-01-19", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p17", "date": "2027-01-19", "time": "15:30-18:30", "p": "P3", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p30", "date": "2027-01-20", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p16", "date": "2027-01-20", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p22", "date": "2027-01-20", "time": "15:30-18:30", "p": "P3", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p28", "date": "2027-01-21", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p23", "date": "2027-01-21", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p8", "date": "2027-01-21", "time": "15:30-18:30", "p": "P3", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p9", "date": "2027-01-22", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p17", "date": "2027-01-22", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p22", "date": "2027-01-22", "time": "15:30-18:30", "p": "P3", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p19", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p16", "date": "2027-01-23", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p28", "date": "2027-01-23", "time": "15:30-18:30", "p": "P3", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p23", "date": "2027-01-24", "time": "08:00-11:00", "p": "P1", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p30", "date": "2027-01-24", "time": "12:00-15:00", "p": "P2", "role": "dist", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p6", "date": "2027-01-18", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p24", "date": "2027-01-19", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p6", "date": "2027-01-20", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p24", "date": "2027-01-21", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p6", "date": "2027-01-22", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p24", "date": "2027-01-23", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}, {"pid": "p6", "date": "2027-01-24", "time": "08:00-11:00", "p": "P1", "role": "opener", "room": null, "count": 1, "course": "", "sec": ""}], "rooms": {"2027-01-18|08:00-11:00|PSB1204": [{"code": "126326", "sec": "001", "name": "Geopolitics", "room": "PSB1204", "n": 37, "full": 97, "teacher": "MATTHEW ROBSON", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126326/001"}], "2027-01-18|08:00-11:00|PSB1303": [{"code": "126326", "sec": "701", "name": "Geopolitics", "room": "PSB1303", "n": 1, "full": 12, "teacher": "MATTHEW ROBSON", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126326/701"}], "2027-01-18|12:00-15:00|PSB1307": [{"code": "126345", "sec": "001", "name": "The United States of America in the World Politics", "room": "PSB1307", "n": 28, "full": 93, "teacher": "วรรณภา ลีระศิริ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126345/001"}], "2027-01-18|12:00-15:00|PSB1205": [{"code": "128305", "sec": "001", "name": "Planning in Public Sector", "room": "PSB1205", "n": 42, "full": 100, "teacher": "วรพงศ์ ตระการศิรินนท์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128305/001"}], "2027-01-18|12:00-15:00|PSB1207": [{"code": "128447", "sec": "001", "name": "Security and Border Affairs", "room": "PSB1207", "n": 13, "full": 57, "teacher": "ฐิติวุฒิ บุญยวงศ์วิวัชร", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128447/001"}], "2027-01-18|15:30-18:30|AUD50": [{"code": "126428", "sec": "001", "name": "Thailand’s Foreign Policy", "room": "AUD50", "n": 92, "full": 53, "teacher": "กัญญณัฏฐา อิทธินิติวุฒิ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126428/001"}], "2027-01-19|08:00-11:00|AUD50": [{"code": "126211", "sec": "001", "name": "International Relations Theories", "room": "AUD50", "n": 90, "full": 52, "teacher": "นรุตม์ เจริญศรี", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126211/001"}], "2027-01-19|08:00-11:00|PSB1307": [{"code": "126351", "sec": "001", "name": "The European Union in World Politics", "room": "PSB1307", "n": 25, "full": 83, "teacher": "พฤดี หงุ่ยตระกูล", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126351/001"}], "2027-01-19|12:00-15:00|AUD50": [{"code": "127330", "sec": "001", "name": "Political Psychology", "room": "AUD50", "n": 56, "full": 32, "teacher": "ราม โชติคุต", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127330/001"}], "2027-01-19|12:00-15:00|PSB1205": [{"code": "128304", "sec": "001", "name": "Public Policy and Policy Development", "room": "PSB1205", "n": 40, "full": 95, "teacher": "พิกุล อิทธิหิรัญวงศ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128304/001"}], "2027-01-19|12:00-15:00|PSB1201": [{"code": "128304", "sec": "002", "name": "Public Policy and Policy Development", "room": "PSB1201", "n": 47, "full": 98, "teacher": "ธันยวัฒน์ รัตนสัค", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128304/002"}], "2027-01-19|12:00-15:00|PSB1204": [{"code": "128306", "sec": "001", "name": "Public Finance Administration", "room": "PSB1204", "n": 33, "full": 87, "teacher": "วรพงศ์ ตระการศิรินนท์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128306/001"}], "2027-01-19|15:30-18:30|PSB1204": [{"code": "126456", "sec": "001", "name": "International Politics of Global Health", "room": "PSB1204", "n": 28, "full": 74, "teacher": "นรุตม์ เจริญศรี", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126456/001"}], "2027-01-19|15:30-18:30|PSB1307": [{"code": "128201", "sec": "001", "name": "Thai Public Administration", "room": "PSB1307", "n": 30, "full": 100, "teacher": "พิกุล อิทธิหิรัญวงศ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128201/001"}], "2027-01-19|15:30-18:30|PSB1201": [{"code": "128201", "sec": "002", "name": "Thai Public Administration", "room": "PSB1201", "n": 48, "full": 100, "teacher": "ธันยวัฒน์ รัตนสัค", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128201/002"}], "2027-01-20|08:00-11:00|PSB1207": [{"code": "126335", "sec": "001", "name": "International Security Studies", "room": "PSB1207", "n": 11, "full": 48, "teacher": "MATTHEW ROBSON", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126335/001"}], "2027-01-20|12:00-15:00|AUD50": [{"code": "126303", "sec": "001", "name": "Research Methods for International Relations", "room": "AUD50", "n": 92, "full": 53, "teacher": "กมลพร กัญชนะ", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126303/001"}], "2027-01-20|12:00-15:00|PSB1201": [{"code": "127202", "sec": "001", "name": "Western Political Philosophy", "room": "PSB1201", "n": 48, "full": 100, "teacher": "วันพัฒน์ ยังมีวิทยา", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127202/001"}], "2027-01-20|12:00-15:00|PSB1205": [{"code": "127202", "sec": "001", "name": "Western Political Philosophy", "room": "PSB1205", "n": 31, "full": 74, "teacher": "วันพัฒน์ ยังมีวิทยา", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127202/001"}], "2027-01-20|12:00-15:00|PSB1206": [{"code": "127205", "sec": "001", "name": "Politics and Local Government", "room": "PSB1206", "n": 42, "full": 100, "teacher": "พินสุดา วงศ์อนันต์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127205/001"}], "2027-01-20|12:00-15:00|PSB1308": [{"code": "127205", "sec": "001", "name": "Politics and Local Government", "room": "PSB1308", "n": 35, "full": 83, "teacher": "พินสุดา วงศ์อนันต์", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127205/001"}], "2027-01-20|12:00-15:00|PSB1302": [{"code": "127318", "sec": "001", "name": "Social Movements and Politics of Contention", "room": "PSB1302", "n": 53, "full": 100, "teacher": "มานิตา หนูสวัสดิ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127318/001"}], "2027-01-20|12:00-15:00|PSB1310": [{"code": "127318", "sec": "001", "name": "Social Movements and Politics of Contention", "room": "PSB1310", "n": 35, "full": 67, "teacher": "มานิตา หนูสวัสดิ์", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127318/001"}], "2027-01-20|12:00-15:00|PSB1309": [{"code": "128423", "sec": "001", "name": "Human Resource Information Systems", "room": "PSB1309", "n": 41, "full": 98, "teacher": "พนม กุณาวงค์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128423/001"}], "2027-01-20|15:30-18:30|PSB1307": [{"code": "127429", "sec": "001", "name": "Republicanism", "room": "PSB1307", "n": 27, "full": 90, "teacher": "วันพัฒน์ ยังมีวิทยา", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127429/001"}], "2027-01-21|08:00-11:00|PSB1307": [{"code": "126451", "sec": "001", "name": "Cities in World Politics", "room": "PSB1307", "n": 27, "full": 90, "teacher": "นรุตม์ เจริญศรี", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126451/001"}], "2027-01-21|12:00-15:00|AUD50": [{"code": "126324", "sec": "001", "name": "International Organizations", "room": "AUD50", "n": 70, "full": 40, "teacher": "อัจฉรา บรรจงประเสริฐ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126324/001"}], "2027-01-21|12:00-15:00|PSB1310": [{"code": "126324", "sec": "002", "name": "International Organizations", "room": "PSB1310", "n": 50, "full": 96, "teacher": "กัญญณัฏฐา อิทธินิติวุฒิ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126324/002"}], "2027-01-21|12:00-15:00|PSB1204": [{"code": "126444", "sec": "001", "name": "Gender in International Relations", "room": "PSB1204", "n": 32, "full": 84, "teacher": "วรรณภา ลีระศิริ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126444/001"}], "2027-01-21|12:00-15:00|PSB1206": [{"code": "127339", "sec": "001", "name": "Politics and Government in Post-Communist Countries", "room": "PSB1206", "n": 32, "full": 76, "teacher": "สุพิชฌาย์ ปัญญา", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127339/001"}], "2027-01-21|12:00-15:00|PSB1201": [{"code": "128305", "sec": "002", "name": "Planning in Public Sector", "room": "PSB1201", "n": 45, "full": 94, "teacher": "ปฐมาวดี จงรักษ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128305/002"}], "2027-01-21|12:00-15:00|PSB1205": [{"code": "128306", "sec": "002", "name": "Public Finance Administration", "room": "PSB1205", "n": 42, "full": 100, "teacher": "ไกรวุฒิ ใจคำปัน", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128306/002"}], "2027-01-21|15:30-18:30|AUD50": [{"code": "126101", "sec": "001", "name": "Introduction to International Relations", "room": "AUD50", "n": 73, "full": 42, "teacher": "ศิรดา เขมานิฏฐาไท", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126101/001"}], "2027-01-21|15:30-18:30|PSB1310": [{"code": "126101", "sec": "002", "name": "Introduction to International Relations", "room": "PSB1310", "n": 49, "full": 94, "teacher": "เบญจมาศ นิลสุวรรณ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126101/002"}], "2027-01-21|15:30-18:30|PSB1208": [{"code": "126101", "sec": "004", "name": "Introduction to International Relations", "room": "PSB1208", "n": 18, "full": 78, "teacher": "กัญญณัฏฐา อิทธินิติวุฒิ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126101/004"}], "2027-01-21|15:30-18:30|PSB1201": [{"code": "126101", "sec": "005", "name": "Introduction to International Relations", "room": "PSB1201", "n": 43, "full": 90, "teacher": "อัจฉรา บรรจงประเสริฐ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126101/005"}], "2027-01-21|15:30-18:30|PSB1205": [{"code": "126101", "sec": "006", "name": "Introduction to International Relations", "room": "PSB1205", "n": 33, "full": 79, "teacher": "พิชญ์อาภา พิศุทธิ์เศรณี", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126101/006"}], "2027-01-21|15:30-18:30|PSB1204": [{"code": "126101", "sec": "701", "name": "Introduction to International Relations", "room": "PSB1204", "n": 38, "full": 100, "teacher": "LEE KIAN CHENG", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126101/701"}], "2027-01-21|15:30-18:30|PSB1207": [{"code": "126347", "sec": "001", "name": "South Asian Studies", "room": "PSB1207", "n": 20, "full": 87, "teacher": "อัจฉรียา สายศิลป์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126347/001"}], "2027-01-22|08:00-11:00|AUD50": [{"code": "126102", "sec": "001", "name": "Introduction to ASEAN", "room": "AUD50", "n": 76, "full": 44, "teacher": "พฤดี หงุ่ยตระกูล", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126102/001"}], "2027-01-22|08:00-11:00|PSB1307": [{"code": "126436", "sec": "001", "name": "Peace and Conflict Studies", "room": "PSB1307", "n": 25, "full": 83, "teacher": "MATTHEW ROBSON", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126436/001"}], "2027-01-22|08:00-11:00|PSB1303": [{"code": "126436", "sec": "701", "name": "Peace and Conflict Studies", "room": "PSB1303", "n": 6, "full": 75, "teacher": "MATTHEW ROBSON", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126436/701"}], "2027-01-22|09:00-12:00|PSB1306": [{"code": "127333", "sec": "001", "name": "Politics in Public Policy Process", "room": "PSB1306", "n": 6, "full": 75, "teacher": "ฉัตรทิพย์ ชัยฉกรรจ์", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127333/001"}], "2027-01-22|12:00-15:00|PSB1207": [{"code": "126460", "sec": "001", "name": "Energy Security in World Politics", "room": "PSB1207", "n": 21, "full": 91, "teacher": "กมลพร กัญชนะ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126460/001"}], "2027-01-22|12:00-15:00|PSB1204": [{"code": "126461", "sec": "001", "name": "Media, Culture and Politics in Asia", "room": "PSB1204", "n": 34, "full": 89, "teacher": "อัจฉรียา สายศิลป์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126461/001"}], "2027-01-22|12:00-15:00|AUD50": [{"code": "127314", "sec": "001", "name": "Politics and Government in Upper Northern Thailand", "room": "AUD50", "n": 81, "full": 47, "teacher": "", "teacherOptions": ["สุพิชฌาย์ ปัญญา", "พินสุดา วงศ์อนันต์"], "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127314/001"}], "2027-01-22|12:00-15:00|PSB1208": [{"code": "128334", "sec": "001", "name": "Public Choice", "room": "PSB1208", "n": 17, "full": 74, "teacher": "ไกรวุฒิ ใจคำปัน", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128334/001"}], "2027-01-22|15:30-18:30|PSB1303": [{"code": "126445", "sec": "001", "name": "Political Economy of Chinese in SEA", "room": "PSB1303", "n": 7, "full": 88, "teacher": "LEE KIAN CHENG", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126445/001"}], "2027-01-22|15:30-18:30|PSB1306": [{"code": "126445", "sec": "701", "name": "Political Economy of Chinese in SEA", "room": "PSB1306", "n": 1, "full": 12, "teacher": "LEE KIAN CHENG", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126445/701"}], "2027-01-22|15:30-18:30|PSB1204": [{"code": "126450", "sec": "001", "name": "Non-State Actors in World Politics", "room": "PSB1204", "n": 36, "full": 95, "teacher": "กมลพร กัญชนะ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126450/001"}], "2027-01-23|08:00-11:00|PSB1201": [{"code": "127100", "sec": "001", "name": "Politics in Everyday Life", "room": "PSB1201", "n": 48, "full": 100, "teacher": "", "teacherOptions": ["ณัฐพล ตันตระกูลทรัพย์", "พรชนก เรืองวีรยุทธ"], "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127100/001"}], "2027-01-23|08:00-11:00|PSB1205": [{"code": "127100", "sec": "001", "name": "Politics in Everyday Life", "room": "PSB1205", "n": 40, "full": 95, "teacher": "", "teacherOptions": ["ณัฐพล ตันตระกูลทรัพย์", "พรชนก เรืองวีรยุทธ"], "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127100/001"}], "2027-01-23|08:00-11:00|PSB1310": [{"code": "127100", "sec": "001", "name": "Politics in Everyday Life", "room": "PSB1310", "n": 52, "full": 100, "teacher": "", "teacherOptions": ["ณัฐพล ตันตระกูลทรัพย์", "พรชนก เรืองวีรยุทธ"], "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127100/001"}], "2027-01-23|08:00-10:00|PSB1207": [{"code": "127100", "sec": "701", "name": "Politics in Everyday Life", "room": "PSB1207", "n": 16, "full": 70, "teacher": "พรชนก เรืองวีรยุทธ", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127100/701"}], "2027-01-23|08:00-11:00|AUD50": [{"code": "127100", "sec": "801", "name": "Politics in Everyday Life", "room": "AUD50", "n": 173, "full": 100, "teacher": "ณิศนีญ์ ชัยประกอบวิริยะ", "teacherOptions": null, "need": 3, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127100/801"}], "2027-01-23|08:00-11:00|PSB1302": [{"code": "127100", "sec": "801", "name": "Politics in Everyday Life", "room": "PSB1302", "n": 16, "full": 30, "teacher": "ณิศนีญ์ ชัยประกอบวิริยะ", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127100/801"}], "2027-01-23|10:00-12:00|PSB1303": [{"code": "127725", "sec": "001", "name": "Politics and Conflict Resolution", "room": "PSB1303", "n": 4, "full": 50, "teacher": "ธัญณ์ณภัทร์ เจริญพานิช", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127725/001"}], "2027-01-23|12:00-15:00|PSB1307": [{"code": "126330", "sec": "001", "name": "Readings in International Relations 2", "room": "PSB1307", "n": 25, "full": 83, "teacher": "พฤดี หงุ่ยตระกูล", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126330/001"}], "2027-01-23|12:00-15:00|PSB1207": [{"code": "126330", "sec": "002", "name": "Readings in International Relations 2", "room": "PSB1207", "n": 20, "full": 87, "teacher": "เบญจมาศ นิลสุวรรณ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126330/002"}], "2027-01-23|12:00-15:00|PSB1205": [{"code": "126330", "sec": "003", "name": "Readings in International Relations 2", "room": "PSB1205", "n": 25, "full": 60, "teacher": "ปราน จินตะเวช", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126330/003"}], "2027-01-23|12:00-15:00|PSB1204": [{"code": "126452", "sec": "001", "name": "Soft Power in International Relations", "room": "PSB1204", "n": 38, "full": 100, "teacher": "พิชญ์อาภา พิศุทธิ์เศรณี", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126452/001"}], "2027-01-23|12:00-14:00|PSB1303": [{"code": "127341", "sec": "001", "name": "Data Analytics and Data Visualization for Political Science", "room": "PSB1303", "n": 6, "full": 75, "teacher": "พรชนก เรืองวีรยุทธ", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127341/001"}], "2027-01-23|15:30-18:30|AUD50": [{"code": "126449", "sec": "001", "name": "Environment and International Relations", "room": "AUD50", "n": 55, "full": 32, "teacher": "อัจฉรา บรรจงประเสริฐ", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126449/001"}], "2027-01-24|08:00-11:00|PSB1207": [{"code": "127101", "sec": "001", "name": "Introduction to Political Science", "room": "PSB1207", "n": 14, "full": 61, "teacher": "ณิศนีญ์ ชัยประกอบวิริยะ", "teacherOptions": null, "need": 0, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127101/001"}], "2027-01-24|12:00-15:00|PSB1204": [{"code": "126441", "sec": "001", "name": "International Politics during the Cold War", "room": "PSB1204", "n": 32, "full": 84, "teacher": "พิชญ์อาภา พิศุทธิ์เศรณี", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "126441/001"}], "2027-01-24|12:00-15:00|AUD50": [{"code": "127312", "sec": "001", "name": "Modern Thai State and Political Dynamics", "room": "AUD50", "n": 93, "full": 54, "teacher": "มาลินี คุ้มสุภา", "teacherOptions": null, "need": 2, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "127312/001"}], "2027-01-24|12:00-15:00|PSB1207": [{"code": "128448", "sec": "001", "name": "Governance and Development Policy", "room": "PSB1207", "n": 20, "full": 87, "teacher": "ปฐมาวดี จงรักษ์", "teacherOptions": null, "need": 1, "distHelp": null, "range": "(ไม่มีรายชื่อจริง)", "squeeze": 0, "added": false, "key": "128448/001"}]}, "problems": ["ไม่รวม 131307/701 (รอยืนยัน) และ 128700/801 (โหมดว่าง)"], "roomBldg": {}, "distBldg": {}, "unavail": [{"pid": "p3", "date": "2027-01-23", "reason": "ไม่ปฏิบัติงานเสาร์–อาทิตย์"}, {"pid": "p3", "date": "2027-01-24", "reason": "ไม่ปฏิบัติงานเสาร์–อาทิตย์"}, {"pid": "p20", "date": "2027-01-22", "reason": "แจ้งไม่ว่าง 22–24 ม.ค."}, {"pid": "p20", "date": "2027-01-23", "reason": "แจ้งไม่ว่าง 22–24 ม.ค."}, {"pid": "p20", "date": "2027-01-24", "reason": "แจ้งไม่ว่าง 22–24 ม.ค."}], "swaps": [], "clash": [], "extRooms": [], "assumptions": ["ห้อง: ใช้เฉพาะโซน PS (17 ห้อง) จากไฟล์ความจุห้อง · ไม่ใช้ PSB1101 และห้องคณะเศรษฐศาสตร์ทั้ง 4 ห้อง ตามที่สั่ง · เผื่อเว้นห้องละ 2 ที่", "จัดห้อง: ตอนใหญ่เลือกก่อน · ห้องเดียวพอ เลือกห้องที่เหลือว่างน้อยสุด · ไม่พอแยกห้องในโซนเดียว ไล่ห้องใหญ่ก่อน · เช็คการชนกันด้วยเวลาจริง (ไม่ใช่ช่วง P)", "ผู้คุมต่อห้อง = โควตา(≤10=1,≤70=2,≤150=3,>150=4) − อาจารย์ (ห้องที่มี นศ.มากสุด) − ผู้จ่ายข้อสอบ(ถ้าช่วงนั้นมีห้องเดียว)", "ไม่มีข้อมูลตารางห้อง/ห้องว่างรายครึ่งชั่วโมง จึงถือว่าห้องว่างทั้งวัน · ไม่มีข้อมูลวันไม่ว่างของคน · ธนภัทรไม่ทำเสาร์–อาทิตย์ (23–24 ม.ค.) · ณภัคสุรางค์ไม่ว่าง 22–24 ม.ค.", "ลำดับจัดคนต่อช่วง: ผู้จ่ายข้อสอบก่อน แล้วผู้คุม · 1 เวร/วัน ทุกบทบาท · โควตาเวรรอบนี้ต่อคน 2–4 (คนใหม่ไม่เกิน 3, จ่ายข้อสอบคนใหม่ไม่เกิน 2) แบ่งตามสแตค · pool จ่ายข้อสอบ 9 คน (ยืนยันแล้ว) · เปิดห้อง ชนะชล/ธีราภัณฑ์ สลับวัน", "ไม่รวม 131307/701 (รอยืนยัน) และ 128700/801 (โหมดว่าง)", "ตรวจแล้วผ่าน: ที่นั่งต่อห้อง ≤ ที่ใช้ได้ · ไม่มีห้องชนเวลา · ไม่ใช้ห้องต้องห้าม · ไม่มีใครมี >1 เวร/วัน · ผู้คุมครบทุกห้อง · ไม่มีใครในกลุ่มยกเว้นถูกจัด", "สรุป: ห้องที่ใช้ 14 ห้อง · งานคุม 69 · จ่ายข้อสอบ 20 · เปิดห้อง 7 วัน"], "teamStats": {"เวรรอบนี้ (ทุกบทบาท)": {"min": 2.0, "max": 4.0, "median": 3.0, "mean": 3.0, "sd": 0.66}, "สแตครวมก่อน": {"min": 4.0, "max": 18.0, "median": 12.0, "mean": 11.3, "sd": 2.79}, "สแตครวมหลัง": {"min": 7.0, "max": 21.0, "median": 15.0, "mean": 14.3, "sd": 2.79}, "สแตคจ่ายก่อน (pool)": {"min": 1.0, "max": 7.0, "median": 6.0, "mean": 5.0, "sd": 2.0}, "สแตคจ่ายหลัง (pool)": {"min": 3.0, "max": 9.0, "median": 8.0, "mean": 7.2, "sd": 2.04}}, "teacherFrom": "2/2569"};
+// ---------- language ----------
+let lang = 'th';
+try { if (localStorage.getItem('exam-duty-lang') === 'en') lang = 'en'; } catch (e) {}
+const EN = () => lang === 'en';
+
+const T = {
+  h1:       {th:'ตารางเวรคุมสอบกลางภาค ภาคการศึกษาที่ 2/2569', en:'Midterm Examination Duty Roster, Semester 2/2026'},
+  draft:    {th:'● ฉบับร่าง อยู่ระหว่างการตรวจสอบ', en:'● Draft, subject to confirmation'},
+  intro:    {th:'โปรดเลือกชื่อของท่านเพื่อตรวจสอบวันและช่วงเวลาที่ได้รับมอบหมาย ห้องสอบ ผู้ปฏิบัติงานร่วม และการกระจายเวรสะสมเมื่อเทียบกับบุคลากรทั้งหมด',
+             en:'Select your name to view your assigned dates and sessions, exam rooms, co-workers, and how your cumulative duties compare with all staff.'},
+  iAm:      {th:'ชื่อของท่าน', en:'Your name'},
+  showAll:  {th:'ดูภาพรวมทั้งหมด', en:'View all staff'},
+  optAll:   {th:'— ภาพรวมทั้งหมด —', en:'— Overview (all staff) —'},
+  grpStaff: {th:'พนักงาน', en:'Staff'},
+  grpTeach: {th:'อาจารย์', en:'Lecturers'},
+  mixTitle: {th:'สัดส่วนช่วงเช้า · บ่าย · เย็น', en:'Morning · Afternoon · Evening share'},
+  mixSub:   {th:'เปรียบเทียบช่วงเวลาที่ได้รับมอบหมายในรอบนี้กับภาพรวมของงานทั้งหมด หากสัดส่วนใกล้เคียงกัน แสดงว่าเวรไม่กระจุกอยู่ในช่วงใดช่วงหนึ่ง',
+             en:'Compares the sessions assigned to you this round with the overall workload. Similar proportions mean your duties are not concentrated in one session.'},
+  loadTitle:{th:'ภาระเวรของพนักงานในรอบนี้', en:'Staff duty load this round'},
+  loadSub:  {th:'นับรวมการคุมสอบ การจ่ายข้อสอบ และการเปิดห้อง (การเปิดห้องนับวันละ 1 เวร) เลือกชื่อเพื่อดูตารางของบุคคลนั้น',
+             en:'Counts proctoring, exam distribution and room opening (room opening counts as one duty per day). Select a name to view that person’s schedule.'},
+};
+const t = k => (T[k] ? T[k][lang] : k);
+
+const L = {
+  th: {
+    dow:['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'], dowFull:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],
+    mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
+    monFull:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
+    per:{P1:'เช้า',P2:'บ่าย',P3:'เย็น'},
+    role:{proctor:'คุมสอบ',dist:'จ่ายข้อสอบ',opener:'เปิดห้อง',own:'คุมสอบรายวิชาของตน'},
+    roleShort:{proctor:'คุม',dist:'จ่าย',opener:'เปิด',own:'คุม'},
+    sec:'ตอน', day:'วัน', days:'วัน', duty:'เวร', duties:'เวร', rooms:'ห้อง', pairs:'คู่', times:'ครั้ง', people:'คน',
+  },
+  en: {
+    dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], dowFull:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    monFull:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    per:{P1:'Morning',P2:'Afternoon',P3:'Evening'},
+    role:{proctor:'Proctor',dist:'Exam distribution',opener:'Room opening',own:'Proctor (own course)'},
+    roleShort:{proctor:'Proc',dist:'Dist',opener:'Open',own:'Proc'},
+    sec:'Sec', day:'day', days:'days', duty:'duty', duties:'duties', rooms:'rooms', pairs:'pairs', times:'times', people:'people',
+  }
+};
+const W = () => L[lang];
+const PERIODS = [{p:'P1',t:'08:00'},{p:'P2',t:'12:00'},{p:'P3',t:'15:30'}];
+const perName = p => W().per[p];
+const STACK_IDX = [1,2,3,4,5,6,0]; // stack columns run Mon..Sun
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dObj = s => new Date(s + 'T00:00:00');
+const dow = s => dObj(s).getDay();
+const isWE = s => [0,6].includes(dow(s));
+const dayLong = s => { const d = dObj(s), w = W();
+  return EN() ? `${w.dowFull[d.getDay()]} ${d.getDate()} ${w.monFull[d.getMonth()]} ${d.getFullYear()}`
+              : `วัน${w.dowFull[d.getDay()]}ที่ ${d.getDate()} ${w.monFull[d.getMonth()]} ${d.getFullYear()+543}`; };
+const dayShort = s => { const d = dObj(s), w = W(); return `${w.dow[d.getDay()]} ${d.getDate()} ${w.mon[d.getMonth()]}`; };
+const TITLE_RE = /^(นางสาว|นาง|นาย)/;
+const ACAD_RE = /^((?:รศ\.|ผศ\.|ศ\.|อ\.)?(?:ดร\.)?)/;
+function shortName(p){
+  const n = p.name.replace(/\s*\(.*\)\s*$/, '');
+  return p.kind === 'staff' ? n.replace(TITLE_RE, '') : n.replace(ACAD_RE, '');
+}
+function firstName(name){ return name.replace(/\s*\(.*\)\s*$/,'').replace(TITLE_RE,'').replace(ACAD_RE,'').split(/\s+/)[0]; }
+const TAG_EN = {'หัวหน้างาน':'Head of unit','เลขานุการคณะฯ':'Faculty Secretary'};
+// The sheet still carries "(หัวหน้างาน)" on people who have left the post; only show the tag for those still exempt.
+function extraTag(p){ const m = p.name.match(/\((.*)\)\s*$/); if (!m || !p.note) return ''; return EN() ? (TAG_EN[m[1]] || m[1]) : m[1]; }
+function noteText(p){
+  if (!p.note) return '';
+  if (!EN()) return p.note;
+  return /ไม่ทำเวรสอบ/.test(p.note) ? 'Exempt from exam duties (unit head / faculty secretary).' : p.note;
+}
+
+// ---------- indexes ----------
+const people = DATA.people;
+const byId = Object.fromEntries(people.map(p => [p.id, p]));
+const staff = people.filter(p => p.kind === 'staff');
+const teachers = people.filter(p => p.kind === 'teacher');
+const dutiesBy = {};
+DATA.duties.forEach(d => (dutiesBy[d.pid] ||= []).push(d));
+Object.values(dutiesBy).forEach(l => l.sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time)));
+const unavBy = {};
+DATA.unavail.forEach(u => (unavBy[u.pid] ||= new Set()).add(u.date));
+const staffDuties = DATA.duties.filter(d => d.role !== 'own');
+const staffCount = pid => (dutiesBy[pid] || []).filter(d => d.role !== 'own').length;
+const roomsAt = (date, time) => Object.entries(DATA.rooms).filter(([k]) => k.startsWith(date+'|'+time+'|')).map(([,v]) => v);
+const peopleAtRoom = (date, time, room) => DATA.duties.filter(d => d.date===date && d.time===time && d.room===room);
+const slotPeople = (date, time, role) => DATA.duties.filter(d => d.date===date && d.time===time && d.role===role).map(d => byId[d.pid]);
+const bldgOfRoom = room => (DATA.roomBldg || {})[room] || 'PS';
+const bldgOfDist = (date, time, name) => (DATA.distBldg || {})[`${date}|${time}|${name}`];
+const distFor = (date, time, room) => slotPeople(date, time, 'dist').map(x => x.name)
+  .filter(n => { const b = bldgOfDist(date, time, n); return !b || b === bldgOfRoom(room); });
+// เปิดห้องมีใบเวรต่อช่วงสอบ คนเดียวกันทั้งวันจึงมีหลายใบ — แสดงชื่อละครั้งเดียว
+const dayOpener = date => [...new Map(DATA.duties.filter(d => d.date===date && d.role==='opener').map(d => [d.pid, byId[d.pid]])).values()];
+const median = arr => { const s=[...arr].sort((a,b)=>a-b); const m=s.length>>1; return s.length? (s.length%2? s[m] : (s[m-1]+s[m])/2) : 0; };
+const staffLoads = staff.filter(p => staffCount(p.id) > 0).map(p => staffCount(p.id));
+const teamMedian = median(staffLoads);
+const examDayCount = new Set(DATA.slots.map(x => x.date)).size;
+
+// ---------- Economics-building rooms and the unstaffed room ----------
+// Rooms borrowed from the Faculty of Economics — confirmed room numbers; the Faculty supplies its own proctors (extWho).
+const econRooms = Object.keys(DATA.roomBldg || {}).filter(r => DATA.roomBldg[r] === 'EC').sort();
+function roomLabel(room){
+  if (bldgOfRoom(room) !== 'EC') return `<span class="mono">${esc(room)}</span>`;
+  const nm = (DATA.roomNames || {})[room] || {th: room, en: room};
+  return EN() ? `Faculty of Economics, ${esc(nm.en)}` : `คณะเศรษฐศาสตร์ ${esc(nm.th)}`;
+}
+const roomText = room => bldgOfRoom(room) === 'EC' ? (EN() ? 'Economics ' : 'คณะเศรษฐศาสตร์ ') + ((((DATA.roomNames || {})[room]) || {})[EN() ? 'en' : 'th'] || room) : room;
+// Rooms that still need a proctor and have nobody assigned.
+const unstaffed = Object.entries(DATA.rooms).map(([k, es]) => { const [date,time,room] = k.split('|'); return {date,time,room,es}; })
+  .filter(r => r.es.some(e => (e.need||0) > 0) && !peopleAtRoom(r.date, r.time, r.room).length && !r.es.some(e => e.distHelp));
+const unstaffedKey = new Set(unstaffed.map(r => `${r.date}|${r.time}|${r.room}`));
+// The staff proctoring in the Economics building on that day; one of them will be reassigned.
+function econStaffOn(date, time){
+  return [...new Set(DATA.duties.filter(d => d.date===date && d.time===time && d.role==='proctor' && bldgOfRoom(d.room)==='EC').map(d => byId[d.pid].name))];
+}
+const econPool = unstaffed.length ? econStaffOn(unstaffed[0].date, unstaffed[0].time) : [];
+
+function personStats(pid){
+  const ds = (dutiesBy[pid] || []);
+  const dates = [...new Set(ds.map(d => d.date))].sort();
+  const we = dates.filter(isWE).length;
+  let consec = 0;
+  for (let i=1;i<dates.length;i++) if ((dObj(dates[i]) - dObj(dates[i-1])) === 864e5) consec++;
+  const byRole = {proctor:0,dist:0,opener:0,own:0};
+  // แยกนับส่วนที่ได้มาจากการยกเวร เพื่อให้กราฟภาระเวรแสดงสีต่างกันได้
+  const bySwap = {proctor:0,dist:0,opener:0,own:0};
+  const byNew  = {proctor:0,dist:0,opener:0,own:0};
+  /* นับเฉพาะใบที่ติดธง count — กติกาการอ่านภาระเวร:
+     เปิดห้องทั้งวันนับ 1 เวร · คนกระจายที่ลงไปช่วยคุมในช่วงเดียวกันนับ 1 เวร ·
+     วันที่ได้ทั้งคุมสอบและเปิดห้องนับ 1 เวร
+     ใบที่ไม่นับยังแสดงครบในตารางและปฏิทิน ไม่ได้หายไปไหน */
+  ds.forEach(d => { if (!d.count) return;
+                    byRole[d.role]++; if (d.swapped) bySwap[d.role]++;
+                    else if (d.added) byNew[d.role]++; });
+  const total = ds.reduce((n,d) => n + (d.count||0), 0);
+  const ext = ds.filter(d => d.ext).length;
+  return {ds, dates, we, consec, byRole, bySwap, byNew, total, ext};
+}
+const extLegend = () => DATA.summary.ext
+  ? `<span class="lgrp"><span><i class="sw proctor ext"></i>${EN()?'English group schedule (already in the stack — not added again)':'ตารางภาษาอังกฤษ (นับรวมในสต๊อกแล้ว ไม่บวกซ้ำ)'}</span></span>` : '';
+const roleLegend = () => ['proctor','dist','opener'].map(r => `<span><i class="sw ${r}"></i>${W().role[r]}</span>`).join('')
+  + (DATA.summary.swaps
+      ? `<span class="lgrp">${EN()?'handed over:':'ได้จากการแลก:'}${['proctor','dist','opener']
+          .map(r => `<span><i class="sw sw-${r}"></i>${W().role[r]}</span>`).join('')}</span>`
+      : '')
+  + (DATA.summary.added
+      ? `<span class="lgrp">${EN()?'added after the draft:':'เพิ่มหลังประกาศร่าง:'}${['proctor','dist','opener']
+          .map(r => `<span><i class="sw nw-${r}"></i>${W().role[r]}</span>`).join('')}</span>`
+      : '');
+
+// ---------- tooltip ----------
+const tip = document.getElementById('tip');
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) { tip.hidden = true; return; }
+  tip.innerHTML = el.dataset.tip;
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = Math.max(8,x) + 'px'; tip.style.top = Math.max(8,y) + 'px';
+});
+document.addEventListener('pointerleave', () => tip.hidden = true);
+
+// ---------- notice ----------
+function renderNotice(){
+  const el = document.getElementById('notice');
+  const items = [];
+  /* ไม่ขึ้นคำเตือนเรื่องห้องคณะเศรษฐศาสตร์ — รอฝั่งเศรษฐศาสตร์ยืนยันเลขห้องมาเอง */
+  /* ห้องที่ตอนซึ่งเพิ่มหลังประกาศไปทับของเดิม — ต้องขึ้นให้เห็น ไม่ใช่เก็บเงียบ */
+  (DATA.clash || []).forEach(c => {
+    items.push(EN()
+      ? `Room <b>${esc(c.room)}</b> on ${esc(dayLong(c.date))}, ${esc(c.time)}, is scheduled for ${esc(c.what.join(' and '))} at once, because a section added after the draft landed in a room the draft already uses. The room for the added section will be announced separately.`
+      : `ห้อง <b>${esc(c.room)}</b> ${esc(dayLong(c.date))} เวลา ${esc(c.time)} น. ขณะนี้มี ${esc(c.what.join(' และ '))} ซ้อนกันอยู่ เพราะตอนที่เพิ่มหลังประกาศร่างไปลงห้องที่ร่างใช้อยู่แล้ว จะแจ้งห้องของตอนที่เพิ่มให้ทราบอีกครั้ง`);
+  });
+  el.hidden = !items.length;
+  el.innerHTML = `<h2 id="notice-title">${EN() ? 'Announcement' : 'ประกาศเพิ่มเติม'}</h2><ol>${items.map(i => `<li>${i}</li>`).join('')}</ol>`;
+}
+
+// ---------- picker ----------
+const sel = document.getElementById('who');
+function buildPicker(){
+  const opt = (v, txt) => `<option value="${esc(v)}">${esc(txt)}</option>`;
+  const sortTh = (a,b) => shortName(a).localeCompare(shortName(b), 'th');
+  let h = opt('all', t('optAll'));
+  h += `<optgroup label="${t('grpStaff')} (${staff.length})">` + [...staff].sort(sortTh).map(p => {
+    const tag = extraTag(p);
+    return opt(p.id, shortName(p) + (tag ? ` · ${tag}` : ''));
+  }).join('') + '</optgroup>';
+  h += `<optgroup label="${t('grpTeach')} (${teachers.length})">` + [...teachers].sort(sortTh).map(p => opt(p.id, shortName(p))).join('') + '</optgroup>';
+  sel.innerHTML = h;
+  sel.value = current;
+}
+let current = 'all';
+function select(id){
+  current = byId[id] ? id : 'all';
+  sel.value = current;
+  render();
+}
+sel.addEventListener('change', () => select(sel.value));
+document.getElementById('showAll').addEventListener('click', () => select('all'));
+
+// ---------- who panel ----------
+function tile(k, v, unit, d){ return `<div class="tile"><span class="k">${k}</span><span class="v">${v}${unit?`<small>${unit}</small>`:''}</span><span class="d">${d||'&nbsp;'}</span></div>`; }
+function renderWho(){
+  const el = document.getElementById('whoPanel'), w = W(), en = EN();
+  if (current === 'all'){
+    const s = DATA.summary;
+    el.innerHTML = `<div class="who-id"><span class="eyebrow">${en?'Viewing':'กำลังแสดง'}</span><span class="name">${en?'All staff':'ภาพรวมทั้งหมด'}</span>
+      <span class="muted small">${en?'Choose your name in “Your name” above to see only your own duties.':'โปรดเลือกชื่อของท่านในช่อง “ชื่อของท่าน” ด้านบน เพื่อแสดงเฉพาะเวรของท่าน'}</span></div>
+      <div class="tiles">
+        ${tile(en?'Exam days':'วันที่มีการสอบ', examDayCount, w.days, `${DATA.slots.length} ${en?'sessions':'ช่วงสอบ'}`)}
+        ${tile(en?'Exam rooms':'ห้องสอบที่ใช้', s.rooms, w.rooms, en?'counted per session':'นับแยกตามช่วงสอบ')}
+        ${tile(en?'Staff duties':'เวรของพนักงาน', staffDuties.length, w.duties, en?`across ${staffLoads.length} staff`:`มอบหมายแก่ ${staffLoads.length} คน`)}
+        ${tile(en?'Duties per person (median)':'เวรต่อคน (ค่ากลาง)', teamMedian, w.duties, `${en?'min':'ต่ำสุด'} ${Math.min(...staffLoads)} · ${en?'max':'สูงสุด'} ${Math.max(...staffLoads)}`)}
+      </div>`;
+    return;
+  }
+  const p = byId[current], st = personStats(current);
+  const tag = extraTag(p);
+  const kindTag = p.kind === 'staff' ? (en?'Staff':'พนักงาน') : (en?'Lecturer':'อาจารย์');
+  const id = `<div class="who-id"><span class="eyebrow">${en?'Schedule of':'ตารางของ'}</span><span class="name">${esc(p.name.replace(/\s*\(.*\)\s*$/,''))}</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${kindTag}</span>${tag?`<span class="tag">${esc(tag)}</span>`:''}${p.kind==='staff' && p.canProctor===false?`<span class="tag">${en?'Room opening only, no proctoring':'เปิดห้องได้ ไม่คุมสอบ'}</span>`:''}</div>
+    ${p.note?`<span class="muted small">${esc(noteText(p))}</span>`:''}</div>`;
+  if (p.kind === 'teacher'){
+    const secs = new Set(st.ds.map(d => d.date+d.time+d.room)).size;
+    el.innerHTML = id + `<div class="tiles">
+      ${tile(en?'Rooms (own course)':'ห้องที่คุมรายวิชาของตน', secs, w.rooms, '')}
+      ${tile(en?'Days on duty':'จำนวนวันที่ปฏิบัติหน้าที่', st.dates.length, w.days, st.dates.map(dayShort).join(', '))}
+      ${tile(en?'Weekend days':'วันเสาร์–อาทิตย์', st.we, w.days, '')}
+      ${tile(en?'Consecutive days':'วันที่ติดกัน', st.consec, w.pairs, '')}</div>`;
+    return;
+  }
+  const b = st.byRole;
+  const parts = ['proctor','dist','opener'].filter(r => b[r]).map(r => `${w.role[r]} ${b[r]}`).join(' · ');
+  const diff = st.total - teamMedian;
+  const cmp = st.total === 0 ? (en?'No duties this round':'ไม่มีเวรในรอบนี้')
+    : diff === 0 ? (en?`Equal to the median (${teamMedian})`:`เท่ากับค่ากลาง (${teamMedian})`)
+    : en ? `${Math.abs(diff)} ${diff>0?'above':'below'} the median` : `${diff>0?'มากกว่า':'น้อยกว่า'}ค่ากลาง ${Math.abs(diff)} เวร`;
+  const un = unavBy[current];
+  el.innerHTML = id + `<div class="tiles">
+    ${tile(en?'Duties this round':'เวรในรอบนี้', st.total, w.duties, `${parts || '—'}<br><b>${cmp}</b>${st.ext?`<br>${en?`+ ${st.ext} on the English group schedule (already counted in the stack)`:`+ ตารางภาษาอังกฤษอีก ${st.ext} ใบ (นับรวมในสต๊อกแล้ว)`}`:''}${p.stackAfter!=null?`<br>${en?`Cumulative ${p.stackBefore} → ${p.stackAfter}`:`สแตคสะสม ${p.stackBefore} → <b>${p.stackAfter}</b>`}`:''}`)}
+    ${tile(en?'Days on duty':'จำนวนวันที่ปฏิบัติหน้าที่', st.dates.length, w.days, st.dates.length ? (en?`of ${examDayCount} exam days`:`จาก ${examDayCount} วันที่มีการสอบ`) : '')}
+    ${tile(en?'Weekend days':'วันเสาร์–อาทิตย์', st.we, w.days, un ? (en?`Unavailable: ${[...un].map(dayShort).join(', ')}`:`แจ้งไม่สะดวก ${un.size} วัน (${[...un].map(dayShort).join(', ')})`) : (en?'weekend days on duty':'วันหยุดที่ปฏิบัติหน้าที่'))}
+    ${tile(en?'Consecutive days':'วันที่ติดกัน', st.consec, w.pairs, st.consec ? (en?'duties on back-to-back days':'มีเวรสองวันติดกัน') : (en?'no back-to-back days':'ไม่มีเวรวันติดกัน'))}</div>`;
+}
+
+// ---------- calendar ----------
+function renderCal(){
+  const days = DATA.days, w = W(), en = EN();
+  const cal = document.getElementById('cal');
+  cal.style.setProperty('--days', days.length);
+  const examCells = {};
+  DATA.slots.forEach(s => (examCells[s.date+'|'+s.p] ||= []).push(s.time));
+  const mine = current !== 'all';
+  const p = byId[current];
+  document.getElementById('calTitle').textContent = mine ? (en?'My duty calendar':'ปฏิทินเวรของท่านในรอบนี้') : (en?'Exam calendar: staff required per session':'ปฏิทินการสอบ: จำนวนพนักงานที่ต้องใช้ในแต่ละช่วง');
+  document.getElementById('calLegend').innerHTML = mine
+    ? `<span><i class="sw proctor"></i>${p.kind==='teacher'?w.role.own:w.role.proctor}</span>${p.kind==='staff'?`<span><i class="sw dist"></i>${w.role.dist}</span><span><i class="sw opener"></i>${w.role.opener}</span>`:''}<span><i class="sw none"></i>${en?'Exam, no duty for you':'มีการสอบ แต่ไม่มีเวรของท่าน'}</span>${unavBy[current]?`<span><i class="sw unav"></i>${en?'Reported unavailable':'วันที่แจ้งไม่สะดวก'}</span>`:''}`
+    : `<span class="ramp">${en?'Fewer':'น้อย'} ${[1,2,3,4,5,6].map(i=>`<i style="background:var(--s${i})"></i>`).join('')} ${en?'More':'มาก'}</span><span>${en?'Number = staff duties in that session':'ตัวเลข = จำนวนเวรของพนักงานในช่วงนั้น'}</span>`;
+  let h = '<div></div>' + days.map(d => { const o=dObj(d); return `<div class="ch${isWE(d)?' we':''}">${w.dow[o.getDay()]}<b>${o.getDate()}</b>${o.getDate()===1||d===days[0]?w.mon[o.getMonth()]:''}</div>`; }).join('');
+  const counts = {};
+  staffDuties.forEach(d => { const k=d.date+'|'+d.p; counts[k]=(counts[k]||0)+1; });
+  const maxC = Math.max(...Object.values(counts));
+  const myD = mine ? (dutiesBy[current]||[]) : [];
+  PERIODS.forEach(per => {
+    h += `<div class="rh"><b>${perName(per.p)}</b>${per.p} · ${per.t}</div>`;
+    days.forEach(d => {
+      const key = d+'|'+per.p, has = examCells[key];
+      const we = isWE(d) ? ' we' : '';
+      const un = mine && unavBy[current]?.has(d) ? ' unav' : '';
+      if (!has){ h += `<div class="cell noexam${we}${un}"></div>`; return; }
+      if (mine){
+        const ds = myD.filter(x => x.date===d && x.p===per.p);
+        if (!ds.length){ h += `<div class="cell exam${we}${un}" data-tip="${esc(dayShort(d)+' '+perName(per.p)+' ('+has.join(', ')+')<br>'+(en?'Exam scheduled, no duty for you':'มีการสอบ แต่ไม่มีเวรของท่าน'))}"></div>`; return; }
+        /* รวมเป็นแถบต่อบทบาท แต่ต้องรู้ว่าบทบาทนั้นแลกมาหรือไม่ จึงเก็บแยกเป็นคู่ */
+        const roleKeys = [...new Set(ds.map(x => (x.role==='own'?'proctor':x.role)
+          + (x.swapped?'|s':'') + (x.added?'|n':'') + (x.ext?'|e':'')))];
+        const roles = roleKeys.map(k => k.split('|')[0]);
+        const swapOf = roleKeys.map(k => k.includes('|s'));
+        const newOf = roleKeys.map(k => k.includes('|n'));
+        const extOf = roleKeys.map(k => k.includes('|e'));
+        const tipTxt = `<b>${dayShort(d)} · ${perName(per.p)}</b><br>` + ds.map(x => `${w.role[x.role]} ${x.time}${x.room?' · '+esc(roomText(x.room)):''}${x.ext?' · '+esc(x.ext):''}${x.swapped?(en?' · swapped in from '+esc(firstName(x.fromName||'')):' · ได้จากการแลกกับ '+esc(firstName(x.fromName||''))):''}`).join('<br>');
+        h += `<div class="cell${we}${un}" data-tip="${esc(tipTxt)}">${roles.map((r,ri) => `<div class="bar ${r}${swapOf[ri]?' swap':''}${newOf[ri]?' nw':''}${extOf[ri]?' ext':''}">${w.roleShort[r]}</div>`).join('')}</div>`;
+      } else {
+        const c = counts[key]||0;
+        const lvl = c ? Math.min(7, 1 + Math.round((c/maxC)*5)) : 0;
+        const ink = lvl >= 4 ? 'color:#fff' : '';
+        const rooms = has.reduce((n,tm) => n + roomsAt(d,tm).length, 0);
+        h += `<div class="cell heat${we}" style="background:${lvl?`var(--s${lvl})`:'var(--surface-2)'};${ink}" data-tip="${esc(`<b>${dayShort(d)} · ${perName(per.p)}</b><br>${has.join(', ')}<br>${rooms} ${w.rooms} · ${en?'staff':'พนักงาน'} ${c} ${w.people}`)}">${c||''}</div>`;
+      }
+    });
+  });
+  cal.innerHTML = h;
+}
+
+// ---------- weekday x period heatmap ----------
+function renderHM(){
+  const hm = document.getElementById('hm'), row = document.getElementById('distRow'), w = W(), en = EN();
+  const p = byId[current];
+  if (current !== 'all' && (p.kind === 'teacher' || !p.after)){ row.hidden = true; return; }
+  row.hidden = false;
+  let vals, adds, title, sub;
+  if (current === 'all'){
+    vals = Array(21).fill(0); adds = null;
+    staffDuties.forEach(d => { const i = STACK_IDX.indexOf(dow(d.date)); vals[i*3 + (+d.p[1]-1)]++; });
+    title = en ? 'This round by weekday and session' : 'การกระจายเวรในรอบนี้ตามวันและช่วงเวลา';
+    sub = en ? 'All staff duties this round, by day of the week and session.' : 'รวมเวรของพนักงานทั้งหมดในรอบนี้ แยกตามวันในสัปดาห์และช่วงเวลา';
+  } else {
+    /* รอบที่ไม่มีรายละเอียดสแตคสะสมรายช่อง (cellHistory=false) แสดงเฉพาะเวรของรอบนี้
+       จะได้ไม่เขียนว่าเป็นยอดสะสมทั้งที่ไม่ใช่ */
+    const hist = DATA.cellHistory !== false;
+    vals = p.after; adds = hist ? p.after.map((v,i) => v - (p.before?.[i]||0)) : null;
+    title = hist ? (en ? 'My cumulative duties by weekday' : 'เวรสะสมของท่านตามวันในสัปดาห์')
+                 : (en ? 'My duties this round by weekday' : 'เวรของท่านในรอบนี้ตามวันในสัปดาห์');
+    sub = hist
+      ? (en ? 'Large numbers are cumulative counts (earlier rounds plus this round); +n marks duties added this round. The roster uses these counts to avoid giving anyone the same slot repeatedly.'
+            : 'ตัวเลขหลักคือจำนวนครั้งสะสม (รอบก่อนหน้ารวมรอบนี้) ป้าย +n คือจำนวนที่เพิ่มในรอบนี้ ระบบใช้ตัวเลขดังกล่าวเพื่อไม่ให้ผู้ใดได้รับช่วงเวลาเดิมซ้ำ')
+      : (en ? 'Duties assigned to you in this round only, by day of the week and session.'
+            : 'เฉพาะเวรที่ท่านได้รับในรอบนี้ แยกตามวันในสัปดาห์และช่วงเวลา');
+  }
+  document.getElementById('hmTitle').textContent = title;
+  document.getElementById('hmSub').textContent = sub;
+  const max = Math.max(1, ...vals);
+  let h = '<div></div>' + STACK_IDX.map((di,i) => `<div class="ch${i>=5?' we':''}">${w.dow[di]}</div>`).join('');
+  PERIODS.forEach((per, pi) => {
+    h += `<div class="rh">${perName(per.p)}</div>`;
+    STACK_IDX.forEach((di, i0) => {
+      const i = i0*3 + pi, v = vals[i];
+      const lvl = v ? Math.min(7, 1 + Math.round((v/max)*6)) : 0;
+      const ink = lvl >= 4 ? '#fff' : 'var(--ink)';
+      const a = adds && adds[i] > 0 ? `<span class="plus">+${adds[i]}</span>` : '';
+      const lab = `<b>${w.dow[di]} ${perName(per.p)}</b><br>`;
+      const tt = adds ? lab + (en ? `Cumulative ${v}${adds[i]>0?` (this round +${adds[i]})`:''}` : `สะสม ${v} ครั้ง${adds[i]>0?` (รอบนี้ +${adds[i]})`:''}`)
+                      : lab + (en ? `${v} duties this round` : `${v} เวรในรอบนี้`);
+      h += `<div class="hcell" style="background:${lvl?`var(--s${lvl})`:'var(--empty)'};color:${ink}" data-tip="${esc(tt)}">${v||'<span style="color:var(--ink-3);font-weight:400">·</span>'}${a}</div>`;
+    });
+  });
+  hm.innerHTML = h;
+  document.getElementById('ramp').innerHTML = `0 ${[1,2,3,4,5,6,7].map(i=>`<i style="background:var(--s${i})"></i>`).join('')} ${max} ${w.times}`;
+
+  const teamP = {P1:0,P2:0,P3:0}; staffDuties.forEach(d => teamP[d.p]++);
+  const bar = (obj, label) => {
+    const tot = obj.P1+obj.P2+obj.P3 || 1;
+    return `<div class="mixrow"><span>${label}</span><div class="mixbar">${PERIODS.map(per => { const v=obj[per.p]; const pc=Math.round(v/tot*100); return v?`<span class="${per.p}" style="flex:${v}" data-tip="${esc(`${label} · ${perName(per.p)}: ${v} ${w.duties} (${pc}%)`)}">${pc>=12?pc+'%':''}</span>`:''; }).join('')}</div></div>`;
+  };
+  const leg = `<div class="legend">${PERIODS.map(per=>`<span><i class="sw ${per.p}"></i>${perName(per.p)} (${per.p})</span>`).join('')}</div>`;
+  const mix = document.getElementById('mix');
+  const allLabel = en ? 'All staff' : 'ภาพรวม';
+  if (current === 'all'){
+    const top = PERIODS.reduce((a,b)=>teamP[a.p]>=teamP[b.p]?a:b);
+    mix.innerHTML = leg + bar(teamP, allLabel) + `<p class="insight">${en?`Most duties this round fall in the ${perName(top.p).toLowerCase()} session. A larger share in this session is expected given the workload.`:`เวรในรอบนี้ส่วนใหญ่อยู่ในช่วง${perName(top.p)} หากเวรของท่านอยู่ในช่วงนี้มาก ถือเป็นไปตามสัดส่วนของงาน`}</p>`;
+    return;
+  }
+  const me = {P1:0,P2:0,P3:0}; (dutiesBy[current]||[]).forEach(d => me[d.p]++);
+  const myTot = me.P1+me.P2+me.P3;
+  let insight;
+  if (!myTot) insight = en ? 'No duties this round.' : 'ไม่มีเวรในรอบนี้';
+  else {
+    const teamTot = teamP.P1+teamP.P2+teamP.P3;
+    const top = PERIODS.map(per => ({per, d: me[per.p]/myTot - teamP[per.p]/teamTot})).reduce((a,b) => b.d > a.d ? b : a);
+    insight = top.d > 0.2
+      ? (en ? `Your duties fall in the <b>${perName(top.per.p).toLowerCase()}</b> session ${Math.round(top.d*100)} points more than the overall share.`
+            : `เวรของท่านอยู่ในช่วง<b>${perName(top.per.p)}</b>มากกว่าสัดส่วนภาพรวม ${Math.round(top.d*100)} จุด`)
+      : (en ? 'Your session mix is close to the overall workload; your duties are not concentrated in one session.'
+            : 'สัดส่วนช่วงเวลาของท่านใกล้เคียงกับภาพรวม เวรไม่ได้กระจุกอยู่ในช่วงใดช่วงหนึ่ง');
+  }
+  mix.innerHTML = leg + bar(me, en?'Mine':'ของท่าน') + bar(teamP, allLabel) + `<p class="insight">${insight}</p>`;
+}
+
+// ---------- tables ----------
+function namesHtml(list){
+  return list.filter(Boolean).map(n => esc(firstName(n))).join(', ') || '—';
+}
+function courseHtml(entries){
+  /* ชื่ออาจารย์ประจำวิชา — ถ้ามาจากเทอมก่อน (teacherGuess) บอกที่มาไว้ด้วย ไม่ปล่อยให้เข้าใจว่ายืนยันแล้ว */
+  return entries.map(e => {
+    /* ตอนที่มีอาจารย์คนเดียว = คนนั้นคุมเอง · ตอนที่มีหลายคน ยังไม่รู้ว่าใครมา จึงโชว์ทุกชื่อแล้วติดป้ายรอยืนยัน */
+    const t = e.teacher
+      ? `<span class="cn">${EN()?'Lecturer':'อาจารย์ประจำวิชา'}: ${esc(e.teacher)}</span>`
+      : (e.teacherOptions ? `<span class="cn">${EN()?'Lecturer':'อาจารย์ประจำวิชา'}: ${esc(e.teacherOptions.join(' / '))}<span class="guess">${
+          EN()?'two lecturers, to be confirmed':'มีผู้สอน 2 ท่าน รอยืนยันว่าใครมาคุม'}</span></span>` : '');
+    return `<div class="course"><b>${esc(e.code)}</b> ${W().sec} ${esc(e.sec)}<span class="cn">${esc(e.name)}</span>${t}</div>`;
+  }).join('');
+}
+const pendingMoveTag = () => `<span class="pending">${EN() ? 'Proctor to be reassigned from the Economics team (name TBA)' : 'รอมอบหมายผู้คุม 1 ท่านจากทีมคณะเศรษฐศาสตร์ (แจ้งชื่อภายหลัง)'}</span>`;
+const extRoomsAt = (date, time) => (DATA.extRooms||[]).filter(r => r.date===date && (!time || r.time===time));
+const extRoomList = (list) => list.map(r => `<span class="mono">${esc(r.room)}</span> <span class="muted">${esc(r.code)}${r.sec?' ตอน '+esc(r.sec):''}${r.n?' · '+r.n+' คน':''}${r.who.length?' · '+esc(r.who.join(', ')):''}</span>`).join('<br>');
+function renderMyTable(){
+  const el = document.getElementById('tbl'), w = W(), en = EN();
+  const p = byId[current];
+  document.getElementById('tblTitle').textContent = en ? 'My exam duty schedule' : 'ตารางเวรคุมสอบของท่าน';
+  const ds = dutiesBy[current] || [];
+  const helpRooms = Object.values(DATA.rooms).flat().filter(r => r.distHelp === p.name);
+  if (!ds.length){ el.innerHTML = `<div class="empty-note">${p.note ? esc(noteText(p)) : (en?'No exam duties this round.':'ไม่มีเวรสอบในรอบนี้')}</div>`; return; }
+  const H = en ? ['Day','Time','Role','Course / Section','Room','Students','Working with'] : ['วัน','เวลา','หน้าที่','วิชา / ตอน','ห้อง','นศ.','ผู้ปฏิบัติงานร่วม'];
+  let h = `<table class="cards"><thead><tr><th>${H[0]}</th><th>${H[1]}</th><th>${H[2]}</th><th>${H[3]}</th><th>${H[4]}</th><th class="num">${H[5]}</th><th>${H[6]}</th></tr></thead><tbody>`;
+  let lastDate = '';
+  ds.forEach(d => {
+    const we = isWE(d.date) ? ' we' : '';
+    if (d.date !== lastDate){ h += `<tr class="dayhead${we}"><td colspan="7">${dayLong(d.date)}</td></tr>`; lastDate = d.date; }
+    let course='', room='', n='', ppl='', time=d.time;
+    if (d.ext){
+      /* ตารางของอีกระบบ เรารู้แค่ที่เขาประกาศมา ไม่มีรายละเอียดห้อง/นศ.ฝั่งเรา */
+      const mates = DATA.duties.filter(x => x.ext && x.date===d.date && x.time===d.time
+                     && x.room===d.room && x.pid!==p.id && x.role===d.role).map(x => byId[x.pid].name);
+      course = `<div class="course"><b>${esc(d.course||'')}</b><span class="cn">${esc(d.ext)}</span></div>`;
+      room = d.room === 'online' ? (en?'Online':'ออนไลน์')
+             : d.room ? `<span class="mono">${esc(d.room)}</span>` : '—';
+      if (d.role === 'opener'){
+        course = `<div class="course">${en?'Open rooms for this session':'เปิดห้องสอบช่วงนี้'}<span class="cn">${esc(d.ext)}</span></div>`;
+        room = `<span class="mono">${esc([...new Set(extRoomsAt(d.date, d.time).filter(r=>r.room!=='online').map(r=>r.room))].join(', '))}</span>`;
+      }
+      ppl = mates.length ? `${en?'Co-proctors':'คุมสอบร่วม'}: ${namesHtml(mates)}` :
+            (en?'Listed on the English group schedule':'ตามตารางของกลุ่มวิชาภาษาอังกฤษ');
+    } else if (d.role === 'proctor' || d.role === 'own'){
+      const es = DATA.rooms[`${d.date}|${d.time}|${d.room}`] || [];
+      course = courseHtml(es); room = roomLabel(d.room);
+      n = es.reduce((a,e) => a + (e.n||0), 0);
+      const inRoom = peopleAtRoom(d.date, d.time, d.room).map(x => byId[x.pid].name);
+      es.forEach(e => { if (e.distHelp) inRoom.push(e.distHelp); });
+      const others = [...new Set(inRoom)].filter(x => x !== p.name);
+      ppl = `${en?'Co-proctors':'คุมสอบร่วม'}: ${namesHtml(others)}<br>${w.role.dist}: ${namesHtml(distFor(d.date, d.time, d.room))}`;
+    } else if (d.role === 'dist'){
+      const myB = bldgOfDist(d.date, d.time, p.name);
+      const rs = roomsAt(d.date, d.time).flat().filter(r => !myB || bldgOfRoom(r.room) === myB);
+      const help = helpRooms.filter(r => rs.includes(r));
+      const roomsList = [...new Set(rs.map(r=>r.room))];
+      course = `<div class="course">${en?`Deliver papers to ${roomsList.length} rooms`:`จ่ายข้อสอบ ${roomsList.length} ห้อง`}<span class="cn">${en?'Courses':'วิชา'} ${esc([...new Set(rs.map(r=>r.code))].join(', '))}</span></div>`;
+      room = roomsList.map(r => bldgOfRoom(r)==='EC' ? esc(roomText(r)) : `<span class="mono">${esc(r)}</span>`).join(', ');
+      n = rs.reduce((a,e)=>a+(e.n||0),0);
+      ppl = (help.length ? `<b>${en?'Also proctor':'ช่วยคุมห้อง'} ${esc(help.map(r=>r.room).join(', '))}</b> ${en?'with':'ร่วมกับ'} ${namesHtml(help.map(r=>r.teacher))}<br>` : '') +
+            `${w.role.opener}: ${namesHtml(dayOpener(d.date).map(x=>x.name))}`;
+    } else if (d.role === 'opener'){
+      const dayRooms = Object.entries(DATA.rooms).filter(([k]) => k.startsWith(d.date+'|')).map(([,v])=>v[0]).filter(r => bldgOfRoom(r.room) !== 'EC');
+      const times = [...new Set(DATA.slots.filter(s=>s.date===d.date).map(s=>s.time))];
+      time = `${en?'From':'เริ่ม'} ${d.time.slice(0,5)}<span class="cn small muted" style="display:block">${en?'All day':'ทั้งวัน'}: ${times.join(', ')}</span>`;
+      const uniq = [...new Set(dayRooms.map(r=>r.room))];
+      course = `<div class="course">${en?'Open exam rooms for the day':'เปิดห้องสอบตลอดวัน'}<span class="cn">${uniq.length} ${w.rooms}</span></div>`;
+      room = `<span class="mono">${esc(uniq.join(', '))}</span>`;
+      const dist = [...new Set(DATA.duties.filter(x=>x.date===d.date&&x.role==='dist').map(x=>byId[x.pid].name))];
+      ppl = `${en?'Distribution today':'ผู้จ่ายข้อสอบวันนี้'}: ${namesHtml(dist)}`;
+
+    }
+    h += `<tr><td data-l="${H[0]}">${dayShort(d.date)}</td><td data-l="${H[1]}" class="num">${time}</td><td data-l="${H[2]}"><span class="role ${d.role}${d.swapped?' swap':''}${d.added?' nw':''}${d.ext?' ext':''}">${w.role[d.role]}</span>${d.swapped?`<span class="swaptag ${d.role}">${en?'swapped in':'ได้จากการแลก'}</span><span class="swapnote">${en?'handed over by':'รับต่อจาก'} <b>${esc(firstName(d.fromName||''))}</b></span>`:''}${d.added?`<span class="newtag ${d.role}">${en?'added after the draft':'เพิ่มหลังประกาศร่าง'}</span>`:''}${d.ext?`<span class="exttag">${esc(d.ext)} · ${en?'not counted':'ไม่นับเป็นเวร'}</span>`:''}${d.pending?`<span class="pendtag">${en?'to be confirmed':'รอยืนยัน'}</span>`:''}${d.pendingWhy?`<span class="swapnote">${esc(d.pendingWhy)}</span>`:''}${d.merged?`<span class="swapnote">${en?'counted together with the duty in the same slot — not a separate duty':`นับรวมเป็นเวรเดียวกับ<b>${esc(d.merged)}</b> ไม่นับซ้ำ`}</span>`:''}</td><td data-l="${H[3]}">${course}</td><td data-l="${H[4]}">${room}</td><td data-l="${H[5]}" class="num">${n||''}</td><td data-l="" class="ppl">${ppl}</td></tr>`;
+  });
+  el.innerHTML = h + '</tbody></table>';
+}
+function renderTeamTable(){
+  const el = document.getElementById('tbl'), w = W(), en = EN();
+  document.getElementById('tblTitle').textContent = en ? 'Full exam duty schedule' : 'ตารางเวรคุมสอบทั้งหมด';
+  const entries = Object.entries(DATA.rooms).map(([k,v]) => { const [date,time,room] = k.split('|'); return {date,time,room,es:v}; })
+    .sort((a,b) => (a.date+a.time+a.es[0].code+a.es[0].sec).localeCompare(b.date+b.time+b.es[0].code+b.es[0].sec));
+  const H = en ? ['Time','Course / Section','Room','Students','Proctors','Distribution · Room opening'] : ['เวลา','วิชา / ตอน','ห้อง','นศ.','ผู้คุมสอบ','ผู้จ่ายข้อสอบ · ผู้เปิดห้อง'];
+  let h = `<table class="cards"><thead><tr><th>${H[0]}</th><th>${H[1]}</th><th>${H[2]}</th><th class="num">${H[3]}</th><th>${H[4]}</th><th>${H[5]}</th></tr></thead><tbody>`;
+  let last='';
+  entries.forEach(r => {
+    if (r.date !== last){ h += `<tr class="dayhead${isWE(r.date)?' we':''}"><td colspan="6">${dayLong(r.date)}</td></tr>`; last = r.date; }
+    const inRoom = peopleAtRoom(r.date, r.time, r.room).map(x => byId[x.pid]);
+    const tch = inRoom.filter(x => x.kind==='teacher').map(x=>x.name);
+    const s = inRoom.filter(x => x.kind==='staff').map(x=>x.name);
+    r.es.forEach(e => { if (e.distHelp) s.push(e.distHelp); });
+    const pending = unstaffedKey.has(`${r.date}|${r.time}|${r.room}`);
+    const dist = distFor(r.date, r.time, r.room);
+    const extW = [...new Set(r.es.flatMap(e => e.extWho || []))];
+    const extHtml = extW.length ? `<span class="exttag">${en ? 'Faculty of Economics proctor' : 'กรรมการคุมสอบจากคณะเศรษฐศาสตร์'}</span> ${extW.map(esc).join(', ')}` : '';
+    h += `<tr><td data-l="${H[0]}" class="num">${r.time}</td><td data-l="${H[1]}">${courseHtml(r.es)}</td><td data-l="${H[2]}">${roomLabel(r.room)}</td><td data-l="${H[3]}" class="num">${r.es.reduce((a,e)=>a+(e.n||0),0)}</td>
+      <td data-l="${H[4]}" class="ppl">${pending ? pendingMoveTag() : ''}${tch.map(x=>esc(x)).join(', ')}${tch.length&&s.length?' – ':''}${s.length ? namesHtml([...new Set(s)]) : (tch.length||pending||extW.length ? '' : '—')}${extHtml ? ((tch.length||s.length) ? '<br>' : '') + extHtml : ''}</td>
+      <td data-l="${H[5]}" class="ppl">${namesHtml(dist)} · ${namesHtml(dayOpener(r.date).map(x=>x.name))}</td></tr>`;
+  });
+  el.innerHTML = h + '</tbody></table>';
+}
+
+
+// ---------- สแตคสะสมรายคน (อิงตัวเลขจากแฟ้มสรุปของผู้ดูแล) ----------
+const TS = DATA.teamStats || {};
+const tsGet = (k) => Object.entries(TS).find(([n]) => n.startsWith(k))?.[1] || null;
+const stackers = () => DATA.people.filter(p => p.stackBefore != null);
+const distPool = () => DATA.people.filter(p => p.distBefore != null);
+const fmt1 = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
+
+function rankOf(list, p, key, highIsMore){
+  const vals = list.map(x => x[key]).sort((a,b) => b-a);
+  const rank = vals.indexOf(p[key]) + 1;
+  return {rank, n: vals.length, pct: Math.round((1 - (rank - 1) / Math.max(1, vals.length - 1)) * 100)};
+}
+function strip(list, key, me, w){
+  const vs = list.map(x => x[key]);
+  const lo = Math.min(...vs), hi = Math.max(...vs), span = Math.max(1, hi - lo);
+  const at = v => ((v - lo) / span) * 100;
+  const med = [...vs].sort((a,b)=>a-b)[Math.floor(vs.length/2)];
+  return `<div class="strip"><div class="ax"></div>`
+    + `<i class="med" style="left:${at(med)}%" title="${w.median} ${med}"></i>`
+    + list.map(x => `<i class="${x.id===me.id?' me':''}" style="left:${at(x[key])}%" title="${esc(x.name)} ${x[key]}"></i>`).join('')
+    + `<span class="lab" style="left:0">${lo}</span>`
+    + `<span class="lab" style="left:${at(med)}%">${w.median} ${med}</span>`
+    + `<span class="lab" style="left:100%">${hi}</span></div>`;
+}
+/* เส้นแนวโน้ม: ของตัวเอง เทียบกับช่วงของทั้งทีม (ต่ำสุด–สูงสุด) และค่ากลาง */
+/* ถ้าตัวเลขของตัวเองกับของค่ากลางอยู่ใกล้กันจนอ่านทับ ให้ดันบรรทัดค่ากลางออกไป */
+function nudge(yTeam, yMe, gap){
+  gap = gap || 15;
+  const d = yTeam - yMe;
+  if (Math.abs(d) >= gap) return yTeam;
+  return yMe + (d >= 0 ? gap : -gap);
+}
+function slope(me, kB, kA, sB, sA, labA, labB, w){
+  const en_ = EN();
+  const list = DATA.people.filter(x => x[kB] != null);
+  const lo = Math.min(...list.map(x => x[kB]), ...list.map(x => x[kA]));
+  const hi = Math.max(...list.map(x => x[kB]), ...list.map(x => x[kA]));
+  const W = 560, H = 190, L = 92, R = 92, T = 22, B = 34, span = Math.max(1, hi - lo);
+  const y = v => T + (H - T - B) * (1 - (v - lo) / span);
+  const mB = sB?.median ?? 0, mA = sA?.median ?? 0;
+  return `<svg class="slope" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(labA)}">
+    <polygon class="band" points="${L},${y(sB?.max??hi)} ${W-R},${y(sA?.max??hi)} ${W-R},${y(sA?.min??lo)} ${L},${y(sB?.min??lo)}"/>
+    <path class="teamline" d="M${L},${y(mB)} L${W-R},${y(mA)}"/>
+    <circle class="tdot" cx="${L}" cy="${y(mB)}" r="4"/><circle class="tdot" cx="${W-R}" cy="${y(mA)}" r="4"/>
+    <path class="meline" d="M${L},${y(me[kB])} L${W-R},${y(me[kA])}"/>
+    <circle class="dot" cx="${L}" cy="${y(me[kB])}" r="6"/><circle class="dot" cx="${W-R}" cy="${y(me[kA])}" r="6"/>
+    <text class="val" x="${L-12}" y="${y(me[kB])+5}" text-anchor="end">${me[kB]}</text>
+    <text class="val" x="${W-R+12}" y="${y(me[kA])+5}">${me[kA]}</text>
+    <text class="team" x="${L-12}" y="${nudge(y(mB), y(me[kB]))+5}" text-anchor="end">${en_?'median':'ค่ากลาง'} ${fmt1(mB)}</text>
+    <text class="team" x="${W-R+12}" y="${nudge(y(mA), y(me[kA]))+5}">${en_?'median':'ค่ากลาง'} ${fmt1(mA)}</text>
+    <text x="${L}" y="${H-10}" text-anchor="middle">${esc(labB)}</text>
+    <text x="${W-R}" y="${H-10}" text-anchor="middle">${esc(labA)}</text>
+    <text x="${L}" y="${T-6}" text-anchor="middle" style="font-size:11px">${w.teamBand}</text>
+  </svg>`;
+}
+/* ── การกระจายของตัวเอง วัน × ช่วงเวลา ────────────────────────────────
+   สามมุมของข้อมูลชุดเดียวกัน (เวรของรอบนี้ 21 ช่อง = 7 วัน × 3 ช่วง)
+     1) ภูเขา 21 ช่องเรียงติดกัน  — เห็นว่าเวรไปกองช่องไหน ช่องไหนเว้น
+     2) แยกเฉพาะช่วงเวลา P1/P2/P3 — เห็นว่าโดนเช้า บ่าย หรือเย็นมากกว่ากัน
+     3) แท่งซ้อนชั้นรายวัน        — เห็นทั้งปริมาณของวันและชั้นช่วงเวลาในวันนั้น
+   ทุกมุมเทียบกับ "เฉลี่ยต่อคนของทั้งทีม" ช่องเดียวกัน จะได้รู้ว่าหนักกว่าหรือเบากว่าเพื่อน */
+function cellTeam(){
+  const list = staff.filter(x => x.after);
+  const n = Math.max(1, list.length), sum = Array(21).fill(0);
+  list.forEach(x => x.after.forEach((v, i) => sum[i] += v));
+  return { sum, n, avg: sum.map(v => v / n) };
+}
+function mountain(mine, avg, w, en){
+  const dw = W().dow;
+  const VW = 560, H = 182, L = 24, R = 10, T = 16, B = 50;
+  const iw = (VW - L - R) / 21, max = Math.max(1, ...mine, ...avg);
+  const y = v => T + (H - T - B) * (1 - v / max), cx = i => L + iw * (i + 0.5);
+  const ridge = 'M' + avg.map((v, i) => `${cx(i)},${y(v)}`).join(' L');
+  const area = `M${cx(0)},${y(0)} L` + avg.map((v, i) => `${cx(i)},${y(v)}`).join(' L')
+             + ` L${cx(20)},${y(0)} Z`;
+  let g = '';
+  for (let d = 1; d < 7; d++) g += `<line class="sep" x1="${L+iw*3*d}" y1="${T-6}" x2="${L+iw*3*d}" y2="${H-B+18}"/>`;
+  const bars = mine.map((v, i) => {
+    if (!v) return '';
+    const bw = iw * 0.62;
+    const tt = `<b>${dw[STACK_IDX[Math.floor(i/3)]]} ${perName(PERIODS[i%3].p)}</b><br>`
+      + (en ? `you ${v} · team average ${fmt1(avg[i])} · all staff ${cellT.sum[i]}`
+            : `ของท่าน ${v} เวร · เฉลี่ยทั้งทีม ${fmt1(avg[i])} · ทั้งทีมรวม ${cellT.sum[i]}`);
+    return `<rect class="bar" x="${cx(i)-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="2" data-tip="${esc(tt)}"/>`
+         + `<text class="v" x="${cx(i)}" y="${y(v)-4}" text-anchor="middle">${v}</text>`;
+  }).join('');
+  const pLab = mine.map((v, i) => `<text x="${cx(i)}" y="${H-B+30}" text-anchor="middle">${i%3+1}</text>`).join('');
+  const dLab = STACK_IDX.map((di, d) => `<text class="d" x="${L+iw*3*(d+0.5)}" y="${H-B+46}" text-anchor="middle">${dw[di]}</text>`).join('');
+  return `<svg class="mtn" viewBox="0 0 ${VW} ${H}" role="img" aria-label="${esc(en?'duties by weekday and session':'การกระจายเวรตามวันและช่วงเวลา')}">
+    <path class="area" d="${area}"/><path class="aline" d="${ridge}"/>${g}${bars}
+    <line class="base" x1="${L}" y1="${y(0)}" x2="${VW-R}" y2="${y(0)}"/>
+    <text x="${L-6}" y="${y(max)+4}" text-anchor="end">${fmt1(max)}</text>
+    <text x="${L-6}" y="${y(0)+4}" text-anchor="end">0</text>${pLab}${dLab}</svg>`;
+}
+function periodBars(mine, avg, w, en){
+  const my = [0,0,0], tm = [0,0,0];
+  mine.forEach((v, i) => my[i%3] += v); avg.forEach((v, i) => tm[i%3] += v);
+  const max = Math.max(1, ...my, ...tm);
+  return PERIODS.map((per, i) => {
+    const tt = `<b>${perName(per.p)}</b><br>` + (en ? `you ${my[i]} · team average ${fmt1(tm[i])}`
+                                                   : `ของท่าน ${my[i]} เวร · เฉลี่ยทั้งทีม ${fmt1(tm[i])}`);
+    return `<div class="pbar"><span class="pn">${perName(per.p)}</span>
+      <span class="tr" data-tip="${esc(tt)}"><i style="width:${my[i]/max*100}%;background:var(--${per.p.toLowerCase()})"></i>
+        <b style="left:${tm[i]/max*100}%" title="${en?'team average':'เฉลี่ยทั้งทีม'} ${fmt1(tm[i])}"></b></span>
+      <span class="pv">${my[i]} <span class="muted">/ ${fmt1(tm[i])}</span></span></div>`;
+  }).join('');
+}
+function dayStack(mine, avg, w, en){
+  const dw = W().dow;
+  const tot = a => [0,1,2,3,4,5,6].map(d => a[d*3] + a[d*3+1] + a[d*3+2]);
+  const myT = tot(mine), tmT = tot(avg), max = Math.max(1, ...myT, ...tmT), PX = 104;
+  const col = (vals, d, ghost) => {
+    const t = vals[d*3] + vals[d*3+1] + vals[d*3+2];
+    const tt = `<b>${dw[STACK_IDX[d]]}</b><br>`
+      + (ghost ? (en ? 'team average ' : 'เฉลี่ยทั้งทีม ') + fmt1(t) : (en ? 'you ' : 'ของท่าน ') + fmt1(t))
+      + '<br>' + PERIODS.map((per, i) => perName(per.p) + ' ' + fmt1(vals[d*3+i])).join(' · ');
+    return `<span class="col${ghost?' ghost':''}" style="height:${t/max*PX}px" data-tip="${esc(tt)}">`
+      + PERIODS.map((per, i) => vals[d*3+i] ? `<i style="height:${vals[d*3+i]/t*100}%;background:var(--${per.p.toLowerCase()})"></i>` : '').join('')
+      + `</span>`;
+  };
+  return `<div class="cols">${[0,1,2,3,4,5,6].map(d => `<div class="cw">
+      <div class="pair" style="height:${PX}px">${col(mine,d,false)}${col(avg,d,true)}</div>
+      <span class="tot">${myT[d] || '·'}</span>
+      <span class="dn${d>=5?' we':''}">${dw[STACK_IDX[d]]}</span></div>`).join('')}</div>`;
+}
+let cellT = null;
+function renderHist(){
+  const el = document.getElementById('histPanel'), en = EN();
+  const w = en ? {median:'median', teamBand:'team range', dutiesThis:'duties'} : {median:'ค่ากลาง', teamBand:'ช่วงของทั้งทีม', dutiesThis:'เวร'};
+  const p = byId[current];
+  if (current === 'all' || !p || p.stackBefore == null){ el.hidden = true; return; }
+  el.hidden = false;
+  const sB = tsGet('สแตครวมก่อน'), sA = tsGet('สแตครวมหลัง'), sR = tsGet('เวรรอบนี้');
+  const dB = tsGet('สแตคจ่ายก่อน'), dA = tsGet('สแตคจ่ายหลัง');
+  const all = stackers();
+  const rA = rankOf(all, p, 'stackAfter'), rB = rankOf(all, p, 'stackBefore'), rR = rankOf(all, p, 'roundTotal');
+  const z = sA && sA.sd ? (p.stackAfter - sA.mean) / sA.sd : null;
+  const dRank = p.distBefore != null ? rankOf(distPool(), p, 'distAfter') : null;
+
+  document.getElementById('histTitle').textContent = en ? 'My cumulative record' : 'สแตคสะสมของฉัน';
+  document.getElementById('histSub').textContent = en
+    ? 'Cumulative figures come from the administrator\u2019s stack sheet: the total before this round and after it. Everything on this panel is measured against the other staff in the same sheet.'
+    : 'ตัวเลขสะสมมาจากหน้าภาระรายคนของผู้ดูแล คือยอดก่อนจัดรอบนี้กับยอดหลังจัด ทุกอย่างในส่วนนี้เทียบกับพนักงานคนอื่นในแฟ้มเดียวกัน';
+
+  const card = (k, v, d) => `<div class="hcard"><span class="k">${k}</span><span class="v">${v}</span><span class="d">${d||''}</span></div>`;
+  const dd = p.stackAfter - p.stackBefore;
+  let h = `<div class="hgrid">
+    ${card(en?'Cumulative before':'สแตคสะสมก่อนรอบนี้', p.stackBefore, `${en?'rank':'อันดับ'} ${rB.rank}/${rB.n}`)}
+    ${card(en?'Added this round':'เพิ่มในรอบนี้', '+' + dd, `${en?'rank':'อันดับ'} ${rR.rank}/${rR.n} · ${en?'median':'ค่ากลาง'} ${fmt1(sR?.median)}`)}
+    ${card(en?'Cumulative after':'สแตคสะสมหลังจัด', p.stackAfter, `${en?'rank':'อันดับ'} ${rA.rank}/${rA.n} · ${en?'top':'สูงกว่า'} ${rA.pct}%`)}
+    ${card(en?'Against the mean':'ห่างจากค่าเฉลี่ย', (p.stackAfter - (sA?.mean??0) >= 0 ? '+' : '') + fmt1(p.stackAfter - (sA?.mean??0)),
+           z != null ? `${fmt1(z)} sd · ${en?'mean':'เฉลี่ย'} ${fmt1(sA?.mean)}` : '')}
+  </div>`;
+
+  h += `<div class="hsec"><h3>${en?'Trend: before \u2192 after':'แนวโน้ม ก่อน \u2192 หลัง'}</h3>
+    <p class="cap">${en?'Your line against the band covering every member of staff, with the dashed line as the team median.'
+                      :'เส้นหนาคือของท่าน แถบสีคือช่วงที่ครอบคลุมพนักงานทุกคน เส้นประคือค่ากลางของทีม'}</p>
+    ${slope(p,'stackBefore','stackAfter',sB,sA, en?'after':'หลังจัด', en?'before':'ก่อนรอบนี้', w)}</div>`;
+
+  h += `<div class="hsec"><h3>${en?'Where you sit among all staff':'ตำแหน่งของท่านเทียบกับพนักงานทั้งหมด'}</h3>
+    <p class="cap">${en?'Every dot is one member of staff; the large dot is you.':'จุดเล็กคือพนักงานหนึ่งคน จุดใหญ่คือท่าน'}</p>
+    <div class="small muted">${en?'Cumulative before':'สะสมก่อนรอบนี้'}</div>${strip(all,'stackBefore',p,w)}
+    <div class="small muted" style="margin-top:6px">${en?'Cumulative after':'สะสมหลังจัด'}</div>${strip(all,'stackAfter',p,w)}
+    <div class="small muted" style="margin-top:6px">${en?'Duties this round':'เวรรอบนี้'}</div>${strip(all,'roundTotal',p,w)}</div>`;
+
+  if (dRank){
+    h += `<div class="hsec"><h3>${en?'Paper distribution (9-person pool)':'เฉพาะงานจ่ายข้อสอบ (กลุ่ม 9 คน)'}</h3>
+      <p class="cap">${en?'The distribution stack is kept separately so the same people are not sent walking every round.'
+                        :'งานจ่ายข้อสอบนับสแตคแยกต่างหาก เพื่อไม่ให้คนเดิมต้องเดินส่งทุกรอบ'}</p>
+      <div class="hgrid">
+        ${card(en?'Distribution before':'จ่ายข้อสอบสะสมก่อน', p.distBefore, `${en?'3 rounds':'สะสม 3 รอบ'}`)}
+        ${card(en?'This round':'รอบนี้', '+' + (p.distAfter - p.distBefore), '')}
+        ${card(en?'Distribution after':'จ่ายข้อสอบสะสมหลัง', p.distAfter, `${en?'rank':'อันดับ'} ${dRank.rank}/${dRank.n}`)}
+      </div>
+      ${slope(p,'distBefore','distAfter',dB,dA, en?'after':'หลังจัด', en?'before':'ก่อนรอบนี้', w)}</div>`;
+  }
+
+  const byR = [['proctor', p.roundProctor], ['dist', p.roundDist], ['opener', p.roundOpener]].filter(x => x[1]);
+  const mx = Math.max(...all.map(x => x.stackAfter));
+  h += `<div class="hsec"><h3>${en?'This round in detail':'รอบนี้แยกตามมุมต่าง ๆ'}</h3>
+    <div class="hgrid">
+      ${byR.map(([r,n]) => card(W().role[r], n, w.dutiesThis)).join('')}
+      ${card(en?'Status':'สถานะ', p.isNew ? (en?'New':'คนใหม่') : (en?'Existing':'เดิม'),
+             p.isNew ? (en?'new staff normally land on 2-4 duties a round'
+                          :'คนใหม่ที่ผ่านมามักอยู่ที่ 2-4 เวรต่อรอบ') : '')}
+    </div></div>`;
+
+  h += `<div class="hsec"><h3>${en?'Cumulative after, everyone':'สแตคสะสมหลังจัด ทุกคน'}</h3>
+    <div class="hbars">${[...all].sort((a,b) => b.stackAfter - a.stackAfter).map(x =>
+      `<div class="hbar${x.id===p.id?' me':''}"><span class="bn">${esc(shortName(x))}</span>
+        <span class="bb" style="width:${x.stackAfter/mx*100}%"></span><span class="bv">${x.stackAfter}</span></div>`).join('')}</div></div>`;
+  /* ── สามมุมของการกระจาย วัน × ช่วงเวลา ── */
+  cellT = cellTeam();
+  const mine = p.after || Array(21).fill(0), avg = cellT.avg;
+  const myTot = mine.reduce((a,b)=>a+b,0), cellsUsed = mine.filter(v=>v>0).length;
+  h += `<div class="hsec"><h3>${en?'How your duties are spread: weekday \u00d7 session':'การกระจายเวรของท่าน วัน \u00d7 ช่วงเวลา'}</h3>
+    <p class="cap">${en
+      ? `The round has 21 slots (7 days \u00d7 3 sessions). Your ${myTot} duties fall in ${cellsUsed} of them. The shaded hill is the team average for the same slot, so a bar above the hill means that slot fell to you more than to the others.`
+      : `รอบนี้มีช่องทั้งหมด 21 ช่อง (7 วัน \u00d7 3 ช่วง) เวรของท่าน ${myTot} ใบตกอยู่ ${cellsUsed} ช่อง ภูเขาจาง ๆ ด้านหลังคือค่าเฉลี่ยต่อคนของทั้งทีมในช่องเดียวกัน แท่งที่โผล่พ้นภูเขาคือช่องที่ท่านรับมากกว่าเพื่อน`}</p>
+    ${mountain(mine, avg, w, en)}
+    <div class="legend" style="margin-top:4px"><span><i class="sw" style="background:var(--accent)"></i>${en?'you':'ของท่าน'}</span><span><i class="sw" style="background:var(--accent-soft)"></i>${en?'team average per person':'เฉลี่ยต่อคนของทั้งทีม'}</span></div>
+    <h3 style="margin-top:14px">${en?'By session only':'แยกเฉพาะช่วงเวลา'}</h3>
+    <p class="cap">${en?'Morning, midday and evening added up across every day. The tick is the team average.'
+                      :'รวมทุกวันเข้าด้วยกัน เหลือแค่เช้า–บ่าย–เย็น ขีดบนแท่งคือค่าเฉลี่ยต่อคนของทั้งทีม'}</p>
+    ${periodBars(mine, avg, w, en)}
+    <h3 style="margin-top:14px">${en?'By day, stacked by session':'แต่ละวัน ซ้อนชั้นตามช่วงเวลา'}</h3>
+    <p class="cap">${en?'Left column is you, the pale one beside it is the team average for that day; the layers are the three sessions.'
+                      :'แท่งซ้ายคือของท่าน แท่งจางข้าง ๆ คือค่าเฉลี่ยต่อคนของทั้งทีมในวันนั้น ชั้นในแท่งคือช่วงเวลาทั้งสาม'}</p>
+    <div class="legend">${PERIODS.map(per=>`<span><i class="sw ${per.p}"></i>${perName(per.p)}</span>`).join('')}</div>
+    ${dayStack(mine, avg, w, en)}</div>`;
+
+  document.getElementById('histBody').innerHTML = h;
+}
+// ---------- load chart ----------
+function renderLoad(){
+  const el = document.getElementById('load'), w = W(), en = EN();
+  const rows = staff.map(p => ({p, st: personStats(p.id)})).filter(r => r.st.total > 0)
+    .sort((a,b) => b.st.total - a.st.total || shortName(a.p).localeCompare(shortName(b.p),'th'));
+  const max = Math.max(...rows.map(r => r.st.total));
+  const ticks = Array.from({length:max+1},(_,i)=>i);
+  el.classList.toggle('focus', current !== 'all' && byId[current].kind === 'staff');
+  el.innerHTML = rows.map(({p, st}) => {
+    const b = st.byRole;
+    const sw = st.bySwap;
+    /* แต่ละบทบาทแบ่งเป็นสองท่อน: ที่ระบบจัดให้ กับ ที่ได้มาจากการยกเวร
+       ถ้ารวมเป็นท่อนเดียวจะมองไม่ออกว่าภาระที่เห็นมาจากไหน */
+    const seg = ['proctor','dist','opener'].flatMap(r => {
+      const nw = st.byNew[r]||0;
+      const own = (b[r]||0) - (sw[r]||0) - nw, got = sw[r]||0, out = [];
+      if (own) out.push(`<span class="${r}" style="width:calc(${own/max*100}% - 2px)" data-tip="${esc(`${shortName(p)}<br>${w.role[r]} ${own} ${w.duties}`)}"></span>`);
+      if (nw) out.push(`<span class="${r} nw" style="width:calc(${nw/max*100}% - 2px)" data-tip="${esc(`${shortName(p)}<br>${w.role[r]} ${nw} ${w.duties} · ${en?'added after the draft':'เพิ่มหลังประกาศร่าง'}`)}"></span>`);
+      if (got) out.push(`<span class="${r} swap" style="width:calc(${got/max*100}% - 2px)" data-tip="${esc(`${shortName(p)}<br>${w.role[r]} ${got} ${w.duties} · ${en?'swapped in':'ได้จากการแลก'}`)}"></span>`);
+      return out;
+    }).join('');
+    return `<button type="button" class="lrow${p.id===current?' sel':''}" data-id="${p.id}"><span class="ln">${esc(shortName(p))}</span><span class="lb">${seg}</span><span class="lv">${st.total}</span></button>`;
+  }).join('') + `<div class="axis"><span></span><span class="ticks">${ticks.map(x=>`<span style="left:${x/max*100}%">${x}</span>`).join('')}</span><span></span></div>` +
+  `<p class="small muted" style="margin:6px 0 0">${en ? `Median ${teamMedian} duties per person · base cap ${DATA.summary.cap} duties. How duties are counted: opening rooms counts as one duty for the whole day; a distributor who also helps invigilate in the same session counts as one; invigilating and opening rooms on the same day counts as one.`
+                                                     : `ค่ากลาง ${teamMedian} เวรต่อคน · เพดานพื้นฐาน ${DATA.summary.cap} เวร · วิธีนับ: เปิดห้องทั้งวันนับ 1 เวร · ช่วงที่มีสอบห้องเดียวแล้วคนกระจายลงไปช่วยคุม นับ 1 เวร · วันที่ได้ทั้งคุมสอบและเปิดห้อง นับ 1 เวร`}</p>`;
+  el.querySelectorAll('.lrow').forEach(b => b.addEventListener('click', () => { select(b.dataset.id); document.getElementById('whoPanel').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); }));
+}
+
+function renderStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t(n.dataset.t); });
+  document.getElementById('lang-th').setAttribute('aria-pressed', String(!EN()));
+  document.getElementById('lang-en').setAttribute('aria-pressed', String(EN()));
+  document.getElementById('roleLegend1').innerHTML = roleLegend() + extLegend();
+  document.getElementById('roleLegend2').innerHTML = roleLegend();
+  const last = dObj(DATA.days.at(-1));
+  document.getElementById('roundLabel').textContent = EN()
+    ? `Midterm examinations · ${dayShort(DATA.days[0])} – ${dayShort(DATA.days.at(-1))} ${last.getFullYear()}`
+    : `รอบ ${DATA.round} · สอบ ${dayShort(DATA.days[0])} – ${dayShort(DATA.days.at(-1))} ${last.getFullYear()+543}`;
+  document.getElementById('foot').innerHTML = EN()
+    ? `<span>This roster is a draft and has not yet been confirmed. If an assignment conflicts with an essential commitment, please inform the roster administrator before the official announcement.</span><span>The cumulative totals shown in the load chart come from the administrator's stack figures; the weekday table shows this round only.</span>`
+    : `<span>ตารางนี้เป็นฉบับร่างและยังไม่ได้รับการยืนยัน หากเวรที่ได้รับมอบหมายตรงกับภารกิจที่จำเป็น โปรดแจ้งผู้ดูแลตารางก่อนการประกาศอย่างเป็นทางการ</span><span>ยอดสะสมในกราฟภาระเวรมาจากตัวเลขสแตคของผู้ดูแล ส่วนตารางวัน–ช่วงแสดงเฉพาะเวรของรอบนี้</span>`;
+  buildPicker();
+}
+
+function render(){
+  renderNotice(); renderWho(); renderCal(); renderHM(); renderHist();
+  current === 'all' ? renderTeamTable() : renderMyTable();
+  renderLoad();
+}
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem('exam-duty-lang', l); } catch(e){}
+  renderStatic(); render();
+}
+document.getElementById('lang-th').addEventListener('click', () => setLang('th'));
+document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+
+current = 'all';  // always open on the all-staff overview
+renderStatic();
+select(current);
+</script>
+
+</body></html>

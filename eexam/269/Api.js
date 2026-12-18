@@ -99,6 +99,8 @@ function apiGetState(sessionId) {
   return guardCap_('etl', function () {
     const session = sessionId || DEFAULT_SESSION;
     const dst = ssById_('DEST_SCHEDULE_ID', DEST.SCHEDULE);
+    // บันไดโควตาของรอบนี้ — อ่านครั้งเดียว ไม่ใช่อ่านซ้ำทุกแถว
+    const stateRules = optRules_(session);
 
     const runs = readSheet_(dst, 'ETL_Runs').filter(function (r) {
       return String(r.Session_ID).trim() === session;
@@ -231,7 +233,7 @@ function apiGetState(sessionId) {
                  sec: String(r.Sec), title: String(r.Course_Title || ''),
                  students: Number(r.Students || 0), date: ymd_(r.Exam_Date),
                  start: hm_(r.Start_Time), end: hm_(r.End_Time),
-                 need: quotaFor_(Number(r.Students || 0)) };
+                 need: quotaFor_(Number(r.Students || 0), stateRules.quotaTiers) };
       }),
       slotConflicts: slotConflicts.map(function (r) {
         return {
@@ -584,6 +586,41 @@ function apiMarkTourSeen(viewId, version, skipped) {
    subject = คนที่ข้อมูลเป็นของเขา (อาจไม่ใช่คนที่กด ถ้า Admin ดูแทนอยู่)
    ══════════════════════════════════════════════════════════════ */
 
+/**
+ * ภาระงาน "หลังแลก" ของคนหนึ่งในรอบหนึ่ง — ต้องติดป้ายให้ชัดว่าเป็นตัวจริงหรือตัวชั่วคราว
+ * ปิดตารางแล้ว = อ่านจาก Final_Snapshot ซึ่งตรึงไว้ตอนกดปุ่ม (นับตามกฎยุบเวรซ้อน)
+ * ยังไม่ปิด = นับใบที่ถืออยู่ตอนนี้ ซึ่งยังเปลี่ยนได้ทุกวันจนปิดตาราง
+ */
+/**
+ * อีเมล → กลุ่มของคน ('faculty' = อาจารย์ · 'support' = พนักงาน)
+ * ประเภทของคนอยู่ที่ Contacts.Type ซึ่งเป็นฐานกลางอ่านอย่างเดียว
+ * ไม่รู้จัก = 'support' เพราะคนที่ได้รับเวรจากระบบคือพนักงาน
+ */
+function groupOf_(db) {
+  const out = {};
+  readSheet_(db, 'Contacts').forEach(function (r) {
+    const e = String(r.Email || '').toLowerCase();
+    if (e) out[e] = String(r.Type || '').toLowerCase() === 'faculty' ? 'faculty' : 'support';
+  });
+  return out;
+}
+
+function actualLoad_(db, session, email, myDuties) {
+  const rows = readSheet_(db, 'Final_Snapshot').filter(function (r) {
+    return String(r.Session_ID).trim() === session &&
+           String(r.Email).toLowerCase() === email;
+  });
+  if (rows.length) {
+    let counted = 0;
+    rows.forEach(function (r) { counted += snapCount_(r.Count); });
+    return { total: counted, slips: rows.length, kind: 'final', frozen: true,
+             label: 'หลังแลก (จริง · ตรึงตอนปิดตาราง)' };
+  }
+  const live = (myDuties || []).filter(function (d) { return String(d.Status) !== 'ยกเลิก'; });
+  return { total: live.length, slips: live.length, kind: 'live', frozen: false,
+           label: 'หลังแลก (ยังไม่ปิดตาราง — ตัวเลขยังเปลี่ยนได้)' };
+}
+
 function apiGetMyData(viewAs, sessionId) {
   return guard_(function () {
     const v = resolveView_(viewAs);
@@ -624,7 +661,7 @@ function apiGetMyData(viewAs, sessionId) {
       if (String(r.Email).toLowerCase() === email) add(r.Weekday, String(r.Period), Number(r.Count || 0));
     });
     readSheet_(db, 'Locked_Snapshot').forEach(function (r) {
-      if (String(r.Email).toLowerCase() === email) add(r.Weekday, String(r.Period), 1);
+      if (String(r.Email).toLowerCase() === email) add(r.Weekday, String(r.Period), snapCount_(r.Count));
     });
 
     // ค่าเฉลี่ยทีมจากแหล่งเดียวกัน
@@ -635,12 +672,21 @@ function apiGetMyData(viewAs, sessionId) {
     });
     readSheet_(db, 'Locked_Snapshot').forEach(function (r) {
       const e = String(r.Email).toLowerCase();
-      per[e] = (per[e] || 0) + 1;
+      per[e] = (per[e] || 0) + snapCount_(r.Count);
     });
-    const people = Object.keys(per);
-    const teamAvg = people.length
-      ? Math.round(people.reduce(function (a, e) { return a + per[e]; }, 0) / people.length * 10) / 10
-      : 0;
+    /* ⭐ ค่าเฉลี่ยต้องคิด "แยกกลุ่ม" อาจารย์กับพนักงาน (มติผู้ใช้ 9 ธ.ค. 69)
+       อาจารย์มี stack ของตัวเองเหมือนกัน แต่ระบบไม่เคยจ่ายเวรเพิ่มให้อาจารย์
+       (มีแต่เวรคุมวิชาตัวเอง) ถ้าเอามาหารรวมกัน ค่าเฉลี่ยจะถูกถ่วงให้ต่ำกว่าความจริง
+       แล้วพนักงานทุกคนดูเหมือนทำงานเกินเฉลี่ยทั้งทีม */
+    const typeOf = groupOf_(db);
+    const myGroup = typeOf[email] || 'support';
+    const avgOf = function (group) {
+      const list = Object.keys(per).filter(function (e) { return (typeOf[e] || 'support') === group; });
+      if (!list.length) return 0;
+      const sum = list.reduce(function (a, e) { return a + per[e]; }, 0);
+      return Math.round(sum / list.length * 10) / 10;
+    };
+    const teamAvg = avgOf(myGroup);
 
     const mapDuty = function (d) {
       const w = dutyWindow_(d);
@@ -685,12 +731,17 @@ function apiGetMyData(viewAs, sessionId) {
                  status: String(r.Status),
                  byAdmin: String(r.By_Admin || '').toUpperCase() === 'TRUE' };
       }),
-      // stack ร่าง — ตรึงตอนล็อก ใช้ optimize รอบหน้า การยกเวรไม่แตะตัวเลขชุดนี้
+      // stack ก่อนแลก — ตรึงตอนล็อก ใช้ optimize รอบหน้า การยกเวรไม่แตะตัวเลขชุดนี้
       stack: { grid: grid, total: total, weekend: weekend, evening: evening,
                teamAvg: teamAvg, kind: 'draft',
-               label: 'stack ร่าง (ใช้จัดเวรรอบหน้า)' },
-      // งานที่ถืออยู่จริงตอนนี้หลังการยกเวร — เป็น log ให้ดู ไม่ใช้จัดเวร
-      actualLoad: { total: mine.length, label: 'ตารางงานจริงตอนนี้' }
+               group: myGroup,
+               groupLabel: myGroup === 'faculty' ? 'อาจารย์' : 'พนักงาน',
+               teamAvgNote: 'เฉลี่ยของกลุ่ม' +
+                 (myGroup === 'faculty' ? 'อาจารย์' : 'พนักงาน') +
+                 ' — คิดแยกกลุ่มเพราะระบบไม่จ่ายเวรเพิ่มให้อาจารย์',
+               label: 'ก่อนแลก (ทางการ · ใช้จัดเวรรอบหน้า)' },
+      // หลังแลก — ปิดตารางแล้วอ่านจาก Final_Snapshot · ยังไม่ปิดก็นับใบที่ถืออยู่ตอนนี้
+      actualLoad: actualLoad_(db, session, email, mine)
     };
   });
 }
@@ -741,6 +792,9 @@ function apiGetAdminData(viewAs, sessionId) {
       const c = contacts[s.email] || {};
       return {
         email: s.email, name: String(c.Name || s.email), unit: String(c.Unit || ''),
+        // กลุ่มของคน — อาจารย์วัดกับไม้บรรทัดของกลุ่มตัวเอง ห้ามเอามาเทียบกับพนักงาน
+        group: s.group || 'support',
+        groupLabel: s.group === 'faculty' ? 'อาจารย์' : 'พนักงาน',
         total: s.total,
         rounds: s.rounds,
         // ไม้บรรทัด: คนทั่วไปที่อายุงานเท่ากันควรมีเท่าไหร่
@@ -749,6 +803,12 @@ function apiGetAdminData(viewAs, sessionId) {
         gapTotal: Math.round(s.gapTotal * 10) / 10,   // ภาพรวม
         skew: s.skew,                                  // ความเบ้ของสัดส่วน วัน×ช่วง
         worstGap: s.worstGap, worstCell: s.worstCell,  // ช่องที่เบ้ที่สุด
+        /* ธงความเบ้วัดเฉพาะพนักงาน (ผู้ดูแลยืนยัน 2026-12-11)
+           อาจารย์มีแต่เวรคุมวิชาตัวเอง 1–2 ใบ "รูปร่าง" ของสัดส่วน 7×3 จึงไม่มีความหมาย
+           และระบบไม่เคยจ่ายเวรเพิ่มให้อาจารย์อยู่แล้ว ติดธงไปก็ไม่มีอะไรให้แก้
+           คิดที่เซิร์ฟเวอร์ ไม่ใช่ที่หน้าจอ — ไม่งั้นเกณฑ์จะมีสองที่แล้วเพี้ยนไม่พร้อมกัน */
+        skewWatched: s.group !== 'faculty',
+        skewFlag: s.group !== 'faculty' && Math.abs(s.worstGap || 0) >= OPT_SKEW_FLAG_GAP,
         fairIndex: s.fairIndex,
         isNew: s.isNew,
         byCell: s.byCell, gapCell: s.gapCell,          // 7×3 ใช้วาดตารางวัน×ช่วง
@@ -765,9 +825,14 @@ function apiGetAdminData(viewAs, sessionId) {
       return String(r.Session_ID).trim() === session;
     })[0] || null;
 
+    let optInput = null;
+    try { optInput = optInputStatus_(session); }
+    catch (e) { Logger.log('optInputStatus_ skipped: ' + e.message); }
+
     return {
       session: session,
       sessionStatus: sessRow ? String(sessRow.Status || '') : '',
+      optInput: optInput,
       confirmDeadline: sessRow ? String(sessRow.Confirm_Deadline || '') : '',
       swapDeadline: sessRow ? String(sessRow.Swap_Deadline || '') : '',
       slots: slots.map(function (r) {
@@ -798,8 +863,12 @@ function apiGetAdminData(viewAs, sessionId) {
       }),
       stack: stackRows,
       fairness: {
-        teamRate: built.teamRate,
-        graceRounds: OPT.NEWCOMER_GRACE_ROUNDS,
+        teamRate: built.teamRate,            // ไม้บรรทัดของพนักงาน — ตัวที่ optimizer ใช้
+        facultyRate: built.facultyRate,      // ไม้บรรทัดของอาจารย์ คนละชุดกัน
+        staffCount: built.staffCount,
+        facultyCount: built.facultyCount,
+        graceRounds: OPT.NEWCOMER_GRACE_ROUNDS,   // ใช้ติดป้ายคนใหม่เท่านั้น ไม่ใช่เพดาน
+        newcomerOkRange: OPT.NEWCOMER_OK_RANGE,  // ช่วงอ้างอิงจากข้อมูลจริง ไม่ได้บังคับ
         weights: OPT.FAIR_WEIGHT,
         // สัดส่วนงานจริงของแต่ละช่อง — ตัวตั้งของการ normalize
         shares: built.shares.cell,

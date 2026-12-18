@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path');
 let src = fs.readFileSync(path.join(__dirname, '..', 'Optimizer.js'), 'utf8');
 const keep = ['const OPT = {', 'function cellKey_', 'function supplyShares_', 'function gapOf_',
               'function attachGaps_', 'function fairIndex_', 'function teamMedianRate_',
-              'function capFor_', 'function pickScore_', 'function perPersonCap_'];
+              'function capFor_', 'function spreadExcess_', 'function spreadScore_', 'function pickScore_', 'function perPersonCap_'];
 let out = '';
 for (const k of keep) {
   let i = src.indexOf(k);
@@ -127,6 +127,17 @@ slots.forEach(ctx => {
 console.log('\n  จ่ายเวร ' + slots.length + ' ใบ / คน ' + team.length + ' · เพดานพื้นฐาน ' + baseCap);
 team.forEach(p => console.log('    ' + p.name.padEnd(9) + ' ได้ ' + String(got[p.name]).padStart(2) +
   ' ใบ (เพดาน ' + capFor_(p, baseCap) + ')' + (p.rounds < GRACE ? '  ← คนใหม่' : '')));
+
+/* ── คนใหม่ไม่มีเพดานพิเศษแล้ว — ต้องได้เพดานเท่ากับคนเก่า ── */
+console.log('\n── ทดสอบ: คนใหม่ใช้เพดานเดียวกับทุกคน ──');
+const newbies = team.filter(p => p.rounds < GRACE);
+const oldHands = team.filter(p => p.rounds >= GRACE);
+check(newbies.every(n => oldHands.every(o => capFor_(n, baseCap) === capFor_(o, baseCap))),
+      'เพดานของคนใหม่เท่ากับคนเก่า (ไม่ล็อกว่าคนใหม่ต้องได้เท่าไหร่)');
+const OKR = OPT.NEWCOMER_OK_RANGE;
+newbies.forEach(p => console.log('    ' + p.name.padEnd(9) + ' ได้ ' + got[p.name] +
+  ' ใบ · ช่วงอ้างอิง ' + OKR.min + '-' + OKR.max +
+  (got[p.name] >= OKR.min && got[p.name] <= OKR.max ? ' (อยู่ในช่วง)' : ' (นอกช่วง — ไม่ถือว่าผิด)')));
 /* ── 5) ต้องลู่เข้าหากัน ไม่ใช่กระจายเท่ากันในรอบเดียว ──
    การที่คนหนึ่งได้ 8 อีกคนได้ 2 ในรอบเดียว ไม่ใช่ความไม่เป็นธรรม
    แต่คือระบบกำลังแก้ความเหลื่อมล้ำที่สะสมมาจากรอบก่อน ๆ

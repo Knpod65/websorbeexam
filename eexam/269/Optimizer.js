@@ -13,6 +13,14 @@
    A) ค่าคงที่ของกติกา
    ══════════════════════════════════════════════════════════════ */
 
+/**
+ * ธงเตือน "สัดส่วนเบ้" ขึ้นเมื่อช่องที่เบ้ที่สุดต่างจากไม้บรรทัดเกินกี่ใบ
+ * ⚠️ ใช้กับ "พนักงาน" เท่านั้น (ผู้ดูแลยืนยัน 2026-12-11) — อาจารย์มีแต่เวรคุมวิชาตัวเอง 1–2 ใบ
+ *    รูปร่างของสัดส่วน 7 วัน × 3 ช่วงจึงไม่มีความหมาย และระบบไม่เคยจ่ายเวรเพิ่มให้อาจารย์
+ *    ติดธงไปก็ไม่มีอะไรให้แก้ · ตัวกรองอยู่ที่ Api.js (skewWatched / skewFlag) ที่เดียว
+ */
+const OPT_SKEW_FLAG_GAP = 1.5;
+
 const OPT = {
   /**
    * เผื่อที่นั่งว่างต่อห้อง — หักออกจาก Exam_Capacity ตรง ๆ
@@ -39,8 +47,20 @@ const OPT = {
    */
   NEWCOMER_PRIOR_ROUNDS: 2,
 
-  /** กี่รอบแรกที่ถือว่ายังใหม่ — ช่วงนี้ห้ามเกินค่าเฉลี่ยของรอบเด็ดขาด */
+  /** กี่รอบแรกที่ถือว่ายังใหม่ — ใช้ติดป้ายในรายงานเท่านั้น ไม่ใช่เพดานอีกแล้ว */
   NEWCOMER_GRACE_ROUNDS: 2,
+
+  /**
+   * ⭐ คนใหม่ไม่มีเพดานพิเศษแล้ว
+   * เดิม: คนใหม่ห้ามเกินเพดานพื้นฐาน (คนเก่าเกินได้ 1 ใบ) — เป็นกฎแข็งที่กำหนดว่า
+   *       คนใหม่ "ต้องได้เท่าไหร่" ซึ่งไปขวางเงื่อนไขอื่นและทำให้บางช่วงจัดคนไม่ครบ
+   * ตอนนี้: คนใหม่เดินตามเงื่อนไขเดียวกับทุกคน จะได้กี่ใบก็ได้ตามที่เงื่อนไขพาไป
+   *       ความเป็นธรรมของเขามาจาก NEWCOMER_PRIOR_ROUNDS (เริ่มที่ค่ากลางทีม ไม่ใช่ศูนย์)
+   *       ไม่ใช่จากการล็อกตัวเลข
+   * ช่วงนี้คือ "ช่วงที่จากการศึกษาข้อมูลจริงแล้วออกมาโอเค" ไว้ใช้อ่านผลเฉย ๆ
+   * ไม่ได้บังคับ ไม่ได้เตือน ออกนอกช่วงนี้ไม่ถือว่าผิด
+   */
+  NEWCOMER_OK_RANGE: { min: 2, max: 4 },
 
   /**
    * น้ำหนักของแต่ละแกนตอนเลือกคน — ทุกแกนอยู่ในหน่วย "จำนวนใบ" เท่ากันแล้ว
@@ -398,7 +418,9 @@ function mergeFacultySections_(sections, rooms) {
 
 /**
  * โควตาผู้คุมรวมของห้องหนึ่ง — นับจาก "จำนวนคนในห้อง" (นักศึกษาในห้องนั้น)
- * ใช้ quotaFor_() จาก Schema.js  ≤10→1  ≤70→2  ≤150→3  151+→4
+ * ใช้ quotaFor_() จาก Schema.js — บันไดตั้งต้น ≤10→1  ≤70→2  ≤150→3  151+→4
+ * บันไดนี้แอดมินแก้ได้จากหน้าตั้งค่า (ชีต Opt_Settings · คีย์ quota.tiers)
+ * ส่ง tiers เข้ามา = ใช้บันไดของรอบนั้น · ไม่ส่ง = ใช้บันไดมาตรฐาน
  *
  * อาจารย์เจ้าของวิชานับเข้าโควตาได้เฉพาะห้องที่เขาอยู่จริงเท่านั้น
  * ห้องที่แยกออกไปไม่มีอาจารย์ จึงต้องใช้พนักงานเต็มโควตาของห้องนั้น
@@ -407,9 +429,10 @@ function mergeFacultySections_(sections, rooms) {
  * @param {number} studentsInRoom จำนวนนักศึกษาในห้องนี้
  * @param {number} nTeachers      อาจารย์ที่อยู่ในห้องนี้จริง ๆ (0 หรือ 1 ตามปกติ)
  * @param {number} nDistHelping   ผู้จ่ายข้อสอบที่นับเป็นผู้คุมในห้องนี้ได้ (0 หรือ 1)
+ * @param {Array}  [tiers]        บันไดโควตาของรอบนี้ — เว้นไว้ = บันไดมาตรฐาน
  */
-function staffNeeded_(studentsInRoom, nTeachers, nDistHelping) {
-  const quota = quotaFor_(studentsInRoom);
+function staffNeeded_(studentsInRoom, nTeachers, nDistHelping, tiers) {
+  const quota = quotaFor_(studentsInRoom, tiers);
   return Math.max(0, quota - Number(nTeachers || 0) - Number(nDistHelping || 0));
 }
 
@@ -614,13 +637,13 @@ function teamMedianRate_(people) {
 }
 
 /**
- * เพดานของคนคนนี้ในรอบนี้
- * คนใหม่ในช่วงรอบแรก ๆ ห้ามเกินค่าเฉลี่ยของรอบเด็ดขาด
- * ส่วนคนเก่ายอมให้เกินได้ 1 ใบ เมื่อจำเป็นจริง ๆ (ไม่งั้นบางช่วงจะจัดคนไม่ครบ)
+ * เพดานของคนคนนี้ในรอบนี้ — เท่ากันทุกคน ไม่แยกคนใหม่คนเก่า
+ * ยอมให้เกินเพดานพื้นฐานได้ 1 ใบ เมื่อจำเป็นจริง ๆ (ไม่งั้นบางช่วงจะจัดคนไม่ครบ)
+ * คนใหม่ไม่ถูกล็อกตัวเลขไว้แล้ว เขาจะได้กี่ใบก็ได้ตามเงื่อนไขที่เหลือ
+ * (ดู OPT.NEWCOMER_OK_RANGE — เป็นช่วงอ้างอิงจากข้อมูลจริง ไม่ใช่กฎ)
  */
 function capFor_(st, baseCap) {
-  const isNew = Number(st.rounds || 0) < Number(OPT.NEWCOMER_GRACE_ROUNDS || 0);
-  return isNew ? Number(baseCap || 0) : Number(baseCap || 0) + 1;
+  return Number(baseCap || 0) + 1;
 }
 
 /**
@@ -702,6 +725,11 @@ function pickScore_(st, ctx) {
     + spreadScore_(ctx.mineOther, ctx.otherShares, ctx.weekday, ctx.period) * OPT.SPREAD.OTHER;
 
   let penalty = 0;
+  /* ctx.consecutiveDay = ข้อเท็จจริง (เมื่อวาน/พรุ่งนี้เขามีเวรไหม) · avoidConsecutiveDay = นโยบายของรอบ
+     แยกกันไว้เพื่อให้ตัวเลขที่บันทึกยังจริงแม้ปิดค่าปรับ · ปิดได้ที่กติการอบ key penalty.consecutiveDay = FALSE
+     ไม่ได้ส่งมา (เช่น เรียกตรงจากเทสต์เก่า) = เปิด ตามค่าตั้งต้น */
+  const avoidConsec = ctx.avoidConsecutiveDay !== false;
+  const consecDay = !!ctx.consecutiveDay && avoidConsec;
   if (ctx.adjacentSameDay) penalty += OPT.PENALTY.ADJACENT_PERIOD_SAME_DAY;
   // ครบโควตาบทบาทของรอบนี้แล้ว — ถอยไปให้คนที่ยังไม่ครบก่อน
   if (ctx.roleQuota) {
@@ -725,8 +753,8 @@ function pickScore_(st, ctx) {
     if (ctx.consecutiveWeekend) penalty += OPT.PENALTY.CONSECUTIVE_WEEKEND;
     // วันติดกันแบบข้ามเข้า/ออกวันหยุด (ศ.→ส. หรือ อา.→จ.) ยังคิดตามปกติ
     // แต่เสาร์ชนอาทิตย์ไม่คิดซ้ำ เพราะคิดไปแล้วที่ WEEKEND_SAME_BLOCK
-    if (ctx.consecutiveDay && !ctx.weekendSameBlock) penalty += OPT.PENALTY.CONSECUTIVE_DAY;
-  } else if (ctx.consecutiveDay) {
+    if (consecDay && !ctx.weekendSameBlock) penalty += OPT.PENALTY.CONSECUTIVE_DAY;
+  } else if (consecDay) {
     penalty += OPT.PENALTY.CONSECUTIVE_DAY;
   }
   // เย็นเมื่อวาน → เช้าวันนี้ (หรือเย็นวันนี้ → เช้าพรุ่งนี้) พักไม่ถึง 14 ชม.
@@ -737,6 +765,80 @@ function pickScore_(st, ctx) {
   }
   return score + penalty;
 }
+
+/**
+ * ⭐ กฎนับ "ภาระเวร" — ใบเวรไหนนับเข้า stack บ้าง (ฟังก์ชันบริสุทธิ์ มีเทสต์คุม)
+ *
+ * เวรทุกใบยังอยู่ครบและยังแสดงผลครบ — ที่ทำตรงนี้คือทำเครื่องหมายว่าใบไหน "นับ"
+ * ห้ามให้เวรหายเพื่อให้ตัวเลขสวย ใบที่ยุบต้องบอกได้ว่ายุบรวมกับใบไหน
+ *
+ * กติกา (ผู้ใช้ยืนยัน 2 ต.ค. 69 · ตรงกับ _output/build_frozen.py ขั้น ④):
+ *   ก. เปิดห้อง = วันละ 1 เวร ไม่ว่าวันนั้นมีสอบกี่ช่วง — นับที่ใบของช่วงแรกสุดของวัน
+ *   ข. ช่วงเดียวกันได้ทั้งจ่ายข้อสอบและคุมสอบ (ห้องเดียวในโซน) = ยังนับ 1 เวร
+ *   ค. วันเดียวกันทั้งคุมสอบและเปิดห้อง = นับ 1 เวร (ใบเปิดห้องไม่นับเพิ่ม)
+ *
+ * เวร "อาจารย์คุมวิชาตนเอง" นับ 1 เหมือนกัน เพราะอาจารย์มี stack ของตัวเอง
+ * (ผู้ใช้ยืนยัน 9 ธ.ค. 69) — แต่ค่าเฉลี่ย/ธงเตือนต้องคิดแยกกลุ่มจากพนักงาน
+ * ⚠️ ต่างจาก build_frozen.py ที่ตั้งใบอาจารย์เป็น 0 เพราะกราฟนั้นเป็นกราฟภาระ "พนักงาน" ล้วน
+ *
+ * @param {Array} slips [{ key, email, date, start, role }] — key คืออะไรก็ได้ที่ไม่ซ้ำ
+ * @return {Object} key → { count: 1|0, note: string }
+ */
+/** อ่านคอลัมน์ Count ของ snapshot — ว่าง = 1 (แถวที่เขียนไว้ก่อนมีคอลัมน์นี้) */
+function snapCount_(v) {
+  if (v === '' || v === null || v === undefined) return 1;
+  return Number(v) ? 1 : 0;
+}
+
+function countDutyLoad_(slips) {
+  const out = {};
+  const byDay = {};
+  (slips || []).forEach(function (s) {
+    out[s.key] = { count: 1, note: '' };
+    const k = String(s.email || '').toLowerCase() + '|' + String(s.date || '');
+    (byDay[k] = byDay[k] || []).push(s);
+  });
+
+  Object.keys(byDay).forEach(function (dayKey) {
+    const rows = byDay[dayKey];
+
+    // ข. ช่วงเดียวกัน ถ้ามีใบจ่ายข้อสอบอยู่ ใบคุมสอบของช่วงนั้นไม่นับซ้ำ
+    const bySlot = {};
+    rows.forEach(function (s) {
+      const k = String(s.start || '');
+      (bySlot[k] = bySlot[k] || []).push(s);
+    });
+    Object.keys(bySlot).forEach(function (slotKey) {
+      const slot = bySlot[slotKey];
+      const hasDist = slot.some(function (s) { return s.role === 'จ่ายข้อสอบ'; });
+      if (!hasDist) return;
+      slot.forEach(function (s) {
+        if (s.role !== 'คุมสอบ') return;
+        out[s.key].count = 0;
+        out[s.key].note = 'นับรวมเป็นเวรเดียวกับใบจ่ายข้อสอบช่วงเดียวกัน';
+      });
+    });
+
+    // ก.+ค. เปิดห้องยุบเหลือวันละ 1 ใบ และถ้าวันนั้นมีเวรอื่นที่นับอยู่แล้ว ไม่นับเพิ่ม
+    const openers = rows.filter(function (s) { return s.role === 'เปิดห้อง'; })
+      .sort(function (a, b) { return String(a.start || '') < String(b.start || '') ? -1 : 1; });
+    if (!openers.length) return;
+    for (let i = 1; i < openers.length; i++) {
+      out[openers[i].key].count = 0;
+      out[openers[i].key].note = 'นับรวมเป็นเวรเดียวกับใบเปิดห้องใบแรกของวัน';
+    }
+    const otherCounted = rows.some(function (s) {
+      return s.role !== 'เปิดห้อง' && out[s.key].count;
+    });
+    if (otherCounted) {
+      out[openers[0].key].count = 0;
+      out[openers[0].key].note = 'นับรวมเป็นเวรเดียวกับเวรอื่นในวันเดียวกัน';
+    }
+  });
+
+  return out;
+}
+
 
 /**
  * อ่านสต๊อกของทุกคนจาก baseline + ร่างที่ล็อกแล้ว ให้อยู่ในรูปที่ pickScore_ ใช้ได้
@@ -777,7 +879,10 @@ function buildStacks_(session, roleFilter) {
   });
   readSheet_(db, 'Locked_Snapshot').forEach(function (r) {
     if (roleFilter && String(r.Role || '') !== roleFilter) return;
-    add(r.Email, Number(r.Weekday || 0), String(r.Period), 1, String(r.Session_ID || ''));
+    // Count = 0 คือใบที่ยุบรวมกับใบอื่นไปแล้ว (กฎภาระเวรใน countDutyLoad_) ยังอยู่ในชีตแต่ไม่นับ
+    // ว่าง = 1 เพื่อรองรับแถวที่เขียนไว้ก่อนมีคอลัมน์นี้
+    add(r.Email, Number(r.Weekday || 0), String(r.Period),
+        snapCount_(r.Count), String(r.Session_ID || ''));
   });
 
   // ทุกคนที่ active อยู่ ต้องมีแถวของตัวเอง แม้ไม่เคยได้เวรเลย
@@ -804,13 +909,33 @@ function buildStacks_(session, roleFilter) {
     per[e].isNew = per[e].rounds < Number(OPT.NEWCOMER_GRACE_ROUNDS || 0);
   });
 
-  const list = Object.keys(per).map(function (e) { return per[e]; });
-  const teamRate = teamMedianRate_(list);
+  /* ⭐ ไม้บรรทัดคิดจาก "พนักงาน" เท่านั้น (มติผู้ใช้ 9 ธ.ค. 69: คิดแยกกลุ่ม)
+     ตั้งแต่ Locked_Snapshot เก็บเวรอาจารย์คุมวิชาตนเองด้วย อาจารย์จึงมีแถวใน per
+     คนละ 1–2 ใบต่อรอบ ถ้าเอามาหาค่ากลางรวมกัน median ของทีมจะถูกถ่วงให้ต่ำลง
+     แล้ว ref ของพนักงานทุกคนจะเพี้ยนไปทั้งระบบ — นี่กระทบการเลือกคนจริง ไม่ใช่แค่หน้าจอ
+     (ไม่มีชีต Contacts / อ่านไม่ได้ = ถือเป็นพนักงานทั้งหมด = พฤติกรรมเดิมเป๊ะ) */
+  const groupBy = {};
+  try {
+    readSheet_(db, 'Contacts').forEach(function (r) {
+      const e = String(r.Email || '').toLowerCase();
+      if (e) groupBy[e] = String(r.Type || '').toLowerCase() === 'faculty' ? 'faculty' : 'support';
+    });
+  } catch (e) { Logger.log('buildStacks_ อ่าน Contacts ไม่ได้ ถือว่าเป็นพนักงานทั้งหมด: ' + e.message); }
 
-  // สัดส่วนงานที่มีจริงของแต่ละช่อง — รวมจากสต๊อกของทุกคนในทีม
+  const list = Object.keys(per).map(function (e) {
+    per[e].group = groupBy[e] || 'support';
+    return per[e];
+  });
+  const staff = list.filter(function (p) { return p.group !== 'faculty'; });
+  const faculty = list.filter(function (p) { return p.group === 'faculty'; });
+  const teamRate = teamMedianRate_(staff);
+  const facultyRate = teamMedianRate_(faculty);
+
+  // สัดส่วนงานที่มีจริงของแต่ละช่อง — รวมจากสต๊อกของพนักงาน
   // นี่คือ "โลกที่เกิดขึ้นจริง" ที่ใช้เป็นตัวตั้งของการ normalize
+  // เวรอาจารย์คุมวิชาตนเองไม่ใช่งานที่ระบบเอามาจ่าย จึงไม่นับเป็นอุปทานของช่อง
   const supply = [];
-  list.forEach(function (p) {
+  staff.forEach(function (p) {
     Object.keys(p.byCell).forEach(function (k) {
       const parts = k.split('|');
       supply.push({ weekday: Number(parts[0]), period: parts[1], count: p.byCell[k] });
@@ -818,11 +943,16 @@ function buildStacks_(session, roleFilter) {
   });
   const shares = supplyShares_(supply);
 
+  // อาจารย์วัดกับไม้บรรทัดของกลุ่มตัวเอง ไม่เอาไปเทียบกับพนักงาน
   list.forEach(function (p) {
-    attachGaps_(p, shares, teamRate);
-    p.fairIndex = Math.round(fairIndex_(p, teamRate) * 100) / 100;
+    const rate = p.group === 'faculty' ? facultyRate : teamRate;
+    attachGaps_(p, shares, rate);
+    p.fairIndex = Math.round(fairIndex_(p, rate) * 100) / 100;
   });
-  return { people: list, teamRate: Math.round(teamRate * 100) / 100, shares: shares };
+  return { people: list, teamRate: Math.round(teamRate * 100) / 100,
+           facultyRate: Math.round(facultyRate * 100) / 100,
+           staffCount: staff.length, facultyCount: faculty.length,
+           shares: shares };
 }
 
 /**
