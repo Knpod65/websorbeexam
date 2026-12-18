@@ -1,0 +1,1157 @@
+{
+ "term": "2/2569",
+ "source": "ระบบทะเบียน: opencourse (กระบวนวิชาที่เปิด) + coinstruc (อาจารย์ผู้สอนร่วม) ดาวน์โหลด 18 ธ.ค. 69",
+ "note": "ไม่มีข้อมูลนักศึกษารายคนในแฟ้มนี้ เก็บเฉพาะรหัสวิชา ตอน ชื่อวิชา และชื่ออาจารย์",
+ "sections": {
+  "126101|001": {
+   "title": "Introduction to International Relations",
+   "lecturers": [
+    "ศิรดา เขมานิฏฐาไท"
+   ],
+   "regist": "71",
+   "mid": "21 JAN 2027 15:30-18:30"
+  },
+  "126101|002": {
+   "title": "Introduction to International Relations",
+   "lecturers": [
+    "เบญจมาศ นิลสุวรรณ์"
+   ],
+   "regist": "49",
+   "mid": "21 JAN 2027 15:30-18:30"
+  },
+  "126101|004": {
+   "title": "Introduction to International Relations",
+   "lecturers": [
+    "กัญญณัฏฐา อิทธินิติวุฒิ"
+   ],
+   "regist": "18",
+   "mid": "21 JAN 2027 15:30-18:30"
+  },
+  "126101|005": {
+   "title": "Introduction to International Relations",
+   "lecturers": [
+    "อัจฉรา บรรจงประเสริฐ"
+   ],
+   "regist": "43",
+   "mid": "21 JAN 2027 15:30-18:30"
+  },
+  "126101|006": {
+   "title": "Introduction to International Relations",
+   "lecturers": [
+    "พิชญ์อาภา พิศุทธิ์เศรณี"
+   ],
+   "regist": "33",
+   "mid": "21 JAN 2027 15:30-18:30"
+  },
+  "126101|701": {
+   "title": "Introduction to International Relations",
+   "lecturers": [
+    "LEE KIAN CHENG"
+   ],
+   "regist": "37",
+   "mid": "21 JAN 2027 15:30-18:30"
+  },
+  "126102|001": {
+   "title": "Introduction to ASEAN",
+   "lecturers": [
+    "พฤดี หงุ่ยตระกูล"
+   ],
+   "regist": "75",
+   "mid": " "
+  },
+  "126211|001": {
+   "title": "International Relations Theories",
+   "lecturers": [
+    "นรุตม์ เจริญศรี"
+   ],
+   "regist": "90",
+   "mid": "19 JAN 2027 08:00-11:00"
+  },
+  "126217|001": {
+   "title": "Basic Academic English Writing in International Relations",
+   "lecturers": [
+    "LEE KIAN CHENG"
+   ],
+   "regist": "83",
+   "mid": " "
+  },
+  "126303|001": {
+   "title": "Research Methods for International Relations",
+   "lecturers": [
+    "กมลพร กัญชนะ"
+   ],
+   "regist": "92",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "126324|001": {
+   "title": "International Organizations",
+   "lecturers": [
+    "อัจฉรา บรรจงประเสริฐ"
+   ],
+   "regist": "70",
+   "mid": "21 JAN 2027 12:00-15:00"
+  },
+  "126324|002": {
+   "title": "International Organizations",
+   "lecturers": [
+    "กัญญณัฏฐา อิทธินิติวุฒิ"
+   ],
+   "regist": "48",
+   "mid": "21 JAN 2027 12:00-15:00"
+  },
+  "126326|001": {
+   "title": "Geopolitics",
+   "lecturers": [
+    "MATTHEW ROBSON"
+   ],
+   "regist": "37",
+   "mid": " "
+  },
+  "126326|701": {
+   "title": "Geopolitics",
+   "lecturers": [
+    "MATTHEW ROBSON"
+   ],
+   "regist": "2",
+   "mid": " "
+  },
+  "126330|001": {
+   "title": "Readings in International Relations 2",
+   "lecturers": [
+    "พฤดี หงุ่ยตระกูล"
+   ],
+   "regist": "25",
+   "mid": "23 JAN 2027 12:00-15:00"
+  },
+  "126330|002": {
+   "title": "Readings in International Relations 2",
+   "lecturers": [
+    "เบญจมาศ นิลสุวรรณ์"
+   ],
+   "regist": "20",
+   "mid": "23 JAN 2027 12:00-15:00"
+  },
+  "126330|003": {
+   "title": "Readings in International Relations 2",
+   "lecturers": [
+    "ปราน จินตะเวช"
+   ],
+   "regist": "25",
+   "mid": "23 JAN 2027 12:00-15:00"
+  },
+  "126335|001": {
+   "title": "International Security Studies",
+   "lecturers": [
+    "MATTHEW ROBSON"
+   ],
+   "regist": "11",
+   "mid": " "
+  },
+  "126335|701": {
+   "title": "International Security Studies",
+   "lecturers": [
+    "MATTHEW ROBSON"
+   ],
+   "regist": "0",
+   "mid": " "
+  },
+  "126345|001": {
+   "title": "The United States of America in the World Politics",
+   "lecturers": [
+    "วรรณภา ลีระศิริ"
+   ],
+   "regist": "28",
+   "mid": "18 JAN 2027 12:00-15:00"
+  },
+  "126347|001": {
+   "title": "South Asian Studies",
+   "lecturers": [
+    "อัจฉรียา สายศิลป์"
+   ],
+   "regist": "19",
+   "mid": " "
+  },
+  "126349|001": {
+   "title": "Japan’s Foreign Policy",
+   "lecturers": [
+    "ปราน จินตะเวช"
+   ],
+   "regist": "54",
+   "mid": " "
+  },
+  "126350|001": {
+   "title": "Thailand in the World Economy",
+   "lecturers": [
+    "เบญจมาศ นิลสุวรรณ์"
+   ],
+   "regist": "22",
+   "mid": " "
+  },
+  "126351|001": {
+   "title": "The European Union in World Politics",
+   "lecturers": [
+    "พฤดี หงุ่ยตระกูล"
+   ],
+   "regist": "25",
+   "mid": " "
+  },
+  "126428|001": {
+   "title": "Thailand’s Foreign Policy",
+   "lecturers": [
+    "กัญญณัฏฐา อิทธินิติวุฒิ"
+   ],
+   "regist": "92",
+   "mid": "18 JAN 2027 15:30-18:30"
+  },
+  "126436|001": {
+   "title": "Peace and Conflict Studies",
+   "lecturers": [
+    "MATTHEW ROBSON"
+   ],
+   "regist": "25",
+   "mid": " "
+  },
+  "126436|701": {
+   "title": "Peace and Conflict Studies",
+   "lecturers": [
+    "MATTHEW ROBSON"
+   ],
+   "regist": "7",
+   "mid": " "
+  },
+  "126440|001": {
+   "title": "Diplomacy and International Negotiation",
+   "lecturers": [
+    "ศิรดา เขมานิฏฐาไท"
+   ],
+   "regist": "32",
+   "mid": " "
+  },
+  "126441|001": {
+   "title": "International Politics during the Cold War",
+   "lecturers": [
+    "พิชญ์อาภา พิศุทธิ์เศรณี"
+   ],
+   "regist": "32",
+   "mid": "24 JAN 2027 12:00-15:00"
+  },
+  "126444|001": {
+   "title": "Gender in International Relations",
+   "lecturers": [
+    "วรรณภา ลีระศิริ"
+   ],
+   "regist": "31",
+   "mid": "21 JAN 2027 12:00-15:00"
+  },
+  "126445|001": {
+   "title": "Political Economy of Chinese in SEA",
+   "lecturers": [
+    "LEE KIAN CHENG"
+   ],
+   "regist": "7",
+   "mid": "22 JAN 2027 15:30-18:30"
+  },
+  "126445|701": {
+   "title": "Political Economy of Chinese in SEA",
+   "lecturers": [
+    "LEE KIAN CHENG"
+   ],
+   "regist": "1",
+   "mid": "22 JAN 2027 15:30-18:30"
+  },
+  "126449|001": {
+   "title": "Environment and International Relations",
+   "lecturers": [
+    "อัจฉรา บรรจงประเสริฐ"
+   ],
+   "regist": "55",
+   "mid": "23 JAN 2027 15:30-18:30"
+  },
+  "126450|001": {
+   "title": "Non-State Actors in World Politics",
+   "lecturers": [
+    "กมลพร กัญชนะ"
+   ],
+   "regist": "36",
+   "mid": "22 JAN 2027 15:30-18:30"
+  },
+  "126451|001": {
+   "title": "Cities in World Politics",
+   "lecturers": [
+    "นรุตม์ เจริญศรี"
+   ],
+   "regist": "26",
+   "mid": "21 JAN 2027 08:00-11:00"
+  },
+  "126452|001": {
+   "title": "Soft Power in International Relations",
+   "lecturers": [
+    "พิชญ์อาภา พิศุทธิ์เศรณี"
+   ],
+   "regist": "39",
+   "mid": "23 JAN 2027 12:00-15:00"
+  },
+  "126453|001": {
+   "title": "International Politics in Colonial Era",
+   "lecturers": [
+    "ปราน จินตะเวช"
+   ],
+   "regist": "41",
+   "mid": " "
+  },
+  "126456|001": {
+   "title": "International Politics of Global Health",
+   "lecturers": [
+    "นรุตม์ เจริญศรี"
+   ],
+   "regist": "28",
+   "mid": "19 JAN 2027 15:30-18:30"
+  },
+  "126460|001": {
+   "title": "Energy Security in World Politics",
+   "lecturers": [
+    "กมลพร กัญชนะ"
+   ],
+   "regist": "21",
+   "mid": "22 JAN 2027 12:00-15:00"
+  },
+  "126461|001": {
+   "title": "Media, Culture and Politics in Asia",
+   "lecturers": [
+    "อัจฉรียา สายศิลป์"
+   ],
+   "regist": "34",
+   "mid": " "
+  },
+  "126492|001": {
+   "title": "Seminar Studies on Problems in International Relations",
+   "lecturers": [
+    "วรรณภา ลีระศิริ"
+   ],
+   "regist": "3",
+   "mid": " "
+  },
+  "127100|001": {
+   "title": "Politics in Everyday Life",
+   "lecturers": [
+    "ณัฐพล ตันตระกูลทรัพย์",
+    "พรชนก เรืองวีรยุทธ"
+   ],
+   "regist": "140",
+   "mid": "23 JAN 2027 08:00-11:00"
+  },
+  "127100|701": {
+   "title": "Politics in Everyday Life",
+   "lecturers": [
+    "พรชนก เรืองวีรยุทธ"
+   ],
+   "regist": "16",
+   "mid": "23 JAN 2027 08:00-11:00"
+  },
+  "127100|801": {
+   "title": "Politics in Everyday Life",
+   "lecturers": [
+    "ณิศนีญ์ ชัยประกอบวิริยะ"
+   ],
+   "regist": "186",
+   "mid": "23 JAN 2027 08:00-11:00"
+  },
+  "127101|001": {
+   "title": "Introduction to Political Science",
+   "lecturers": [
+    "ณิศนีญ์ ชัยประกอบวิริยะ"
+   ],
+   "regist": "13",
+   "mid": "24 JAN 2027 08:00-11:00"
+  },
+  "127202|001": {
+   "title": "Western Political Philosophy",
+   "lecturers": [
+    "วันพัฒน์ ยังมีวิทยา"
+   ],
+   "regist": "79",
+   "mid": " "
+  },
+  "127205|001": {
+   "title": "Politics and Local Government",
+   "lecturers": [
+    "พินสุดา วงศ์อนันต์"
+   ],
+   "regist": "77",
+   "mid": " "
+  },
+  "127208|001": {
+   "title": "Social Enterprise",
+   "lecturers": [
+    "ฉัตรทิพย์ ชัยฉกรรจ์"
+   ],
+   "regist": "75",
+   "mid": " "
+  },
+  "127312|001": {
+   "title": "Modern Thai State and Political Dynamics",
+   "lecturers": [
+    "มาลินี คุ้มสุภา"
+   ],
+   "regist": "93",
+   "mid": " "
+  },
+  "127314|001": {
+   "title": "Politics and Government in Upper Northern Thailand",
+   "lecturers": [
+    "สุพิชฌาย์ ปัญญา",
+    "พินสุดา วงศ์อนันต์"
+   ],
+   "regist": "81",
+   "mid": " "
+  },
+  "127318|001": {
+   "title": "Social Movements and Politics of Contention",
+   "lecturers": [
+    "มานิตา หนูสวัสดิ์"
+   ],
+   "regist": "88",
+   "mid": " "
+  },
+  "127319|001": {
+   "title": "Political Communication and Rhetoric",
+   "lecturers": [
+    "วันพัฒน์ ยังมีวิทยา"
+   ],
+   "regist": "88",
+   "mid": " "
+  },
+  "127330|001": {
+   "title": "Political Psychology",
+   "lecturers": [
+    "ราม โชติคุต"
+   ],
+   "regist": "60",
+   "mid": " "
+  },
+  "127333|001": {
+   "title": "Politics in Public Policy Process",
+   "lecturers": [
+    "ฉัตรทิพย์ ชัยฉกรรจ์"
+   ],
+   "regist": "6",
+   "mid": " "
+  },
+  "127339|001": {
+   "title": "Politics and Government in Post-Communist Countries",
+   "lecturers": [
+    "สุพิชฌาย์ ปัญญา"
+   ],
+   "regist": "32",
+   "mid": " "
+  },
+  "127341|001": {
+   "title": "Data Analytics and Data Visualization for Political Science",
+   "lecturers": [
+    "พรชนก เรืองวีรยุทธ"
+   ],
+   "regist": "6",
+   "mid": " "
+  },
+  "127359|001": {
+   "title": "Field Research in Political Science",
+   "lecturers": [
+    "ธัญณ์ณภัทร์ เจริญพานิช"
+   ],
+   "regist": "82",
+   "mid": " "
+  },
+  "127422|001": {
+   "title": "Globalization and Politics",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ"
+   ],
+   "regist": "29",
+   "mid": " "
+  },
+  "127424|001": {
+   "title": "Political Party and Pressure Groups",
+   "lecturers": [
+    "ณัฐกร วิทิตานนท์"
+   ],
+   "regist": "30",
+   "mid": " "
+  },
+  "127429|001": {
+   "title": "Republicanism",
+   "lecturers": [
+    "วันพัฒน์ ยังมีวิทยา"
+   ],
+   "regist": "27",
+   "mid": " "
+  },
+  "127459|000": {
+   "title": "Cooperative Education in Political Science",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "9",
+   "mid": " "
+  },
+  "127718|001": {
+   "title": "Research Methodology and Field Studies in Political Science",
+   "lecturers": [
+    "สุพิชฌาย์ ปัญญา"
+   ],
+   "regist": "3",
+   "mid": " "
+  },
+  "127718|801": {
+   "title": "Research Methodology and Field Studies in Political Science",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "17",
+   "mid": " "
+  },
+  "127725|001": {
+   "title": "Politics and Conflict Resolution",
+   "lecturers": [
+    "ธัญณ์ณภัทร์ เจริญพานิช"
+   ],
+   "regist": "3",
+   "mid": " "
+  },
+  "127725|801": {
+   "title": "Politics and Conflict Resolution",
+   "lecturers": [
+    "มาลินี คุ้มสุภา",
+    "ธัญณ์ณภัทร์ เจริญพานิช"
+   ],
+   "regist": "16",
+   "mid": " "
+  },
+  "127728|001": {
+   "title": "Information Technology and Digital Communication for Local Governance",
+   "lecturers": [
+    "ราม โชติคุต",
+    "ฉัตรทิพย์ ชัยฉกรรจ์"
+   ],
+   "regist": "3",
+   "mid": " "
+  },
+  "127728|801": {
+   "title": "Information Technology and Digital Communication for Local Governance",
+   "lecturers": [
+    "ราม โชติคุต",
+    "ฉัตรทิพย์ ชัยฉกรรจ์"
+   ],
+   "regist": "17",
+   "mid": " "
+  },
+  "127730|001": {
+   "title": "Globalization and Local Politics",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ",
+    "ณัฐกร วิทิตานนท์"
+   ],
+   "regist": "3",
+   "mid": " "
+  },
+  "127730|801": {
+   "title": "Globalization and Local Politics",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ",
+    "ณัฐกร วิทิตานนท์"
+   ],
+   "regist": "16",
+   "mid": " "
+  },
+  "127798|000": {
+   "title": "Independent Study",
+   "lecturers": [
+    "คณาจารย์"
+   ],
+   "regist": "14",
+   "mid": " "
+  },
+  "127799|000": {
+   "title": "Master's Thesis",
+   "lecturers": [
+    "คณาจารย์"
+   ],
+   "regist": "2",
+   "mid": " "
+  },
+  "128100|001": {
+   "title": "Basic Good Governance in Administration",
+   "lecturers": [
+    "รวีวรรณ แพทย์สมาน"
+   ],
+   "regist": "84",
+   "mid": " "
+  },
+  "128101|001": {
+   "title": "Introduction to Public Administration",
+   "lecturers": [
+    "รวีวรรณ แพทย์สมาน"
+   ],
+   "regist": "9",
+   "mid": " "
+  },
+  "128201|001": {
+   "title": "Thai Public Administration",
+   "lecturers": [
+    "พิกุล อิทธิหิรัญวงศ์"
+   ],
+   "regist": "29",
+   "mid": " "
+  },
+  "128201|002": {
+   "title": "Thai Public Administration",
+   "lecturers": [
+    "ธันยวัฒน์ รัตนสัค"
+   ],
+   "regist": "47",
+   "mid": " "
+  },
+  "128205|001": {
+   "title": "Design Thinking for Public Administrator",
+   "lecturers": [
+    "พจนา พิชิตปัจจา"
+   ],
+   "regist": "40",
+   "mid": " "
+  },
+  "128205|002": {
+   "title": "Design Thinking for Public Administrator",
+   "lecturers": [
+    "นัทธพงศ์ ปกีรณัม"
+   ],
+   "regist": "45",
+   "mid": " "
+  },
+  "128208|002": {
+   "title": "Digital Analytics for Public Administrators",
+   "lecturers": [
+    "อุดมโชค อาษาวิมลกิจ",
+    "ศศิพัชร์ ชัยสิริบดินทร์"
+   ],
+   "regist": "86",
+   "mid": " "
+  },
+  "128304|001": {
+   "title": "Public Policy and Policy Development",
+   "lecturers": [
+    "พิกุล อิทธิหิรัญวงศ์"
+   ],
+   "regist": "40",
+   "mid": " "
+  },
+  "128304|002": {
+   "title": "Public Policy and Policy Development",
+   "lecturers": [
+    "ธันยวัฒน์ รัตนสัค"
+   ],
+   "regist": "46",
+   "mid": " "
+  },
+  "128305|001": {
+   "title": "Planning in Public Sector",
+   "lecturers": [
+    "วรพงศ์ ตระการศิรินนท์"
+   ],
+   "regist": "41",
+   "mid": " "
+  },
+  "128305|002": {
+   "title": "Planning in Public Sector",
+   "lecturers": [
+    "ปฐมาวดี จงรักษ์"
+   ],
+   "regist": "45",
+   "mid": " "
+  },
+  "128306|001": {
+   "title": "Public Finance Administration",
+   "lecturers": [
+    "วรพงศ์ ตระการศิรินนท์"
+   ],
+   "regist": "32",
+   "mid": " "
+  },
+  "128306|002": {
+   "title": "Public Finance Administration",
+   "lecturers": [
+    "ไกรวุฒิ ใจคำปัน"
+   ],
+   "regist": "42",
+   "mid": " "
+  },
+  "128310|001": {
+   "title": "Research Methodology in Public Administration 2",
+   "lecturers": [
+    "ศิริพงษ์ ลดาวัลย์ ณ อยุธยา"
+   ],
+   "regist": "21",
+   "mid": " "
+  },
+  "128310|002": {
+   "title": "Research Methodology in Public Administration 2",
+   "lecturers": [
+    "อุดมโชค อาษาวิมลกิจ"
+   ],
+   "regist": "12",
+   "mid": " "
+  },
+  "128310|003": {
+   "title": "Research Methodology in Public Administration 2",
+   "lecturers": [
+    "ปฐมาวดี จงรักษ์",
+    "พนม กุณาวงค์"
+   ],
+   "regist": "19",
+   "mid": " "
+  },
+  "128310|004": {
+   "title": "Research Methodology in Public Administration 2",
+   "lecturers": [
+    "อรชร แซ่จาง"
+   ],
+   "regist": "20",
+   "mid": " "
+  },
+  "128325|001": {
+   "title": "Human Resource Development",
+   "lecturers": [
+    "อลงกรณ์ คูตระกูล"
+   ],
+   "regist": "11",
+   "mid": " "
+  },
+  "128334|001": {
+   "title": "Public Choice",
+   "lecturers": [
+    "ไกรวุฒิ ใจคำปัน"
+   ],
+   "regist": "17",
+   "mid": " "
+  },
+  "128351|001": {
+   "title": "Change Management",
+   "lecturers": [
+    "อุดมโชค อาษาวิมลกิจ"
+   ],
+   "regist": "9",
+   "mid": " "
+  },
+  "128353|001": {
+   "title": "Non-Profit Organization Management",
+   "lecturers": [
+    "รวีวรรณ แพทย์สมาน"
+   ],
+   "regist": "10",
+   "mid": " "
+  },
+  "128423|001": {
+   "title": "Human Resource Information Systems",
+   "lecturers": [
+    "พนม กุณาวงค์"
+   ],
+   "regist": "41",
+   "mid": " "
+  },
+  "128425|001": {
+   "title": "Labor Administration",
+   "lecturers": [
+    "ศิริพงษ์ ลดาวัลย์ ณ อยุธยา"
+   ],
+   "regist": "30",
+   "mid": " "
+  },
+  "128437|001": {
+   "title": "Social Enterprise Management",
+   "lecturers": [
+    "ศศิพัชร์ ชัยสิริบดินทร์"
+   ],
+   "regist": "14",
+   "mid": " "
+  },
+  "128445|001": {
+   "title": "Public Service Management",
+   "lecturers": [
+    "พจนา พิชิตปัจจา"
+   ],
+   "regist": "11",
+   "mid": " "
+  },
+  "128447|001": {
+   "title": "Security and Border Affairs",
+   "lecturers": [
+    "ฐิติวุฒิ บุญยวงศ์วิวัชร"
+   ],
+   "regist": "13",
+   "mid": " "
+  },
+  "128448|001": {
+   "title": "Governance and Development Policy",
+   "lecturers": [
+    "ปฐมาวดี จงรักษ์"
+   ],
+   "regist": "20",
+   "mid": " "
+  },
+  "128470|000": {
+   "title": "Cooperative Education in Public Administration",
+   "lecturers": [
+    "อรชร แซ่จาง"
+   ],
+   "regist": "8",
+   "mid": " "
+  },
+  "128471|001": {
+   "title": "Independent Study",
+   "lecturers": [
+    "อุดมโชค อาษาวิมลกิจ"
+   ],
+   "regist": "5",
+   "mid": " "
+  },
+  "128480|001": {
+   "title": "Seminar in Public Administration Research",
+   "lecturers": [
+    "อุดมโชค อาษาวิมลกิจ"
+   ],
+   "regist": "5",
+   "mid": " "
+  },
+  "128482|001": {
+   "title": "Seminar in Public Policy in Thailand",
+   "lecturers": [
+    "ศศิพัชร์ ชัยสิริบดินทร์"
+   ],
+   "regist": "0",
+   "mid": " "
+  },
+  "128483|001": {
+   "title": "Seminar in Public, Private and Governance Organization Theory",
+   "lecturers": [
+    "ศศิพัชร์ ชัยสิริบดินทร์"
+   ],
+   "regist": "0",
+   "mid": " "
+  },
+  "128700|801": {
+   "title": "System Thinking and Research Design for Public Administration",
+   "lecturers": [
+    "พจนา พิชิตปัจจา",
+    "ศิริพงษ์ ลดาวัลย์ ณ อยุธยา"
+   ],
+   "regist": "41",
+   "mid": " "
+  },
+  "128727|801": {
+   "title": "Strategic Human Resource Management in Public Sector",
+   "lecturers": [
+    "อลงกรณ์ คูตระกูล"
+   ],
+   "regist": "40",
+   "mid": " "
+  },
+  "128728|801": {
+   "title": "Digital Government",
+   "lecturers": [
+    "พนม กุณาวงค์"
+   ],
+   "regist": "41",
+   "mid": " "
+  },
+  "128734|801": {
+   "title": "Project Management and Evaluation",
+   "lecturers": [
+    "รวีวรรณ แพทย์สมาน"
+   ],
+   "regist": "20",
+   "mid": " "
+  },
+  "128734|802": {
+   "title": "Project Management and Evaluation",
+   "lecturers": [
+    "อุดมโชค อาษาวิมลกิจ"
+   ],
+   "regist": "1",
+   "mid": " "
+  },
+  "128751|801": {
+   "title": "Local Governance for Sustainable Development",
+   "lecturers": [
+    "ปฐมาวดี จงรักษ์"
+   ],
+   "regist": "21",
+   "mid": " "
+  },
+  "128798|000": {
+   "title": "Independent Study",
+   "lecturers": [
+    "พนม กุณาวงค์"
+   ],
+   "regist": "7",
+   "mid": " "
+  },
+  "128799|000": {
+   "title": "Master's Thesis",
+   "lecturers": [
+    "คณาจารย์"
+   ],
+   "regist": "0",
+   "mid": " "
+  },
+  "131103|701": {
+   "title": "Research Design for Sustainability",
+   "lecturers": [
+    "วิชชุดา สร้างเอี่ยม"
+   ],
+   "regist": "47",
+   "mid": " "
+  },
+  "131104|701": {
+   "title": "Design Thinking for Sustainability Project",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "48",
+   "mid": " "
+  },
+  "131202|701": {
+   "title": "Social Enterprise for Sustainability",
+   "lecturers": [
+    "ฉัตรทิพย์ ชัยฉกรรจ์",
+    "พรชนก เรืองวีรยุทธ",
+    "ศศิพัชร์ ชัยสิริบดินทร์"
+   ],
+   "regist": "35",
+   "mid": " "
+  },
+  "131203|701": {
+   "title": "Sustainability Standards and Frameworks",
+   "lecturers": [
+    "วิชชุดา สร้างเอี่ยม"
+   ],
+   "regist": "35",
+   "mid": " "
+  },
+  "131205|701": {
+   "title": "Sustainability Project Development 1",
+   "lecturers": [
+    "ณิศนีญ์ ชัยประกอบวิริยะ"
+   ],
+   "regist": "1",
+   "mid": " "
+  },
+  "131206|701": {
+   "title": "Sustainability Project Development 2",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์",
+    "ณิศนีญ์ ชัยประกอบวิริยะ",
+    "สุขทวี สุวรรณชัยรบ"
+   ],
+   "regist": "32",
+   "mid": " "
+  },
+  "131307|701": {
+   "title": "Understanding Global Trends in Sustainability",
+   "lecturers": [
+    "สุขทวี สุวรรณชัยรบ"
+   ],
+   "regist": "36",
+   "mid": " "
+  },
+  "140103|001": {
+   "title": "Anti-Corruption in Thailand",
+   "lecturers": [
+    "พจนา พิชิตปัจจา"
+   ],
+   "regist": "73",
+   "mid": " "
+  },
+  "140104|001": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "244",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|002": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "183",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|003": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "202",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|004": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "166",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|005": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "236",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|006": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "178",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|007": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "126",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|008": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "213",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|009": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "142",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|010": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "207",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|011": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "161",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|012": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "203",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|013": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "115",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|014": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "129",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|015": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ไพลิน ภู่จีนาพันธุ์"
+   ],
+   "regist": "46",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|016": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "0",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|701": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ"
+   ],
+   "regist": "232",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|702": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ"
+   ],
+   "regist": "55",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|703": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ"
+   ],
+   "regist": "172",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|704": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ภาณุวัฒน์ พันธุ์ประเสริฐ"
+   ],
+   "regist": "154",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140104|801": {
+   "title": "Citizenship",
+   "lecturers": [
+    "ชนินทร เพ็ญสูตร"
+   ],
+   "regist": "249",
+   "mid": "20 JAN 2027 12:00-15:00"
+  },
+  "140105|000": {
+   "title": "Learning through Activities",
+   "lecturers": [
+    "ณัฐพล ตันตระกูลทรัพย์"
+   ],
+   "regist": "1",
+   "mid": " "
+  },
+  "140107|001": {
+   "title": "Anti-corruption Studies",
+   "lecturers": [
+    "ณัฐพล ตันตระกูลทรัพย์"
+   ],
+   "regist": "32",
+   "mid": " "
+  }
+ }
+}
