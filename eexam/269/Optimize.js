@@ -401,6 +401,53 @@ function planDistributors_(allocations) {
                canAlsoInvigilate: distCanInvigilate_(distinctRooms_(needDist)) };
     });
   });
+
+  /* ── รวมคาบที่อยู่ "ช่วงเดียวกัน" (เช้า/บ่าย/เย็น) และโซนเดียวกัน ให้เหลือคนเดินส่งข้อสอบคนเดียว ──
+     กติกาของคณะ: คนจ่ายข้อสอบเป็น "คนประจำช่วง" ไม่ใช่ประจำคาบสอบ
+     อาจารย์เลือกเวลาสอบเองได้ ช่วงบ่ายวันเดียวจึงมีได้ทั้ง 12:00–15:00 และ 13:00–16:00
+     ถ้านับรายคาบจะออกใบจ่ายข้อสอบสองใบให้ช่วงเดียวกัน — เกิดขึ้นจริงแล้วในรอบ 1/2569
+     ที่ 22 ต.ค. ช่วงบ่าย โซน PS (12:00–15:00 ได้คนหนึ่ง 13:00–16:00 ได้อีกคน)
+     คาบแรกสุดของช่วงเป็นเจ้าของใบ เพราะข้อสอบถูกส่งตอนเริ่มสอบคาบแรก
+     คาบที่เหลือในช่วงเดียวกันไม่ขอคนเพิ่ม แต่ยังรู้ว่าใครเป็นคนส่งให้ (distCoveredBy) */
+  const groups = {};
+  Object.keys(slots).sort().forEach(function (k) {
+    const s = slots[k];
+    s.zoneList.forEach(function (z) {
+      if (!z.distRoomCount) return;        // โซนนี้ไม่มีห้องไหนขอคนส่งข้อสอบ
+      const gk = s.date + '|' + s.period + '|' + z.zone;
+      if (!groups[gk]) groups[gk] = { owner: k, zone: z.zone, rooms: [],
+                                      from: s.start, to: s.end };
+      const g = groups[gk];
+      z.distRooms.forEach(function (r) { g.rooms.push(r); });
+      if (mins_(s.start) < mins_(g.from)) g.from = s.start;
+      if (mins_(s.end) > mins_(g.to)) g.to = s.end;
+      z.distGroup = gk;
+      if (g.owner !== k) {                 // คาบหลังของช่วงเดียวกัน — คนเดิมส่งให้แล้ว
+        z.distCoveredBy = g.owner;
+        z.distRooms = [];
+        z.distRoomCount = 0;
+        z.canAlsoInvigilate = false;
+      }
+    });
+  });
+  Object.keys(groups).forEach(function (gk) {
+    const g = groups[gk];
+    const own = slots[g.owner].zoneList.filter(function (z) { return z.zone === g.zone; })[0];
+    if (!own) return;
+    own.distRooms = g.rooms;                              // ทุกห้องของทั้งช่วง
+    own.distRoomCount = distinctRooms_(g.rooms);
+    own.canAlsoInvigilate = distCanInvigilate_(own.distRoomCount);
+    /* ใบเวรต้องกินเวลาทั้งช่วง ไม่ใช่แค่คาบแรก ไม่งั้นเขาจะถูกจองงานอื่นทับตอนคาบหลัง */
+    own.distFrom = g.from;
+    own.distTo = g.to;
+  });
+  Object.keys(slots).forEach(function (k) {
+    const s = slots[k];
+    const counts = {};
+    s.zoneList.forEach(function (z) { counts[z.zone] = z.distRoomCount; });
+    s.distributorsNeeded = distributorsNeeded_(counts);
+  });
+
   return slots;
 }
 
@@ -499,6 +546,7 @@ function assignDuties_(ctx, slots) {
   const baseCap = perPersonCap_(totalNeed, pool.length);
 
   const duties = [], shortages = [];
+  const distOfGroup = {};   // ช่วง|โซน → คนที่เดินส่งข้อสอบให้ทั้งช่วงนั้น
 
   /**
    * เวรเปิดห้อง — คนละเรื่องกับคุมสอบ/จ่ายข้อสอบ แต่ต้องนับเข้าสต๊อกเดียวกัน
@@ -839,16 +887,24 @@ function assignDuties_(ctx, slots) {
          เพราะเหตุผลของการยกเว้นคือ "ประหยัดคนในวันที่คนไม่พอ"
          ถ้ายกเว้นแล้วไม่ได้ใช้ ก็ไม่ได้ช่วยอะไรเลย */
       const opener = openerOfDay[s.date];
+      /* ใบจ่ายข้อสอบกินเวลาทั้งช่วง (คาบแรกถึงคาบสุดท้ายของช่วงนั้น) ไม่ใช่แค่คาบที่ถือใบ
+         ต้องใช้เวลานี้ทั้งตอนเลือกคนและตอนออกใบ ไม่งั้นเขาจะถูกจองงานอื่นทับ */
+      const distCtx = (z.distFrom && (z.distFrom !== s.start || z.distTo !== s.end))
+        ? { date: slotCtx.date, period: slotCtx.period, weekday: slotCtx.weekday,
+            teamRate: slotCtx.teamRate, start: z.distFrom, end: z.distTo,
+            isWeekend: slotCtx.isWeekend, adjacentSameDay: slotCtx.adjacentSameDay,
+            consecutiveDay: slotCtx.consecutiveDay, busy: slotCtx.busy }
+        : slotCtx;
       let p = null;
       /* เงื่อนไขที่ยังต้องผ่าน: ต้องว่างจริง ไม่ถูกจองในช่วงนี้ไปแล้ว และยังทำงานอยู่
          ⚠️ ไม่เช็ก Invig_Eligible เพราะ "จ่ายข้อสอบ" ไม่ใช่ "คุมสอบ" คนละหน้าที่กัน
             คนเปิดห้องบางคนถูกตั้งไว้ว่าคุมสอบไม่ได้ แต่เดินส่งข้อสอบได้ */
       if (opener && openerMayDist(opener, s.date, s.start) && live[opener] &&
-          !slotCtx.busy[opener] && !isBlocked_(ctx, opener, s.date, s.period) &&
+          !distCtx.busy[opener] && !isBlocked_(ctx, opener, s.date, s.period) &&
           String((ctx.settings[opener] || {}).Active).toUpperCase() !== 'FALSE') {
         p = live[opener];
       }
-      if (!p) p = choose(slotCtx, 'dist',
+      if (!p) p = choose(distCtx, 'dist',
         { zone: z.zone, borrowed: z.distRooms.some(function (r) { return r.borrowed; }) });
       if (!p) {
         shortages.push({ code: 'DIST_POOL_SHORT',
@@ -857,8 +913,9 @@ function assignDuties_(ctx, slots) {
                   ' โซน ' + z.zone });
         return;
       }
-      give(p, slotCtx, 'จ่ายข้อสอบ', null, z.zone);
+      give(p, distCtx, 'จ่ายข้อสอบ', null, z.zone);
       z.distributor = p.email;
+      if (z.distGroup) distOfGroup[z.distGroup] = p.email;
       /* โซนห้องเดียว: คนกระจายส่งข้อสอบจบแล้วก็อยู่คุมห้องนั้นต่อได้เลย
          ⚠️ นับเป็น 1 เวรเท่านั้น — เขาได้ใบ "จ่ายข้อสอบ" ใบเดียว ไม่มีใบคุมสอบซ้อน
             เพราะเป็นงานต่อเนื่องในห้องเดียวกัน ไม่ใช่สองงาน
@@ -982,6 +1039,15 @@ function assignDuties_(ctx, slots) {
           period: s.period, weekday: wd, role: 'อาจารย์คุมวิชาตนเอง',
           sectionKey: r.sectionKey, room: r.room, zone: r.zone || ''
         });
+      }
+    });
+  });
+
+  /* คาบหลังของช่วงเดียวกันไม่ได้ออกใบเอง แต่รายงานต้องบอกได้ว่าใครเป็นคนส่งข้อสอบให้ */
+  Object.keys(slots).forEach(function (k) {
+    (slots[k].zoneList || []).forEach(function (z) {
+      if (!z.distributor && z.distGroup && distOfGroup[z.distGroup]) {
+        z.distributor = distOfGroup[z.distGroup];
       }
     });
   });

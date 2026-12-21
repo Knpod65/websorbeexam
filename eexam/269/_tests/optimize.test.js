@@ -225,6 +225,60 @@ console.log('  ช่วงสอบ ' + slotKeys.length + ' ช่วง · ต
   slotKeys.reduce((a, k) => a + slots[k].distributorsNeeded, 0) + ' คน-ช่วง');
 check(slotKeys.length === SLOTS.length, 'จำนวนช่วงสอบตรงกับตารางจริง (' + slotKeys.length + ')');
 
+console.log('\n── B2) คนจ่ายข้อสอบเป็น "คนประจำช่วง" ไม่ใช่ประจำคาบสอบ ──');
+{
+  /* อาจารย์เลือกเวลาสอบเองได้ ช่วงบ่ายวันเดียวจึงมีได้ทั้ง 12:00–15:00 และ 13:00–16:00
+     เกิดขึ้นจริงแล้วในรอบ 1/2569 ที่ 22 ต.ค. บ่าย โซน PS แล้วออกใบจ่ายข้อสอบไปสองใบ
+     ทั้งที่กติกาของคณะคือคนเดินส่งข้อสอบคนเดียวรับผิดชอบทั้งช่วง */
+  const A = (room, start, end, period, zone) =>
+    ({ date: '2027-05-10', start, end, period, zone, room, students: 20,
+       staffNeeded: 1, noDist: false, window: start + '-' + end });
+
+  const sl = planDistributors_([
+    A('R1', '12:00', '15:00', 'P2', 'PS'),
+    A('R2', '12:00', '15:00', 'P2', 'PS'),
+    A('R3', '13:00', '16:00', 'P2', 'PS'),
+  ]);
+  const own = sl['2027-05-10|12:00|15:00'], late = sl['2027-05-10|13:00|16:00'];
+  check(own.distributorsNeeded === 1, 'B2: คาบแรกของช่วงถือใบจ่ายข้อสอบ 1 ใบ');
+  check(late.distributorsNeeded === 0, 'B2: คาบหลังในช่วงเดียวกันไม่ขอคนเพิ่ม');
+  const total = Object.keys(sl).reduce((a, k) => a + sl[k].distributorsNeeded, 0);
+  check(total === 1, 'B2: ช่วงบ่ายวันนั้นทั้งช่วงใช้คนเดินส่งข้อสอบคนเดียว');
+  const oz = own.zoneList.find(z => z.zone === 'PS');
+  check(oz.distRoomCount === 3, 'B2: คนคนนั้นรับผิดชอบห้องของทั้งช่วง (3 ห้อง)');
+  check(oz.distFrom === '12:00' && oz.distTo === '16:00',
+    'B2: ใบเวรกินเวลาทั้งช่วง 12:00–16:00 ไม่ใช่แค่คาบแรก (กันถูกจองงานอื่นทับ)');
+  check(late.zoneList.find(z => z.zone === 'PS').distCoveredBy === '2027-05-10|12:00|15:00',
+    'B2: คาบหลังรู้ว่าใบไหนเป็นคนส่งข้อสอบให้');
+
+  // คนละช่วงกัน ต้องแยกใบตามเดิม
+  const sl2 = planDistributors_([
+    A('R1', '09:00', '11:00', 'P1', 'PS'),
+    A('R2', '13:00', '15:00', 'P2', 'PS'),
+  ]);
+  check(Object.keys(sl2).reduce((a, k) => a + sl2[k].distributorsNeeded, 0) === 2,
+    'B2: เช้ากับบ่ายเป็นคนละช่วง ต้องมีคนละใบ');
+
+  // ช่วงเดียวกันแต่คนละโซน ต้องแยกใบ — คนละตึกต้องมีคนเดินของตัวเอง
+  const sl3 = planDistributors_([
+    A('R1', '12:00', '15:00', 'P2', 'PS'),
+    A('E1', '13:00', '16:00', 'P2', 'EC'),
+  ]);
+  check(Object.keys(sl3).reduce((a, k) => a + sl3[k].distributorsNeeded, 0) === 2,
+    'B2: ช่วงเดียวกันแต่คนละโซน ยังต้องมีคนเดินส่งข้อสอบโซนละคน');
+
+  // ห้องเดียวทั้งช่วง (คร่อมสองคาบ) ยังให้คนกระจายคุมห้องนั้นต่อได้
+  const sl4 = planDistributors_([A('R1', '12:00', '15:00', 'P2', 'PS')]);
+  check(sl4['2027-05-10|12:00|15:00'].zoneList[0].canAlsoInvigilate === true,
+    'B2: ทั้งช่วงมีห้องเดียว → คนกระจายคุมห้องนั้นต่อได้ (นับเป็นเวรเดียว)');
+  const sl5 = planDistributors_([
+    A('R1', '12:00', '15:00', 'P2', 'PS'),
+    A('R2', '13:00', '16:00', 'P2', 'PS'),
+  ]);
+  check(sl5['2027-05-10|12:00|15:00'].zoneList[0].canAlsoInvigilate === false,
+    'B2: ทั้งช่วงมีสองห้องคนละคาบ → คนกระจายคุมห้องเองไม่ได้ อยู่สองห้องพร้อมกันไม่ได้');
+}
+
 console.log('\n── C) จ่ายเวร ──');
 const asg = assignDuties_(ctx, slots);
 const invig = asg.duties.filter(d => d.role === 'คุมสอบ');
