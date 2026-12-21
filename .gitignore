@@ -1,0 +1,7 @@
+# repo นี้ root อยู่ที่โฟลเดอร์บ้าน (/Users/kinompungpound) ไม่ใช่ที่ eexam/269
+# กันไฟล์ส่วนตัวในบ้าน — .ssh .aws .config/gcloud .clasprc.json .claude.json
+# .bash_history ฯลฯ — หลุดขึ้น git โดยไม่ตั้งใจ (เช่นเผลอ git add -A)
+# กติกา: ไม่เอาอะไรเลยที่ชั้นบนสุด ยกเว้นโฟลเดอร์ eexam
+/*
+!/.gitignore
+!/eexam/
