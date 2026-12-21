@@ -1631,6 +1631,37 @@ console.log('\n── T) ความสม่ำเสมอของกลุ�
     'T: ตอนเลือกคนคุมสอบ ไม่เอาโควตาจ่ายข้อสอบมาคิด');
 }
 
+console.log('\n── T2) กันคิวไว้ให้คนที่ตามหลังในกลุ่มจ่ายข้อสอบ ──');
+{
+  /* หลักคิดเดียวกับภาพรวม (ใครตามหลังได้ก่อน) เอามาใช้กับกลุ่มจ่ายข้อสอบ
+     ปัญหาจริงรอบ 2/2569: พนักงานใหม่ตามหลังกลุ่มจ่ายอยู่มาก แต่ถูกชั้นคุมสอบ
+     ดึงไปจนเต็มเพดานเวรของรอบ พอถึงคิวใบจ่ายวันหลังก็ไม่เหลือช่องให้รับ */
+  const base = { gapCell: {}, gapWd: {}, gapPer: {}, gapTotal: 0 };
+  const inv = function (reserve) {
+    return { weekday: 1, period: 'P2', roleQuota: 0, roleDone: 0, reserveRole: reserve };
+  };
+  check(pickScore_(base, inv(0)) < pickScore_(base, inv(1)),
+    'T2: ตอนเลือกคนคุมสอบ คนที่ตามหลังกลุ่มจ่าย 1 ใบ ถูกถอยไว้ทีหลังคนที่ไม่ตามหลัง');
+  check(pickScore_(base, inv(1)) < pickScore_(base, inv(3)),
+    'T2: ยิ่งตามหลังมาก ยิ่งถูกกันคิวไว้แรงขึ้น');
+  check(pickScore_(base, inv(5)) === pickScore_(base, inv(3)),
+    'T2: การกันคิวมีเพดาน ไม่โตไปเรื่อย ๆ (' + OPT.PENALTY.ROLE_RESERVE_MAX + ' แต้ม)');
+  check(isFinite(pickScore_(base, inv(9))),
+    'T2: เป็นลำดับการเลือก ไม่ใช่การห้าม ถ้าไม่เหลือใครคุมสอบก็ยังถูกเลือกได้');
+  // ต้องไม่แรงจนกลบเรื่องวันหยุด ซึ่งเป็นมติที่หนักกว่า
+  check(OPT.PENALTY.ROLE_RESERVE_MAX < OPT.PENALTY.WEEKEND_SAME_BLOCK,
+    'T2: เพดานการกันคิว (' + OPT.PENALTY.ROLE_RESERVE_MAX + ') ต่ำกว่าโทษเสาร์ชนอาทิตย์ (' +
+    OPT.PENALTY.WEEKEND_SAME_BLOCK + ')');
+  // ⚠️ ตอนเลือก "คนจ่ายข้อสอบ" เองต้องไม่ถอย ไม่งั้นจะขัดกับเจตนาของกฎนี้เอง
+  //    ผู้เรียกส่ง reserveRole = 0 ให้เสมอเมื่อ need === 'dist' (ดู Optimize.js)
+  check(pickScore_(base, { weekday: 1, period: 'P2', roleQuota: 3, roleDone: 0, reserveRole: 0 }) <
+        pickScore_(base, { weekday: 1, period: 'P2', roleQuota: 3, roleDone: 1, reserveRole: 0 }),
+    'T2: ชั้นจ่ายข้อสอบยังเรียงตามจำนวนใบที่จ่ายไปแล้วตามเดิม');
+  // กติกาการนับเวรต้องไม่ถูกแตะ — reserveRole เป็นแค่คะแนน ไม่ใช่การนับ
+  check(pickScore_(base, inv(0)) === pickScore_(base, { weekday: 1, period: 'P2' }),
+    'T2: ไม่ตามหลังใคร = คะแนนเท่าเดิมเป๊ะ ไม่มีผลข้างเคียงกับกรณีปกติ');
+}
+
 console.log('\n── U) ตอนที่ไม่ขอคนคุม ต้องอยู่ห้องเดียว ──');
 {
   const R = [{ code: 'BIG', seats: 60, zone: 'PS' }, { code: 'S1', seats: 30, zone: 'PS' },

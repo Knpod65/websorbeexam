@@ -589,6 +589,40 @@ function assignDuties_(ctx, slots) {
     liveDist[p.email].rCell = {};
   });
 
+  /* ⭐ หลักคิดเดียวกับภาพรวม เอามาใช้กับ "กลุ่มจ่ายข้อสอบ" ด้วย
+     ภาพรวม: ใครตามหลังค่ากลางของทีม ได้เวรก่อน
+     กลุ่มจ่าย: ใครตามหลังค่ากลางของกลุ่ม ควรได้ "ใบจ่าย" ก่อน — ไม่ใช่แค่ได้เวรก่อน
+
+     ปัญหาที่ต้องแก้: สองเรื่องนี้ขัดกันเองได้ คนที่ตามหลังทั้งสองชั้น
+     (พนักงานใหม่) จะถูกชั้นคุมสอบดึงไปก่อนจนเต็มเพดานเวรของรอบ
+     พอถึงคิวใบจ่ายวันหลัง ๆ ก็ไม่เหลือช่องให้รับ ช่องว่างของกลุ่มจ่ายเลยกว้างขึ้นแทนที่จะแคบลง
+
+     ทางแก้: ตอนเลือก "คนคุมสอบ" ให้ถอยคนที่ยังตามหลังกลุ่มจ่ายไว้ก่อน
+     เพื่อเก็บช่องว่างของเขาไว้รับใบจ่าย
+     ⚠️ ไม่แตะกติกาการนับเวรเลย — เวรรวมต่อคนยังเท่าเดิม เปลี่ยนแค่ส่วนผสม */
+  const distPoolList = Object.keys(live).filter(function (e) {
+    return String((ctx.settings[e] || {}).Distributor_Pool).toUpperCase() === 'TRUE';
+  });
+  /* ค่ากลางของกลุ่มจ่ายข้อสอบ ณ ขณะนี้ — ขยับขึ้นเรื่อย ๆ ระหว่างรอบ
+     ใช้ค่ากลาง (median) ไม่ใช่ค่าเฉลี่ย ด้วยเหตุผลเดียวกับไม้บรรทัดของทีม
+     คือไม่ให้คนที่ตามหลังมาก ๆ ไม่กี่คนลากค่ากลางของทั้งกลุ่มให้ต่ำลง */
+  const distPoolMedian = function () {
+    const v = distPoolList.map(function (e) {
+      return Number((liveDist[e] || {}).total || 0);
+    }).sort(function (a, b) { return a - b; });
+    if (!v.length) return 0;
+    const m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  };
+  /* ยังมีใบจ่ายเหลือให้จ่ายอีกไหม — ถ้าหมดแล้ว การกันคิวไม่มีประโยชน์ มีแต่โทษ */
+  let distLeft = distNeed;
+  const reserveUnits = function (email) {
+    if (distLeft <= 0) return 0;
+    if (String((ctx.settings[email] || {}).Distributor_Pool).toUpperCase() !== 'TRUE') return 0;
+    const mine = Number((liveDist[email] || {}).total || 0);
+    return Math.max(0, distPoolMedian() - mine);
+  };
+
   /** เลือกคนที่ควรได้เวรนี้ที่สุด — คืน null ถ้าไม่เหลือใครที่รับได้จริง */
   /* โควตาคนที่ยอมให้ได้ "เสาร์ชนอาทิตย์" — เลื่อนจุดสมดุลระหว่างสองเรื่องที่เลี่ยงพร้อมกันไม่ได้
      นับจากคนที่คุมสอบได้จริงในรอบนี้ ไม่ใช่จากจำนวนคนทั้งหมด */
@@ -750,7 +784,9 @@ function assignDuties_(ctx, slots) {
           mineOther: need === 'dist' ? live[email] : null,
           otherShares: need === 'dist' ? roundShares : null,
           roleQuota: need === 'dist' ? distQuota : 0,
-          roleDone: need === 'dist' ? Number((liveDist[email] || {}).rTotal || 0) : 0
+          roleDone: need === 'dist' ? Number((liveDist[email] || {}).rTotal || 0) : 0,
+          // กันคิวใช้เฉพาะตอนเลือกบทบาทอื่น ตอนเลือกคนจ่ายเองต้องไม่ถอย
+          reserveRole: need === 'dist' ? 0 : reserveUnits(email)
         });
         return pickScore_(stockForScore, slotCtxForThis);
       };
@@ -824,6 +860,7 @@ function assignDuties_(ctx, slots) {
     // ชั้นที่ 2: จ่ายข้อสอบมีสต๊อกของตัวเองแยกต่างหาก อัปเดตคู่กันทุกครั้งที่จ่ายจริง
     // ไม่แตะ rounds/jobsToday ของชั้นนี้ — แค่ byCell/byWeekday/byPeriod/total ก็พอให้
     // gapCell/gapTotal ของเขาสูงขึ้นทันที ทำให้รอบจ่ายข้อสอบถัดไปในรอบเดียวกันเลือกคนอื่นก่อน
+    if (role === 'จ่ายข้อสอบ') distLeft -= 1;
     if (role === 'จ่ายข้อสอบ' && liveDist[p.email]) {
       const dp = liveDist[p.email];
       dp.byCell[ck] = (dp.byCell[ck] || 0) + 1;

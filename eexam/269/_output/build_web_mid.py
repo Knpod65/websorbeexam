@@ -203,7 +203,7 @@ need_ask = [x for x in need_ask if x[0] not in CONFIRMED]
 #    (กติกาเดียวกับ mergeFacultySections_ ใน Optimizer.js — ที่นี่ทำกับร่างที่ประกาศไปแล้ว)
 #    'into' คือห้องปลายทาง · 'rooms' คือห้องที่ถูกยุบรวมเข้าไป (รวมห้องเดิมของตอนใหญ่ด้วย)
 CAPS = {r['Room_Code']: int(r['Exam_Capacity'] or 0)
-        for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8'))}
+        for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig'))}
 SEAT_BUFFER = 2
 MERGE = [
   {'date': '2027-01-18', 'time': '08:00-11:00', 'rooms': ['PSB1204', 'PSB1303'], 'into': 'PSB1204',
