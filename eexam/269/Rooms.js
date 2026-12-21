@@ -49,13 +49,27 @@ function sessionRooms_(session) {
     .map(function (r) {
       const code = String(r.Room_Code).trim();
       const base = cat[code] || {};
+      const examCap = Number(r.Exam_Capacity || base.Exam_Capacity || 0);
+      /* ⛔ ที่นั่งห้องมีสองชื่อ ต้องส่งออกทั้งคู่ ห้ามตัดอันใดอันหนึ่ง
+         capacity = ชื่อที่หน้าเว็บและรายงานเรียกใช้มาตั้งแต่ต้น
+         seats    = ชื่อที่กติกาจัดห้องทั้งชุดเรียกใช้ (usableSeats_ · pickRooms_ · seatSqueeze_)
+         ถ้าไม่มี seats กติกาจะอ่านได้ undefined → ที่นั่งใช้ได้ 0 → ทุกตอนขึ้น "ห้องไม่พอ"
+         zone/floor/active เหมือนกัน planRooms_ อ่านจากชื่อเหล่านี้ (floor มีแต่ในคลังห้อง)
+         ล็อกสัญญานี้ไว้ที่ _tests/rooms_init.test.js หัวข้อ "สัญญาของ sessionRooms_" */
       return {
         code: code,
         name: String(r.Room_Name || base.Room_Name || code),
         building: String(r.Building || base.Building || ''),
+        floor: String(base.Floor || ''),
+        // ลำดับตำแหน่งจริงในอาคาร สำหรับห้องที่ชื่อไม่ได้เรียงตามตำแหน่ง
+        // (AUD50 = ห้องประชุมใหญ่ ชั้น 3 อาคาร 50 ปี อยู่กลุ่มเดียวกับ PSB23xx)
+        sortKey: String(base.Sort_Key || r.Sort_Key || ''),
+        zone: String(r.Zone || base.Zone || ''),
+        seats: examCap,
+        active: String(r.Active).toUpperCase() !== 'FALSE',
         owner: String(r.Owner_Faculty || base.Owner_Faculty || ''),
         borrowed: String(r.Is_Borrowed || base.Is_Borrowed || '').toUpperCase() === 'TRUE',
-        capacity: Number(r.Exam_Capacity || base.Exam_Capacity || 0),
+        capacity: examCap,
         baseCapacity: Number(base.Exam_Capacity || 0),
         borrowStatus: String(r.Borrow_Status || ''),
         temporary: String(r.Is_Temporary).toUpperCase() === 'TRUE',
@@ -155,9 +169,12 @@ function apiGetRooms(viewAs, sessionId) {
         const code = String(r.Room_Code).trim();
         return {
           code: code, name: String(r.Room_Name || ''), building: String(r.Building || ''),
-          floor: String(r.Floor || ''), owner: String(r.Owner_Faculty || ''),
+          floor: String(r.Floor || ''), sortKey: String(r.Sort_Key || ''),
+          zone: String(r.Zone || ''),
+          owner: String(r.Owner_Faculty || ''),
           borrowed: String(r.Is_Borrowed).toUpperCase() === 'TRUE',
           capacity: Number(r.Capacity || 0), examCapacity: Number(r.Exam_Capacity || 0),
+          notes: String(r.Notes || ''),
           active: String(r.Active).toUpperCase() !== 'FALSE',
           inSession: !!inSession[code]
         };
@@ -199,6 +216,7 @@ function apiSaveRoom(viewAs, room) {
       };
       set('Room_Code', code); set('Room_Name', String(room.name || ''));
       set('Building', String(room.building || '')); set('Floor', String(room.floor || ''));
+      set('Zone', String(room.zone || 'PS'));
       set('Owner_Faculty', String(room.owner || ''));
       set('Is_Borrowed', room.borrowed ? 'TRUE' : 'FALSE');
       set('Capacity', Number(room.capacity || 0));
@@ -209,10 +227,12 @@ function apiSaveRoom(viewAs, room) {
     for (let i = 1; i < v.length; i++) {
       if (String(v[i][h.indexOf('Room_Code')]).trim() === code) { put(i + 1); return 'แก้ไขห้อง ' + code + ' แล้ว'; }
     }
+    /* ⚠️ แถวนี้เขียนตามตำแหน่งคอลัมน์ ต้องครบทั้ง 14 ช่องตามสคีมา Rooms
+       (เคยตกคอลัมน์ Zone ไป ทำให้ค่าทุกช่องหลังจากนั้นเลื่อนไปหนึ่งช่อง) */
     sh.appendRow([code, room.name || '', room.building || '', room.floor || '',
-      room.owner || '', room.borrowed ? 'TRUE' : 'FALSE',
+      room.zone || 'PS', room.owner || '', room.borrowed ? 'TRUE' : 'FALSE',
       Number(room.capacity || 0), Number(room.examCapacity || 0),
-      '', '', 'ours', '', 'TRUE']);
+      '', '', 'ours', '', room.active === false ? 'FALSE' : 'TRUE']);
     sh.getRange(2, 1, sh.getMaxRows() - 1, 1).setNumberFormat('@');
     return 'เพิ่มห้อง ' + code + ' เข้าคลังแล้ว';
   });
@@ -312,6 +332,60 @@ function apiSetRoomSlots(viewAs, sessionId, roomCode, date, slots, value) {
   });
 }
 
+/**
+ * ปุ่ม "เริ่มต้น": เอาห้องที่ใช้งานอยู่ในคลังเข้ารอบทั้งหมด แล้วสร้างตารางว่าง (ว่างทุกช่อง)
+ * รันซ้ำได้ — ห้องที่มีแถวในรอบอยู่แล้ว (รวมที่ถูกนำออกไป Active=FALSE) ไม่ถูกแตะ ไม่ลบอะไร
+ */
+function initRoomsForSession(sessionId) {
+  const session = sessionId || DEFAULT_SESSION;
+  const db = getDb_();
+  const sh = db.getSheetByName('Session_Rooms');
+  if (!sh) throw new Error('ยังไม่มีชีต Session_Rooms — รัน setupSheets() ก่อน');
+
+  const h = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  const have = {};
+  readSheet_(db, 'Session_Rooms').forEach(function (r) {
+    if (String(r.Session_ID).trim() === session) have[String(r.Room_Code).trim()] = true;
+  });
+
+  const who = me_() || 'script';
+  const stamp = now_();
+  const add = [];
+  let inactive = 0;
+  readSheet_(db, 'Rooms').forEach(function (r) {
+    const code = String(r.Room_Code).trim();
+    if (!code) return;
+    if (String(r.Active).toUpperCase() === 'FALSE') { inactive++; return; }
+    if (have[code]) return;
+    have[code] = true;
+    const v = {
+      Session_ID: session, Room_Code: code, Room_Name: String(r.Room_Name || ''),
+      Building: String(r.Building || ''), Zone: String(r.Zone || ''),
+      Owner_Faculty: String(r.Owner_Faculty || ''), Is_Borrowed: String(r.Is_Borrowed || 'FALSE'),
+      Exam_Capacity: Number(r.Exam_Capacity || 0), Borrow_Status: '', Borrow_Ref: '',
+      Is_Temporary: 'FALSE', Active: 'TRUE', Note: '', Updated_By: who, Updated_At: stamp
+    };
+    add.push(h.map(function (c) { return v[c] === undefined ? '' : v[c]; }));
+  });
+
+  if (add.length) {
+    sh.getRange(sh.getLastRow() + 1, 1, add.length, h.length).setValues(add);
+    sh.getRange(2, 2, sh.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
+  const slotsMsg = buildRoomSlots(session);
+  const msg = '✅ เอาห้องเข้ารอบ ' + session + ' เพิ่ม ' + add.length + ' ห้อง' +
+    (inactive ? ' (ข้ามห้องที่ปิดใช้งานในคลัง ' + inactive + ' ห้อง)' : '') + '\n' + slotsMsg;
+  Logger.log(msg);
+  return msg;
+}
+
+function apiInitRooms(viewAs, sessionId) {
+  return guardCap_('rooms', function () {
+    assertCanRooms_(viewAs, 'initRooms');
+    return initRoomsForSession(sessionId);
+  });
+}
+
 function apiBuildRoomSlots(viewAs, sessionId) {
   return guardCap_('rooms', function () {
     assertCanRooms_(viewAs, 'buildRoomSlots');
@@ -377,33 +451,50 @@ function apiGetCapacityByPeriod(viewAs, sessionId) {
 
 
 /* ══════════════════════════════════════════════════════════════
-   คลังห้องตั้งต้น — จาก "จำนวนที่นั่งเรียนและสอบ (สิงหาคม 66)"
+   คลังห้องตั้งต้น — จากไฟล์ของคณะ
+   "ห้องเรียนและจำนวนที่นั่งสอบ ที่นั่งเรียนช่วงโควิด อาคารรัฐศาสตร์ฯ"
    ──────────────────────────────────────────────────────────────
-   ที่นั่งสอบ = ครึ่งหนึ่งของที่นั่งปกติทุกห้อง (นั่งเว้นที่)
+   Exam_Capacity = คอลัมน์ "ที่นั่งสอบ" ของไฟล์ต้นทาง ไม่ใช่ครึ่งของที่นั่งปกติ
+   (บางห้องไม่เท่ากับครึ่ง เช่น 1205/1206/1308/1309 = 88 → 44 แต่ 1101 = 300 → 150)
+   ห้องที่ไฟล์ไม่ระบุที่นั่งสอบ (ห้องประชุม ห้องสตูดิโอ ห้องที่ USAC ใช้) ใส่ active = false
+   เก็บไว้ในคลังเพื่อให้แอดมินเปิดใช้เฉพาะรอบได้ โดยไม่ถูกนับเป็นที่นั่งอัตโนมัติ
+   ต้นฉบับตารางเก็บไว้ที่ _data/rooms.csv — แก้ที่นั่นแล้วมาแก้ที่นี่ให้ตรงกัน
    ห้องของคณะเศรษฐศาสตร์ไม่ใส่ เพราะไม่ใช่ห้องหลัก ยืมเป็นครั้งคราวเท่านั้น
    ถ้าต้องยืมค่อยเพิ่มเป็นห้องชั่วคราวเฉพาะรอบ
    ══════════════════════════════════════════════════════════════ */
 
 const ROOM_SEED = [
-  // code,      ชื่อ,            อาคาร,           ชั้น, โซน, ปกติ, สอบ, หมายเหตุ
-  ['PSB1101', 'PSB 1101',        'อาคารรัฐศาสตร์', '1', 'PS', 250, 150, 'เก้าอี้เลคเชอร์'],
-  ['PSB1201', 'PSB 1201',        'อาคารรัฐศาสตร์', '2', 'PS', 100,  50, 'เก้าอี้เลคเชอร์'],
-  ['PSB1204', 'PSB 1204',        'อาคารรัฐศาสตร์', '2', 'PS',  80,  40, 'เก้าอี้เลคเชอร์'],
-  ['PSB1205', 'PSB 1205',        'อาคารรัฐศาสตร์', '2', 'PS',  88,  44, 'โต๊ะ-เก้าอี้'],
-  ['PSB1206', 'PSB 1206',        'อาคารรัฐศาสตร์', '2', 'PS',  88,  44, 'โต๊ะ-เก้าอี้'],
-  ['PSB1207', 'PSB 1207',        'อาคารรัฐศาสตร์', '2', 'PS',  50,  25, 'เก้าอี้เลคเชอร์'],
-  ['PSB1208', 'PSB 1208',        'อาคารรัฐศาสตร์', '2', 'PS',  50,  25, 'เก้าอี้เลคเชอร์'],
-  ['PSB1301', 'PSB 1301',        'อาคารรัฐศาสตร์', '3', 'PS',  80,  33, ''],
-  ['PSB1302', 'PSB 1302',        'อาคารรัฐศาสตร์', '3', 'PS', 110,  55, 'เก้าอี้เลคเชอร์'],
-  ['PSB1303', 'PSB 1303',        'อาคารรัฐศาสตร์', '3', 'PS',  20,  10, 'โต๊ะ-เก้าอี้'],
-  ['PSB1306', 'PSB 1306',        'อาคารรัฐศาสตร์', '3', 'PS',  20,  10, 'โต๊ะ-เก้าอี้'],
-  ['PSB1307', 'PSB 1307',        'อาคารรัฐศาสตร์', '3', 'PS',  64,  32, 'โต๊ะ-เก้าอี้'],
-  ['PSB1308', 'PSB 1308',        'อาคารรัฐศาสตร์', '3', 'PS',  88,  44, 'โต๊ะ-เก้าอี้'],
-  ['PSB1309', 'PSB 1309',        'อาคารรัฐศาสตร์', '3', 'PS',  88,  44, 'โต๊ะ-เก้าอี้'],
-  ['PSB1310', 'PSB 1310',        'อาคารรัฐศาสตร์', '3', 'PS', 108,  54, 'โต๊ะ-เก้าอี้'],
-  ['PSB1311', 'PSB 1311',        'อาคารรัฐศาสตร์', '3', 'PS',  50,  25, 'เก้าอี้เลคเชอร์'],
-  ['PSB1312', 'PSB 1312',        'อาคารรัฐศาสตร์', '3', 'PS',  50,  25, 'เก้าอี้เลคเชอร์'],
-  ['AUD50',   'ห้องประชุม 50 ปี', 'อาคาร 50 ปี',    '2', 'PS', 325, 175, 'เก้าอี้เลคเชอร์ · ห้องใหญ่ที่สุด']
+  // code,      ชื่อ,               อาคาร,          ชั้น, โซน, ปกติ, สอบ, หมายเหตุ, ใช้งาน
+  ['PSB1101', 'PSB 1101',          'อาคารรัฐศาสตร์', '1', 'PS', 300, 150, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 118', true],
+  ['PSB1201', 'PSB 1201',          'อาคารรัฐศาสตร์', '2', 'PS', 100,  50, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 55', true],
+  ['PSB1202', 'PSB 1202',          'อาคารรัฐศาสตร์', '2', 'PS',  '',  '', 'ไฟล์ความจุไม่ระบุตัวเลขใด ๆ — ต้องยืนยันก่อนเปิดใช้', false],
+  ['PSB1203', 'PSB 1203',          'อาคารรัฐศาสตร์', '2', 'PS',  '',  '', 'USAC ใช้งาน · ไม่เคยถูกใช้สอบในประวัติที่มี', false],
+  ['PSB1204', 'PSB 1204',          'อาคารรัฐศาสตร์', '2', 'PS',  80,  40, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 30', true],
+  ['PSB1205', 'PSB 1205',          'อาคารรัฐศาสตร์', '2', 'PS',  88,  44, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 44', true],
+  ['PSB1206', 'PSB 1206',          'อาคารรัฐศาสตร์', '2', 'PS',  88,  44, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 44', true],
+  ['PSB1207', 'PSB 1207',          'อาคารรัฐศาสตร์', '2', 'PS',  50,  25, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 25', true],
+  ['PSB1208', 'PSB 1208',          'อาคารรัฐศาสตร์', '2', 'PS',  50,  25, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 25', true],
+  ['PSB1301', 'PSB 1301',          'อาคารรัฐศาสตร์', '3', 'PS',  '',  42, '⚠️ ไฟล์ความจุเขียนว่า USAC ใช้งาน ไม่ระบุที่นั่งปกติ/ที่นั่งสอบ แต่ประวัติคุมสอบจริงใช้ห้องนี้ 4 ครั้ง — ใช้เลข 42 จากคอลัมน์ที่นั่งแบบโควิดไปก่อน ต้องยืนยัน', true],
+  ['PSB1302', 'PSB 1302',          'อาคารรัฐศาสตร์', '3', 'PS', 120,  60, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 60', true],
+  ['PSB1303', 'PSB 1303',          'อาคารรัฐศาสตร์', '3', 'PS',  20,  10, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 10', true],
+  ['PSB1304', 'PSB 1304',          'อาคารรัฐศาสตร์', '3', 'PS',  '',  '', 'USAC ใช้งาน · เคยใช้สอบแบบโควิด 10 · ไม่เคยถูกใช้สอบในประวัติที่มี', false],
+  ['PSB1305', 'PSB 1305',          'อาคารรัฐศาสตร์', '3', 'PS',  '',  '', 'USAC ใช้งาน · เคยใช้สอบแบบโควิด 10 · ไม่เคยถูกใช้สอบในประวัติที่มี', false],
+  ['PSB1306', 'PSB 1306',          'อาคารรัฐศาสตร์', '3', 'PS',  20,  10, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 10', true],
+  ['PSB1307', 'PSB 1307',          'อาคารรัฐศาสตร์', '3', 'PS',  64,  32, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 32', true],
+  ['PSB1308', 'PSB 1308',          'อาคารรัฐศาสตร์', '3', 'PS',  88,  44, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 44', true],
+  ['PSB1309', 'PSB 1309',          'อาคารรัฐศาสตร์', '3', 'PS',  88,  44, 'โต๊ะ-เก้าอี้ · ที่นั่งแบบโควิด 44', true],
+  ['PSB1310', 'PSB 1310',          'อาคารรัฐศาสตร์', '3', 'PS', 108,  54, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 45', true],
+  ['PSB1311', 'PSB 1311',          'อาคารรัฐศาสตร์', '3', 'PS',  50,  25, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 25', true],
+  ['PSB1312', 'PSB 1312',          'อาคารรัฐศาสตร์', '3', 'PS',  50,  25, 'เก้าอี้แลคเชอร์ · ที่นั่งแบบโควิด 25', true],
+  ['AUD50',   'ห้องประชุมใหญ่ 50 ปี', 'อาคาร 50 ปี',  '2', 'PS', 322, 150, 'เก้าอี้แลคเชอร์ · ห้องใหญ่ที่สุด · รอบละ 1 วิชาเท่านั้น · ที่นั่งสอบ 150 มาจากคอลัมน์ที่นั่งแบบโควิด (ไฟล์ไม่ระบุที่นั่งสอบ)', true],
+  ['PSB2201', 'PSB 2201',          'อาคาร 50 ปี',    '2', 'PS',  '',  '', 'เก้าอี้แลคเชอร์ · ไฟล์ความจุไม่ระบุตัวเลขใด ๆ — ต้องยืนยันก่อนเปิดใช้', false],
+  ['STUDIO',  'ห้องสตูดิโอ',         'อาคาร 50 ปี',    '2', 'PS',  '',  '', 'ไฟล์ความจุไม่ระบุตัวเลขใด ๆ — ไม่ได้ใช้สอบ', false],
+  ['PSB2203', 'PSB 2203',          'อาคาร 50 ปี',    '2', 'PS',  10,  '', 'ห้อง ป.โท ความจุ 10 — ไฟล์ไม่ระบุที่นั่งสอบ', false],
+  ['MR1',     'ห้องประชุม 1',        'อาคาร 50 ปี',    '',  'PS',  12,  '', 'โต๊ะชุดประชุม — ไม่ได้ใช้สอบ', false],
+  ['MR2',     'ห้องประชุม 2',        'อาคาร 50 ปี',    '',  'PS',  12,  '', 'โต๊ะชุดประชุม — ไม่ได้ใช้สอบ', false],
+  ['MR3',     'ห้องประชุม 3',        'อาคาร 50 ปี',    '',  'PS',  12,  '', 'โต๊ะชุดประชุม — ไม่ได้ใช้สอบ', false],
+  ['PSB2204', 'ห้องประชุม 2204',     'อาคาร 50 ปี',    '2', 'PS',  12,  '', 'โต๊ะ-เก้าอี้ — ไม่ได้ใช้สอบ', false],
+  ['STRAT',   'ห้องยุทธศาสตร์',      'อาคาร 50 ปี',    '',  'PS',  30,  '', 'โต๊ะชุดประชุม · เคยใช้สอบแบบโควิด 10 — ไฟล์ไม่ระบุที่นั่งสอบ', false]
 ];
 
 /** เติมคลังห้องจากรายการตั้งต้น — ห้องที่มีอยู่แล้วไม่ถูกแตะ */
@@ -419,7 +510,7 @@ function seedRooms() {
   ROOM_SEED.forEach(function (r) {
     if (have[r[0]]) return;
     add.push([r[0], r[1], r[2], r[3], r[4], 'คณะรัฐศาสตร์ฯ', 'FALSE',
-              r[5], r[6], '', '', 'ours', r[7], 'TRUE']);
+              r[5], r[6], '', '', 'ours', r[7], r[8] === false ? 'FALSE' : 'TRUE']);
   });
 
   if (add.length) {
@@ -427,11 +518,13 @@ function seedRooms() {
     sh.getRange(2, 1, sh.getMaxRows() - 1, 1).setNumberFormat('@');
   }
 
+  // นับที่นั่งจากห้องที่เปิดใช้งานเท่านั้น — ห้องประชุม/ห้อง USAC ไม่ใช่ที่นั่งสอบ
   const all = readSheet_(db, 'Rooms');
-  const seats = all.reduce(function (a, r) { return a + Number(r.Exam_Capacity || 0); }, 0);
+  const live = all.filter(function (r) { return String(r.Active).toUpperCase() !== 'FALSE'; });
+  const seats = live.reduce(function (a, r) { return a + Number(r.Exam_Capacity || 0); }, 0);
   const msg = '✅ คลังห้อง: เพิ่มใหม่ ' + add.length + ' ห้อง (มีอยู่แล้ว ' + Object.keys(have).length + ')\n' +
-    'ห้องทั้งหมด ' + all.length + ' ห้อง · ที่นั่งสอบรวม ' + seats + ' ที่\n' +
-    'หักที่เผื่อว่างห้องละ ' + OPT.SEAT_BUFFER + ' ที่แล้ว ใช้ได้จริง ' + (seats - all.length * OPT.SEAT_BUFFER) + ' ที่\n\n' +
+    'ห้องทั้งหมด ' + all.length + ' ห้อง · เปิดใช้งาน ' + live.length + ' ห้อง · ที่นั่งสอบรวม ' + seats + ' ที่\n' +
+    'หักที่เผื่อว่างห้องละ ' + OPT.SEAT_BUFFER + ' ที่แล้ว ใช้ได้จริง ' + (seats - live.length * OPT.SEAT_BUFFER) + ' ที่\n\n' +
     'ห้องคณะเศรษฐศาสตร์ไม่ได้ใส่ไว้ — ถ้าต้องยืมให้เพิ่มเป็นห้องชั่วคราวเฉพาะรอบ';
   Logger.log(msg);
   return msg;

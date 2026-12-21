@@ -1,0 +1,5251 @@
+{
+ "meta": {
+  "session": "2/2569-MID",
+  "term": "2/2569",
+  "scenario": "MID",
+  "scenario_name": "จัดเวรใหม่จากสแตครวมทุกรอบ",
+  "room_plan_source": "mid_room_plan.json (ผังของผู้ดูแล ไม่จัดห้องใหม่)",
+  "stack_source": "_data/stack_all_rounds.xlsx · ชีต รวมทุกรอบ",
+  "stack_duties": 363,
+  "stack_rounds": 5,
+  "eng_2569_blocked_days": 13,
+  "people_in_round": 32,
+  "slots_without_distributor": [
+   "2027-01-22 09:00-12:00",
+   "2027-01-23 08:00-10:00",
+   "2027-01-23 10:00-12:00",
+   "2027-01-23 12:00-14:00"
+  ],
+  "generated": "2026-12-21T09:55:21"
+ },
+ "rooms": [
+  {
+   "code": "AUD50",
+   "seats": 150,
+   "zone": "อาคาร 50 ปี",
+   "building": "อาคาร 50 ปี",
+   "active": true
+  },
+  {
+   "code": "MR1",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "MR2",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "MR3",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1101",
+   "seats": 150,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1201",
+   "seats": 50,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1202",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1203",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1204",
+   "seats": 40,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1205",
+   "seats": 44,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1206",
+   "seats": 44,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1207",
+   "seats": 25,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1208",
+   "seats": 25,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1301",
+   "seats": 42,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1302",
+   "seats": 60,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1303",
+   "seats": 10,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1304",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1305",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1306",
+   "seats": 10,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1307",
+   "seats": 32,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1308",
+   "seats": 44,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1309",
+   "seats": 44,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1310",
+   "seats": 54,
+   "zone": "อาคารรัฐศาสตร์",
+   "building": "อาคารรัฐศาสตร์",
+   "active": true
+  },
+  {
+   "code": "PSB1311",
+   "seats": 25,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB1312",
+   "seats": 25,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB2201",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB2203",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "PSB2204",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "STRAT",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  },
+  {
+   "code": "STUDIO",
+   "seats": 0,
+   "zone": "",
+   "building": "",
+   "active": true
+  }
+ ],
+ "allocations": [
+  {
+   "sectionKey": "2/2569-MID|126326|001|000",
+   "course": "126326",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-18",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 37,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:MATTHEW ROBSON",
+   "facultyName": "MATTHEW ROBSON",
+   "merged": "MATTHEW ROBSON คุม 126326/001 และ 126326/701 พร้อมกัน",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126326|701|000",
+   "course": "126326",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-18",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 1,
+   "staffNeeded": 0,
+   "hasFaculty": false,
+   "facultyEmail": "reg:MATTHEW ROBSON",
+   "facultyName": "MATTHEW ROBSON",
+   "merged": "MATTHEW ROBSON คุม 126326/001 และ 126326/701 พร้อมกัน",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128305|001|000",
+   "course": "128305",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 42,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:วรพงศ์ ตระการศิรินนท์",
+   "facultyName": "วรพงศ์ ตระการศิรินนท์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128447|001|000",
+   "course": "128447",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 13,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ฐิติวุฒิ บุญยวงศ์วิวัชร",
+   "facultyName": "ฐิติวุฒิ บุญยวงศ์วิวัชร",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126345|001|000",
+   "course": "126345",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1307",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 28,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:วรรณภา ลีระศิริ",
+   "facultyName": "วรรณภา ลีระศิริ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126428|001|000",
+   "course": "126428",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-18",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 92,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
+   "facultyName": "กัญญณัฏฐา อิทธินิติวุฒิ",
+   "merged": "",
+   "distHelp": "ภัทรลภา"
+  },
+  {
+   "sectionKey": "2/2569-MID|126211|001|000",
+   "course": "126211",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-19",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 90,
+   "staffNeeded": 2,
+   "hasFaculty": true,
+   "facultyEmail": "reg:นรุตม์ เจริญศรี",
+   "facultyName": "นรุตม์ เจริญศรี",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126351|001|000",
+   "course": "126351",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1307",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 25,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พฤดี หงุ่ยตระกูล",
+   "facultyName": "พฤดี หงุ่ยตระกูล",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127330|001|000",
+   "course": "127330",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 56,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ราม โชติคุต",
+   "facultyName": "ราม โชติคุต",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128304|002|000",
+   "course": "128304",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1201",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 47,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ธันยวัฒน์ รัตนสัค",
+   "facultyName": "ธันยวัฒน์ รัตนสัค",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128306|001|000",
+   "course": "128306",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 33,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:วรพงศ์ ตระการศิรินนท์",
+   "facultyName": "วรพงศ์ ตระการศิรินนท์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128304|001|000",
+   "course": "128304",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 40,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พิกุล อิทธิหิรัญวงศ์",
+   "facultyName": "พิกุล อิทธิหิรัญวงศ์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128201|002|000",
+   "course": "128201",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1201",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 48,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ธันยวัฒน์ รัตนสัค",
+   "facultyName": "ธันยวัฒน์ รัตนสัค",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126456|001|000",
+   "course": "126456",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 28,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:นรุตม์ เจริญศรี",
+   "facultyName": "นรุตม์ เจริญศรี",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128201|001|000",
+   "course": "128201",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1307",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-19",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 30,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พิกุล อิทธิหิรัญวงศ์",
+   "facultyName": "พิกุล อิทธิหิรัญวงศ์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126335|001|000",
+   "course": "126335",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 11,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:MATTHEW ROBSON",
+   "facultyName": "MATTHEW ROBSON",
+   "merged": "",
+   "distHelp": "รุ่งทิวา"
+  },
+  {
+   "sectionKey": "2/2569-MID|126303|001|000",
+   "course": "126303",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 92,
+   "staffNeeded": 2,
+   "hasFaculty": true,
+   "facultyEmail": "reg:กมลพร กัญชนะ",
+   "facultyName": "กมลพร กัญชนะ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127202|001|000",
+   "course": "127202",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1201",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 48,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:วันพัฒน์ ยังมีวิทยา",
+   "facultyName": "วันพัฒน์ ยังมีวิทยา",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127202|001|000",
+   "course": "127202",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 31,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127205|001|000",
+   "course": "127205",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1206",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 42,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พินสุดา วงศ์อนันต์",
+   "facultyName": "พินสุดา วงศ์อนันต์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127318|001|000",
+   "course": "127318",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1302",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 53,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:มานิตา หนูสวัสดิ์",
+   "facultyName": "มานิตา หนูสวัสดิ์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127205|001|000",
+   "course": "127205",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1308",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 35,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128423|001|000",
+   "course": "128423",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1309",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 41,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พนม กุณาวงค์",
+   "facultyName": "พนม กุณาวงค์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127318|001|000",
+   "course": "127318",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1310",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 35,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127429|001|000",
+   "course": "127429",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1307",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-20",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 27,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:วันพัฒน์ ยังมีวิทยา",
+   "facultyName": "วันพัฒน์ ยังมีวิทยา",
+   "merged": "",
+   "distHelp": "มาธวี"
+  },
+  {
+   "sectionKey": "2/2569-MID|126451|001|000",
+   "course": "126451",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1307",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 27,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:นรุตม์ เจริญศรี",
+   "facultyName": "นรุตม์ เจริญศรี",
+   "merged": "",
+   "distHelp": "อติกานต์"
+  },
+  {
+   "sectionKey": "2/2569-MID|126324|001|000",
+   "course": "126324",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 70,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:อัจฉรา บรรจงประเสริฐ",
+   "facultyName": "อัจฉรา บรรจงประเสริฐ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128305|002|000",
+   "course": "128305",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1201",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 45,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ปฐมาวดี จงรักษ์",
+   "facultyName": "ปฐมาวดี จงรักษ์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126444|001|000",
+   "course": "126444",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 32,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:วรรณภา ลีระศิริ",
+   "facultyName": "วรรณภา ลีระศิริ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128306|002|000",
+   "course": "128306",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 42,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ไกรวุฒิ ใจคำปัน",
+   "facultyName": "ไกรวุฒิ ใจคำปัน",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127339|001|000",
+   "course": "127339",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1206",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 32,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:สุพิชฌาย์ ปัญญา",
+   "facultyName": "สุพิชฌาย์ ปัญญา",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126324|002|000",
+   "course": "126324",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1310",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 50,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
+   "facultyName": "กัญญณัฏฐา อิทธินิติวุฒิ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|001|000",
+   "course": "126101",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 73,
+   "staffNeeded": 2,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ศิรดา เขมานิฏฐาไท",
+   "facultyName": "ศิรดา เขมานิฏฐาไท",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|005|000",
+   "course": "126101",
+   "sec": "005",
+   "lab": "000",
+   "room": "PSB1201",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 43,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:อัจฉรา บรรจงประเสริฐ",
+   "facultyName": "อัจฉรา บรรจงประเสริฐ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|701|000",
+   "course": "126101",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 38,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:LEE KIAN CHENG",
+   "facultyName": "LEE KIAN CHENG",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|006|000",
+   "course": "126101",
+   "sec": "006",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 33,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
+   "facultyName": "พิชญ์อาภา พิศุทธิ์เศรณี",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126347|001|000",
+   "course": "126347",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 20,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:อัจฉรียา สายศิลป์",
+   "facultyName": "อัจฉรียา สายศิลป์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|004|000",
+   "course": "126101",
+   "sec": "004",
+   "lab": "000",
+   "room": "PSB1208",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 18,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
+   "facultyName": "กัญญณัฏฐา อิทธินิติวุฒิ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|002|000",
+   "course": "126101",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1310",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 49,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:เบญจมาศ นิลสุวรรณ์",
+   "facultyName": "เบญจมาศ นิลสุวรรณ์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126102|001|000",
+   "course": "126102",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-22",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 76,
+   "staffNeeded": 2,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พฤดี หงุ่ยตระกูล",
+   "facultyName": "พฤดี หงุ่ยตระกูล",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126436|001|000",
+   "course": "126436",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 25,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:MATTHEW ROBSON",
+   "facultyName": "MATTHEW ROBSON",
+   "merged": "MATTHEW ROBSON คุม 126436/001 และ 126436/701 พร้อมกัน (รวมแล้ว 31 คน เกินที่ใช้ได้ของ PSB1307 ไป 1 ที่ จึงย้ายไป PSB1205)",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126436|701|000",
+   "course": "126436",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 6,
+   "staffNeeded": 0,
+   "hasFaculty": false,
+   "facultyEmail": "reg:MATTHEW ROBSON",
+   "facultyName": "MATTHEW ROBSON",
+   "merged": "MATTHEW ROBSON คุม 126436/001 และ 126436/701 พร้อมกัน (รวมแล้ว 31 คน เกินที่ใช้ได้ของ PSB1307 ไป 1 ที่ จึงย้ายไป PSB1205)",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127333|001|000",
+   "course": "127333",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1306",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "09:00",
+   "end": "12:00",
+   "period": "P1",
+   "students": 6,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ฉัตรทิพย์ ชัยฉกรรจ์",
+   "facultyName": "ฉัตรทิพย์ ชัยฉกรรจ์",
+   "merged": "",
+   "distHelp": "",
+   "noDist": true
+  },
+  {
+   "sectionKey": "2/2569-MID|127314|001|000",
+   "course": "127314",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 81,
+   "staffNeeded": 2,
+   "hasFaculty": true,
+   "facultyEmail": "reg:สุพิชฌาย์ ปัญญา",
+   "facultyName": "สุพิชฌาย์ ปัญญา",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126461|001|000",
+   "course": "126461",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 34,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:อัจฉรียา สายศิลป์",
+   "facultyName": "อัจฉรียา สายศิลป์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126460|001|000",
+   "course": "126460",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 21,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:กมลพร กัญชนะ",
+   "facultyName": "กมลพร กัญชนะ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128334|001|000",
+   "course": "128334",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1208",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 17,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ไกรวุฒิ ใจคำปัน",
+   "facultyName": "ไกรวุฒิ ใจคำปัน",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126450|001|000",
+   "course": "126450",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 36,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:กมลพร กัญชนะ",
+   "facultyName": "กมลพร กัญชนะ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126445|001|000",
+   "course": "126445",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1303",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 7,
+   "staffNeeded": 0,
+   "hasFaculty": false,
+   "facultyEmail": "reg:LEE KIAN CHENG",
+   "facultyName": "LEE KIAN CHENG",
+   "merged": "LEE KIAN CHENG คุม 126445/001 และ 126445/701 พร้อมกัน",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126445|701|000",
+   "course": "126445",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1303",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-22",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 1,
+   "staffNeeded": 0,
+   "hasFaculty": false,
+   "facultyEmail": "reg:LEE KIAN CHENG",
+   "facultyName": "LEE KIAN CHENG",
+   "merged": "LEE KIAN CHENG คุม 126445/001 และ 126445/701 พร้อมกัน",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|701|000",
+   "course": "127100",
+   "sec": "701",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "10:00",
+   "period": "P1",
+   "students": 16,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": "",
+   "noDist": true
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|801|000",
+   "course": "127100",
+   "sec": "801",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 173,
+   "staffNeeded": 3,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ณิศนีญ์ ชัยประกอบวิริยะ",
+   "facultyName": "ณิศนีญ์ ชัยประกอบวิริยะ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|001|000",
+   "course": "127100",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1201",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 48,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|001|000",
+   "course": "127100",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 40,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|801|000",
+   "course": "127100",
+   "sec": "801",
+   "lab": "000",
+   "room": "PSB1302",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 16,
+   "staffNeeded": 2,
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "facultyName": "",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|001|000",
+   "course": "127100",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1310",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 52,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พรชนก เรืองวีรยุทธ",
+   "facultyName": "พรชนก เรืองวีรยุทธ",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|127725|001|000",
+   "course": "127725",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1303",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "10:00",
+   "end": "12:00",
+   "period": "P1",
+   "students": 4,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ธัญณ์ณภัทร์ เจริญพานิช",
+   "facultyName": "ธัญณ์ณภัทร์ เจริญพานิช",
+   "merged": "",
+   "distHelp": "",
+   "noDist": true
+  },
+  {
+   "sectionKey": "2/2569-MID|127341|001|000",
+   "course": "127341",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1303",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "14:00",
+   "period": "P2",
+   "students": 6,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พรชนก เรืองวีรยุทธ",
+   "facultyName": "พรชนก เรืองวีรยุทธ",
+   "merged": "",
+   "distHelp": "",
+   "noDist": true
+  },
+  {
+   "sectionKey": "2/2569-MID|126452|001|000",
+   "course": "126452",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 38,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
+   "facultyName": "พิชญ์อาภา พิศุทธิ์เศรณี",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126330|003|000",
+   "course": "126330",
+   "sec": "003",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 25,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ปราน จินตะเวช",
+   "facultyName": "ปราน จินตะเวช",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126330|002|000",
+   "course": "126330",
+   "sec": "002",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 20,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:เบญจมาศ นิลสุวรรณ์",
+   "facultyName": "เบญจมาศ นิลสุวรรณ์",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126330|001|000",
+   "course": "126330",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1307",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 25,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พฤดี หงุ่ยตระกูล",
+   "facultyName": "พฤดี หงุ่ยตระกูล",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126449|001|000",
+   "course": "126449",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-23",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "students": 55,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:อัจฉรา บรรจงประเสริฐ",
+   "facultyName": "อัจฉรา บรรจงประเสริฐ",
+   "merged": "",
+   "distHelp": "อติกานต์"
+  },
+  {
+   "sectionKey": "2/2569-MID|127101|001|000",
+   "course": "127101",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-24",
+   "start": "08:00",
+   "end": "11:00",
+   "period": "P1",
+   "students": 14,
+   "staffNeeded": 0,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ณิศนีญ์ ชัยประกอบวิริยะ",
+   "facultyName": "ณิศนีญ์ ชัยประกอบวิริยะ",
+   "merged": "",
+   "distHelp": "วรินทร"
+  },
+  {
+   "sectionKey": "2/2569-MID|127312|001|000",
+   "course": "127312",
+   "sec": "001",
+   "lab": "000",
+   "room": "AUD50",
+   "zone": "PS",
+   "building": "อาคาร 50 ปี",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 93,
+   "staffNeeded": 2,
+   "hasFaculty": true,
+   "facultyEmail": "reg:มาลินี คุ้มสุภา",
+   "facultyName": "มาลินี คุ้มสุภา",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|126441|001|000",
+   "course": "126441",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1204",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 32,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
+   "facultyName": "พิชญ์อาภา พิศุทธิ์เศรณี",
+   "merged": "",
+   "distHelp": ""
+  },
+  {
+   "sectionKey": "2/2569-MID|128448|001|000",
+   "course": "128448",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1207",
+   "zone": "PS",
+   "building": "อาคารรัฐศาสตร์",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "students": 20,
+   "staffNeeded": 1,
+   "hasFaculty": true,
+   "facultyEmail": "reg:ปฐมาวดี จงรักษ์",
+   "facultyName": "ปฐมาวดี จงรักษ์",
+   "merged": "",
+   "distHelp": ""
+  }
+ ],
+ "room_locks": {},
+ "staff_locks": {},
+ "opener_dist_exceptions": [],
+ "handovers": [],
+ "unavail": {
+  "thanapat.p@cmu.ac.th|2027-01-23": [
+   ""
+  ],
+  "thanapat.p@cmu.ac.th|2027-01-24": [
+   ""
+  ],
+  "napaksurang.t@cmu.ac.th|2027-01-22": [
+   ""
+  ],
+  "napaksurang.t@cmu.ac.th|2027-01-23": [
+   ""
+  ],
+  "napaksurang.t@cmu.ac.th|2027-01-24": [
+   ""
+  ],
+  "nattaya.siri@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "napaksurang.t@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "phatlapha.o@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "wachirawit.s@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "ketsinee.s@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "wachiravut.ya@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "pitcharee.l@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "sirima.ch@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "kotchakarn.th@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "warinthorn.s@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "chaitri.s@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "pornchanok.s@cmu.ac.th|2027-01-18": [
+   ""
+  ],
+  "veeraphat.han@cmu.ac.th|2027-01-18": [
+   ""
+  ]
+ },
+ "unavail_log": [
+  {
+   "email": "thanapat.p@cmu.ac.th",
+   "name": "ธนภัทร",
+   "date": "2027-01-23",
+   "period": "(ทั้งวัน)",
+   "reason": "ไม่ปฏิบัติงานเสาร์–อาทิตย์"
+  },
+  {
+   "email": "thanapat.p@cmu.ac.th",
+   "name": "ธนภัทร",
+   "date": "2027-01-24",
+   "period": "(ทั้งวัน)",
+   "reason": "ไม่ปฏิบัติงานเสาร์–อาทิตย์"
+  },
+  {
+   "email": "napaksurang.t@cmu.ac.th",
+   "name": "ณภัคสุรางค์",
+   "date": "2027-01-22",
+   "period": "(ทั้งวัน)",
+   "reason": "แจ้งไม่ว่าง 22–24 ม.ค."
+  },
+  {
+   "email": "napaksurang.t@cmu.ac.th",
+   "name": "ณภัคสุรางค์",
+   "date": "2027-01-23",
+   "period": "(ทั้งวัน)",
+   "reason": "แจ้งไม่ว่าง 22–24 ม.ค."
+  },
+  {
+   "email": "napaksurang.t@cmu.ac.th",
+   "name": "ณภัคสุรางค์",
+   "date": "2027-01-24",
+   "period": "(ทั้งวัน)",
+   "reason": "แจ้งไม่ว่าง 22–24 ม.ค."
+  },
+  {
+   "email": "nattaya.siri@cmu.ac.th",
+   "name": "ณัฐธยาน์",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "napaksurang.t@cmu.ac.th",
+   "name": "ณภัคสุรางค์",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "phatlapha.o@cmu.ac.th",
+   "name": "ภัทรลภา",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "wachirawit.s@cmu.ac.th",
+   "name": "วชิรวิทย์",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "ketsinee.s@cmu.ac.th",
+   "name": "สิรินภัทร",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "wachiravut.ya@cmu.ac.th",
+   "name": "วชิราวุธ",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "pitcharee.l@cmu.ac.th",
+   "name": "พิชชารีย์",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001102 ช่วง P2"
+  },
+  {
+   "email": "sirima.ch@cmu.ac.th",
+   "name": "สิริมา",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
+  },
+  {
+   "email": "kotchakarn.th@cmu.ac.th",
+   "name": "กชกานต์",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
+  },
+  {
+   "email": "warinthorn.s@cmu.ac.th",
+   "name": "วรินทร",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
+  },
+  {
+   "email": "chaitri.s@cmu.ac.th",
+   "name": "ชัยตรี",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
+  },
+  {
+   "email": "pornchanok.s@cmu.ac.th",
+   "name": "พรชนก",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
+  },
+  {
+   "email": "veeraphat.han@cmu.ac.th",
+   "name": "วีรภัทร์",
+   "date": "2027-01-18",
+   "period": "(ทั้งวัน)",
+   "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
+  }
+ ],
+ "contacts": {
+  "achara.b@cmu.ac.th": {
+   "Email": "achara.b@cmu.ac.th",
+   "Name": "ผศ.ดร.อัจฉรา บรรจงประเสริฐ",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "alongkorn.k@cmu.ac.th": {
+   "Email": "alongkorn.k@cmu.ac.th",
+   "Name": "ผศ.ดร.อลงกรณ์ คูตระกูล",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "araya.fa@cmu.ac.th": {
+   "Email": "araya.fa@cmu.ac.th",
+   "Name": "นางสาวอารยา ฟ้ารุ่งสาง",
+   "Unit": "พนักงานปฏิบัติงานช่วยสอน",
+   "Type": "support"
+  },
+  "atchareeya.s@cmu.ac.th": {
+   "Email": "atchareeya.s@cmu.ac.th",
+   "Name": "ผศ.ดร.อัจฉรียา สายศิลป์",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "atikant.s@cmu.ac.th": {
+   "Email": "atikant.s@cmu.ac.th",
+   "Name": "นายอติกานต์ แสงวิลัย",
+   "Unit": "กลุ่มข้อมูลสารสนเทศ",
+   "Type": "support"
+  },
+  "benjamas.n@cmu.ac.th": {
+   "Email": "benjamas.n@cmu.ac.th",
+   "Name": "ผศ.ดร.เบญจมาศ นิลสุวรรณ์",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "chaitri.s@cmu.ac.th": {
+   "Email": "chaitri.s@cmu.ac.th",
+   "Name": "นายชัยตรี ศรีใจ",
+   "Unit": "หน่วยกายภาพและสิ่งแวดล้อม",
+   "Type": "support"
+  },
+  "chanachon.th@cmu.ac.th": {
+   "Email": "chanachon.th@cmu.ac.th",
+   "Name": "นายชนะชล ทรฤทธิ์",
+   "Unit": "หน่วยกายภาพและสิ่งแวดล้อม",
+   "Type": "support"
+  },
+  "chanintorn.p@cmu.ac.th": {
+   "Email": "chanintorn.p@cmu.ac.th",
+   "Name": "รศ.ดร.ชนินทร เพ็ญสูตร",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "chatthip.ch@cmu.ac.th": {
+   "Email": "chatthip.ch@cmu.ac.th",
+   "Name": "ผศ.ดร.ฉัตรทิพย์ ชัยฉกรรจ์",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "isaree.ph@cmu.ac.th": {
+   "Email": "isaree.ph@cmu.ac.th",
+   "Name": "นางสาวอิสรีย์ พงศ์ทิวาพรรณ",
+   "Unit": "หน่วยยุทธศาสตร์และพัฒนาคุณภาพองค์กร",
+   "Type": "support"
+  },
+  "kamonphorn.k@cmu.ac.th": {
+   "Email": "kamonphorn.k@cmu.ac.th",
+   "Name": "ผศ.ดร.กมลพร หิรัญรัศ",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "kanokwan.pribwai@cmu.ac.th": {
+   "Email": "kanokwan.pribwai@cmu.ac.th",
+   "Name": "นางสาวกนกวรรณ อุ่นนันกาศ",
+   "Unit": "หน่วยคลังและพัสดุ",
+   "Type": "support"
+  },
+  "kanyanattha.i@cmu.ac.th": {
+   "Email": "kanyanattha.i@cmu.ac.th",
+   "Name": "ผศ.ดร.กัญญณัฏฐา อิทธินิติวุฒิ",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "ketdao.l@cmu.ac.th": {
+   "Email": "ketdao.l@cmu.ac.th",
+   "Name": "นางสาวเกตุดาว หลงลืม",
+   "Unit": "กลุ่มโครงการและกิจกรรมพัฒนาคุณภาพนักศึกษา",
+   "Type": "support"
+  },
+  "ketsinee.s@cmu.ac.th": {
+   "Email": "ketsinee.s@cmu.ac.th",
+   "Name": "นางสิรินภัทร สมพงษ์ (หัวหน้างาน)",
+   "Unit": "หน่วยบริหารงานบุคคล",
+   "Type": "support"
+  },
+  "kiancheng.lee@cmu.ac.th": {
+   "Email": "kiancheng.lee@cmu.ac.th",
+   "Name": "รศ.ดร.LEE KIAN CHENG",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "kotchakarn.th@cmu.ac.th": {
+   "Email": "kotchakarn.th@cmu.ac.th",
+   "Name": "นางสาวกชกานต์ ทองรัตน์",
+   "Unit": "หน่วยบริการวิชากร",
+   "Type": "support"
+  },
+  "kraipol.p@cmu.ac.th": {
+   "Email": "kraipol.p@cmu.ac.th",
+   "Name": "นายไกรพล ปัญญาสุ (หัวหน้างาน)",
+   "Unit": "หน่วยยุทธศาสตร์และพัฒนาคุณภาพองค์กร",
+   "Type": "support"
+  },
+  "kraiwuth.j@cmu.ac.th": {
+   "Email": "kraiwuth.j@cmu.ac.th",
+   "Name": "ผศ.ดร.ไกรวุฒิ ใจคำปัน",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "laddaporn.y@cmu.ac.th": {
+   "Email": "laddaporn.y@cmu.ac.th",
+   "Name": "นางสาวลัดดาภรณ์ ยาบุญนะ",
+   "Unit": "หน่วยคลังและพัสดุ",
+   "Type": "support"
+  },
+  "malinee.k@cmu.ac.th": {
+   "Email": "malinee.k@cmu.ac.th",
+   "Name": "ผศ.ดร.มาลินี คุ้มสุภา",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "manita.n@cmu.ac.th": {
+   "Email": "manita.n@cmu.ac.th",
+   "Name": "อ.ดร.มานิตา หนูสวัสดิ์",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "mathawee.m@cmu.ac.th": {
+   "Email": "mathawee.m@cmu.ac.th",
+   "Name": "นางสาวมาธวี เมืองศรี",
+   "Unit": "กลุ่มข้อมูลสารสนเทศ",
+   "Type": "support"
+  },
+  "matthew.r@cmu.ac.th": {
+   "Email": "matthew.r@cmu.ac.th",
+   "Name": "อ.ดร.Matthew Robson",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "napaksurang.t@cmu.ac.th": {
+   "Email": "napaksurang.t@cmu.ac.th",
+   "Name": "นางสาวณภัคสุรางค์ ธนาณิศสุรางค์",
+   "Unit": "หน่วยบริหารงานบุคคล",
+   "Type": "support"
+  },
+  "napaporn.ph@cmu.ac.th": {
+   "Email": "napaporn.ph@cmu.ac.th",
+   "Name": "นางสาวนภาภรณ์ ปัญญาราษฎร์ (หัวหน้างาน)",
+   "Unit": "กลุ่มหลักสูตรและวิชาการ",
+   "Type": "support"
+  },
+  "narut.c@cmu.ac.th": {
+   "Email": "narut.c@cmu.ac.th",
+   "Name": "ผศ.ดร.นรุตม์ เจริญศรี",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "nattapon.t@cmu.ac.th": {
+   "Email": "nattapon.t@cmu.ac.th",
+   "Name": "ผศ.ดร.ณัฐพล ตันตระกูลทรัพย์",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "nattaya.siri@cmu.ac.th": {
+   "Email": "nattaya.siri@cmu.ac.th",
+   "Name": "นางสาวณัฐธยาน์ ศิริปัญญา",
+   "Unit": "หน่วยคลังและพัสดุ",
+   "Type": "support"
+  },
+  "natthapong.pak@cmu.ac.th": {
+   "Email": "natthapong.pak@cmu.ac.th",
+   "Name": "อ.ดร.นัทธพงศ์ ปกีรณัม",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "nisanee.c@cmu.ac.th": {
+   "Email": "nisanee.c@cmu.ac.th",
+   "Name": "อ.ณิศนีญ์ ชัยประกอบวิริยะ",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "nuttakorn.vit@cmu.ac.th": {
+   "Email": "nuttakorn.vit@cmu.ac.th",
+   "Name": "ผศ.ดร.ณัฐกร วิทิตานนท์",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "orachorn.s@cmu.ac.th": {
+   "Email": "orachorn.s@cmu.ac.th",
+   "Name": "ผศ.ดร.อรชร แซ่จาง",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "pailin.phu@cmu.ac.th": {
+   "Email": "pailin.phu@cmu.ac.th",
+   "Name": "รศ.ดร.ไพลิน ภู่จีนาพันธุ์",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "panom.gunawong@cmu.ac.th": {
+   "Email": "panom.gunawong@cmu.ac.th",
+   "Name": "รศ.ดร.พนม กุณาวงค์",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "panuwat.p@cmu.ac.th": {
+   "Email": "panuwat.p@cmu.ac.th",
+   "Name": "ผศ.ดร.ภาณุวัฒน์ พันธุ์ประเสริฐ",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "paruedee.ngui@cmu.ac.th": {
+   "Email": "paruedee.ngui@cmu.ac.th",
+   "Name": "รศ.ดร.พฤดี หงุ่ยตระกูล",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "patamawadee.j@cmu.ac.th": {
+   "Email": "patamawadee.j@cmu.ac.th",
+   "Name": "รศ.ดร.ปฐมาวดี จงรักษ์",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "paweena.t@cmu.ac.th": {
+   "Email": "paweena.t@cmu.ac.th",
+   "Name": "นางสาวปวีณา ธูปทอง (เลขานุการคณะฯ)",
+   "Unit": "สำนักงานคณะ",
+   "Type": "support"
+  },
+  "phusanisa.sai@cmu.ac.th": {
+   "Email": "phusanisa.sai@cmu.ac.th",
+   "Name": "นางสาวภูษณิศา สายคำ",
+   "Unit": "กลุ่มหลักสูตรและวิชาการ",
+   "Type": "support"
+  },
+  "pichaarpa.p@cmu.ac.th": {
+   "Email": "pichaarpa.p@cmu.ac.th",
+   "Name": "ผศ.ดร.พิชญ์อาภา พิศุทธ์เศรณี",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "pikul.i@cmu.ac.th": {
+   "Email": "pikul.i@cmu.ac.th",
+   "Name": "อ.พิกุล อิทธิหิรัญวงศ์",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "pinsuda.w@cmu.ac.th": {
+   "Email": "pinsuda.w@cmu.ac.th",
+   "Name": "อ.ดร.พินสุดา วงศ์อนันต์",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "pitcha.k@cmu.ac.th": {
+   "Email": "pitcha.k@cmu.ac.th",
+   "Name": "นางสาวพีชชา กาบปินะ",
+   "Unit": "กลุ่มหลักสูตรและวิชาการ",
+   "Type": "support"
+  },
+  "pitcharee.l@cmu.ac.th": {
+   "Email": "pitcharee.l@cmu.ac.th",
+   "Name": "นางสาวพิชชารีย์ ลิ่วเกียรติ",
+   "Unit": "ศูนย์นวัตกรรมรัฐศาสตร์",
+   "Type": "support"
+  },
+  "pojjana.p@cmu.ac.th": {
+   "Email": "pojjana.p@cmu.ac.th",
+   "Name": "ผศ.ดร.พจนา พิชิตปัจจา",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "pornchanok.rueng@cmu.ac.th": {
+   "Email": "pornchanok.rueng@cmu.ac.th",
+   "Name": "อ.ดร.พรชนก เรืองวีรยุทธ",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "pornchanok.s@cmu.ac.th": {
+   "Email": "pornchanok.s@cmu.ac.th",
+   "Name": "นางสาวพรชนก เสนะสุทธิพันธุ์",
+   "Unit": "กลุ่มหลักสูตรและวิชาการ",
+   "Type": "support"
+  },
+  "pran.jin@cmu.ac.th": {
+   "Email": "pran.jin@cmu.ac.th",
+   "Name": "อ.ดร.ปราน จินตะเวช",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "ram.joti@cmu.ac.th": {
+   "Email": "ram.joti@cmu.ac.th",
+   "Name": "ผศ.ราม โชติคุต",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "rapattra.h@cmu.ac.th": {
+   "Email": "rapattra.h@cmu.ac.th",
+   "Name": "นางสาวรภัทรา หิรัญรังสิต (หัวหน้างาน)",
+   "Unit": "หน่วยวิจัย",
+   "Type": "support"
+  },
+  "ratchaneewan.p@cmu.ac.th": {
+   "Email": "ratchaneewan.p@cmu.ac.th",
+   "Name": "นางสาวรัชนีวรรณ ปัญญาเทพ",
+   "Unit": "หน่วยบริหารทั่วไป",
+   "Type": "support"
+  },
+  "raweewan.patsamarn@cmu.ac.th": {
+   "Email": "raweewan.patsamarn@cmu.ac.th",
+   "Name": "ผศ.ดร.รวีวรรณ แพทย์สมาน",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "rungtiwa.p@cmu.ac.th": {
+   "Email": "rungtiwa.p@cmu.ac.th",
+   "Name": "นางสาวรุ่งทิวา ปาลี",
+   "Unit": "กลุ่มโครงการและกิจกรรมพัฒนาคุณภาพนักศึกษา",
+   "Type": "support"
+  },
+  "sakawkawin.kan@cmu.ac.th": {
+   "Email": "sakawkawin.kan@cmu.ac.th",
+   "Name": "นางสาวสกาวกวิน กาญจนเสมา",
+   "Unit": "ศูนย์นวัตกรรมรัฐศาสตร์",
+   "Type": "support"
+  },
+  "sapanyu.wong@cmu.ac.th": {
+   "Email": "sapanyu.wong@cmu.ac.th",
+   "Name": "นายสัพพัญญู วงศ์ชัย",
+   "Unit": "พนักงานปฏิบัติงานช่วยสอน",
+   "Type": "support"
+  },
+  "sarat.khattiya@cmu.ac.th": {
+   "Email": "sarat.khattiya@cmu.ac.th",
+   "Name": "นายสารัตถ์ ขัตติยะ",
+   "Unit": "หน่วยเทคโนโลยีสารสนเทศและสื่อสารองค์กร",
+   "Type": "support"
+  },
+  "sasipatch.c@cmu.ac.th": {
+   "Email": "sasipatch.c@cmu.ac.th",
+   "Name": "อ.ดร.ศศิพัชร์ ชัยสิริบดินทร์",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "sirada.khe@cmu.ac.th": {
+   "Email": "sirada.khe@cmu.ac.th",
+   "Name": "อ.ดร.ศิรดา เขมานิฏฐาไท",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "sirima.ch@cmu.ac.th": {
+   "Email": "sirima.ch@cmu.ac.th",
+   "Name": "นางสาวสิริมา ชินสมุทร",
+   "Unit": "หน่วยวิจัย",
+   "Type": "support"
+  },
+  "siripong.lad@cmu.ac.th": {
+   "Email": "siripong.lad@cmu.ac.th",
+   "Name": "รศ.ศิริพงษ์ ลดาวัลย์ ณ อยุธยา",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "sosittha.s@cmu.ac.th": {
+   "Email": "sosittha.s@cmu.ac.th",
+   "Name": "นางสาวโศศิษฐา ศรีสุข",
+   "Unit": "ศูนย์นวัตกรรมรัฐศาสตร์",
+   "Type": "support"
+  },
+  "supheerutai.b@cmu.ac.th": {
+   "Email": "supheerutai.b@cmu.ac.th",
+   "Name": "นางสาวสุภีฤทัย บัวแก้ว",
+   "Unit": "หน่วยวิเทศสัมพันธ์",
+   "Type": "support"
+  },
+  "supitcha.pu@cmu.ac.th": {
+   "Email": "supitcha.pu@cmu.ac.th",
+   "Name": "ผศ.ดร.สุพิชฌาย์ ปัญญา",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "thanapat.p@cmu.ac.th": {
+   "Email": "thanapat.p@cmu.ac.th",
+   "Name": "นายธนภัทร ปัญญาวุฒิ",
+   "Unit": "หน่วยกายภาพและสิ่งแวดล้อม",
+   "Type": "support"
+  },
+  "thannapat.j@cmu.ac.th": {
+   "Email": "thannapat.j@cmu.ac.th",
+   "Name": "รศ.ดร.ธัญณ์ณภัทร์ เจริญพานิช",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "thanyawat.r@cmu.ac.th": {
+   "Email": "thanyawat.r@cmu.ac.th",
+   "Name": "รศ.ดร.ธันยวัฒน์ รัตนสัค",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "thiraphan.y@cmu.ac.th": {
+   "Email": "thiraphan.y@cmu.ac.th",
+   "Name": "นางธีราภัณฑ์ ยะโสภา",
+   "Unit": "หน่วยกายภาพและสิ่งแวดล้อม",
+   "Type": "support"
+  },
+  "thitaree.b@cmu.ac.th": {
+   "Email": "thitaree.b@cmu.ac.th",
+   "Name": "นางสาวฐิตารีย์ บูรณะธนะสิทธิ์",
+   "Unit": "หน่วยคลังและพัสดุ",
+   "Type": "support"
+  },
+  "thitiwut.boonya@cmu.ac.th": {
+   "Email": "thitiwut.boonya@cmu.ac.th",
+   "Name": "รศ.ดร.ฐิติวุฒิ บุญยวงศ์วิวัชร",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "udomchoke.a@cmu.ac.th": {
+   "Email": "udomchoke.a@cmu.ac.th",
+   "Name": "ผศ.ดร.อุดมโชค อาษาวิมลกิจ",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "veeraphat.han@cmu.ac.th": {
+   "Email": "veeraphat.han@cmu.ac.th",
+   "Name": "นายวีรภัทร์ หาญสุข",
+   "Unit": "หน่วยยุทธศาสตร์และพัฒนาคุณภาพองค์กร",
+   "Type": "support"
+  },
+  "wachiravut.ya@cmu.ac.th": {
+   "Email": "wachiravut.ya@cmu.ac.th",
+   "Name": "นายวชิราวุธ ยาเก๋",
+   "Unit": "หน่วยเทคโนโลยีสารสนเทศและสื่อสารองค์กร",
+   "Type": "support"
+  },
+  "wannapa.l@cmu.ac.th": {
+   "Email": "wannapa.l@cmu.ac.th",
+   "Name": "ผศ.ดร.วรรณภา ลีระศิริ",
+   "Unit": "สำนักวิชาการระหว่างประเทศ",
+   "Type": "faculty"
+  },
+  "wanpat.young@cmu.ac.th": {
+   "Email": "wanpat.young@cmu.ac.th",
+   "Name": "ผศ.ดร.วันพัฒน์ ยังมีวิทยา",
+   "Unit": "สำนักวิชาการเมืองการปกครอง",
+   "Type": "faculty"
+  },
+  "waricha.s@cmu.ac.th": {
+   "Email": "waricha.s@cmu.ac.th",
+   "Name": "นางสาววริชา สร้อยสวิง",
+   "Unit": "หน่วยบริหารงานบุคคล",
+   "Type": "support"
+  },
+  "warinthorn.s@cmu.ac.th": {
+   "Email": "warinthorn.s@cmu.ac.th",
+   "Name": "นางสาววรินทร สมฟอง",
+   "Unit": "กลุ่มโครงการและกิจกรรมพัฒนาคุณภาพนักศึกษา",
+   "Type": "support"
+  },
+  "wipawee.s@cmu.ac.th": {
+   "Email": "wipawee.s@cmu.ac.th",
+   "Name": "นางสาวณัฏฐพัชร ศรีรินทร์",
+   "Unit": "หน่วยคลังและพัสดุ",
+   "Type": "support"
+  },
+  "witchuda.s@cmu.ac.th": {
+   "Email": "witchuda.s@cmu.ac.th",
+   "Name": "รศ.ดร.วิชชุดา สร้างเอี่ยม",
+   "Unit": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาศาสตร์แห่งความยั่งยืน",
+   "Type": "faculty"
+  },
+  "worrapong.t@cmu.ac.th": {
+   "Email": "worrapong.t@cmu.ac.th",
+   "Name": "ผศ.ดร.วรพงศ์ ตระการศิรินนท์",
+   "Unit": "สำนักวิชารัฐประศาสนศาสตร์",
+   "Type": "faculty"
+  },
+  "ext.chanikan@local": {
+   "Email": "ext.chanikan@local",
+   "Name": "ชนิกานต์",
+   "Unit": "พนักงานเก่า",
+   "Type": "support"
+  },
+  "ext.boonsuchada@local": {
+   "Email": "ext.boonsuchada@local",
+   "Name": "อ.บุญสุชาดา",
+   "Unit": "อาจารย์ต่างคณะ",
+   "Type": "faculty"
+  },
+  "ext.phumis@local": {
+   "Email": "ext.phumis@local",
+   "Name": "อ.ภูมิศร์",
+   "Unit": "อาจารย์ต่างคณะ",
+   "Type": "faculty"
+  },
+  "ext.alice@local": {
+   "Email": "ext.alice@local",
+   "Name": "รศ.ดร.อลิส ชาร์ป",
+   "Unit": "อาจารย์ต่างคณะ",
+   "Type": "faculty"
+  },
+  "wachirawit.s@cmu.ac.th": {
+   "Email": "wachirawit.s@cmu.ac.th",
+   "Name": "นายวชิรวิทย์ สิทธิอาษา",
+   "Unit": "พนักงานใหม่",
+   "Type": "support"
+  },
+  "phatlapha.o@cmu.ac.th": {
+   "Email": "phatlapha.o@cmu.ac.th",
+   "Name": "นางสาวภัทรลภา อุพพา",
+   "Unit": "พนักงานใหม่",
+   "Type": "support"
+  }
+ },
+ "settings": {
+  "achara.b@cmu.ac.th": {
+   "Email": "achara.b@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "alongkorn.k@cmu.ac.th": {
+   "Email": "alongkorn.k@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "araya.fa@cmu.ac.th": {
+   "Email": "araya.fa@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "atchareeya.s@cmu.ac.th": {
+   "Email": "atchareeya.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "atikant.s@cmu.ac.th": {
+   "Email": "atikant.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "benjamas.n@cmu.ac.th": {
+   "Email": "benjamas.n@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "chaitri.s@cmu.ac.th": {
+   "Email": "chaitri.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "chanachon.th@cmu.ac.th": {
+   "Email": "chanachon.th@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "TRUE"
+  },
+  "chanintorn.p@cmu.ac.th": {
+   "Email": "chanintorn.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "chatthip.ch@cmu.ac.th": {
+   "Email": "chatthip.ch@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "isaree.ph@cmu.ac.th": {
+   "Email": "isaree.ph@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kamonphorn.k@cmu.ac.th": {
+   "Email": "kamonphorn.k@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kanokwan.pribwai@cmu.ac.th": {
+   "Email": "kanokwan.pribwai@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kanyanattha.i@cmu.ac.th": {
+   "Email": "kanyanattha.i@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "ketsinee.s@cmu.ac.th": {
+   "Email": "ketsinee.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kiancheng.lee@cmu.ac.th": {
+   "Email": "kiancheng.lee@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kotchakarn.th@cmu.ac.th": {
+   "Email": "kotchakarn.th@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kraipol.p@cmu.ac.th": {
+   "Email": "kraipol.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "kraiwuth.j@cmu.ac.th": {
+   "Email": "kraiwuth.j@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "laddaporn.y@cmu.ac.th": {
+   "Email": "laddaporn.y@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "malinee.k@cmu.ac.th": {
+   "Email": "malinee.k@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "manita.n@cmu.ac.th": {
+   "Email": "manita.n@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "mathawee.m@cmu.ac.th": {
+   "Email": "mathawee.m@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "matthew.r@cmu.ac.th": {
+   "Email": "matthew.r@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "napaksurang.t@cmu.ac.th": {
+   "Email": "napaksurang.t@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "napaporn.ph@cmu.ac.th": {
+   "Email": "napaporn.ph@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "narut.c@cmu.ac.th": {
+   "Email": "narut.c@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "nattapon.t@cmu.ac.th": {
+   "Email": "nattapon.t@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "nattaya.siri@cmu.ac.th": {
+   "Email": "nattaya.siri@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "natthapong.pak@cmu.ac.th": {
+   "Email": "natthapong.pak@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "nisanee.c@cmu.ac.th": {
+   "Email": "nisanee.c@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "nuttakorn.vit@cmu.ac.th": {
+   "Email": "nuttakorn.vit@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "orachorn.s@cmu.ac.th": {
+   "Email": "orachorn.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pailin.phu@cmu.ac.th": {
+   "Email": "pailin.phu@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "panom.gunawong@cmu.ac.th": {
+   "Email": "panom.gunawong@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "panuwat.p@cmu.ac.th": {
+   "Email": "panuwat.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "paruedee.ngui@cmu.ac.th": {
+   "Email": "paruedee.ngui@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "patamawadee.j@cmu.ac.th": {
+   "Email": "patamawadee.j@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "paweena.t@cmu.ac.th": {
+   "Email": "paweena.t@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "phusanisa.sai@cmu.ac.th": {
+   "Email": "phusanisa.sai@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pichaarpa.p@cmu.ac.th": {
+   "Email": "pichaarpa.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pikul.i@cmu.ac.th": {
+   "Email": "pikul.i@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pinsuda.w@cmu.ac.th": {
+   "Email": "pinsuda.w@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pitcha.k@cmu.ac.th": {
+   "Email": "pitcha.k@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pitcharee.l@cmu.ac.th": {
+   "Email": "pitcharee.l@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pojjana.p@cmu.ac.th": {
+   "Email": "pojjana.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pornchanok.rueng@cmu.ac.th": {
+   "Email": "pornchanok.rueng@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pornchanok.s@cmu.ac.th": {
+   "Email": "pornchanok.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "pran.jin@cmu.ac.th": {
+   "Email": "pran.jin@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "ram.joti@cmu.ac.th": {
+   "Email": "ram.joti@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "rapattra.h@cmu.ac.th": {
+   "Email": "rapattra.h@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "ratchaneewan.p@cmu.ac.th": {
+   "Email": "ratchaneewan.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "raweewan.patsamarn@cmu.ac.th": {
+   "Email": "raweewan.patsamarn@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "rungtiwa.p@cmu.ac.th": {
+   "Email": "rungtiwa.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sakawkawin.kan@cmu.ac.th": {
+   "Email": "sakawkawin.kan@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sapanyu.wong@cmu.ac.th": {
+   "Email": "sapanyu.wong@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sarat.khattiya@cmu.ac.th": {
+   "Email": "sarat.khattiya@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sasipatch.c@cmu.ac.th": {
+   "Email": "sasipatch.c@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sirada.khe@cmu.ac.th": {
+   "Email": "sirada.khe@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sirima.ch@cmu.ac.th": {
+   "Email": "sirima.ch@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "siripong.lad@cmu.ac.th": {
+   "Email": "siripong.lad@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "sosittha.s@cmu.ac.th": {
+   "Email": "sosittha.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "supheerutai.b@cmu.ac.th": {
+   "Email": "supheerutai.b@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "supitcha.pu@cmu.ac.th": {
+   "Email": "supitcha.pu@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "thanapat.p@cmu.ac.th": {
+   "Email": "thanapat.p@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "thannapat.j@cmu.ac.th": {
+   "Email": "thannapat.j@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "thanyawat.r@cmu.ac.th": {
+   "Email": "thanyawat.r@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "thiraphan.y@cmu.ac.th": {
+   "Email": "thiraphan.y@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "TRUE"
+  },
+  "thitaree.b@cmu.ac.th": {
+   "Email": "thitaree.b@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "thitiwut.boonya@cmu.ac.th": {
+   "Email": "thitiwut.boonya@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "udomchoke.a@cmu.ac.th": {
+   "Email": "udomchoke.a@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "veeraphat.han@cmu.ac.th": {
+   "Email": "veeraphat.han@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "wachiravut.ya@cmu.ac.th": {
+   "Email": "wachiravut.ya@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "wannapa.l@cmu.ac.th": {
+   "Email": "wannapa.l@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "wanpat.young@cmu.ac.th": {
+   "Email": "wanpat.young@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "waricha.s@cmu.ac.th": {
+   "Email": "waricha.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "warinthorn.s@cmu.ac.th": {
+   "Email": "warinthorn.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "wipawee.s@cmu.ac.th": {
+   "Email": "wipawee.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "witchuda.s@cmu.ac.th": {
+   "Email": "witchuda.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "worrapong.t@cmu.ac.th": {
+   "Email": "worrapong.t@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "ext.boonsuchada@local": {
+   "Email": "ext.boonsuchada@local",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "ext.phumis@local": {
+   "Email": "ext.phumis@local",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "ext.alice@local": {
+   "Email": "ext.alice@local",
+   "Active": "TRUE",
+   "Invig_Eligible": "FALSE",
+   "Distributor_Pool": "FALSE",
+   "Opener_Rotation": "FALSE"
+  },
+  "wachirawit.s@cmu.ac.th": {
+   "Email": "wachirawit.s@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  },
+  "phatlapha.o@cmu.ac.th": {
+   "Email": "phatlapha.o@cmu.ac.th",
+   "Active": "TRUE",
+   "Invig_Eligible": "TRUE",
+   "Distributor_Pool": "TRUE",
+   "Opener_Rotation": "FALSE"
+  }
+ },
+ "stack_people": [
+  {
+   "email": "kotchakarn.th@cmu.ac.th",
+   "byCell": {
+    "1|P2": 2,
+    "2|P2": 1,
+    "3|P3": 1,
+    "4|P2": 1,
+    "4|P3": 1,
+    "5|P1": 1,
+    "5|P3": 1,
+    "6|P2": 2,
+    "7|P1": 1,
+    "7|P2": 1
+   },
+   "total": 12,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "chanachon.th@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 2,
+    "2|P2": 1,
+    "3|P1": 1,
+    "3|P2": 3,
+    "4|P2": 1,
+    "5|P1": 1,
+    "5|P2": 2,
+    "6|P1": 1,
+    "6|P2": 1,
+    "7|P1": 2
+   },
+   "total": 16,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "chaitri.s@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 2,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P3": 2,
+    "5|P1": 1,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P3": 1
+   },
+   "total": 12,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "thitaree.b@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P3": 2,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 1,
+    "4|P3": 1,
+    "5|P2": 1,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P3": 1
+   },
+   "total": 12,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "napaksurang.t@cmu.ac.th",
+   "byCell": {
+    "1|P1": 2,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 1,
+    "4|P3": 3,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P3": 1
+   },
+   "total": 12,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "wipawee.s@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 2,
+    "3|P3": 1,
+    "4|P3": 1,
+    "6|P2": 2,
+    "7|P1": 1,
+    "7|P2": 1
+   },
+   "total": 10,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "nattaya.siri@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P2": 2,
+    "4|P2": 1,
+    "4|P3": 1,
+    "6|P2": 1,
+    "6|P3": 1,
+    "7|P1": 1,
+    "7|P3": 1
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "thanapat.p@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P3": 1,
+    "4|P2": 1,
+    "4|P3": 1,
+    "5|P1": 1,
+    "5|P3": 1,
+    "6|P2": 1,
+    "7|P2": 1
+   },
+   "total": 11,
+   "weekend": 2,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "thiraphan.y@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P1": 2,
+    "2|P3": 1,
+    "3|P2": 1,
+    "4|P1": 1,
+    "4|P2": 2,
+    "4|P3": 1,
+    "5|P2": 1,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P1": 1,
+    "7|P2": 1,
+    "7|P3": 1
+   },
+   "total": 18,
+   "weekend": 6,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "pornchanok.s@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "3|P3": 1,
+    "4|P3": 1,
+    "5|P1": 1,
+    "6|P2": 1,
+    "7|P1": 1,
+    "7|P2": 2,
+    "7|P3": 1
+   },
+   "total": 12,
+   "weekend": 5,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "pitcha.k@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 2,
+    "3|P2": 1,
+    "4|P2": 2,
+    "6|P1": 1,
+    "6|P2": 1,
+    "6|P3": 1,
+    "7|P1": 1,
+    "7|P2": 1
+   },
+   "total": 12,
+   "weekend": 5,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "pitcharee.l@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P3": 1,
+    "2|P2": 2,
+    "4|P1": 1,
+    "4|P2": 1,
+    "5|P2": 1,
+    "6|P2": 1,
+    "7|P1": 1,
+    "7|P2": 1,
+    "7|P3": 1
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "phatlapha.o@cmu.ac.th",
+   "byCell": {
+    "2|P1": 1,
+    "3|P2": 1,
+    "6|P3": 1,
+    "7|P2": 1
+   },
+   "total": 4,
+   "weekend": 2,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "phusanisa.sai@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P1": 1,
+    "3|P3": 1,
+    "4|P2": 1,
+    "4|P3": 1,
+    "5|P2": 1,
+    "5|P3": 1,
+    "6|P2": 1,
+    "7|P1": 1,
+    "7|P2": 1
+   },
+   "total": 12,
+   "weekend": 3,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "mathawee.m@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "1|P3": 2,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P1": 1,
+    "4|P2": 1,
+    "6|P2": 1,
+    "7|P1": 1,
+    "7|P2": 1,
+    "7|P3": 1
+   },
+   "total": 12,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "ratchaneewan.p@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 1,
+    "5|P3": 2,
+    "6|P2": 1,
+    "6|P3": 1,
+    "7|P3": 1
+   },
+   "total": 11,
+   "weekend": 3,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "rungtiwa.p@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 2,
+    "4|P3": 1,
+    "5|P3": 1,
+    "6|P2": 2,
+    "7|P1": 1,
+    "7|P2": 1
+   },
+   "total": 13,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "laddaporn.y@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "4|P1": 1,
+    "4|P3": 2,
+    "6|P2": 1,
+    "7|P1": 1,
+    "7|P2": 2
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "wachirawit.s@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "6|P3": 1
+   },
+   "total": 4,
+   "weekend": 1,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "wachiravut.ya@cmu.ac.th",
+   "byCell": {
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 1,
+    "5|P1": 1,
+    "5|P2": 1,
+    "5|P3": 1,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P1": 1
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "waricha.s@cmu.ac.th",
+   "byCell": {
+    "1|P2": 3,
+    "1|P3": 3,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P3": 1,
+    "6|P2": 1,
+    "6|P3": 1,
+    "7|P1": 1
+   },
+   "total": 12,
+   "weekend": 3,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "warinthorn.s@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "2|P1": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 2,
+    "4|P3": 1,
+    "5|P2": 1,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P2": 1
+   },
+   "total": 13,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "veeraphat.han@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "2|P1": 1,
+    "2|P2": 1,
+    "3|P3": 1,
+    "4|P2": 1,
+    "4|P3": 2,
+    "6|P2": 1,
+    "6|P3": 1,
+    "7|P1": 2
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "sakawkawin.kan@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P3": 1,
+    "2|P2": 2,
+    "4|P1": 1,
+    "4|P2": 1,
+    "4|P3": 1,
+    "6|P2": 1,
+    "7|P2": 2,
+    "7|P3": 1
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "sapanyu.wong@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "1|P2": 1,
+    "2|P2": 3,
+    "3|P2": 1,
+    "4|P2": 1,
+    "5|P1": 1,
+    "5|P3": 1,
+    "6|P2": 2,
+    "6|P3": 1,
+    "7|P2": 1
+   },
+   "total": 13,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "sarat.khattiya@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P1": 1,
+    "4|P2": 1,
+    "5|P2": 1,
+    "6|P2": 2,
+    "7|P1": 1,
+    "7|P3": 1
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "ketsinee.s@cmu.ac.th",
+   "byCell": {
+    "1|P1": 1,
+    "2|P2": 1,
+    "3|P2": 1,
+    "6|P3": 1
+   },
+   "total": 4,
+   "weekend": 1,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "sirima.ch@cmu.ac.th",
+   "byCell": {
+    "1|P2": 2,
+    "2|P2": 1,
+    "3|P3": 1,
+    "4|P1": 1,
+    "4|P3": 1,
+    "5|P1": 1,
+    "6|P2": 1,
+    "7|P1": 1,
+    "7|P2": 2
+   },
+   "total": 11,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "supheerutai.b@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 2,
+    "3|P2": 1,
+    "4|P1": 1,
+    "4|P3": 2,
+    "5|P3": 1,
+    "6|P2": 1,
+    "6|P3": 2
+   },
+   "total": 12,
+   "weekend": 3,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "atikant.s@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 1,
+    "2|P2": 1,
+    "2|P3": 1,
+    "3|P2": 2,
+    "4|P2": 1,
+    "4|P3": 1,
+    "5|P2": 1,
+    "6|P2": 1,
+    "7|P1": 2,
+    "7|P2": 1
+   },
+   "total": 13,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "araya.fa@cmu.ac.th",
+   "byCell": {
+    "1|P2": 1,
+    "1|P3": 3,
+    "2|P2": 2,
+    "3|P2": 1,
+    "4|P2": 1,
+    "5|P1": 1,
+    "6|P2": 2,
+    "7|P1": 1,
+    "7|P2": 1
+   },
+   "total": 13,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  },
+  {
+   "email": "isaree.ph@cmu.ac.th",
+   "byCell": {
+    "1|P2": 2,
+    "1|P3": 2,
+    "2|P2": 1,
+    "3|P2": 1,
+    "4|P2": 2,
+    "6|P2": 1,
+    "6|P3": 1,
+    "7|P1": 1,
+    "7|P3": 1
+   },
+   "total": 12,
+   "weekend": 4,
+   "rounds": 5,
+   "stillActive": true
+  }
+ ],
+ "stack_cell_rows": [
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 3
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 2
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 3
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P1",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 3
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 3
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 2
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 3
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 5,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 2,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 3
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 5,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 1,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 1,
+   "period": "P3",
+   "count": 2
+  },
+  {
+   "weekday": 2,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 3,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 4,
+   "period": "P2",
+   "count": 2
+  },
+  {
+   "weekday": 6,
+   "period": "P2",
+   "count": 1
+  },
+  {
+   "weekday": 6,
+   "period": "P3",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P1",
+   "count": 1
+  },
+  {
+   "weekday": 7,
+   "period": "P3",
+   "count": 1
+  }
+ ],
+ "dist_stack_people": [
+  {
+   "email": "kotchakarn.th@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "chanachon.th@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "chaitri.s@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "thitaree.b@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "napaksurang.t@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "wipawee.s@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "nattaya.siri@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "thanapat.p@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "thiraphan.y@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "pornchanok.s@cmu.ac.th",
+   "byCell": {},
+   "total": 6,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "pitcha.k@cmu.ac.th",
+   "byCell": {},
+   "total": 7,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "pitcharee.l@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "phatlapha.o@cmu.ac.th",
+   "byCell": {},
+   "total": 2,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "phusanisa.sai@cmu.ac.th",
+   "byCell": {},
+   "total": 6,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "mathawee.m@cmu.ac.th",
+   "byCell": {},
+   "total": 5,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "ratchaneewan.p@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "rungtiwa.p@cmu.ac.th",
+   "byCell": {},
+   "total": 7,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "laddaporn.y@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "wachirawit.s@cmu.ac.th",
+   "byCell": {},
+   "total": 1,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "wachiravut.ya@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "waricha.s@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "warinthorn.s@cmu.ac.th",
+   "byCell": {},
+   "total": 5,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "veeraphat.han@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "sakawkawin.kan@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "sapanyu.wong@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "sarat.khattiya@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "ketsinee.s@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "sirima.ch@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "supheerutai.b@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "atikant.s@cmu.ac.th",
+   "byCell": {},
+   "total": 6,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "araya.fa@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  },
+  {
+   "email": "isaree.ph@cmu.ac.th",
+   "byCell": {},
+   "total": 0,
+   "weekend": 0,
+   "rounds": 3,
+   "stillActive": true
+  }
+ ],
+ "dist_stack_cell_rows": []
+}

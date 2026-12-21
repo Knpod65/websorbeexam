@@ -137,10 +137,15 @@ const SCHEMA = {
   // ── ห้องสอบ ──
   Rooms: {
     note: 'คลังห้องที่ใช้ได้ทุกรอบ — ห้ามลบถ้าเคยถูกใช้ ให้ตั้ง Active = FALSE แทน',
-    headers: ['Room_Code', 'Room_Name', 'Building', 'Floor', 'Zone', 'Owner_Faculty', 'Is_Borrowed',
+    headers: ['Room_Code', 'Room_Name', 'Building', 'Floor', 'Sort_Key', 'Zone',
+              'Owner_Faculty', 'Is_Borrowed',
               'Capacity', 'Exam_Capacity', 'Contact_Name', 'Contact_Phone',
               'Opener_Side', 'Notes', 'Active'],
     desc: {
+      Sort_Key: 'ลำดับตำแหน่งจริงในอาคาร ใช้ตอนเลือกห้องให้ตอนที่ต้องแยกหลายห้อง\n' +
+                'เว้นว่างได้ ถ้าเว้นจะเรียงตามรหัสห้อง ซึ่งพอใช้กับห้องที่ชื่อเรียงตามตำแหน่งอยู่แล้ว\n' +
+                'ใส่เมื่อชื่อห้องไม่ตรงกับตำแหน่ง เช่น AUD50 (ห้องประชุมใหญ่) อยู่ชั้น 3 อาคาร 50 ปี\n' +
+                'จึงใส่ PSB2301 ให้ไปอยู่กลุ่มเดียวกับห้อง PSB23xx ไม่ใช่ถูกเรียงไปติดกับ PSB12xx',
       Zone: 'แท็กโซนอาคาร — ใช้ตัดสินว่าห้องไหนเดินถึงกันได้\n' +
             'เช่น PS = ตึกคณะรัฐศาสตร์ฯ · EC = ตึกคณะเศรษฐศาสตร์\n' +
             'เพิ่มคณะอื่นได้ตามต้องการ ไม่ได้จำกัดไว้\n' +
@@ -203,12 +208,15 @@ const SCHEMA = {
             'จำเป็นกับเวร "จ่ายข้อสอบ" เป็นพิเศษ เพราะใบนั้นไม่มี Room_Code\n' +
             'ถ้าไม่มีช่องนี้ จะไม่มีใครรู้ว่าคนจ่ายข้อสอบต้องไปส่งที่ตึกไหน',
       Email: 'เจ้าของเวร "ตอนนี้" — เปลี่ยนได้เมื่อแลกสำเร็จ',
-      Source: 'draft = มาจากร่าง / swap = ได้จากการแลก / manual = Admin ใส่เอง',
+      Source: 'draft = มาจากร่าง / swap = ได้จากการแลก / manual = Admin ใส่เอง\n' +
+              'late = เพิ่มหลังประกาศร่างแล้ว (Late.js) — ไม่เข้า Locked_Snapshot\n' +
+              '       เพราะ stack "ก่อนแลก" ถูกตรึงตอนล็อกไปแล้ว\n' +
+              '       ใบเหล่านี้จะโผล่ใน Final_Snapshot เองด้วยป้าย Origin = เพิ่มหลังล็อก',
       Draft_Version: 'รอบที่เท่าไหร่ของการจัดร่าง เริ่มที่ 1 — จัดใหม่ทีก็ +1',
       Superseded_By: 'ถ้าถูกแทนที่ด้วยเวรใบใหม่ ใส่ Duty_ID ของใบใหม่ไว้ที่นี่',
       Cancel_Reason: 'เหตุผลที่ถูกยกเลิก เช่น "ตารางสอบเปลี่ยน" หรือ "จัดร่างใหม่"'
     },
-    enums: { Period: PERIODS, Role: ROLES, Status: DUTY_STATUS, Source: ['draft', 'swap', 'manual'] }
+    enums: { Period: PERIODS, Role: ROLES, Status: DUTY_STATUS, Source: ['draft', 'swap', 'manual', 'late'] }
   },
 
   Duty_Events: {
@@ -257,22 +265,37 @@ const SCHEMA = {
 
   // ── snapshot 2 ชุด แยกกันเด็ดขาด ──
   Locked_Snapshot: {
-    note: '🔒 ตรึงตอนล็อกร่าง — ใช้คำนวณ stack และรายงานรอบที่ 1 เท่านั้น ห้ามแก้ย้อนหลัง',
+    note: '🔒 ตรึงตอนล็อกร่าง — ใช้คำนวณ stack และรายงานรอบที่ 1 เท่านั้น ห้ามแก้ย้อนหลัง\n' +
+          'เขียนครั้งเดียวตอนแอดมินกดล็อกร่าง (apiAdvanceSession → Locked) ไม่คำนวณสดทีหลัง\n' +
+          'เวรทุกใบลงครบ รวมเวรอาจารย์คุมวิชาตนเอง — ใบที่ซ้อนกันใช้ Count = 0 ไม่ใช่ลบแถว',
     headers: ['Session_ID', 'Duty_ID', 'Email', 'Exam_Date', 'Period', 'Weekday',
-              'Role', 'Section_Key', 'Room_Code', 'Locked_At'],
-    desc: { Email: 'เจ้าของเวร ณ ตอนล็อก — การแลกทีหลังไม่แก้ค่านี้' },
+              'Role', 'Section_Key', 'Room_Code', 'Count', 'Count_Note', 'Locked_At'],
+    desc: {
+      Email: 'เจ้าของเวร ณ ตอนล็อก — การแลกทีหลังไม่แก้ค่านี้',
+      Count: 'นับเป็นกี่เวรใน stack ของคนนี้ (1 หรือ 0) — ว่างให้ถือเป็น 1 เพื่อรองรับข้อมูลเก่า\n' +
+             'ยุบตามกฎภาระเวร: เปิดห้องวันละ 1 ใบ · คุมสอบที่ซ้อนกับจ่ายข้อสอบช่วงเดียวกัน · ' +
+             'เปิดห้องที่ซ้อนกับเวรอื่นในวันเดียวกัน',
+      Count_Note: 'ถ้า Count = 0 บอกว่ายุบรวมกับใบไหน — ห้ามให้เวรหายไปเฉย ๆ'
+    },
     enums: { Period: PERIODS, Role: ROLES }
   },
 
   Final_Snapshot: {
-    note: '🏁 ตรึงตอนปิดตาราง — ใช้ทำรายงานรอบที่ 2 และประวัติคุมจริง ไม่เกี่ยวกับ stack',
+    note: '🏁 ตรึงตอนปิดตาราง — ใช้ทำรายงานรอบที่ 2 และประวัติคุมจริง ไม่เกี่ยวกับ stack ทางการ\n' +
+          'เขียนครั้งเดียวตอนแอดมินกดปิดตาราง (apiAdvanceSession → Final)\n' +
+          '1 แถว = 1 เวรที่ "ทำจริง" ตามเจ้าของปัจจุบัน จึงไม่มีแถวของคนที่ยกเวรออกไป',
     headers: ['Session_ID', 'Duty_ID', 'Email', 'Exam_Date', 'Period', 'Weekday', 'Role',
-              'Section_Key', 'Room_Code', 'Origin', 'Origin_Email', 'Finalized_At'],
+              'Section_Key', 'Room_Code', 'Count', 'Count_Note',
+              'Origin', 'Origin_Email', 'Finalized_At'],
     desc: {
-      Origin: 'ที่มาของเวรนี้ — ใช้ติดป้ายในรายงานรอบที่ 2',
-      Origin_Email: 'ถ้าแลกเข้า/รับแทน = อีเมลเจ้าของเดิม'
+      Count: 'เหมือน Locked_Snapshot — นับตามกฎภาระเวรเดียวกัน แต่คิดจากเจ้าของจริงหลังแลก',
+      Count_Note: 'ถ้า Count = 0 บอกว่ายุบรวมกับใบไหน',
+      Origin: 'ที่มาของเวรนี้ — ใช้ติดป้ายในรายงานรอบที่ 2\n' +
+              '"แลกออก" ไม่ถูกเขียนลงชีตนี้ (คนที่ยกออกไม่ได้ทำเวร) เก็บไว้ให้รายงานฝั่งผู้ยกใช้',
+      Origin_Email: 'ถ้าแลกเข้า/รับแทน = อีเมลเจ้าของเดิมใน Locked_Snapshot'
     },
-    enums: { Period: PERIODS, Role: ROLES, Origin: ['ตามร่าง', 'แลกเข้า', 'แลกออก', 'รับแทน'] }
+    enums: { Period: PERIODS, Role: ROLES,
+             Origin: ['ตามร่าง', 'แลกเข้า', 'แลกออก', 'รับแทน', 'เพิ่มหลังล็อก'] }
   },
 
   Stack_Baseline: {
@@ -396,6 +419,60 @@ const SCHEMA = {
     }
   },
 
+  // ── ⭐ ตัวสร้างเอกสาร (Out_*.js) ──
+  Doc_Settings: {
+    note: '⭐ ตั้งค่าตัวสร้างเอกสาร — 1 แถว = 1 ค่า · Session_ID ว่าง = ใช้กับทุกรอบ แถวของรอบนั้นทับค่ากลาง\n' +
+          'ค่าที่รู้จัก: faculty · university · claimRate · claimRateWeekend · examKind · examKindEn · semester · year · externalUnit ·\n' +
+          'template.order|sign|cover|face (รหัสไฟล์แม่แบบ .docx ใน Drive) · searching.sheetId · searching.sheetName · outputs.folderId',
+    headers: ['Session_ID', 'Key', 'Value', 'Note', 'Updated_By', 'Updated_At'],
+    desc: {
+      Session_ID: 'เว้นว่าง = ค่ากลางของทุกรอบ',
+      Key: 'ชื่อค่า ดูรายการที่รู้จักในหมายเหตุหัวตาราง',
+      Value: 'ค่า — claimRate / claimRateWeekend เป็นตัวเลขบาท/คน/ช่วง (วันธรรมดา / เสาร์-อาทิตย์) · template.* เป็นรหัสไฟล์ใน Drive'
+    }
+  },
+
+  Opt_Settings: {
+    note: '⭐ ตั้งค่ากติกาการจัดร่าง — 1 แถว = 1 ค่า · Session_ID ว่าง = ใช้กับทุกรอบ แถวของรอบนั้นทับค่ากลาง\n' +
+          'ค่าที่รู้จัก:\n' +
+          '  quota.tiers        บันไดโควตาผู้คุมสอบต่อห้อง เช่น "10:1,70:2,150:3,*:4"\n' +
+          '  bigRoom.threshold  ตอนที่มีนักศึกษาตั้งแต่กี่คนขึ้นไป ให้จัดลงห้องใหญ่ก่อน\n' +
+          '  bigRoom.rooms      รหัสห้องใหญ่ คั่นด้วยจุลภาค เช่น "AUD50"\n' +
+          '  penalty.consecutiveDay  TRUE (ค่าตั้งต้น) = เลี่ยงให้คนเดิมได้เวรสองวันติด · FALSE = ไม่คิดค่าปรับข้อนี้',
+    headers: ['Session_ID', 'Key', 'Value', 'Note', 'Updated_By', 'Updated_At'],
+    desc: {
+      Session_ID: 'เว้นว่าง = ค่ากลางของทุกรอบ',
+      Key: 'ชื่อค่า ดูรายการที่รู้จักในหมายเหตุหัวตาราง',
+      Value: 'ค่า — ดูรูปแบบของแต่ละ Key ในหมายเหตุหัวตาราง',
+      Note: 'เหตุผลที่แก้ เช่น มติที่ประชุมวันที่เท่าไหร่'
+    }
+  },
+
+  External_Invigilators: {
+    note: '⭐ กรรมการคุมสอบที่หน่วยงานอื่นส่งมาประจำห้อง (ไม่มีอีเมลในรายชื่อกลางของเรา)\n' +
+          'ไม่ใช่เวรของคณะเรา จึงไม่นับ stack — แต่ต้องอยู่ในคำสั่ง ใบเบิก ใบเซ็นชื่อ ปกซอง และตารางเวร\n' +
+          '⛔ ห้ามลบแถว: เอาออกให้ตั้ง Active = FALSE',
+    headers: ['Session_ID', 'Room_Code', 'Name', 'Unit', 'Active', 'Note', 'Added_By', 'Added_At'],
+    desc: {
+      Room_Code: 'ห้องที่คุม — ต้องเป็นห้องที่มีการสอบในรอบนี้',
+      Name: 'ชื่อพร้อมคำนำหน้า เช่น นางสาวรฎามาศ ยี่หวา',
+      Unit: 'สังกัด เช่น คณะเศรษฐศาสตร์'
+    },
+    enums: { Active: ['TRUE', 'FALSE'] }
+  },
+
+  Output_Runs: {
+    note: '⭐ ประวัติการสร้างเอกสาร (append-only) — ใครสร้างอะไร เมื่อไหร่ จากข้อมูลชุดไหน ได้ไฟล์อะไร\n' +
+          'Input_Digest = ลายนิ้วมือของข้อมูลตอนสร้าง ใช้บอกว่าไฟล์ที่ทำไว้ล้าสมัยหรือยัง',
+    headers: ['Run_ID', 'Session_ID', 'Output_Key', 'Status', 'Requested_By', 'Started_At', 'Finished_At',
+              'Input_Digest', 'Summary', 'Files_JSON', 'Error'],
+    desc: {
+      Status: 'ok = สร้างสำเร็จ · error = ล้มเหลว (ดูคอลัมน์ Error)',
+      Files_JSON: 'รายการไฟล์ที่ได้ [{name,id,url,size}] — ปุ่ม searching ไม่มีไฟล์ (เขียนลงชีตปลายทาง)'
+    },
+    enums: { Status: ['ok', 'error'] }
+  },
+
   // ── ⭐ เพิ่มใหม่ (รองรับหัวข้อ 5.0 ทัวร์แนะนำ) ──
   Tour_Seen: {
     note: '⭐ เพิ่มใหม่ — จำว่าใครดูทัวร์แนะนำหน้าไหนไปแล้ว (เก็บที่ชีต ไม่ใช่ localStorage เพราะผู้ใช้สลับเครื่อง)',
@@ -421,10 +498,107 @@ const STAFF_QUOTA = [
   { upTo: 150,      quota: 3 },
   { upTo: Infinity, quota: 4 }
 ];
-function quotaFor_(students) {
+
+/**
+ * ⭐ กติกาที่แอดมินแก้ได้เอง — ค่าตั้งต้นอยู่ที่นี่ ค่าจริงอ่านจากชีต Opt_Settings
+ * มติผู้ดูแล 9 ธ.ค. 69: บันไดโควตาและเกณฑ์ห้องใหญ่ต้องแก้ได้จากหน้าตั้งค่า ไม่ hardcode
+ */
+const OPT_RULE_DEFAULTS = {
+  'quota.tiers': '10:1,70:2,150:3,*:4',
+  'bigRoom.threshold': '150',
+  'bigRoom.rooms': 'AUD50',
+  // เลี่ยงให้คนเดิมได้เวรสองวันติด — เป็น "ค่าปรับ" ไม่ใช่ข้อห้าม ถ้าคนไม่พอก็ยังจ่ายได้
+  // ปิดได้เมื่อรอบไหนคนน้อยจนเลี่ยงไม่ได้จริง แล้วค่าปรับนี้จะดันคนไปกระจุกที่อื่นแทน
+  'penalty.consecutiveDay': 'TRUE'
+};
+const OPT_RULE_KEYS = Object.keys(OPT_RULE_DEFAULTS);
+
+/**
+ * แปลงข้อความบันไดโควตา "10:1,70:2,150:3,*:4" → [{upTo,quota}…] เรียงจากน้อยไปมาก
+ * ขั้นสุดท้ายต้องเป็น * (ไม่จำกัด) ถ้าไม่มีจะเติมให้เองจากโควตาสูงสุดที่เขียนไว้
+ * อ่านไม่ออกแม้แต่ขั้นเดียว → คืน null เพื่อให้ผู้เรียกถอยไปใช้ STAFF_QUOTA
+ */
+function parseQuotaTiers_(text) {
+  const parts = String(text || '').split(',');
+  const out = [];
+  let open = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const p = String(parts[i]).trim();
+    if (!p) continue;
+    const bits = p.split(':');
+    if (bits.length !== 2) return null;
+    const q = Number(String(bits[1]).trim());
+    if (!(q > 0)) return null;
+    const upToRaw = String(bits[0]).trim();
+    if (upToRaw === '*') { open = q; continue; }
+    const upTo = Number(upToRaw);
+    if (!(upTo > 0)) return null;
+    out.push({ upTo: upTo, quota: q });
+  }
+  if (!out.length && !open) return null;
+  out.sort(function (a, b) { return a.upTo - b.upTo; });
+  const top = open || out.reduce(function (m, t) { return Math.max(m, t.quota); }, 1);
+  out.push({ upTo: Infinity, quota: top });
+  return out;
+}
+
+/** ข้อความบันไดโควตาแบบที่เก็บลงชีต — ใช้แสดงค่าปัจจุบันในหน้าตั้งค่า */
+function quotaTiersText_(tiers) {
+  return (tiers || STAFF_QUOTA).map(function (t) {
+    return (t.upTo === Infinity ? '*' : t.upTo) + ':' + t.quota;
+  }).join(',');
+}
+
+/**
+ * โควตาผู้คุมสอบของห้องหนึ่ง
+ * tiers เว้นไว้ = ใช้บันไดมาตรฐาน STAFF_QUOTA (ยังเรียกแบบเดิมได้ทุกที่)
+ */
+function quotaFor_(students, tiers) {
   const n = Number(students || 0);
-  for (let i = 0; i < STAFF_QUOTA.length; i++) if (n <= STAFF_QUOTA[i].upTo) return STAFF_QUOTA[i].quota;
-  return 4;
+  const list = (tiers && tiers.length) ? tiers : STAFF_QUOTA;
+  for (let i = 0; i < list.length; i++) if (n <= list[i].upTo) return list[i].quota;
+  return list[list.length - 1].quota;
+}
+
+/**
+ * อ่านกติกาของรอบนี้ — แถวที่ระบุ Session_ID ทับค่ากลาง (Session_ID ว่าง)
+ * ยังไม่มีชีต/ยังไม่มีแถว = ใช้ค่าตั้งต้นทั้งหมด จึงเรียกได้เสมอโดยไม่ต้องตั้งค่าก่อน
+ */
+function optRules_(session, db) {
+  const raw = {};
+  OPT_RULE_KEYS.forEach(function (k) { raw[k] = OPT_RULE_DEFAULTS[k]; });
+  const mine = {};                               // ค่าที่ระบุรอบนี้ไว้ — ทับค่ากลางทีหลัง
+  try {
+    const ss = db || getDb_();
+    if (ss.getSheetByName('Opt_Settings')) {
+      const want = String(session || '').trim();
+      readSheet_(ss, 'Opt_Settings').forEach(function (r) {
+        const key = String(r.Key || '').trim();
+        if (!key || !(key in raw)) return;
+        const v = String(r.Value == null ? '' : r.Value).trim();
+        if (!v) return;
+        const sid = String(r.Session_ID || '').trim();
+        if (!sid) raw[key] = v;                  // ค่ากลางของทุกรอบ
+        else if (sid === want) mine[key] = v;    // ของรอบนี้
+      });
+    }
+  } catch (e) {
+    // อ่านไม่ได้ (ยังไม่มีฐานข้อมูล / สิทธิ์ไม่ถึง) → เดินต่อด้วยค่าตั้งต้น
+  }
+  Object.keys(mine).forEach(function (k) { raw[k] = mine[k]; });
+
+  const tiers = parseQuotaTiers_(raw['quota.tiers']);
+  const threshold = Number(raw['bigRoom.threshold']);
+  return {
+    quotaTiers: tiers || STAFF_QUOTA,
+    quotaTiersText: quotaTiersText_(tiers || STAFF_QUOTA),
+    quotaTiersBad: !tiers,                       // ตั้งค่าไว้ผิดรูปแบบ — ต้องเตือนในหน้าตั้งค่า
+    bigRoomThreshold: threshold > 0 ? Math.round(threshold) : 0,
+    bigRoomCodes: String(raw['bigRoom.rooms'] || '').split(',')
+      .map(function (s) { return s.trim(); }).filter(function (s) { return !!s; }),
+    // ตั้งเป็น FALSE เท่านั้นที่ปิด — ค่าอื่นหรือพิมพ์ผิดถือว่าเปิดไว้ตามค่าตั้งต้น (ปลอดภัยกว่า)
+    avoidConsecutiveDay: String(raw['penalty.consecutiveDay'] || '').toUpperCase() !== 'FALSE'
+  };
 }
 
 const HEADER_BG = '#1e3a5f';   // faculty navy

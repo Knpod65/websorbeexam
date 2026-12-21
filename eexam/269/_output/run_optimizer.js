@@ -26,7 +26,7 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_',
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_', 'function distinctRooms_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
@@ -50,9 +50,27 @@ const SCENARIO = (process.argv[2] || '').trim().toUpperCase();
 const SUF = SCENARIO ? '_' + SCENARIO : '';
 const input = JSON.parse(fs.readFileSync(path.join(__dirname, 'opt_input' + SUF + '.json'), 'utf8'));
 
+/* ชั้น + Sort_Key ของห้อง อ่านจากทะเบียนห้องจริง (_data/rooms.csv)
+   เดิมฮาร์ดโค้ด floor:'1' ทุกห้อง ทำให้กติกา "ห้องที่แยกต้องเดินถึงกัน" ไม่มีผลเลย
+   ห้องยืมของคณะเศรษฐศาสตร์ไม่อยู่ในทะเบียน → เดาชั้นจากรหัสห้อง (ECB.2301 = ชั้น 3) */
+const REG = (function () {
+  const lines = R('_data/rooms.csv').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+  const H = lines[0].split(','), m = {};
+  lines.slice(1).forEach(l => { const c = l.split(','), o = {};
+    H.forEach((h, i) => o[h] = c[i]); m[o.Room_Code] = o; });
+  return m;
+})();
+function floorFor_(code) {
+  if (REG[code] && REG[code].Floor) return String(REG[code].Floor);
+  const m = String(code).match(/[.\-]?(\d)\d{2}$/);        // ECB.2301 -> 3 (เลขตัวที่สองจากท้าย 3 หลัก)
+  if (m) return String(Number(String(code).match(/(\d)\d{2}$/)[1]));
+  const s = String(code).match(/(\d)$/);                    // ECB-SEM2 -> ชั้น 2 (ตามหมายเหตุในอินพุต)
+  return s ? s[1] : '';
+}
 const ROOMS = input.rooms.map(r => ({
   code: r.code, seats: r.seats, zone: r.zone || 'PS',
-  building: r.building || '', floor: '1',
+  building: r.building || '', floor: floorFor_(r.code),
+  sortKey: (REG[r.code] && REG[r.code].Sort_Key) || '',
   borrowed: !!r.borrowed, ownerFaculty: r.owner_faculty || '',
   active: r.active !== false,
 }));

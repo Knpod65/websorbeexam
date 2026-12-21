@@ -27,9 +27,10 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_',
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
-  'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
+  'function distributorsNeeded_', 'function distCanInvigilate_', 'function distinctRooms_',
+  'function perPersonCap_',
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
   'function fairIndex_', 'function teamMedianRate_', 'function capFor_', 'function pickScore_',
   'function canTakeMoreToday_', 'function proposeOpenerRotation_', 'function mergeFacultySections_',
@@ -64,9 +65,9 @@ const SLOTS = [
 ];
 const ROOMS = [
   ['PSB1101', 150], ['PSB1201', 50], ['PSB1204', 40], ['PSB1205', 44], ['PSB1206', 44],
-  ['PSB1207', 25], ['PSB1208', 25], ['PSB1301', 33], ['PSB1302', 55], ['PSB1303', 10],
+  ['PSB1207', 25], ['PSB1208', 25], ['PSB1301', 42], ['PSB1302', 60], ['PSB1303', 10],
   ['PSB1306', 10], ['PSB1307', 32], ['PSB1308', 44], ['PSB1309', 44], ['PSB1310', 54],
-  ['PSB1311', 25], ['PSB1312', 25], ['AUD50', 175],
+  ['PSB1311', 25], ['PSB1312', 25], ['AUD50', 150],
 ].map(([code, seats]) => ({ code, seats, zone: 'PS', building: 'อาคารรัฐศาสตร์', floor: '1', active: true }));
 
 const sections = [];
@@ -633,6 +634,78 @@ console.log('\n── G) เลือกห้องแยกแบบ "ติ�
   const idxG = codesG.map(c => roomsG.findIndex(r => r.code === c)).sort((a, b) => a - b);
   check(idxG[idxG.length - 1] - idxG[0] === idxG.length - 1,
     'G: ห้องที่เลือกเป็นช่วงต่อเนื่องติดกันจริง (ไม่มีห้องอื่นคั่นกลาง)');
+}
+
+console.log('\n── G2) ห้องที่แยกต้องเดินถึงกันจริง: คิดเป็นระยะเดิน (PSB1↔PSB2 เชื่อมกันชั้น 2) ──');
+{
+  const PS = 'อาคารรัฐศาสตร์', Y50 = 'อาคาร 50 ปี';
+  const R = (code, seats, floor, building) =>
+    ({ code, seats, floor: String(floor), building, zone: 'PS', active: true });
+
+  // เคสจริง 126101/004 รอบ 1/2569 — ห้องที่เหลือคร่อมสองชั้น
+  // แบบเดิมได้ PSB1207(ช.2) + อีกสามห้องชั้น 3 · แบบใหม่ต้องจบในชั้นเดียว
+  const crossFloor = pickRooms_(74, [R('PSB1207', 50, 2, PS), R('PSB1306', 20, 3, PS),
+                                     R('PSB1311', 50, 3, PS), R('PSB1312', 50, 3, PS)]);
+  const cf = crossFloor.map(r => r.code);
+  console.log('  คร่อมสองชั้น → ' + cf.join(', '));
+  check(new Set(crossFloor.map(r => r.floor)).size === 1, 'G2: เลือกชั้นเดียวกันเมื่อชั้นนั้นพอ');
+  check(crossFloor.length === 2, 'G2: ใช้ห้องน้อยที่สุดที่พอ');
+
+  // ชั้นเดียวไม่พอจริง → ยอมข้ามชั้นได้ แต่ต้องอยู่อาคารเดียวกัน
+  const mustCross = pickRooms_(120, [R('PSB1207', 50, 2, PS), R('PSB1208', 50, 2, PS),
+                                     R('PSB1311', 50, 3, PS)]);
+  check(mustCross && mustCross.length === 3, 'G2: ชั้นเดียวไม่พอ → ข้ามชั้นในอาคารเดียวกันได้');
+  check(mustCross && new Set(mustCross.map(r => r.building)).size === 1,
+    'G2: ข้ามชั้นได้ แต่ยังอยู่อาคารเดียวกัน');
+
+  /* ⚠️ หัวใจของข้อนี้: อาคาร 50 ปี คือ PSB2 และเชื่อมกับอาคารรัฐศาสตร์ (PSB1) ที่ชั้น 2
+     คนเดินถึงกันได้จริง จึงไม่ใช่กำแพงห้ามข้าม แต่คิดเป็นระยะเดิน (ขึ้นลงมาที่ชั้น 2 ก่อน) */
+  const crossBldg = pickRooms_(120, [R('AUD50', 80, 3, Y50), R('PSB1302', 60, 3, PS)]);
+  check(crossBldg && crossBldg.length === 2,
+    'G2: เหลือแต่ห้องคนละอาคารที่เชื่อมกันอยู่ → จัดให้ได้ ไม่ตีว่าเดินไม่ถึง');
+  check(walkCost_(R('AUD50', 80, 3, Y50), R('PSB1302', 60, 3, PS)) === 3,
+    'G2: AUD50(ช.3 PSB2) → PSB1302(ช.3 PSB1) = ลงชั้น2 + ข้ามทางเชื่อม + ขึ้นชั้น3 = 3');
+  check(walkCost_(R('PSB2201', 40, 2, Y50), R('PSB1204', 40, 2, PS)) === 1,
+    'G2: ชั้น 2 ทั้งคู่ = ข้ามทางเชื่อมเฉย ๆ ไม่ต้องขึ้นลงบันได');
+  check(walkCost_(R('X', 10, 1, 'ตึกไกล'), R('PSB1204', 40, 2, PS)) === Infinity,
+    'G2: อาคารที่ไม่มีทางเชื่อม = เดินไม่ถึง');
+  check(pickRooms_(120, [R('X1', 60, 1, 'ตึกไกล'), R('PSB1302', 60, 3, PS)]) === null,
+    'G2: เหลือแต่ห้องที่เดินไม่ถึงกัน → ไม่จัดให้เอง ต้องให้คนตัดสิน');
+
+  // ใกล้กว่าต้องชนะ: อาคารเดียวกันคนละชั้น (เดิน 1) ต้องมาก่อนข้ามทางเชื่อม (เดิน 3)
+  const nearFirst = pickRooms_(100, [R('PSB1302', 60, 3, PS), R('PSB1207', 60, 2, PS),
+                                     R('AUD50', 60, 3, Y50)]);
+  check(nearFirst && new Set(nearFirst.map(r => r.building)).size === 1,
+    'G2: มีทางเลือกในอาคารเดียวกัน → ไม่ข้ามทางเชื่อม');
+
+  const inY50 = pickRooms_(70, [R('AUD50', 60, 3, Y50), R('PSB2201', 40, 2, Y50),
+                                R('PSB1302', 60, 3, PS)]);
+  check(inY50 && new Set(inY50.map(r => r.building)).size === 1 && inY50.length === 2,
+    'G2: อาคาร 50 ปี พอในตัวเอง → ไม่ไปหยิบห้องอีกอาคาร');
+
+  /* กันสะกดชื่ออาคารเพี้ยน — ถ้าชื่อใน BUILDING_LINKS_ ไม่ตรงกับทะเบียนห้อง
+     ทางเชื่อมจะเงียบ ๆ หายไป ห้องสองอาคารจะกลายเป็น "เดินไม่ถึงกัน" โดยไม่มีใครรู้ */
+  {
+    const csv = fs.readFileSync(path.join(__dirname, '..', '_data/rooms.csv'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+    const H = csv[0].split(',');
+    const regRooms = csv.slice(1).map(l => { const c = l.split(','); const o = {};
+      H.forEach((h, i) => o[h] = c[i]); return o; });
+    const bldgs = new Set(regRooms.map(r => r.Building));
+    BUILDING_LINKS_.forEach(L => {
+      check(bldgs.has(L.a), 'G2: ชื่ออาคาร "' + L.a + '" ในตารางทางเชื่อม มีอยู่จริงในทะเบียนห้อง');
+      check(bldgs.has(L.b), 'G2: ชื่ออาคาร "' + L.b + '" ในตารางทางเชื่อม มีอยู่จริงในทะเบียนห้อง');
+    });
+    const reg = c => regRooms.find(r => r.Room_Code === c);
+    const asRoom = c => ({ code: c, building: reg(c).Building, floor: reg(c).Floor });
+    check(walkCost_(asRoom('AUD50'), asRoom('PSB1204')) === 2,
+      'G2: ทะเบียนจริง — AUD50 (PSB2 ชั้น 3) → PSB1204 (PSB1 ชั้น 2) = ลงบันได 1 ชั้น + ข้ามทางเชื่อม');
+    check(walkCost_(asRoom('AUD50'), asRoom('PSB2204')) === 1,
+      'G2: ทะเบียนจริง — AUD50 กับ PSB2204 อยู่อาคารเดียวกัน ต่างกันชั้นเดียว');
+  }
+
+  // ชั้นต้องเทียบแบบตัวเลข ไม่ใช่ตัวอักษร ไม่งั้นชั้น 10 จะมาก่อนชั้น 2
+  check(roomOrder_({ floor: '2', code: 'A' }, { floor: '10', code: 'A' }) < 0,
+    'G2: ชั้น 2 มาก่อนชั้น 10 (เทียบเป็นตัวเลข)');
 }
 
 console.log('\n── H) รวมตอนของอาจารย์คนเดียวกัน สอบพร้อมกัน ถ้าห้องพอ ──');
@@ -1453,6 +1526,12 @@ console.log('\n── S) คนจ่ายข้อสอบช่วยคุ�
   check(distCanInvigilate_(1) === true, 'S: โซนห้องเดียว → ช่วยคุมได้');
   check(distCanInvigilate_(2) === false, 'S: สองห้องขึ้นไป → ต้องเดินส่ง ช่วยคุมไม่ได้');
   check(distCanInvigilate_(0) === false, 'S: ไม่มีห้องต้องส่ง → ไม่มีอะไรให้ช่วย');
+  check(distinctRooms_([{ room: 'PSB1204' }, { room: 'PSB1204' }]) === 1,
+    'S: สองตอนในห้องเดียวกัน นับเป็นห้องเดียว');
+  check(distinctRooms_([{ room: 'PSB1204' }, { room: 'PSB1205' }]) === 2,
+    'S: คนละห้อง นับสองห้อง');
+  check(distCanInvigilate_(distinctRooms_([{ room: 'PSB1204' }, { room: 'PSB1204' }])) === true,
+    'S: ห้องเดียวที่รวมสองตอน คนกระจายยังคุมร่วมได้');
 
   // แต่ถ้านักศึกษาน้อยจนอาจารย์คนเดียวครบโควตา เขาไม่ได้ช่วยอะไร
   check(quotaFor_(4) === 1, 'S: 4 คน ต้องมีคนคุม 1');

@@ -91,6 +91,8 @@ function optimizeContext_(session) {
   stacks.people.forEach(function (p) { byEmail[p.email] = p; });
 
   return { db: db, dst: dst, session: session, sections: mergedSections, rooms: rooms,
+           // กติกาที่แอดมินแก้ได้ (บันไดโควตา · เกณฑ์ห้องใหญ่) — อ่านครั้งเดียวต่อการจัดร่าง
+           rules: optRules_(session, db),
            slotMap: slotMap, settings: settings, contacts: contacts,
            unavail: unavail, roster: roster, stacks: stacks, distStacks: distStacks,
            facultyMergeMap: facultyMergeMap, origSectionInfo: origSectionInfo,
@@ -169,8 +171,46 @@ function planRooms_(ctx) {
                 ' แต่ยังไม่มีห้องในโซนนั้นที่ว่าง ' + date + ' ' + start + '–' + end });
       return;
     }
-    let picked = pickRooms_(students, free);
     let squeezed = 0;          // ที่เผื่อที่ต้องกินไป (0 = ที่เผื่อยังครบ)
+
+    /* ⭐ เกณฑ์ห้องใหญ่ — แก้ได้จากหน้าตั้งค่า (ชีต Opt_Settings: bigRoom.threshold · bigRoom.rooms)
+       • ตอนที่มีนักศึกษาตั้งแต่เกณฑ์ขึ้นไป ให้ได้ห้องใหญ่ห้องเดียวก่อน ถ้าห้องใหญ่รับได้ทั้งตอน
+         รับได้แบบมีที่เผื่อครบก่อนเสมอ · ถ้าขาดแค่ที่เผื่อ ยอมกินที่เผื่อ (ห้ามเกินความจุห้อง)
+         เพราะตอน 150 คนที่ห้องใหญ่จุ 150 พอดี อยู่ห้องเดียวดีกว่าถูกหักไปนั่งสองห้อง
+       • ตอนที่เล็กกว่าเกณฑ์ กันห้องใหญ่ไว้ให้ตอนใหญ่ — แต่ไม่ใช่ห้ามเด็ดขาด
+         ถ้าห้องที่เหลือจัดไม่ได้จริง ยังปล่อยให้ใช้ห้องใหญ่ ดีกว่าทำให้สอบไม่ได้
+       "ห้องใหญ่ใช้ได้รอบละ 1 วิชา" ไม่ต้องเขียนกฎเพิ่ม — ห้องเดียวถูกจองซ้อนเวลาไม่ได้อยู่แล้ว */
+    const rules = ctx.rules || {};
+    const bigThreshold = Number(rules.bigRoomThreshold || 0);
+    const isBig = {};
+    (rules.bigRoomCodes || []).forEach(function (c) { isBig[c] = true; });
+    const bigFree = free.filter(function (r) { return isBig[r.code]; });
+
+    let pool = free;
+    let picked = null;
+    if (bigThreshold > 0 && bigFree.length) {
+      if (students >= bigThreshold) {
+        const fitsBig = bigFree.filter(function (r) { return usableSeats_(r.seats) >= students; })
+          .sort(function (a, b) { return usableSeats_(a.seats) - usableSeats_(b.seats); });
+        if (fitsBig.length) {
+          picked = [fitsBig[0]];
+        } else {
+          const tightBig = bigFree.map(function (r) {
+            return { room: r, squeeze: seatSqueeze_(students, r.seats) };
+          }).filter(function (x) { return x.squeeze >= 0; })
+            .sort(function (a, b) {
+              if (a.squeeze !== b.squeeze) return a.squeeze - b.squeeze;
+              return maxSeats_(a.room.seats) - maxSeats_(b.room.seats);
+            });
+          if (tightBig.length) { picked = [tightBig[0].room]; squeezed = tightBig[0].squeeze; }
+        }
+      } else {
+        const small = free.filter(function (r) { return !isBig[r.code]; });
+        const without = pickRooms_(students, small);
+        if (without && without.length) { pool = small; picked = without; }
+      }
+    }
+    if (!picked) picked = pickRooms_(students, pool);
 
     /* ⭐ ผู้ดูแลล็อกห้องให้ตอนนี้ไว้เอง — ใช้ตามนั้น ไม่ให้ระบบเลือกใหม่
        มีไว้เพราะคนรู้เรื่องที่ระบบไม่รู้ เช่น ห้องที่ประกาศไปแล้วและไม่อยากให้ขยับ
@@ -305,7 +345,7 @@ function planRooms_(ctx) {
         extraKind: String(sec.Extra_Kind || ''),
         noDuty: noDuty, noDist: noDist,
         // อาจารย์เจ้าของวิชานับเป็นคนคุม 1 คนในห้องที่เขาอยู่
-        staffNeeded: noDuty ? 0 : staffNeeded_(inRoom, hasFaculty ? 1 : 0, 0)
+        staffNeeded: noDuty ? 0 : staffNeeded_(inRoom, hasFaculty ? 1 : 0, 0, rules.quotaTiers)
       });
     });
   });
@@ -348,14 +388,17 @@ function planDistributors_(allocations) {
     const counts = {};
     Object.keys(s.zones).forEach(function (z) {
       // นับเฉพาะห้องที่ขอคนส่งข้อสอบจริง โซนที่ไม่มีเลยจะได้ 0 แล้วไม่ต้องหาคน
-      counts[z] = s.zones[z].filter(function (r) { return !r.noDist; }).length;
+      // ⚠️ นับ "ห้องที่ไม่ซ้ำ" ไม่ใช่จำนวนตอนสอบ — ห้องเดียวที่รวมสองตอนไว้ด้วยกัน
+      //    (อาจารย์คุม 2 ตอนพร้อมกันในห้องเดียว) ยังเป็นห้องเดียวสำหรับคนเดินส่งข้อสอบ
+      counts[z] = distinctRooms_(s.zones[z].filter(function (r) { return !r.noDist; }));
     });
     s.distributorsNeeded = distributorsNeeded_(counts);
     s.zoneList = Object.keys(s.zones).map(function (z) {
       const needDist = s.zones[z].filter(function (r) { return !r.noDist; });
       return { zone: z, rooms: s.zones[z], distRooms: needDist,
+               distRoomCount: distinctRooms_(needDist),
                // โซนที่มีห้องเดียว (ที่ต้องส่งข้อสอบ) คนกระจายคุมห้องนั้นได้เลย
-               canAlsoInvigilate: distCanInvigilate_(needDist.length) };
+               canAlsoInvigilate: distCanInvigilate_(distinctRooms_(needDist)) };
     });
   });
   return slots;
@@ -382,6 +425,9 @@ function isBlocked_(ctx, email, date, period) {
 function assignDuties_(ctx, slots) {
   const teamRate = ctx.stacks.teamRate;
   const shares = ctx.stacks.shares;
+  const quotaTiers = (ctx.rules || {}).quotaTiers;   // บันไดโควตาของรอบนี้
+  // เลี่ยงเวรสองวันติดหรือไม่ — กติกาของรอบ (key penalty.consecutiveDay) ไม่ส่งมา = เปิดไว้
+  const avoidConsecutiveDay = ((ctx.rules || {}).avoidConsecutiveDay !== false);
 
   // ผู้เล่น: เฉพาะพนักงานเท่านั้น — optimize ไม่เพิ่มงานให้อาจารย์
   const pool = ctx.stacks.people.filter(function (p) {
@@ -644,6 +690,7 @@ function assignDuties_(ctx, slots) {
           pairsUsed: pairsUsed(), pairsAllowed: pairsAllowed,
           weekendQuota: weekendQuota,
           consecutiveDay: consecutiveDay,
+          avoidConsecutiveDay: avoidConsecutiveDay,   // นโยบายของรอบ — ปิดได้ที่กติการอบ
           weekendSameBlock: !!weekendSameBlock,
           eveningToMorning: !!eveningToMorning,
           consecutiveWeekend: consecutiveWeekend,
@@ -818,13 +865,24 @@ function assignDuties_(ctx, slots) {
          ⚠️ ถ้านักศึกษาน้อยจนอาจารย์คนเดียวก็ครบโควตาแล้ว เขาไม่ได้ช่วยอะไรเลย
             (staffNeeded_ คืน 0 เท่ากันทั้งคู่) จึงห้ามติดป้ายว่าเขาช่วยคุม
             ไม่งั้นรายงานจะบอกว่ามีคนคุม 2 คน ทั้งที่จริงมีอาจารย์คนเดียว */
-      if (z.canAlsoInvigilate && z.distRooms.length === 1) {
-        const r0 = z.distRooms[0];
-        const nFac = r0.hasFaculty ? 1 : 0;
-        const withoutHim = staffNeeded_(r0.students, nFac, 0);
-        const withHim = staffNeeded_(r0.students, nFac, 1);
-        r0.staffNeeded = withHim;
-        if (withHim < withoutHim) r0.distHelps = p.email;
+      if (z.canAlsoInvigilate && z.distRoomCount === 1) {
+        /* ห้องเดียว แต่ในห้องนั้นอาจมีหลายตอนสอบรวมกันอยู่
+           โควตาคิดจาก "คนทั้งห้อง" ไม่ใช่ทีละตอน และอาจารย์ในห้องนับ 1 คน */
+        const recs = z.distRooms;
+        const nStu = recs.reduce(function (a, r) { return a + Number(r.students || 0); }, 0);
+        const nFac = recs.some(function (r) { return r.hasFaculty; }) ? 1 : 0;
+        const withoutHim = staffNeeded_(nStu, nFac, 0, quotaTiers);
+        const withHim = staffNeeded_(nStu, nFac, 1, quotaTiers);
+        /* ความต้องการคนเป็นของ "ห้อง" ไม่ใช่ของตอน จึงยกไปไว้ที่ตอนที่ถือโควตา
+           (ตอนที่มีอาจารย์ หรือตอนที่คนเยอะที่สุด) แล้วตอนที่เหลือในห้องเดียวกันเป็น 0 */
+        let target = null;
+        recs.forEach(function (r) {
+          if (!target || Number(r.staffNeeded || 0) > Number(target.staffNeeded || 0) ||
+              (r.hasFaculty && !target.hasFaculty)) target = r;
+        });
+        recs.forEach(function (r) { if (r !== target) r.staffNeeded = 0; });
+        if (target) target.staffNeeded = withHim;
+        if (withHim < withoutHim && target) target.distHelps = p.email;
       }
     });
 
@@ -843,7 +901,7 @@ function assignDuties_(ctx, slots) {
       if (!r.hasFaculty || !r.facultyEmail) return;
       if (facBusyAt_(r.facultyEmail, s.date, s.start, s.end)) {
         r.hasFaculty = false;
-        r.staffNeeded = staffNeeded_(r.students, 0, r.distHelps ? 1 : 0);
+        r.staffNeeded = staffNeeded_(r.students, 0, r.distHelps ? 1 : 0, quotaTiers);
         shortages.push({ code: 'FACULTY_DOUBLE_BOOKED', key: r.facultyEmail + '@' + s.date,
           detail: r.facultyEmail + ' เป็นเจ้าของหลายตอนที่สอบพร้อมกัน ' +
                   s.date + ' ' + s.start + '–' + s.end + ' · ห้อง ' + r.room +
@@ -947,6 +1005,210 @@ function planOpeners_(ctx, slots) {
  * จัดร่างตารางเวรทั้งรอบ
  * ปลอดภัยที่จะกดซ้ำ — ของเดิมไม่ถูกลบ แต่ถูกตีตราว่าถูกแทนที่ด้วยร่างรุ่นใหม่
  */
+/* ══════════════════════════════════════════════════════════════
+   E2) ห้ามพนักงานคนเดียวได้ทั้งเสาร์และอาทิตย์ ถ้ายังมีทางเลี่ยง
+   ชั้นจ่ายเวร (assignDuties_) คิดเรื่องนี้เป็น "ราคา" ไม่ใช่กฎแข็ง
+   จึงยอมให้เกิดได้เมื่อสุดสัปดาห์คนไม่พอ แต่รอบนี้ยังมีคนว่างอยู่
+   จึงยกใบหนึ่งให้คนที่ยังไม่มีเวรสุดสัปดาห์เลย
+   ══════════════════════════════════════════════════════════════ */
+function balanceWeekendPairs_(ctx, duties, openers) {
+  const movable = duties.filter(d => d.role === 'คุมสอบ' || d.role === 'จ่ายข้อสอบ');
+  const isWk = dt => weekdayOf_(dt) >= 6;
+  const load = {}, dayOf = {}, wkDays = {};
+  const bump = (e, dt) => {
+    load[e] = (load[e] || 0) + 1; dayOf[e + '|' + dt] = true;
+    if (isWk(dt)) (wkDays[e] = wkDays[e] || new Set()).add(dt);
+  };
+  openers.forEach(o => (o.emails || (o.email ? [o.email] : [])).filter(Boolean)
+    .forEach(e => bump(e, o.date)));
+  movable.forEach(d => bump(d.email, d.date));
+
+  const pool = ctx.stacks.people.filter(p => ctx.settings[p.email] &&
+    String((ctx.contacts[p.email] || {}).Type || 'support') !== 'faculty');
+  const canTake = (email, d) => {
+    const stg = ctx.settings[email]; if (!stg) return false;
+    if (String(stg.Active).toUpperCase() === 'FALSE') return false;
+    if (d.role === 'คุมสอบ' && String(stg.Invig_Eligible).toUpperCase() !== 'TRUE') return false;
+    if (d.role === 'จ่ายข้อสอบ' && String(stg.Distributor_Pool).toUpperCase() !== 'TRUE') return false;
+    if (String(stg.Opener_Rotation).toUpperCase() === 'TRUE') return false;
+    if (ctx.unavail[email + '|' + d.date]) return false;
+    if (isBlocked_(ctx, email, d.date, d.period)) return false;
+    if (dayOf[email + '|' + d.date]) return false;             // วันละ 1 เวร
+    if ((wkDays[email] || new Set()).size >= 1) return false;  // ต้องยังไม่มีเวรสุดสัปดาห์เลย
+    return true;
+  };
+
+  let fixed = 0;
+  for (let guard = 0; guard < 50; guard++) {
+    const paired = Object.keys(wkDays).filter(e => wkDays[e].size >= 2);
+    if (!paired.length) break;
+    let best = null;
+    paired.forEach(from => {
+      movable.forEach(d => {
+        if (d.email !== from || !isWk(d.date)) return;
+        pool.forEach(p => {
+          const to = p.email;
+          if (to === from) return;
+          if ((load[to] || 0) + 1 > (load[from] || 0)) return;  // ผู้รับต้องไม่จบสูงกว่าผู้ให้เดิม
+          if (!canTake(to, d)) return;
+          const sc = (load[from] || 0) - (load[to] || 0);
+          if (!best || sc > best.sc) best = { d, to, from, sc };
+        });
+      });
+    });
+    if (!best) break;
+    const d = best.d;
+    load[best.from]--; delete dayOf[best.from + '|' + d.date];
+    wkDays[best.from].delete(d.date);
+    d.email = best.to;
+    bump(best.to, d.date);
+    fixed++;
+  }
+  const left = Object.keys(wkDays).filter(e => wkDays[e].size >= 2);
+  console.log('เสาร์ชนอาทิตย์: ย้าย ' + fixed + ' ใบ' +
+    (left.length ? ' · ยังเหลี่ยงไม่ได้ ' + left.join(', ') : ' · ไม่มีใครได้ทั้งสองวันแล้ว'));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   E3) เกลี่ยสัดส่วน "ช่วงเวลา" ของแต่ละคนให้เข้าใกล้สัดส่วนจริงของตารางสอบ
+   เป้าหมายไม่ใช่ "ทุกคนได้เช้า-บ่าย-เย็นเท่ากัน" เพราะตารางสอบเองก็ไม่เท่ากัน
+   แต่เป็น "เมื่อรวมสแตคสะสมทั้งหมดแล้ว สัดส่วนของแต่ละคนควรใกล้ภาพรวม"
+   เช่น ถ้าทั้งคณะเคยคุมบ่าย 52% ของเวรทั้งหมด คน ๆ หนึ่งก็ควรอยู่ราว 52%
+   ไม่ใช่ 0% หรือ 100%
+
+   วิธี: สลับเวรข้ามคน (ไม่ใช่ยกให้) ภาระรวมต่อคนจึงไม่เปลี่ยนเลย
+         เลือกคู่สลับที่ลดผลรวมกำลังสองของส่วนต่างจากเป้าหมายได้มากที่สุด
+         กฎแข็งทุกข้อยังต้องผ่าน: วันละ 1 เวร · ไม่ชนวันไม่ว่าง ·
+         ไม่ได้ทั้งเสาร์และอาทิตย์ · สิทธิ์ตามบทบาท · คนเปิดอาคารไม่รับเวรอื่น
+   ══════════════════════════════════════════════════════════════ */
+function balancePeriodMix_(ctx, duties, openers, allocations) {
+  const PER = ['P1', 'P2', 'P3'];
+  const movable = duties.filter(d => d.role === 'คุมสอบ' || d.role === 'จ่ายข้อสอบ');
+  /* คนเปิดอาคารไม่เข้าเกณฑ์นี้ — ใบเปิดอาคารลงที่ช่วงแรกของวันเสมอ
+     จึงเป็น P1 โดยโครงสร้าง ไม่ใช่เพราะการจ่ายเวร และย้ายไม่ได้ด้วย */
+  const pool = ctx.stacks.people.filter(p => ctx.settings[p.email] &&
+    String((ctx.contacts[p.email] || {}).Type || 'support') !== 'faculty' &&
+    String(ctx.settings[p.email].Opener_Rotation).toUpperCase() !== 'TRUE');
+  const inPool = {}; pool.forEach(p => { inPool[p.email] = true; });
+
+  // สแตคสะสมเดิมของแต่ละคน แยกตามช่วง (byCell เก็บเป็น "วัน|ช่วง")
+  const past = {};
+  pool.forEach(p => {
+    const c = { P1: 0, P2: 0, P3: 0 };
+    Object.keys(p.byCell || {}).forEach(k => {
+      const per = String(k).split('|')[1];
+      if (c[per] != null) c[per] += p.byCell[k];
+    });
+    past[p.email] = c;
+  });
+
+  const now = {};
+  pool.forEach(p => { now[p.email] = { P1: 0, P2: 0, P3: 0 }; });
+  movable.forEach(d => { if (inPool[d.email]) now[d.email][d.period]++; });
+
+  // เป้าหมาย = สัดส่วนรวมของทุกคนทุกรอบ (สแตคเดิม + รอบนี้)
+  const grand = { P1: 0, P2: 0, P3: 0 };
+  pool.forEach(p => PER.forEach(k => { grand[k] += past[p.email][k] + now[p.email][k]; }));
+  const grandTotal = PER.reduce((a, k) => a + grand[k], 0) || 1;
+  const share = {}; PER.forEach(k => { share[k] = grand[k] / grandTotal; });
+
+  const devOf = email => {
+    const tot = PER.reduce((a, k) => a + past[email][k] + now[email][k], 0);
+    let s = 0;
+    PER.forEach(k => {
+      const d = (past[email][k] + now[email][k]) - tot * share[k];
+      s += d * d;
+    });
+    return s;
+  };
+  const totalDev = () => pool.reduce((a, p) => a + devOf(p.email), 0);
+
+  // สถานะที่ต้องใช้ตรวจกฎแข็ง
+  const dayOf = {}, wkDays = {};
+  const mark = (e, dt, on) => {
+    if (on) { dayOf[e + '|' + dt] = true;
+              if (weekdayOf_(dt) >= 6) (wkDays[e] = wkDays[e] || {})[dt] = true; }
+    else { delete dayOf[e + '|' + dt];
+           if (wkDays[e]) delete wkDays[e][dt]; }
+  };
+  openers.forEach(o => (o.emails || (o.email ? [o.email] : [])).filter(Boolean)
+    .forEach(e => mark(e, o.date, true)));
+  duties.forEach(d => { if (d.role !== 'อาจารย์คุมวิชาตนเอง') mark(d.email, d.date, true); });
+  const wkCount = e => Object.keys(wkDays[e] || {}).length;
+
+  // ห้องที่คนจ่ายข้อสอบลงไปคุมร่วม — ถ้าย้ายใบจ่าย ต้องย้ายป้ายนี้ตามไปด้วย
+  const helpOf = {};
+  (allocations || []).forEach(a => {
+    if (a.distHelps) helpOf[a.date + '|' + a.start + '|' + a.zone] = a;
+  });
+  const helpAlloc = d => helpOf[d.date + '|' + d.start + '|' + (d.zone || '')] || null;
+
+  const canHold = (email, d) => {
+    const stg = ctx.settings[email]; if (!stg) return false;
+    if (String(stg.Active).toUpperCase() === 'FALSE') return false;
+    if (d.role === 'คุมสอบ' && String(stg.Invig_Eligible).toUpperCase() !== 'TRUE') return false;
+    if (d.role === 'จ่ายข้อสอบ') {
+      if (String(stg.Distributor_Pool).toUpperCase() !== 'TRUE') return false;
+      // ใบจ่ายที่เจ้าตัวต้องอยู่คุมห้องนั้นต่อ ผู้รับต้องคุมสอบได้ด้วย
+      if (helpAlloc(d) && String(stg.Invig_Eligible).toUpperCase() !== 'TRUE') return false;
+    }
+    if (ctx.unavail[email + '|' + d.date]) return false;
+    if (isBlocked_(ctx, email, d.date, d.period)) return false;
+    if (dayOf[email + '|' + d.date]) return false;
+    if (weekdayOf_(d.date) >= 6 && wkCount(email) >= 1) return false;
+    return true;
+  };
+
+  const before = totalDev();
+  let swaps = 0;
+  for (let guard = 0; guard < 300; guard++) {
+    let best = null;
+    for (let i = 0; i < movable.length; i++) {
+      const d1 = movable[i];
+      if (!inPool[d1.email]) continue;
+      for (let j = i + 1; j < movable.length; j++) {
+        const d2 = movable[j];
+        if (!inPool[d2.email] || d2.email === d1.email) continue;
+        if (d1.period === d2.period) continue;      // สลับแล้วสัดส่วนไม่เปลี่ยน
+        const a = d1.email, b = d2.email;
+        // ถอดใบเดิมออกก่อน แล้วค่อยถามว่าอีกฝ่ายรับได้ไหม
+        mark(a, d1.date, false); mark(b, d2.date, false);
+        const ok = canHold(a, d2) && canHold(b, d1);
+        mark(a, d1.date, true); mark(b, d2.date, true);
+        if (!ok) continue;
+        const d0 = devOf(a) + devOf(b);
+        now[a][d1.period]--; now[a][d2.period]++;
+        now[b][d2.period]--; now[b][d1.period]++;
+        const d1v = devOf(a) + devOf(b);
+        now[a][d1.period]++; now[a][d2.period]--;
+        now[b][d2.period]++; now[b][d1.period]--;
+        const gain = d0 - d1v;
+        if (gain > 1e-9 && (!best || gain > best.gain)) best = { d1, d2, a, b, gain };
+      }
+    }
+    if (!best) break;
+    const { d1, d2, a, b } = best;
+    const h1 = helpAlloc(d1), h2 = helpAlloc(d2);
+    mark(a, d1.date, false); mark(b, d2.date, false);
+    now[a][d1.period]--; now[a][d2.period]++;
+    now[b][d2.period]--; now[b][d1.period]++;
+    d1.email = b; d2.email = a;
+    if (h1 && d1.role === 'จ่ายข้อสอบ') h1.distHelps = b;
+    if (h2 && d2.role === 'จ่ายข้อสอบ') h2.distHelps = a;
+    mark(b, d1.date, true); mark(a, d2.date, true);
+    swaps++;
+  }
+  const after = totalDev();
+  const worst = pool.map(p => ({ name: (ctx.contacts[p.email] || {}).Name || p.email,
+                                 dev: devOf(p.email) }))
+    .sort((x, y) => y.dev - x.dev).slice(0, 3);
+  console.log('สัดส่วนช่วงเป้าหมาย เช้า ' + (share.P1 * 100).toFixed(0) + '% · บ่าย ' +
+    (share.P2 * 100).toFixed(0) + '% · เย็น ' + (share.P3 * 100).toFixed(0) + '%');
+  console.log('เกลี่ยสัดส่วนช่วง: สลับ ' + swaps + ' คู่ · ส่วนต่างรวม ' +
+    before.toFixed(1) + ' → ' + after.toFixed(1) +
+    ' · ห่างเป้าสุด: ' + worst.map(x => x.name + ' ' + x.dev.toFixed(1)).join(', '));
+}
+
 function runOptimizer(sessionId) {
   const session = sessionId || DEFAULT_SESSION;
   const who = Session.getActiveUser().getEmail() || 'web';
@@ -974,6 +1236,9 @@ function runOptimizer(sessionId) {
     const slots = planDistributors_(roomPlan.allocations);
     const assign = assignDuties_(ctx, slots);
     const openers = planOpeners_(ctx, slots);
+    // ── E2/E3) เกลี่ยหลังจ่ายเวร: เสาร์ชนอาทิตย์ และสัดส่วนช่วงเวลาต่อคน ──
+    balanceWeekendPairs_(ctx, assign.duties, openers);
+    balancePeriodMix_(ctx, assign.duties, openers, roomPlan.allocations);
 
     // ── เขียนผล ──
     const version = currentDraftVersion_(session) + 1;
@@ -1054,6 +1319,8 @@ function runOptimizer(sessionId) {
       catch (e) { Logger.log('raiseIssue skipped ' + p.code + ': ' + e.message); }
     });
 
+    try { saveInputDigest_(session, version, who); } catch (e) { Logger.log('digest skipped: ' + e.message); }   // จำข้อมูลเข้าตอนนี้ไว้เทียบว่าต้นทางเปลี่ยนหลังจัดร่างหรือยัง
+    noteDraftMade_(db, session);   // รอบที่ยังเป็น Setup ขยับเป็น Draft เอง — มีร่างแล้วจริง
     bumpLiveStamp_('runOptimizer ' + session);
     audit_(who, 'runOptimizer', session, '',
            'ร่างรุ่นที่ ' + version + ' · เวร ' + dutyRows.length + ' ใบ · ห้อง ' +
@@ -1122,5 +1389,150 @@ function apiPreviewOptimizer(viewAs, sessionId) {
       maxPerPerson: counts.length ? Math.max.apply(null, counts) : 0,
       problems: roomPlan.problems.concat(assign.shortages)
     };
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   กติกาที่แอดมินแก้ได้เอง — บันไดโควตา + เกณฑ์ห้องใหญ่
+   มติผู้ดูแล 9 ธ.ค. 69: ห้าม hardcode ต้องแก้ได้จากหน้าตั้งค่า
+   เก็บที่ชีต Opt_Settings · Session_ID ว่าง = ค่ากลางทุกรอบ · แถวของรอบทับค่ากลาง
+   ══════════════════════════════════════════════════════════════ */
+
+/** ค่าที่ใช้อยู่จริงของรอบนี้ + ค่าตั้งต้น เพื่อให้หน้าตั้งค่าบอกได้ว่าอันไหนถูกแก้ไว้ */
+function apiGetOptRules(viewAs, sessionId) {
+  return guardCap_('user', function () {
+    requireUser_();
+    const session = sessionId || DEFAULT_SESSION;
+    const db = getDb_();
+    const rules = optRules_(session, db);
+
+    // แถวที่ตั้งไว้จริง แยกว่าเป็นค่ากลางหรือค่าของรอบนี้
+    const rows = db.getSheetByName('Opt_Settings') ? readSheet_(db, 'Opt_Settings') : [];
+    const setFor = {};
+    rows.forEach(function (r) {
+      const key = String(r.Key || '').trim();
+      const v = String(r.Value == null ? '' : r.Value).trim();
+      if (!key || !v || OPT_RULE_KEYS.indexOf(key) < 0) return;
+      const sid = String(r.Session_ID || '').trim();
+      if (sid && sid !== session) return;
+      const cur = setFor[key];
+      // ค่าของรอบนี้สำคัญกว่าค่ากลาง จึงทับได้ แต่ค่ากลางทับค่าของรอบไม่ได้
+      if (!cur || (sid && cur.scope !== 'session')) {
+        setFor[key] = { scope: sid ? 'session' : 'global', value: v, note: String(r.Note || '') };
+      }
+    });
+
+    return {
+      session: session,
+      quotaTiers: rules.quotaTiersText,
+      quotaTiersBad: rules.quotaTiersBad,
+      bigRoomThreshold: rules.bigRoomThreshold,
+      bigRoomRooms: rules.bigRoomCodes.join(', '),
+      avoidConsecutiveDay: rules.avoidConsecutiveDay,
+      defaults: OPT_RULE_DEFAULTS,
+      setFor: setFor,
+      // ตัวอย่างผลของบันไดที่ใช้อยู่ — ให้แอดมินเห็นผลก่อนกดบันทึก
+      sample: [10, 40, 80, 150, 200].map(function (n) {
+        return { students: n, quota: quotaFor_(n, rules.quotaTiers) };
+      })
+    };
+  });
+}
+
+/**
+ * บันทึกกติกา — scope 'session' = เฉพาะรอบนี้ · 'global' = ค่ากลางทุกรอบ
+ * ค่าว่าง = ลบการตั้งค่านั้นออก (กลับไปใช้ค่าที่สืบทอดมา) โดยไม่ลบแถว
+ * ⛔ ตรวจค่าให้ผ่านก่อนเขียนทุกตัว — ตั้งผิดแล้วการจัดร่างทั้งรอบเพี้ยน
+ */
+function apiSaveOptRules(viewAs, sessionId, patch, scope, note) {
+  return guardCap_('etl', function () {
+    const v = assertCanAct_(viewAs, 'saveOptRules');
+    const session = sessionId || DEFAULT_SESSION;
+    const sid = String(scope) === 'global' ? '' : session;
+    const p = patch || {};
+    const db = getDb_();
+    // ยังไม่มีชีตก็สร้างให้เลย (หัวตารางตามสคีมา) — ดีกว่าให้แอดมินเจอทางตัน
+    // setupSheets() ที่รันทีหลังจะมาเติมคำอธิบาย/ด่านตรวจค่าให้เอง
+    if (!db.getSheetByName('Opt_Settings')) {
+      writeSheet_(db, 'Opt_Settings', SCHEMA.Opt_Settings.headers, [], []);
+    }
+    const sh = db.getSheetByName('Opt_Settings');
+
+    const want = {};
+    if ('quotaTiers' in p) {
+      const text = String(p.quotaTiers == null ? '' : p.quotaTiers).trim();
+      if (text) {
+        const tiers = parseQuotaTiers_(text);
+        if (!tiers) {
+          throw new Error('บันไดโควตาผิดรูปแบบ: "' + text + '"\n' +
+            'ต้องเขียนเป็น "จำนวนคน:จำนวนผู้คุม" คั่นด้วยจุลภาค และปิดท้ายด้วย *:n\n' +
+            'เช่น 10:1,70:2,150:3,*:4');
+        }
+        if (tiers.length > 12) throw new Error('บันไดโควตามีขั้นมากเกินไป (เกิน 12 ขั้น)');
+        want['quota.tiers'] = quotaTiersText_(tiers);   // เก็บแบบที่เรียงแล้ว
+      } else {
+        want['quota.tiers'] = '';
+      }
+    }
+    if ('bigRoomThreshold' in p) {
+      const raw = String(p.bigRoomThreshold == null ? '' : p.bigRoomThreshold).trim();
+      if (raw) {
+        const n = Number(raw);
+        if (!(n > 0 && n <= 5000)) throw new Error('เกณฑ์ห้องใหญ่ต้องเป็นจำนวนคน 1–5000');
+        want['bigRoom.threshold'] = String(Math.round(n));
+      } else {
+        want['bigRoom.threshold'] = '';
+      }
+    }
+    if ('bigRoomRooms' in p) {
+      const codes = String(p.bigRoomRooms == null ? '' : p.bigRoomRooms)
+        .split(',').map(function (s) { return s.trim(); })
+        .filter(function (s) { return !!s; });
+      if (codes.length) {
+        const have = {};
+        readSheet_(db, 'Rooms').forEach(function (r) { have[String(r.Room_Code).trim()] = true; });
+        const missing = codes.filter(function (c) { return !have[c]; });
+        if (missing.length) {
+          throw new Error('ไม่มีห้องรหัสนี้ในคลังห้อง: ' + missing.join(', ') +
+            '\nเพิ่มห้องเข้าคลังก่อน หรือตรวจตัวสะกดรหัสห้อง');
+        }
+      }
+      want['bigRoom.rooms'] = codes.join(',');
+    }
+    if ('avoidConsecutiveDay' in p) {
+      /* สวิตช์ ไม่ใช่ตัวเลข — ส่ง null/'' = ลบการตั้งค่าของชั้นนี้ กลับไปใช้ค่าที่สืบทอดมา
+         เก็บเป็นคำว่า TRUE/FALSE เพื่อให้คนเปิดชีตอ่านรู้เรื่อง ไม่ใช่ 1/0 */
+      const raw = p.avoidConsecutiveDay;
+      want['penalty.consecutiveDay'] = (raw === '' || raw === null || raw === undefined)
+        ? '' : (raw === false || String(raw).toUpperCase() === 'FALSE' ? 'FALSE' : 'TRUE');
+    }
+    if (!Object.keys(want).length) return 'ไม่มีอะไรต้องแก้';
+
+    const data = sh.getDataRange().getValues();
+    const h = data[0].map(String);
+    const ci = function (name) { return h.indexOf(name); };
+    const changed = [];
+
+    Object.keys(want).forEach(function (key) {
+      const val = want[key];
+      let row = -1;
+      for (let i = 1; i < data.length; i++) {
+        if (String(data[i][ci('Key')]).trim() === key &&
+            String(data[i][ci('Session_ID')]).trim() === sid) { row = i + 1; break; }
+      }
+      if (row > 0) {
+        sh.getRange(row, ci('Value') + 1).setValue(val);
+        if (ci('Note') !== -1) sh.getRange(row, ci('Note') + 1).setValue(String(note || ''));
+        if (ci('Updated_By') !== -1) sh.getRange(row, ci('Updated_By') + 1).setValue(v.actor.email);
+        if (ci('Updated_At') !== -1) sh.getRange(row, ci('Updated_At') + 1).setValue(now_());
+      } else if (val !== '') {
+        sh.appendRow([sid, key, val, String(note || ''), v.actor.email, now_()]);
+      }
+      changed.push(key + ' = ' + (val === '' ? '(ใช้ค่าที่สืบทอดมา)' : val));
+    });
+
+    audit_(v.actor.email, 'SAVE_OPT_RULES', sid || '(ทุกรอบ)', 'optRules', changed.join(' · '));
+    return (sid ? 'บันทึกกติกาของรอบ ' + sid : 'บันทึกกติกาค่ากลางทุกรอบ') + ' แล้ว\n' +
+      changed.join('\n') + '\n\nมีผลกับการจัดร่างครั้งถัดไป — ร่างที่จัดไว้แล้วไม่เปลี่ยนเอง';
   });
 }

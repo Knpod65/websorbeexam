@@ -259,39 +259,139 @@ function pickRooms_(students, rooms) {
     .sort(function (a, b) { return usableSeats_(a.seats) - usableSeats_(b.seats); });
   if (single.length) return [single[0]];
 
-  // 2) ต้องแยกห้อง — ต้องอยู่โซนอาคารเดียวกัน เพราะข้ามโซนคือเดินข้ามคณะ
-  // เลือก "ช่วงห้องที่ติดกัน" (เรียงตามชั้น → รหัส แล้วหาช่วงต่อเนื่องสั้นที่สุดที่ที่นั่งพอ)
-  // แทนการไล่เติมห้องใหญ่สุดก่อนแบบเดิม — อาจารย์ชอบห้องติดกันเพราะเดินคุมง่ายกว่าห้องกระจัดกระจาย
-  const byZone = {};
-  avail.forEach(function (r) { (byZone[r.zone || r.building || ''] = byZone[r.zone || r.building || ''] || []).push(r); });
+  /* 2) ต้องแยกห้อง — ห้องที่แยกต้องเดินถึงกันได้จริง
+     ⚠️ ห้ามจัดกลุ่มตาม "โซน" โซน PS รวมอาคารรัฐศาสตร์กับอาคาร 50 ปีไว้ด้วยกัน
+        (ตั้งใจ เพราะกติกาคนเดินส่งข้อสอบนับเป็นรายโซน) ถ้าใช้โซนมาจัดห้อง
+        จะได้ชุดห้องที่โค้ดคิดว่าติดกันโดยไม่สนว่าคนต้องเดินไกลแค่ไหน
 
-  let best = null;
-  Object.keys(byZone).forEach(function (b) {
-    const group = byZone[b].sort(function (x, y) {
-      const f = String(x.floor || '').localeCompare(String(y.floor || ''));
-      return f !== 0 ? f : String(x.code).localeCompare(String(y.code));
-    });
-    // ไล่หาช่วงต่อเนื่อง (ห้องติดกันในลิสต์ที่เรียงตามตำแหน่งจริงแล้ว) ทีละความยาว
-    // เจอความยาวไหนที่มีช่วงพอที่นั่งก่อน ใช้ความยาวนั้นเป็นคำตอบของโซนนี้เลย ไม่ลองความยาวมากกว่า
-    let zoneBest = null;
-    for (let w = 2; w <= group.length && !zoneBest; w++) {
-      for (let i = 0; i + w <= group.length; i++) {
-        const window = group.slice(i, i + w);
-        const sum = window.reduce(function (s, r) { return s + usableSeats_(r.seats); }, 0);
-        if (sum < need) continue;
-        const waste = sum - need;
-        if (!zoneBest || waste < zoneBest.waste) zoneBest = { pick: window, waste: waste };
+     ลำดับความอยากได้
+       1) จำนวนห้องน้อยที่สุดที่ที่นั่งพอ — ยิ่งแยกห้อง ยิ่งต้องใช้กรรมการคุมเพิ่ม
+       2) ในจำนวนห้องเท่ากัน เอาชุดที่ "เดินถึงกันใกล้ที่สุด" (ชั้นเดียวกัน → คนละชั้น → ข้ามทางเชื่อม)
+       3) เสมอกันอีก เอาชุดที่ห้องเรียงติดกันตามตำแหน่งจริง ไม่มีห้องอื่นคั่นกลาง
+          (ชั้นเดียวกันก็ยังมีใกล้-ไกลตามทางเดิน ห้องถัดกันย่อมใกล้กว่าห้องหัวท้ายระเบียง)
+       4) เสมอกันอีก เอาชุดที่เหลือที่นั่งว่างน้อยที่สุด
+     ห้องที่เดินไม่ถึงกันเลย (ต้องออกไปข้างนอก) ไม่จับคู่ให้เอง */
+  const seatsOf = function (r) { return usableSeats_(r.seats); };
+  const order = avail.slice().sort(roomOrder_);          // ตำแหน่งจริง: ชั้น → รหัส/Sort_Key
+  const bySeats = avail.slice().sort(function (a, b) { return seatsOf(b) - seatsOf(a); });
+
+  /* จำนวนห้องน้อยที่สุดที่เป็นไปได้ = หยิบห้องใหญ่สุดไล่ลงมาจนพอ
+     (ชุดห้องใหญ่สุด k ห้องนั้นที่นั่งพอเสมอ จึงเป็นจำนวนที่ทำได้จริง ไม่ใช่แค่ขอบล่าง) */
+  let kMin = 0, acc = 0;
+  while (kMin < bySeats.length && acc < need) { acc += seatsOf(bySeats[kMin]); kMin++; }
+  if (acc < need) return null;                 // ที่นั่งทั้งหมดที่เหลือยังไม่พอ
+
+  // ที่นั่งรวมของห้องใหญ่สุด i ห้องถัดไป — ใช้ตัดกิ่งตอนไล่ชุดห้อง
+  const suffix = [];
+  for (let i = bySeats.length - 1, t = 0; i >= 0; i--) { t += seatsOf(bySeats[i]); suffix[i] = t; }
+
+  const spreadOf = function (pick) {
+    let m = 0;
+    for (let i = 0; i < pick.length; i++) {
+      for (let j = i + 1; j < pick.length; j++) m = Math.max(m, walkCost_(pick[i], pick[j]));
+    }
+    return m;
+  };
+  // ห้องอื่นที่ถูกคั่นกลาง — 0 = ชุดห้องเรียงติดกันตามตำแหน่งจริง
+  const gapOfPick = function (pick) {
+    const idx = pick.map(function (r) { return order.indexOf(r); }).sort(function (a, b) { return a - b; });
+    return (idx[idx.length - 1] - idx[0]) - (idx.length - 1);
+  };
+  const better = function (a, b) {              // a ดีกว่า b ไหม (จำนวนห้องเท่ากันแล้ว)
+    if (!b) return true;
+    if (a.spread !== b.spread) return a.spread < b.spread;
+    if (a.gap !== b.gap) return a.gap < b.gap;
+    if (a.waste !== b.waste) return a.waste < b.waste;
+    return roomOrder_(a.pick[0], b.pick[0]) < 0;   // กันผลแกว่งเมื่อเสมอกันหมด
+  };
+
+  /* ไล่ชุดห้องขนาด k ทั้งหมด (k เริ่มจากน้อยที่สุด) ตัดกิ่งด้วยที่นั่งที่เหลือ
+     จำนวนห้องว่างในหนึ่งช่วงสอบมีไม่มาก ชุดที่ต้องไล่จริงจึงน้อย */
+  const searchK = function (k) {
+    let best = null;
+    const idx = [];
+    const walk = function (from, sum) {
+      if (idx.length === k) {
+        if (sum < need) return;
+        const pick = idx.map(function (i) { return bySeats[i]; });
+        const sp = spreadOf(pick);
+        if (sp === Infinity) return;            // มีคู่ที่เดินไม่ถึงกัน
+        const got = { pick: pick.slice().sort(roomOrder_), waste: sum - need, spread: sp };
+        got.gap = gapOfPick(got.pick);
+        if (better(got, best)) best = got;
+        return;
       }
-    }
-    if (!zoneBest) return;                          // โซนนี้ที่นั่งไม่พอแม้รวมทุกห้อง ข้ามไปโซนอื่น
-    if (!best || zoneBest.pick.length < best.pick.length ||
-        (zoneBest.pick.length === best.pick.length && zoneBest.waste < best.waste)) {
-      best = zoneBest;
-    }
-  });
-  if (best) return best.pick;   // slice ต่อเนื่องมาแล้ว เรียงตามตำแหน่งจริงอยู่แล้ว ไม่ต้องเรียงซ้ำ
-  // ไม่มีโซนไหนรับไหวทั้งตอน — ไม่แยกข้ามโซนให้เอง ต้องให้คนตัดสินใจ
+      for (let i = from; i < bySeats.length; i++) {
+        const left = k - idx.length;
+        if (bySeats.length - i < left) break;
+        if (sum + (suffix[i] || 0) < need) break;        // ต่อให้หยิบที่เหลือทั้งหมดก็ไม่พอ
+        idx.push(i);
+        walk(i + 1, sum + seatsOf(bySeats[i]));
+        idx.pop();
+      }
+    };
+    walk(0, 0);
+    return best;
+  };
+
+  /* ปกติได้ตั้งแต่ k = kMin แต่ถ้าชุดขนาดนั้นมีแต่ห้องที่เดินไม่ถึงกัน
+     ยอมเพิ่มห้องได้อีกไม่เกิน 2 ห้องเพื่อให้ได้ชุดที่เดินถึงกันจริง */
+  for (let k = Math.max(2, kMin); k <= Math.min(bySeats.length, kMin + 2); k++) {
+    const got = searchK(k);
+    if (got) return got.pick;
+  }
+  // ไม่มีชุดห้องที่เดินถึงกันได้และที่นั่งพอ — ไม่จัดข้ามไปอาคารที่เดินไม่ถึง ต้องให้คนตัดสินใจ
   return null;
+}
+
+/**
+ * ทางเชื่อมระหว่างอาคาร — ข้อเท็จจริงทางกายภาพของคณะ ตามแผนผังอาคาร
+ * อาคาร 50 ปี คือกลุ่ม PSB2 (AUD50 = PSB2301) และเชื่อมกับอาคารรัฐศาสตร์ (PSB1)
+ * ที่ "ชั้น 2" เดินถึงกันได้จริงโดยไม่ต้องออกไปข้างนอก แต่ต้องขึ้น/ลงมาที่ชั้น 2 ก่อน
+ * จึงคิดเป็น "ระยะเดิน" ไม่ใช่กำแพงห้ามข้าม
+ */
+const BUILDING_LINKS_ = [
+  // cross = ค่าเดินข้ามทางเชื่อม คิดเท่ากับขึ้นบันได 1 ชั้น
+  { a: 'อาคารรัฐศาสตร์', b: 'อาคาร 50 ปี', floor: 2, cross: 1 }
+];
+
+/** ชั้นเป็นตัวเลข ไม่ระบุ = 9999 (ไปอยู่ท้ายสุดเสมอ) */
+function floorNum_(r) {
+  const f = Number(String(r && r.floor || '').replace(/[^0-9.-]/g, ''));
+  return isNaN(f) ? 9999 : f;
+}
+
+/**
+ * ระยะเดินระหว่างสองห้อง คิดเป็น "จำนวนชั้นบันได"
+ * อาคารเดียวกัน   = ผลต่างชั้น (ชั้นเดียวกัน = 0)
+ * ข้ามทางเชื่อม   = ลงมาชั้นทางเชื่อม + เดินข้าม + ขึ้นไปอีกฝั่ง
+ * เดินไม่ถึงกัน   = Infinity (ต้องออกไปข้างนอก — ไม่จัดให้เอง)
+ */
+function walkCost_(x, y) {
+  const bx = String(x && x.building || x && x.zone || '');
+  const by = String(y && y.building || y && y.zone || '');
+  const fx = floorNum_(x), fy = floorNum_(y);
+  if (bx === by) return Math.abs(fx - fy);
+  let best = Infinity;
+  BUILDING_LINKS_.forEach(function (L) {
+    if (!((L.a === bx && L.b === by) || (L.b === bx && L.a === by))) return;
+    const c = Math.abs(fx - L.floor) + Math.abs(fy - L.floor) + Number(L.cross || 0);
+    if (c < best) best = c;
+  });
+  return best;
+}
+
+/**
+ * ลำดับห้องตาม "ตำแหน่งจริง" ในอาคาร: ชั้น (ตัวเลข) → รหัสห้อง
+ * ⚠️ ชั้นต้องเทียบแบบตัวเลข ไม่ใช่ตัวอักษร ไม่งั้นชั้น 10 จะมาก่อนชั้น 2
+ * ห้องที่ชื่อไม่ได้เรียงตามตำแหน่ง (เช่น AUD50 ที่จริงอยู่กลุ่ม PSB2xxx)
+ * ใส่ Sort_Key ในทะเบียนห้องได้ ให้ใช้ค่านั้นแทนรหัสห้อง
+ */
+function roomOrder_(x, y) {
+  const nx = floorNum_(x), ny = floorNum_(y);
+  if (nx !== ny) return nx - ny;
+  const kx = String(x.sortKey || x.code), ky = String(y.sortKey || y.code);
+  return kx.localeCompare(ky);
 }
 
 /**
@@ -443,6 +543,17 @@ function staffNeeded_(studentsInRoom, nTeachers, nDistHelping, tiers) {
  */
 function distributorsNeeded_(roomsByZone) {
   return Object.keys(roomsByZone).filter(function (z) { return roomsByZone[z] > 0; }).length;
+}
+
+/**
+ * จำนวน "ห้องที่ไม่ซ้ำ" ในรายการจอง
+ * ตอนสอบหลายตอนที่ถูกจัดลงห้องเดียวกัน (อาจารย์คุมพร้อมกัน) นับเป็นห้องเดียว
+ * เพราะคนเดินส่งข้อสอบเดินไปห้องเดียว ไม่ได้เดินตามจำนวนตอน
+ */
+function distinctRooms_(allocs) {
+  const seen = {};
+  (allocs || []).forEach(function (a) { seen[String(a && a.room || '')] = true; });
+  return Object.keys(seen).length;
 }
 
 /**

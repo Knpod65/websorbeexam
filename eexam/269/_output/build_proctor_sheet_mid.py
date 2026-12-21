@@ -1,0 +1,239 @@
+# -*- coding: utf-8 -*-
+"""ตารางคุมสอบ (รูปแบบเดียวกับที่ผู้ดูแลทำเอง) ของรอบกลางภาค 2/2569
+
+    python3 build_proctor_sheet_mid.py
+
+อ่าน web_data_mid.json + _data/people_titles.json แล้วเขียน
+ตารางคุมสอบกลางภาค_2-2569.xlsx : ชีตเดียว ตารางหลัก + ตารางกลุ่มวิชาภาษาอังกฤษ
+"""
+import json, io, re, difflib, datetime
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+
+SRC   = 'web_data_mid.json'
+TITLE = '../_data/people_titles.json'
+OUT   = 'ตารางคุมสอบกลางภาค_2-2569.xlsx'
+
+HEAD  = 'ตารางคุมสอบกลางภาค ประจำภาคการศึกษาที่ 2 ปีการศึกษา 2569'
+ENG_HEAD = 'ตารางคุมสอบกลางภาคกลุ่มวิชาภาษาอังกฤษ ประจำภาคการศึกษาที่ 2 ปีการศึกษา 2569'
+ENG_NOTE = 'ห้องสอบและจำนวนนักศึกษารอข้อมูลจากกลุ่มวิชาภาษาอังกฤษ'
+
+# อาจารย์ต่างชาติ: เล่มของผู้ดูแลเขียนคำนำหน้าแบบไทย
+OVERRIDE = {'LEE KIAN CHENG': 'รศ.ดร.LEE', 'MATTHEW ROBSON': 'อ.ดร.Matthew'}
+
+TH_MONTH = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+            'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
+TH_DAY = ['วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์', 'วันอาทิตย์']
+
+def th_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return '%sที่ %d %s %d' % (TH_DAY[d.weekday()], d.day, TH_MONTH[d.month], d.year + 543)
+
+# ---------- ข้อมูล ----------
+D = json.load(io.open(SRC, encoding='utf-8'))
+TT = json.load(io.open(TITLE, encoding='utf-8'))['people']
+
+fac_by_first = {}
+for p in TT.values():
+    if p['kind'] == 'faculty':
+        fac_by_first.setdefault(p['first'], p)
+
+def teacher_short(name):
+    """ชื่ออาจารย์อย่างที่ลงในตาราง: คำนำหน้าวิชาการ + ชื่อต้น"""
+    if not name: return ''
+    name = name.strip()
+    if name in OVERRIDE: return OVERRIDE[name]
+    first = name.split()[0]
+    p = fac_by_first.get(first)
+    if not p:
+        near = difflib.get_close_matches(first, list(fac_by_first), 1, 0.75)
+        p = fac_by_first[near[0]] if near else None
+    return p['short'] if p else first
+
+NAME = {p['id']: p['name'] for p in D['people']}
+
+# เวรพนักงานรายห้อง / คนจ่ายข้อสอบ / คนเปิดอาคาร
+proctor, dist, opener = {}, {}, {}
+for x in D['duties']:
+    k = (x['date'], x['time'])
+    if x['role'] == 'proctor':
+        proctor.setdefault(k + (x['room'],), []).append(NAME[x['pid']])
+    elif x['role'] == 'dist':
+        dist.setdefault(k, []).append(NAME[x['pid']])
+    else:
+        # คนเปิดอาคารถือเป็นของทั้งวัน จึงลงชื่อเดิมทุกช่วงของวันนั้น
+        opener.setdefault(x['date'], []).append(NAME[x['pid']])
+
+# แถวทั้งหมด: (วัน, เวลา) -> [ {course, sec, room, n, teacher, staff} ]
+blocks = {}
+for key, secs in D['rooms'].items():
+    date, time, room = key.split('|')
+    for s in secs:
+        blocks.setdefault((date, time), []).append({
+            'course': s['code'], 'sec': s['sec'], 'room': room, 'n': s['n'],
+            'teacher': teacher_short(s['teacher']) if s.get('facultyHere') else '',
+            # คนจ่ายข้อสอบที่อยู่คุมห้องนี้ต่อ ถือเป็นกรรมการคุมสอบของห้องด้วย
+            # จึงต้องมีชื่อในช่องนี้ ไม่ใช่โผล่แต่ช่องคนจ่าย
+            'staff': proctor.get((date, time, room), [])
+                     + ([h.strip() for h in str(s['distHelp']).split(',') if h.strip()]
+                        if s.get('distHelp') else []),
+        })
+for v in blocks.values():                        # รหัสวิชา → ตอน → ห้อง
+    v.sort(key=lambda r: (r['course'], r['sec'], r['room']))
+
+def pair(date, time):
+    d = ' , '.join(dist.get((date, time), []))
+    o = ' , '.join(sorted(set(opener.get(date, []))))
+    if not d and not o: return '-'
+    if not o: return '%s -' % d
+    return '%s - %s' % (d, o) if d else '- %s' % o
+
+def committee(r):
+    staff = ', '.join(r['staff'])
+    if r['teacher'] and staff: return '%s - %s' % (r['teacher'], staff)
+    return r['teacher'] or staff
+
+# ---------- รูปแบบ ----------
+def F16(size=16, **kw): return Font(name='TH SarabunPSK', size=size, **kw)
+NAVY  = PatternFill('solid', fgColor='FF1F3864')
+LIGHT = PatternFill('solid', fgColor='FFDCE6F1')
+thin, med = Side(style='thin'), Side(style='medium')
+COLS  = 'ABCDEFG'
+WIDTH = {'A': 14, 'B': 16.57, 'C': 8, 'D': 10, 'E': 6, 'F': 39.57, 'G': 30}
+HEADERS = ['เวลา', 'วิชา', 'ตอน', 'ห้อง', 'นศ.', 'กรรมการคุมสอบ', None]
+
+wb = openpyxl.Workbook()
+ws = wb.active
+ws.title = 'ตารางคุมสอบ'
+for c, w in WIDTH.items(): ws.column_dimensions[c].width = w
+row = 1
+
+def edge(col, top=thin, bottom=thin):
+    return Border(left=med if col == 'A' else thin, right=med if col == 'G' else thin,
+                  top=top, bottom=bottom)
+
+def put_title(text, size=20, h=26.25, bold=True, bottom=None):
+    global row
+    for col in COLS:
+        c = ws[col + str(row)]
+        c.font = F16(size=size, bold=bold)
+        c.alignment = Alignment(horizontal='center', vertical='center')
+        if bottom: c.border = Border(bottom=bottom)
+    ws['A' + str(row)] = text
+    ws.row_dimensions[row].height = h
+    row += 1
+
+def put_day(text):
+    global row
+    for col in COLS:
+        c = ws[col + str(row)]
+        c.fill = NAVY
+        c.font = F16(bold=True, color='FFFFFFFF')
+        c.alignment = Alignment(horizontal='centerContinuous', vertical='center')
+        c.border = edge(col, top=med)
+    ws['A' + str(row)] = text
+    ws.row_dimensions[row].height = 21
+    row += 1
+    for col, h in zip(COLS, HEADERS):
+        c = ws[col + str(row)]
+        c.fill = LIGHT
+        c.font = F16(bold=True, color='FF1F3864')
+        c.alignment = Alignment(horizontal='centerContinuous' if col in 'FG' else 'center',
+                                vertical='center')
+        c.border = Border(left=med if col == 'A' else thin, right=med if col == 'G' else thin,
+                          top=thin)
+        if h: c.value = h
+    ws.row_dimensions[row].height = 21.75
+    row += 1
+
+def put_row(values, first=False, last=False):
+    """values = (เวลา, วิชา, ตอน, ห้อง, นศ., กรรมการ, คู่ประจำรอบ)"""
+    global row
+    for col, v in zip(COLS, values):
+        c = ws[col + str(row)]
+        c.value = v
+        c.font = F16()
+        c.alignment = Alignment(horizontal='left' if col in 'FG' else 'center',
+                                vertical='center', wrap_text=True)
+        c.border = edge(col, top=med if first else thin, bottom=med if last else thin)
+    ws.row_dimensions[row].height = 21.75
+    row += 1
+
+def merge(col, r1, r2):
+    if r2 > r1: ws.merge_cells('%s%d:%s%d' % (col, r1, col, r2))
+
+def runs(rows, keyf):
+    """ช่วงแถวที่ค่าเดียวกันติดกัน -> [(แถวแรก, แถวสุดท้าย)]"""
+    out, start = [], 0
+    for i in range(1, len(rows) + 1):
+        if i == len(rows) or keyf(rows[i]) != keyf(rows[start]):
+            out.append((start, i - 1)); start = i
+    return out
+
+# ---------- ตารางหลัก ----------
+put_title(HEAD)
+ws.row_dimensions[row].height = 16.5
+row += 1
+
+for date in D['days']:
+    times = sorted(t for (d, t) in blocks if d == date)
+    if not times: continue
+    put_day(th_date(date))
+    day_pairs = []                                # (แถวแรก, แถวสุดท้าย, คู่ประจำรอบ)
+    for time in times:
+        rows_ = blocks[(date, time)]
+        r0 = row
+        for i, r in enumerate(rows_):
+            put_row((time if i == 0 else None, r['course'], r['sec'], r['room'], r['n'],
+                     committee(r), pair(date, time) if i == 0 else None),
+                    first=(i == 0), last=(i == len(rows_) - 1))
+        merge('A', r0, row - 1)
+        for a, b in runs(rows_, lambda r: r['course']): merge('B', r0 + a, r0 + b)
+        for a, b in runs(rows_, lambda r: (r['course'], r['sec'])): merge('C', r0 + a, r0 + b)
+        for a, b in runs(rows_, lambda r: r['room']): merge('F', r0 + a, r0 + b)
+        day_pairs.append((r0, row - 1, pair(date, time)))
+    # คอลัมน์ G: ยุบรวมหลายรอบในวันเดียวกันเมื่อเป็นคู่เดิม
+    i = 0
+    while i < len(day_pairs):
+        j = i
+        while j + 1 < len(day_pairs) and day_pairs[j + 1][2] == day_pairs[i][2]: j += 1
+        for k in range(i + 1, j + 1): ws['G%d' % day_pairs[k][0]] = None
+        merge('G', day_pairs[i][0], day_pairs[j][1])
+        i = j + 1
+
+# ---------- ตารางกลุ่มวิชาภาษาอังกฤษ ----------
+eng = {}
+for x in D.get('engDuties', []):
+    eng.setdefault((x['date'], x['time'], x['code']), []).append(NAME[x['pid']])
+if eng:
+    ws.row_dimensions[row].height = 16.5
+    row += 1
+    put_title(ENG_HEAD)
+    put_title(ENG_NOTE, size=16, h=21.75, bold=False, bottom=med)
+    for date in sorted({k[0] for k in eng}):
+        put_day(th_date(date))
+        keys = sorted(k for k in eng if k[0] == date)
+        for i, k in enumerate(keys):
+            put_row((k[1], k[2], None, None, None, ', '.join(sorted(eng[k])), None),
+                    first=True, last=True)
+
+# ตั้งค่าหน้ากระดาษแบบเดียวกับเล่มของผู้ดูแล: A4 แนวตั้ง ย่อให้พอดีความกว้าง
+ws.page_setup.paperSize = ws.PAPERSIZE_A4
+ws.page_setup.orientation = 'portrait'
+ws.sheet_properties.pageSetUpPr.fitToPage = True
+ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+ws.page_margins.left = ws.page_margins.right = 0.236
+ws.page_margins.top = ws.page_margins.bottom = 0.748
+
+wb.save(OUT)
+
+nrow = sum(len(v) for v in blocks.values())
+print('เขียน %s' % OUT)
+print('วันสอบ %d วัน · ช่วงสอบ %d ช่วง · แถวห้อง-ตอน %d แถว · เวรพนักงาน %d ใบ'
+      % (len({d for d, t in blocks}), len(blocks), nrow,
+         sum(1 for x in D['duties'] if x['role'] == 'proctor')))
+print('ตารางภาษาอังกฤษ %d รายการ' % len(eng))
+miss = sorted({s['teacher'] for v in D['rooms'].values() for s in v
+               if s.get('facultyHere') and s.get('teacher')
+               and teacher_short(s['teacher']) == s['teacher'].split()[0]})
+if miss: print('ยังไม่มีคำนำหน้า: %s' % ' · '.join(miss))

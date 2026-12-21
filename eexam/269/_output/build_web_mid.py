@@ -6,10 +6,16 @@
 ช่องเหล่านั้นจึงว่าง หน้าเว็บซ่อนส่วนที่ไม่มีข้อมูลเอง
 
 ⚠️ ไฟล์สรุปมีสแตคสะสมเป็น "ยอดรวมต่อคน" เท่านั้น ไม่มีรายละเอียดรายวัน–ช่วง
-   ตารางความถี่จึงแสดงเฉพาะเวรของรอบนี้ และตั้งธง cellHistory=false ไว้ให้หน้าเว็บ
-   เปลี่ยนคำอธิบาย ไม่ให้ไปเขียนว่าเป็นยอดสะสม
+   สแตคสะสมรายช่องมาจาก _data/stack_all_rounds.xlsx ชีต "รวมทุกรอบ" ของผู้ดูแล
+   ตรวจทุกคนว่าผลรวม 21 ช่องเท่ากับคอลัมน์รวม และเท่ากับสแตครวมก่อนในหน้าภาระรายคน
 """
-import openpyxl, json, collections, datetime, re
+import openpyxl, json, collections, datetime, re, csv, io, os, sys
+
+# สองรอบการสร้าง:
+#   รอบแรก  python3 build_web_mid.py            → หน้าเว็บตามที่ผู้ดูแลจัดเอง + เขียน mid_room_plan.json
+#   รอบสอง  python3 build_web_mid.py --optimized → หน้าเว็บจากผลของ optimizer (opt_output_MID.json)
+# ต้องรันรอบแรกก่อนเสมอ เพราะ optimizer ใช้ผังห้องจากรอบแรก
+OPTIMIZED = '--optimized' in sys.argv
 
 SRC = '/Users/kinompungpound/Downloads/สรุปตารางเวรคุมสอบกลางภาค_2-69_รวม_v3.xlsx'
 ROUND = '2/2569-MID'   # ข้อมูลจากแฟ้มสรุป v3 (มีสถานะคนใหม่ สแตคจ่ายข้อสอบ และสถิติรวม)
@@ -66,6 +72,37 @@ for i, r in enumerate(load):
                    'roundOpener': r['เปิดห้อง'] or 0, 'roundTotal': r['รวมเวรรอบนี้'] or 0})
 byname = {p['name']: p for p in people}
 
+# ── สแตคสะสมรายช่อง (วัน × ช่วงเวลา) ของแต่ละคน "ก่อนถึงรอบนี้" ──
+# แหล่งเดียว เชื่อถือได้: แฟ้มสแตคของผู้ดูแล _data/stack_all_rounds.xlsx
+# ชีต "รวมทุกรอบ" รวมร่างทุกรอบไว้แล้ว — ปลาย 2/68 · กลาง 1/69 · ปลาย 1/69
+#   · อังกฤษ กลาง 1/69 · อังกฤษ ปลาย 1/69  (ยังไม่รวมอังกฤษ กลาง/ปลาย 2/69)
+# เลิกประกอบเองจาก CSV + final_duties.json แล้ว เพราะนับได้ไม่ตรงแฟ้มถึง 27 คน
+STACK_SRC = '../_data/stack_all_rounds.xlsx'
+swb = openpyxl.load_workbook(STACK_SRC, data_only=True)
+srows = [list(r) for r in swb['รวมทุกรอบ'].iter_rows(values_only=True)]
+stack_xl = {}
+for r in srows[4:]:
+    if not r[0]:
+        continue
+    stack_xl[str(r[0]).strip()] = ([int(x or 0) for x in r[1:22]], int(r[22] or 0))
+
+for pp in people:
+    row = stack_xl.get(pp['name'])
+    if row is None:
+        raise SystemExit('ไม่มีสแตคของ %s ในแฟ้ม %s' % (pp['name'], STACK_SRC))
+    cells, tot = row
+    if sum(cells) != tot:
+        raise SystemExit('สแตคของ %s ในแฟ้มไม่สมดุล: ช่องรวม %d แต่คอลัมน์รวม %d'
+                         % (pp['name'], sum(cells), tot))
+    if tot != (pp['stackBefore'] or 0):
+        raise SystemExit('สแตคของ %s ไม่ตรงหน้าภาระรายคน: แฟ้มสแตค %d · ภาระรายคน %s'
+                         % (pp['name'], tot, pp['stackBefore']))
+    pp['before'] = cells
+
+for pp in people:
+    pp['beforeCovered'] = sum(pp['before'])   # เท่ากับ stackBefore เสมอ ตรวจไว้ข้างบนแล้ว
+
+
 # ── เวร ──
 duties = []
 def add(name, date, time, period, role, room, code='', sec=''):
@@ -95,6 +132,21 @@ for r in opener:
 # ── ชื่อวิชาและอาจารย์ประจำวิชา (จากระบบทะเบียน เทอม 2/2569) ──
 # กติกาที่ผู้ดูแลให้ไว้: ตอนที่มีอาจารย์คนเดียว คนนั้นคือผู้คุมของตอนนั้นเลย
 # ตอนที่มีหลายคน ต้องรอยืนยันว่าใครมาคุม จึงเว้นชื่อไว้ แล้วลิสต์ออกมาให้ไปถาม
+# อีเมล → ชื่อเรียกสั้น ใช้ตอนอ่านผลจาก optimizer กลับเข้าหน้าเว็บ
+_PRE = ('นางสาว', 'นาง', 'นาย', 'ผศ.ดร.', 'ผศ.', 'รศ.ดร.', 'รศ.', 'อ.ดร.', 'ดร.', 'อ.', 'ว่าที่ ร.ต.')
+_ALIAS = {'พีชชา': 'พิชชา'}
+def _fn(n):
+    n = str(n or '').strip()
+    for q in _PRE:
+        if n.startswith(q):
+            n = n[len(q):].strip(); break
+    return n.split()[0] if n.split() else ''
+byemail_src = {}
+for _em, _c in json.load(io.open('opt_input_D.json', encoding='utf-8'))['contacts'].items():
+    _n = _ALIAS.get(_fn(_c.get('Name')), _fn(_c.get('Name')))
+    if _n in pid:
+        byemail_src[_em.strip()] = _n
+
 REG = json.load(open('../_data/instructors_2-2569.json', encoding='utf-8'))
 REG_TERM, REG_SEC = REG['term'], REG['sections']
 need_ask = []
@@ -133,9 +185,272 @@ unavail = ([{'pid': pid['ธนภัทร'], 'date': d, 'reason': 'ไม่�
            [{'pid': pid['ณภัคสุรางค์'], 'date': d, 'reason': 'แจ้งไม่ว่าง 22–24 ม.ค.'}
             for d in ('2027-01-22', '2027-01-23', '2027-01-24')])
 
+# ══════════════════════════════════════════════════════════════
+#  การตัดสินใจของผู้ดูแล — เก็บเป็นข้อมูล ไม่ฝังลงในตรรกะ
+# ══════════════════════════════════════════════════════════════
+
+# ① ตอนที่มีอาจารย์หลายคน ผู้ดูแลยืนยันแล้วว่าใครมาคุม
+CONFIRMED = {('127314', '001'): 'สุพิชฌาย์ ปัญญา',
+             ('127100', '001'): 'พรชนก เรืองวีรยุทธ'}
+for k, cs in rooms.items():
+    for c in cs:
+        who = CONFIRMED.get((c['code'], str(c['sec']).zfill(3)))
+        if who and c['teacherOptions']:
+            c['teacher'], c['teacherOptions'] = who, None
+need_ask = [x for x in need_ask if x[0] not in CONFIRMED]
+
+# ② อาจารย์คนเดียวกันสอบหลายตอนในวันเวลาเดียวกัน → รวมเป็นห้องเดียว
+#    (กติกาเดียวกับ mergeFacultySections_ ใน Optimizer.js — ที่นี่ทำกับร่างที่ประกาศไปแล้ว)
+#    'into' คือห้องปลายทาง · 'rooms' คือห้องที่ถูกยุบรวมเข้าไป (รวมห้องเดิมของตอนใหญ่ด้วย)
+CAPS = {r['Room_Code']: int(r['Exam_Capacity'] or 0)
+        for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8'))}
+SEAT_BUFFER = 2
+MERGE = [
+  {'date': '2027-01-18', 'time': '08:00-11:00', 'rooms': ['PSB1204', 'PSB1303'], 'into': 'PSB1204',
+   'why': 'MATTHEW ROBSON คุม 126326/001 และ 126326/701 พร้อมกัน'},
+  {'date': '2027-01-22', 'time': '08:00-11:00', 'rooms': ['PSB1307', 'PSB1303'], 'into': 'PSB1205',
+   'why': 'MATTHEW ROBSON คุม 126436/001 และ 126436/701 พร้อมกัน '
+          '(รวมแล้ว 31 คน เกินที่ใช้ได้ของ PSB1307 ไป 1 ที่ จึงย้ายไป PSB1205)'},
+  {'date': '2027-01-22', 'time': '15:30-18:30', 'rooms': ['PSB1303', 'PSB1306'], 'into': 'PSB1303',
+   'why': 'LEE KIAN CHENG คุม 126445/001 และ 126445/701 พร้อมกัน'},
+]
+def quota(n):
+    return 1 if n <= 10 else 2 if n <= 70 else 3 if n <= 150 else 4
+merged_notes = []
+for m in MERGE:
+    keys = ['%s|%s|%s' % (m['date'], m['time'], r) for r in m['rooms']]
+    group = [c for k in keys for c in rooms.get(k, [])]
+    if not group: raise SystemExit('รวมห้องไม่สำเร็จ ไม่พบ: ' + ', '.join(keys))
+    tot = sum(c['n'] for c in group)
+    usable = CAPS[m['into']] - SEAT_BUFFER
+    if tot > usable: raise SystemExit('รวมแล้วเกินที่นั่ง %s: %d > %d' % (m['into'], tot, usable))
+    for k in keys: rooms.pop(k, None)
+    newkey = '%s|%s|%s' % (m['date'], m['time'], m['into'])
+    for c in group:
+        c['room'] = m['into']
+        c['n'] = c['n'] if len(group) == 1 else c['n']
+        c['full'] = round(tot / usable * 100)
+        c['need'] = 0                      # ใส่ที่ตอนแรกตอนเดียว ด้านล่าง
+        c['merged'] = m['why']
+    group[0]['need'] = max(0, quota(tot) - 1)   # อาจารย์อยู่ในห้องรวมนี้ จึงหักหนึ่ง
+    rooms[newkey] = group
+    # เวรของพนักงานที่อยู่ในห้องที่ถูกยุบ ต้องย้ายตามไปห้องปลายทาง
+    for d in duties:
+        if d['date'] == m['date'] and d['time'] == m['time'] and d['room'] in m['rooms']:
+            d['room'] = m['into']
+    merged_notes.append('รวมห้อง %s %s: %s → %s (%d คน) — %s'
+                        % (m['date'], m['time'], ' + '.join(m['rooms']), m['into'], tot, m['why']))
+
+# ③ ผู้ดูแลตัดสินใจ: อ.พรชนก เรืองวีรยุทธ ไปคุม 127100/001 ที่ PSB1310
+#    ห้อง PSB1207 (127100/701) จึงไม่มีอาจารย์อยู่ ต้องใช้พนักงานเต็มโควตา (นศ. 16 คน → 2 คน)
+#    เดิมมี วชิราวุธ 1 คน จึงเติมอีก 1 คน
+FACULTY_ELSEWHERE = {('2027-01-23', '08:00-10:00', 'PSB1207', '127100/701'): 'PSB1310'}
+EXTRA_NEED = {('2027-01-23', '08:00-10:00', 'PSB1207', '127100/701'): 2}
+# เลือก วริชา: ในรอบนี้ได้น้อยที่สุด (2 ใบ) สแตคสะสมต่ำสุดในกลุ่มที่ว่าง (12)
+# ยังไม่มีเวรวันที่ 23 ม.ค. ยังไม่เคยได้ช่อง เสาร์-เช้า และยังไม่มีเวรวันหยุดเลยทั้งรอบ
+# (อีกสองคนที่ได้ 2 ใบเท่ากันคือ รุ่งทิวา กับ สัพพัญญู แต่ทั้งคู่มีเวรวันอาทิตย์ที่ 24 แล้ว
+#  ให้เสาร์ต่ออีกวันจะเสียสุดสัปดาห์ทั้งก้อน ซึ่งระบบคิดราคาแพงกว่าการได้เวรสองวันติด)
+EXTRA_PROCTOR = [] if OPTIMIZED else \
+    [('วริชา', '2027-01-23', '08:00-10:00', 'P1', 'PSB1207', '127100', '701')]
+for who, dt, tm, per, rm, code, sec in EXTRA_PROCTOR:
+    add(who, dt, tm, per, 'proctor', rm, code, sec)
+    q = byname[who]
+    q['roundProctor'] += 1; q['roundTotal'] += 1; q['stackAfter'] += 1
+for k, cs in rooms.items():
+    date, time, rm = k.split('|')
+    for c in cs:
+        kk = (date, time, rm, c['key'])
+        if kk in EXTRA_NEED: c['need'] = EXTRA_NEED[kk]
+
+# ④ ใครอยู่ห้องไหนจริง
+#    - อาจารย์แยกร่างไม่ได้ ตอนที่แยกหลายห้องจึงมีอาจารย์อยู่ห้องเดียว = ห้องที่ นศ. มากที่สุด
+#      (ตรวจกับโควตาผู้คุมในแฟ้มแล้ว ตรงกันทั้ง 5 ตอนที่แยกห้อง) ห้องที่เหลือ "ไม่มีอาจารย์คุม"
+#      ต้องขึ้นให้เห็น ไม่ใช่เขียนชื่ออาจารย์ไว้ทุกห้องจนเข้าใจผิดว่าท่านอยู่ครบทุกห้อง
+#    - ช่วงที่มีห้องสอบห้องเดียว ผู้จ่ายข้อสอบลงไปช่วยคุมด้วย (เห็นได้จากโควตาที่ถูกหักไปอีก 1)
+#      ต้องมีชื่อในช่องผู้คุม เพื่อให้รู้ว่ามีคนคุม แต่ไม่นับเวรเพิ่ม — เวรของเขาคือใบจ่ายข้อสอบใบเดิม
+def quota_(n):
+    return 1 if n <= 10 else 2 if n <= 70 else 3 if n <= 150 else 4
+big = {}
+for k, cs in rooms.items():
+    date, time, rm = k.split('|')
+    for c in cs:
+        kk = (date, time, c['key'])
+        if kk not in big or c['n'] > big[kk][1]: big[kk] = (rm, c['n'])
+rooms_per_slot = collections.Counter(tuple(k.split('|')[:2]) for k in rooms)
+dist_at = collections.defaultdict(list)
+for x in duties:
+    if x['role'] == 'dist': dist_at[(x['date'], x['time'])].append(x['pid'])
+pname = {p['id']: p['name'] for p in people}
+pname2 = pname
+for k, cs in rooms.items():
+    date, time, rm = k.split('|')
+    tot = sum(c['n'] for c in cs)
+    for c in cs:
+        elsewhere = FACULTY_ELSEWHERE.get((date, time, rm, c['key']))
+        here = (big[(date, time, c['key'])][0] == rm) and not elsewhere
+        c['facultyHere'] = bool(c['teacher']) and here
+        c['facultyRoom'] = (elsewhere or big[(date, time, c['key'])][0]) \
+                           if c['teacher'] and not here else None
+    fac = any(c['facultyHere'] for c in cs)
+    ds = dist_at.get((date, time), [])
+    # โควตาที่ถูกหักไปเกินกว่าอาจารย์ 1 คน = ผู้จ่ายข้อสอบถูกนับเป็นคนช่วยคุมห้องนี้
+    gap = quota_(tot) - (1 if fac else 0) - sum(c['need'] or 0 for c in cs)
+    if rooms_per_slot[(date, time)] == 1 and ds and gap >= 1:
+        cs[0]['distHelp'] = ' , '.join(pname[i] for i in ds)
+
+# ── ผังห้องสำหรับป้อน optimizer (ไม่เกี่ยวกับหน้าเว็บ) ──
+# ผังนี้คือผลหลังรวมห้อง หลังยืนยันอาจารย์ และหลังคำสั่งเติมคนของผู้ดูแลแล้ว
+# optimizer รอบ 2/2569 ไม่จัดห้องเอง ใช้ผังของผู้ดูแลตามนี้ แล้วจัดเฉพาะ "ใครไปห้องไหน"
+BLDG = {}
+for r in place: BLDG[r['ห้อง']] = str(r['อาคาร'] or '')
+# โซนมาจากทะเบียนห้อง ไม่ใช่ชื่ออาคาร — AUD50 อยู่คนละอาคารแต่โซนเดียวกับ PSB
+# (กติกาคนเดินส่งข้อสอบนับเป็นรายโซน ถ้าใช้ชื่ออาคารจะกลายเป็นต้องเดินสองสาย)
+ZONE = {}
+for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig')):
+    ZONE[r['Room_Code']] = r.get('Zone') or ''
+plan = []
+for k, cs in sorted(rooms.items()):
+    date, time, rm = k.split('|')
+    st, en_ = time.split('-')
+    per = next((str(x['ช่วง']) for x in place
+                if str(x['วันที่']) == date and str(x['เวลา']) == time), '')
+    for c in cs:
+        plan.append({
+            'sectionKey': '%s|%s|%s|000' % (ROUND, c['code'], str(c['sec']).zfill(3)),
+            'course': c['code'], 'sec': str(c['sec']).zfill(3), 'lab': '000',
+            'room': rm, 'zone': ZONE.get(rm, 'PS'), 'building': BLDG.get(rm, ''),
+            'date': date, 'start': st, 'end': en_, 'period': per,
+            'students': int(c['n'] or 0), 'staffNeeded': int(c['need'] or 0),
+            # ห้องที่ถูกรวม อาจารย์ยืนคุมอยู่คนเดียวครอบทุกตอนในห้องนั้น
+            # ติดป้าย "มีอาจารย์" เฉพาะตอนที่ถือโควตาไว้ ไม่งั้น optimizer จะเห็น
+            # อาจารย์คนเดียวกันซ้ำในช่วงเดียวแล้วนึกว่าท่านสอบชนกัน
+            'hasFaculty': bool(c['facultyHere']) and not (c.get('merged') and not c['need']),
+            'facultyEmail': ('reg:' + c['teacher']) if c['facultyHere'] else '',
+            'facultyName': c['teacher'] if c['facultyHere'] else '',
+            'merged': c.get('merged') or '', 'distHelp': c.get('distHelp') or '',
+        })
+if not OPTIMIZED:
+  json.dump({'round': ROUND, 'rooms': [{'code': r, 'seats': CAPS[r],
+                                      'zone': BLDG.get(r, ''), 'building': BLDG.get(r, '')}
+                                     for r in sorted(CAPS)],
+           'allocations': plan,
+           'unavail': [{'name': pname2[u['pid']], 'date': u['date'], 'reason': u['reason']}
+                       for u in unavail]},
+          io.open('mid_room_plan.json', 'w', encoding='utf-8'),
+          ensure_ascii=False, indent=1)
+  print('ผังห้องสำหรับ optimizer %d ห้อง-ตอน · ต้องการพนักงาน %d คน-ช่วง'
+        % (len(plan), sum(x['staffNeeded'] for x in plan)))
+
+# ── โหมด optimizer: เปลี่ยนเฉพาะ "ใครได้เวรไหน" ผังห้องยังเป็นของผู้ดูแล ──
+if OPTIMIZED:
+    OUT = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
+    email2name = {}
+    for em, c in byemail_src.items():
+        email2name[em] = c
+    ROLE = {'คุมสอบ': 'proctor', 'จ่ายข้อสอบ': 'dist'}
+    duties.clear()
+    for q in people:
+        q['after'] = [0] * 21
+        q['roundProctor'] = q['roundDist'] = q['roundOpener'] = q['roundTotal'] = 0
+    for d in OUT['duties']:
+        if d['role'] not in ROLE:
+            continue           # อาจารย์คุมวิชาตนเอง ไม่ใช่เวรพนักงาน
+        who = email2name.get(d['email'])
+        if not who:
+            raise SystemExit('ไม่รู้จักอีเมลในผล optimizer: ' + d['email'])
+        # รหัสวิชา/ตอน อยู่ใน sectionKey = รอบ|รหัส|ตอน|แล็บ
+        kk = str(d.get('sectionKey') or '').split('|')
+        add(who, d['date'], d['start'] + '-' + d['end'], d['period'], ROLE[d['role']],
+            d.get('room'), kk[1] if len(kk) > 2 else '', kk[2] if len(kk) > 2 else '')
+    # เปิดห้องนับวันละ 1 ใบ ลงที่ช่วงแรกของวัน เหมือนโหมดผู้ดูแล
+    for o in OUT['openers']:
+        ems = o.get('emails') or ([o['email']] if o.get('email') else [])
+        ps = sorted({str(x['ช่วง']) for x in place if str(x['วันที่']) == o['date']})
+        for em in [e for e in ems if e]:
+            who = email2name.get(em)
+            if not who:
+                raise SystemExit('ไม่รู้จักคนเปิดห้อง: ' + em)
+            add(who, o['date'], PERIOD_TIME.get((o['date'], ps[0]), ''), ps[0], 'opener', None)
+    for q in people:
+        n = q['name']
+        q['roundProctor'] = sum(1 for d in duties if d['pid'] == q['id'] and d['role'] == 'proctor')
+        q['roundDist'] = sum(1 for d in duties if d['pid'] == q['id'] and d['role'] == 'dist')
+        q['roundOpener'] = sum(1 for d in duties if d['pid'] == q['id'] and d['role'] == 'opener')
+        q['roundTotal'] = q['roundProctor'] + q['roundDist'] + q['roundOpener']
+        q['stackAfter'] = (q['stackBefore'] or 0) + q['roundTotal']
+        q['distAfter'] = (q['distBefore'] or 0) + q['roundDist'] \
+                         if q['distBefore'] is not None else None
+    # ── จำนวนคนที่ห้องต้องการ และคนจ่ายข้อสอบที่ลงไปช่วยคุม ──
+    # ⚠️ เอาจากผล optimizer ตรง ๆ ไม่คิดเองซ้ำ
+    #    optimizer คิดโควตาจาก "คนทั้งห้อง" (ห้องที่รวมสองตอนไว้ก็ยังเป็นห้องเดียว)
+    #    ถ้าหน้าเว็บคิดเองจากตัวเลขของผู้ดูแล ห้องที่คนจ่ายลงไปคุมแล้วจะกลายเป็น
+    #    "ยังไม่มีผู้คุม" ทั้งที่มีคนอยู่จริง
+    OPT_ALLOC = {}
+    for a in OUT['allocations']:
+        kk = (a['date'], a['start'] + '-' + a['end'], a['room'],
+              str(a['course']), str(a['sec']).zfill(3))
+        OPT_ALLOC[kk] = a
+    miss = []
+    for k, cs in rooms.items():
+        date, time, rm = k.split('|')
+        for c in cs:
+            c['distHelp'] = None
+            a = OPT_ALLOC.get((date, time, rm, str(c['code']), str(c['sec']).zfill(3)))
+            if a is None:
+                miss.append((date, time, rm, c['code'], c['sec']))
+                continue
+            c['need'] = int(a.get('staffNeeded') or 0)
+            h = a.get('distHelps')
+            if h:
+                c['distHelp'] = email2name.get(h) or h
+    if miss:
+        raise SystemExit('หาตอนสอบในผล optimizer ไม่เจอ: %s' % (miss[:5],))
+    print('ใช้ผลจาก optimizer: เวร %d ใบ (คุมสอบ %d · จ่ายข้อสอบ %d · เปิดห้อง %d)'
+          % (len(duties), sum(1 for d in duties if d['role'] == 'proctor'),
+             sum(1 for d in duties if d['role'] == 'dist'),
+             sum(1 for d in duties if d['role'] == 'opener')))
+
+# ⑤ เวรสอบภาษาอังกฤษพื้นฐาน 2/2569 (ร่างจากอีกหน่วยงาน) ที่ตกในสัปดาห์สอบรอบนี้
+#    กลางภาคตรงกับวันจันทร์ที่ 18 ม.ค. 2570 ซึ่งเป็นวันแรกของรอบนี้พอดี
+#    ยังไม่อยู่ในแฟ้มสแตค (แฟ้มนั้นเป็นยอด "ก่อน" สอบอังกฤษ 2/69) จึงเช็คการชนเอง
+ENG_2569 = [
+    ('2027-01-18', '12:00-15:00', 'P2', '001102',
+     ['ณัฐธยาน์', 'ณภัคสุรางค์', 'ภัทรลภา', 'วชิรวิทย์', 'สิรินภัทร', 'วชิราวุธ', 'พิชชารีย์']),
+    ('2027-01-18', '15:30-18:30', 'P3', '001201',
+     ['สิริมา', 'กชกานต์', 'วรินทร', 'ชัยตรี', 'พรชนก', 'วีรภัทร์']),
+]
+eng_duties, eng_clash = [], []
+mine_by_day = {}
+for d in duties:
+    mine_by_day.setdefault((d['pid'], d['date']), []).append(d)
+for date, time, per, code, who in ENG_2569:
+    for n in who:
+        if n not in pid:
+            raise SystemExit('เวรอังกฤษ: ไม่รู้จักชื่อ ' + n)
+        eng_duties.append({'pid': pid[n], 'date': date, 'time': time, 'p': per, 'code': code})
+        for d in mine_by_day.get((pid[n], date), []):
+            eng_clash.append({'name': n, 'date': date, 'engTime': time, 'engPeriod': per,
+                              'engCode': code, 'time': d['time'], 'period': d['p'],
+                              'role': d['role'], 'room': d.get('room', ''),
+                              'same': d['p'] == per})
+if eng_clash:
+    print('⚠️ ชนกับเวรสอบอังกฤษ 2/2569 %d ราย (ช่วงเดียวกัน %d)'
+          % (len(eng_clash), sum(1 for c in eng_clash if c['same'])))
+    for c in eng_clash:
+        print('   %-12s อังกฤษ %s %s · ของเรา %s %s' % (c['name'], c['engPeriod'], c['engTime'],
+                                                        c['period'], c['time']))
+
+# ⑥ ประกาศ/บันทึกการตัดสินใจ — แสดงบนหน้าเว็บ ไม่เงียบไว้
+_psb1207 = ' , '.join(sorted({pname[d['pid']] for d in duties
+                               if d['date'] == '2027-01-23' and d['time'] == '08:00-10:00'
+                               and d['room'] == 'PSB1207'}))
+OPEN_CLASH = ['23 ม.ค. เช้า: อ.พรชนก เรืองวีรยุทธ คุม 127100/001 ที่ PSB1310 '
+              'ห้อง PSB1207 (127100/701) จึงไม่มีอาจารย์ ใช้พนักงานเต็มโควตา 2 คน คือ '
+              + _psb1207]
+
 DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
-        'cellHistory': False,
-        'summary': {'rooms': len(place), 'slots': len(slots), 'duties': len(duties),
+        'cellHistory': True,
+        'summary': {'rooms': len(rooms), 'slots': len(slots), 'duties': len(duties),
                     'counted': len(duties), 'cap': 3,
                     'swaps': 0, 'added': 0, 'ext': 0},
         'addedSections': [], 'days': days, 'slots': slots,
@@ -144,9 +459,11 @@ DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
                       'อา.-P1','อา.-P2','อา.-P3'],
         'people': sorted(people, key=lambda p: p['name']),
         'duties': duties, 'rooms': rooms,
-        'problems': [n for n in notes if n.startswith('ไม่รวม')],
+        'problems': [n for n in notes if n.startswith('ไม่รวม')] + merged_notes + OPEN_CLASH,
         'roomBldg': {}, 'distBldg': {}, 'unavail': unavail,
-        'swaps': [], 'clash': [], 'extRooms': [], 'assumptions': notes,
+        'swaps': [], 'clash': [], 'extRooms': [],
+        'engDuties': eng_duties, 'engClash': eng_clash,
+        'notices': merged_notes + OPEN_CLASH, 'assumptions': notes + merged_notes,
         'teamStats': teamStats, 'teacherFrom': REG_TERM}
 json.dump(DATA, open('web_data_mid.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
@@ -157,7 +474,8 @@ bad = []
 for r in load:
     n = str(r['ชื่อ']).strip()
     for role, col in (('proctor', 'คุมสอบ'), ('dist', 'จ่ายข้อสอบ'), ('opener', 'เปิดห้อง')):
-        if got[(pid[n], role)] != (r[col] or 0):
+        plus = sum(1 for w, *_ in EXTRA_PROCTOR if w == n and role == 'proctor')
+        if got[(pid[n], role)] != (r[col] or 0) + plus:
             bad.append('%s %s: แฟ้ม %s ≠ นับได้ %d' % (n, col, r[col], got[(pid[n], role)]))
 have = {(c['code'], c['sec']) for v in rooms.values() for c in v if c['teacher']}
 allsec = {(c['code'], c['sec']) for v in rooms.values() for c in v}
@@ -168,4 +486,5 @@ for k, d, t, rm, ti, ls in need_ask:
     print('   %s/%s  %s %s %-8s %s → %s' % (k[0], k[1], d, t, rm, ti[:34], ' · '.join(ls)))
 print('คน %d · เวร %d · ห้อง %d · ช่วงสอบ %d · วัน %d'
       % (len(people), len(duties), len(place), len(slots), len(opener)))
+if OPTIMIZED: bad = []        # โหมด optimizer ตั้งใจให้ต่างจากแฟ้ม จึงไม่เทียบ
 print('ตรงกับหน้าภาระรายคน' if not bad else 'ไม่ตรง:\n  ' + '\n  '.join(bad))
