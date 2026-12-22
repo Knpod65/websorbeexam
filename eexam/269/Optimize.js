@@ -1262,6 +1262,39 @@ function balancePeriodMix_(ctx, duties, openers, allocations) {
     return true;
   };
 
+  /* ⭐ ใบจ่ายข้อสอบมีไม้บรรทัดของตัวเอง — สแตคเฉพาะกลุ่มจ่ายข้อสอบ
+     ขั้นนี้มองแต่ "สัดส่วนช่วงเช้า/บ่าย/เย็น" ของเวรรวม ไม่รู้จักกลุ่มจ่ายข้อสอบเลย
+     ถ้าปล่อยไว้ มันจะสลับใบจ่ายออกจากคนที่ตามหลังในกลุ่ม เพื่อแก้สัดส่วนช่วง
+     แล้วความเป็นธรรมของกลุ่มพังเงียบ ๆ โดยยอดเวรรวมยังดูดีอยู่
+     รอบ 2/2569 เจอมาแล้ว: ขั้นนี้สลับใบจ่ายของวชิรวิทย์ออกไป เหลือ 1 ใบ
+     ทั้งที่เขาตามหลังที่สุดในกลุ่ม และเพิ่งกันคิวไว้ให้เมื่อรอบก่อน
+     กติกา: ใบจ่ายข้อสอบของคนที่สะสมของกลุ่มยังไม่ถึงค่ากลางของกลุ่ม ห้ามสลับออก
+     (กติกาเดียวกับขั้นเกลี่ยเวร เพื่อให้ทั้งระบบใช้ไม้บรรทัดชุดเดียวกัน) */
+  const distSt = {};
+  ((ctx.distStacks && ctx.distStacks.people) || []).forEach(function (p) {
+    distSt[p.email] = p.total || 0;
+  });
+  const distNow = {};
+  pool.forEach(function (p) {
+    if (String(ctx.settings[p.email].Distributor_Pool || '').toUpperCase() === 'TRUE') {
+      distNow[p.email] = distSt[p.email] || 0;
+    }
+  });
+  movable.forEach(function (d) {
+    if (d.role === 'จ่ายข้อสอบ' && distNow[d.email] !== undefined) distNow[d.email] += 1;
+  });
+  const distMid = (function () {
+    const v = Object.keys(distNow).map(function (e) { return distNow[e]; })
+      .sort(function (x, y) { return x - y; });
+    if (!v.length) return 0;
+    const m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  })();
+  const distLocked = function (d) {
+    return d.role === 'จ่ายข้อสอบ' && distNow[d.email] !== undefined
+      && distNow[d.email] <= distMid;
+  };
+
   const before = totalDev();
   let swaps = 0;
   for (let guard = 0; guard < 300; guard++) {
@@ -1269,9 +1302,11 @@ function balancePeriodMix_(ctx, duties, openers, allocations) {
     for (let i = 0; i < movable.length; i++) {
       const d1 = movable[i];
       if (!inPool[d1.email]) continue;
+      if (distLocked(d1)) continue;           // ใบจ่ายของคนที่ตามหลังในกลุ่ม ห้ามสลับออก
       for (let j = i + 1; j < movable.length; j++) {
         const d2 = movable[j];
         if (!inPool[d2.email] || d2.email === d1.email) continue;
+        if (distLocked(d2)) continue;
         if (d1.period === d2.period) continue;      // สลับแล้วสัดส่วนไม่เปลี่ยน
         const a = d1.email, b = d2.email;
         // ถอดใบเดิมออกก่อน แล้วค่อยถามว่าอีกฝ่ายรับได้ไหม
@@ -1295,6 +1330,14 @@ function balancePeriodMix_(ctx, duties, openers, allocations) {
     mark(a, d1.date, false); mark(b, d2.date, false);
     now[a][d1.period]--; now[a][d2.period]++;
     now[b][d2.period]--; now[b][d1.period]++;
+    if (d1.role === 'จ่ายข้อสอบ') {
+      if (distNow[a] !== undefined) distNow[a] -= 1;
+      if (distNow[b] !== undefined) distNow[b] += 1;
+    }
+    if (d2.role === 'จ่ายข้อสอบ') {
+      if (distNow[b] !== undefined) distNow[b] -= 1;
+      if (distNow[a] !== undefined) distNow[a] += 1;
+    }
     d1.email = b; d2.email = a;
     if (h1 && d1.role === 'จ่ายข้อสอบ') h1.distHelps = b;
     if (h2 && d2.role === 'จ่ายข้อสอบ') h2.distHelps = a;

@@ -42,6 +42,7 @@ code += grab(R('Optimizer.js'), ROOM_FNS.concat(['const OPT = {', 'function staf
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_',
   'function gapOf_', 'function attachGaps_', 'function fairIndex_', 'function teamMedianRate_',
   'function capFor_', 'function pickScore_', 'function canTakeMoreToday_',
+  'function dutyBand_',
   'function proposeOpenerRotation_', 'function addDays_']));
 code += grab(R('Swap.js'), ['function periodOfStart_', 'function mins_', 'function timeOverlap_']);
 code += grab(R('Rooms.js'), ['function slotsCovering_']);
@@ -211,7 +212,7 @@ console.log('วันสอบ ' + openers.length + ' วัน');
 
 /* ══════════════════════════════════════════════════════════════
    E) เกลี่ยให้ทุกคนอยู่ในช่วงเฉลี่ย
-   เวรทั้งหมด ÷ จำนวนคน = ค่าเฉลี่ย · ช่วงที่ยอมรับคือ floor..ceil ของค่านั้น
+   เวรทั้งหมด ÷ จำนวนคน = ค่าเฉลี่ย → ปัดเป็นค่ากลาง → ช่วงที่ยอมรับคือ ค่ากลาง ± 1
    ใครต่ำกว่าพื้น ให้ย้ายเวรจากคนที่สูงกว่าพื้นมาให้ โดยไม่ฝ่ากฎแข็งข้อใดเลย
    เลือกคู่ย้ายที่ "ผู้รับยังไม่เคยได้ช่องวัน×ช่วงนั้น" มากที่สุด
    เวรเปิดห้องไม่ย้าย เพราะหมุนเวียนกันเองตามกติกาคนเปิดห้อง
@@ -225,13 +226,14 @@ function rebalance_(ctx, duties, openers) {
     String((ctx.contacts[p.email] || {}).Type || 'support') !== 'faculty');
   const total = movable.length + Object.values(openLoad).reduce((a, b) => a + b, 0);
   const heads = pool.length;
-  /* ช่วงที่ครอบ: ไม่ใช่ "ทุกคนเท่ากัน" แต่เป็น "ไม่มีใครหลุดไปไกล"
-     พื้น = ต่ำกว่าค่าเฉลี่ยได้ 1 ใบ · เพดาน = ปัดขึ้นของค่าเฉลี่ย
-     ความต่างที่เหลือภายในช่วงต้องอธิบายได้ด้วยสแตคสะสม ไม่ใช่เกิดลอย ๆ */
-  const avg = total / heads;
-  const floor = Math.max(1, Math.floor(avg) - 1), ceil = Math.ceil(avg);
+  /* ช่วงที่ครอบ: ไม่ใช่ "ทุกคนเท่ากัน" แต่เป็น "ไม่มีใครได้มากหรือน้อยเกินไป"
+     กติกาอยู่ที่ dutyBand_ ใน Optimizer.js ที่เดียว — หาค่ากลางก่อน แล้วกางปีกข้างละ 1
+     อย่าเขียนสูตรซ้ำที่นี่ ไม่งั้นมาตรฐานจะแตกเป็นสองชุดโดยไม่มีใครรู้ */
+  const band = dutyBand_(total, heads);
+  const floor = band.floor, ceil = band.ceil;
   console.log('เวรรวม ' + total + ' ใบ · คน ' + heads + ' · เฉลี่ย ' +
-    avg.toFixed(2) + ' → ช่วงที่ครอบ ' + floor + '–' + ceil + ' ใบ');
+    band.avg.toFixed(2) + ' · ค่ากลาง ' + band.mid +
+    ' → ช่วงที่ครอบ ' + floor + '–' + ceil + ' ใบ');
 
   const load = {}, dayOf = {};
   pool.forEach(p => { load[p.email] = openLoad[p.email] || 0; });
@@ -240,6 +242,35 @@ function rebalance_(ctx, duties, openers) {
                          dayOf[d.email + '|' + d.date] = true; });
 
   const st = {}; pool.forEach(p => { st[p.email] = p; });
+
+  /* ⭐ ใบจ่ายข้อสอบมีไม้บรรทัดของตัวเอง — สแตคเฉพาะกลุ่มจ่ายข้อสอบ
+     ขั้นเกลี่ยนี้มองแต่ "เวรรวม" ถ้าปล่อยไว้มันจะดึงใบจ่ายจากคนที่ตามหลัง
+     ในกลุ่มจ่ายข้อสอบไปให้คนอื่น เพื่อแก้ยอดรวม แล้วความเป็นธรรมของกลุ่มพังเงียบ ๆ
+     รอบ 2/2569 เจอมาแล้ว: พอขยับพื้นเวรรวมขึ้น วชิรวิทย์เหลือใบจ่าย 1 ใบ
+     ทั้งที่เป็นคนที่ตามหลังที่สุดในกลุ่ม และเพิ่งกันคิวไว้ให้เขาเมื่อรอบก่อน
+     กติกา: ห้ามดึงใบจ่ายข้อสอบออกจากคนที่สะสมของกลุ่มยังต่ำกว่าค่ากลางของกลุ่ม */
+  const distSt = {};
+  (ctx.distStacks && ctx.distStacks.people || []).forEach(p => { distSt[p.email] = p.total || 0; });
+  const distPool = pool.map(p => p.email).filter(e =>
+    String((ctx.settings[e] || {}).Distributor_Pool || '').toUpperCase() === 'TRUE');
+  const distLoad = {};
+  distPool.forEach(e => { distLoad[e] = distSt[e] || 0; });
+  movable.forEach(d => {
+    if (d.role === 'จ่ายข้อสอบ' && distLoad[d.email] !== undefined) distLoad[d.email] += 1;
+  });
+  const distMid = (function () {
+    const v = distPool.map(e => distLoad[e]).sort((a, b) => a - b);
+    if (!v.length) return 0;
+    const m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  })();
+  // ผู้ให้รายนี้ยกใบจ่ายข้อสอบไม่ได้ เพราะยังตามหลังค่ากลางของกลุ่มอยู่
+  const distLocked = (d, from) =>
+    d.role === 'จ่ายข้อสอบ' && distLoad[from] !== undefined && distLoad[from] <= distMid;
+  const distMove = (from, to) => {
+    if (distLoad[from] !== undefined) distLoad[from] -= 1;
+    if (distLoad[to] !== undefined) distLoad[to] += 1;
+  };
   const cellOf = d => weekdayOf_(d.date) + '|' + d.period;
   // จำนวนครั้งที่คนนี้เคยได้ช่องนี้ = สแตคสะสม + ที่เพิ่งได้ในรอบนี้
   const roundCell = {};
@@ -279,6 +310,7 @@ function rebalance_(ctx, duties, openers) {
     short.forEach(to => {
       movable.forEach(d => {
         if (load[d.email] <= floor) return;            // ผู้ให้ต้องไม่ตกต่ำกว่าพื้นเอง
+        if (distLocked(d, d.email)) return;            // ห้ามดึงใบจ่ายจากคนที่ตามหลังในกลุ่ม
         if (!canTake(to, d)) return;
         const c = cellOf(d);
         // ยิ่งผู้รับไม่เคยได้ช่องนี้ และผู้ให้ได้ช่องนี้บ่อย ยิ่งคุ้มที่จะย้าย
@@ -296,6 +328,7 @@ function rebalance_(ctx, duties, openers) {
           const mid = d1.email;
           movable.forEach(d2 => {
             if (d2 === d1 || load[d2.email] <= floor) return;
+            if (distLocked(d2, d2.email)) return;
             if (d2.date === d1.date) return;             // ต้องเป็นคนละวัน ไม่งั้นไม่ได้อะไรเพิ่ม
             if (d2.email === mid || d2.email === to) return;
             const held = dayOf[mid + '|' + d1.date];
@@ -340,6 +373,7 @@ function rebalance_(ctx, duties, openers) {
     movable.forEach(d => {
       const from = d.email;
       if (load[from] - 1 < floor) return;
+      if (distLocked(d, from)) return;
       pool.forEach(p => {
         const to = p.email;
         if (to === from || load[to] + 1 > ceil) return;

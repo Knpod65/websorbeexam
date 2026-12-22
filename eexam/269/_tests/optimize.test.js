@@ -30,7 +30,7 @@ code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)
 code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function distinctRooms_',
-  'function perPersonCap_',
+  'function perPersonCap_', 'function dutyBand_',
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',
   'function fairIndex_', 'function teamMedianRate_', 'function capFor_', 'function pickScore_',
   'function canTakeMoreToday_', 'function proposeOpenerRotation_', 'function mergeFacultySections_',
@@ -1983,6 +1983,38 @@ console.log('\n── Z) ยกเว้นให้คนเปิดห้อ�
   const noop = mk([{ Email: 'nobody@test.local', Exam_Date: day }]);
   check(noop.duties.filter(d => d.email === op && d.date === day).length === 1,
     'Z: ยกเว้นให้คนอื่น ไม่กระทบคนเปิดห้อง');
+}
+
+/* ── T3) ช่วงภาระต่อคน: หาค่ากลางก่อน แล้วกางปีกข้างละ 1 ──
+   กติกานี้คือ "มาตรฐานความรู้สึกว่าไม่ได้มากหรือน้อยเกินไป" ของทั้งระบบ
+   เคยพังมาแล้วเพราะผูกพื้นไว้กับ Math.floor(ค่าเฉลี่ย) − 1 ซึ่งเหวี่ยงตามเศษ */
+console.log('\nT3) ช่วงภาระต่อคน (dutyBand_)');
+{
+  const a = dutyBand_(96, 32);          // เฉลี่ย 3.00 พอดี
+  const b = dutyBand_(95, 32);          // เฉลี่ย 2.97 — เคยได้ช่วง 1–3
+  check(a.mid === 3 && a.floor === 2 && a.ceil === 4,
+    'T3: 96 ใบ/32 คน → ค่ากลาง 3 ช่วง 2–4 (ได้ ' + a.floor + '–' + a.ceil + ')');
+  check(b.mid === 3 && b.floor === 2 && b.ceil === 4,
+    'T3: 95 ใบ/32 คน → ค่ากลาง 3 ช่วง 2–4 เหมือนกัน (ได้ ' + b.floor + '–' + b.ceil + ')');
+  check(a.floor === b.floor && a.ceil === b.ceil,
+    'T3: ใบต่างกัน 1 ใบ ต้องไม่ทำให้ช่วงกระโดด');
+  // เศษเล็กน้อยรอบ ๆ ค่ากลางต้องให้ช่วงเดียวกันทั้งหมด
+  const near = [90, 92, 95, 96, 100, 104].map(n => dutyBand_(n, 32));
+  check(near.every(x => x.floor === 2 && x.ceil === 4),
+    'T3: 90–104 ใบ/32 คน อยู่ในช่วง 2–4 ทั้งหมด');
+  // พื้นต้องไม่สูงเกินกว่าที่แจกได้จริง ไม่ว่าตัวเลขไหน
+  let bad = null;
+  for (let heads = 1; heads <= 60 && !bad; heads++) {
+    for (let total = 0; total <= heads * 6; total++) {
+      const x = dutyBand_(total, heads);
+      if (x.floor * heads > total && total >= heads) { bad = total + '/' + heads; break; }
+    }
+  }
+  check(!bad, 'T3: พื้น × จำนวนคน ไม่เคยเกินเวรที่มีจริง' + (bad ? ' (พังที่ ' + bad + ')' : ''));
+  check(dutyBand_(64, 32).floor === 1 && dutyBand_(64, 32).ceil === 3,
+    'T3: ค่ากลาง 2 → ช่วง 1–3 (พื้นไม่ต่ำกว่า 1)');
+  const z = dutyBand_(0, 0);
+  check(z.floor === 0 && z.ceil === 0, 'T3: ไม่มีคนเลย ไม่ระเบิด');
 }
 
 console.log(failed ? '\n❌ ไม่ผ่าน ' + failed + ' ข้อ' : '\n✅ ผ่านทั้งหมด');
