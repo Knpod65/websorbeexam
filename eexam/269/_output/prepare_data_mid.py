@@ -102,8 +102,28 @@ dist_people = [{'email': mail[nm], 'byCell': {}, 'total': int(dist_before.get(nm
 # แต่ต้องถามผู้ดูแลว่าตั้งใจให้อาจารย์รับข้อสอบเองจริงไหม
 slot_time = {(x['date'], x['time']) for x in web['duties']}
 dist_slots = {(x['date'], x['time']) for x in web['duties'] if x['role'] == 'dist'}
+# ⚠️ ใบจ่ายข้อสอบออกเป็น "ช่วงรวม" ของคาบ ไม่ใช่ต่อหน้าต่างสอบ
+#    เช่น เสาร์ 23 ม.ค. เช้า ใบเดียวครอบ 08:00-12:00 ส่วนแถวห้องเป็น
+#    08:00-10:00 / 08:00-11:00 / 10:00-12:00
+#    ถ้าเทียบสตริงเวลาตรง ๆ จะสรุปผิดว่าหน้าต่างพวกนั้น "ไม่มีคนจ่าย"
+#    แล้วติดธง noDist ให้ห้องที่มีคนจ่ายอยู่จริง จึงต้องเทียบแบบเวลาทับกัน
+#    ปลายชนปลาย (12:00 ต่อ 12:00) ไม่ถือว่าทับ
+def _mins(t):
+    h, m = str(t).split(':')[:2]
+    return int(h) * 60 + int(m)
+
+def _covered(date, start, end):
+    a1, a2 = _mins(start), _mins(end)
+    for d, tm in dist_slots:
+        if d != date or '-' not in str(tm):
+            continue
+        b, e = str(tm).split('-')[:2]
+        if a1 < _mins(e) and _mins(b) < a2:
+            return True
+    return False
+
 no_dist_slots = sorted({(a['date'], a['start'], a['end']) for a in plan['allocations']
-                        if (a['date'], a['start'] + '-' + a['end']) not in dist_slots})
+                        if not _covered(a['date'], a['start'], a['end'])})
 nd = set(no_dist_slots)
 for a in plan['allocations']:
     if (a['date'], a['start'], a['end']) in nd:
@@ -446,6 +466,7 @@ json.dump(out, io.open('opt_input_MID.json', 'w', encoding='utf-8'),
 print('คน %d · สแตครวม %d ใบ · ห้อง-ตอน %d · ต้องการพนักงาน %d คน-ช่วง'
       % (len(stack_people), out['meta']['stack_duties'], len(plan['allocations']),
          sum(a['staffNeeded'] for a in plan['allocations'])))
-print('ช่วงที่ไม่ส่งคนเดินข้อสอบ (ตามผังผู้ดูแล) %d ช่วง: %s'
-      % (len(no_dist_slots), ' · '.join('%s %s-%s' % k for k in no_dist_slots)))
+if no_dist_slots:
+    print('ช่วงที่ไม่ส่งคนเดินข้อสอบ (ตามผังผู้ดูแล) %d ช่วง: %s'
+          % (len(no_dist_slots), ' · '.join('%s %s-%s' % k for k in no_dist_slots)))
 print('วันไม่ว่าง %d รายการ (จากเวรอังกฤษ 2/2569 %d วัน-คน)' % (len(log), eng_blocked))

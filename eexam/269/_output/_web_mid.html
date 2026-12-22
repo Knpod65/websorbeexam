@@ -495,8 +495,25 @@ const slotPeople = (date, time, role) => DATA.duties.filter(d => d.date===date &
 const roomBase = room => String(room == null ? '' : room).split('#')[0];
 const bldgOfRoom = room => (DATA.roomBldg || {})[roomBase(room)] || 'PS';
 const bldgOfDist = (date, time, name) => (DATA.distBldg || {})[`${date}|${time}|${name}`];
-const distFor = (date, time, room) => slotPeople(date, time, 'dist').map(x => x.name)
-  .filter(n => { const b = bldgOfDist(date, time, n); return !b || b === bldgOfRoom(room); });
+/* ใบจ่ายข้อสอบออกเป็น "ช่วงรวม" ของคาบ ไม่ใช่ต่อหน้าต่างสอบ
+   เช่น เสาร์ 23 ม.ค. เช้า ใบเดียวครอบ 08:00-12:00 แต่แถวห้องเป็น
+   08:00-10:00 / 08:00-11:00 / 10:00-12:00 ถ้าเทียบสตริงเวลาตรง ๆ จะไม่เจอ
+   แล้วทุกแถวจะขึ้นว่าไม่มีคนจ่ายข้อสอบ ทั้งที่มีคนอยู่จริง
+   จึงต้องเทียบแบบ "เวลาทับกัน" ปลายชนปลาย (12:00 ต่อ 12:00) ไม่ถือว่าทับ */
+const mins_ = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const spanOf = time => { const [a, b] = String(time).split('-'); return [mins_(a), mins_(b)]; };
+const timeOverlaps = (t1, t2) => {
+  const [a1, a2] = spanOf(t1), [b1, b2] = spanOf(t2);
+  return a1 < b2 && b1 < a2;
+};
+const distDuties = (date, time) => DATA.duties.filter(d =>
+  d.role === 'dist' && d.date === date && timeOverlaps(d.time, time));
+const distFor = (date, time, room) => distDuties(date, time)
+  .map(d => ({ name: (byId[d.pid] || {}).name, t: d.time }))
+  .filter(x => x.name)
+  .filter(x => { const b = bldgOfDist(date, x.t, x.name); return !b || b === bldgOfRoom(room); })
+  .map(x => x.name)
+  .filter((n, i, a) => a.indexOf(n) === i);
 // เปิดห้องมีใบเวรต่อช่วงสอบ คนเดียวกันทั้งวันจึงมีหลายใบ — แสดงชื่อละครั้งเดียว
 const dayOpener = date => [...new Map(DATA.duties.filter(d => d.date===date && d.role==='opener').map(d => [d.pid, byId[d.pid]])).values()];
 const median = arr => { const s=[...arr].sort((a,b)=>a-b); const m=s.length>>1; return s.length? (s.length%2? s[m] : (s[m-1]+s[m])/2) : 0; };

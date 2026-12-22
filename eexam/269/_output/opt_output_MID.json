@@ -10,13 +10,8 @@
   "stack_rounds": 5,
   "eng_2569_blocked_days": 13,
   "people_in_round": 32,
-  "slots_without_distributor": [
-   "2027-01-22 09:00-12:00",
-   "2027-01-23 08:00-10:00",
-   "2027-01-23 10:00-12:00",
-   "2027-01-23 12:00-14:00"
-  ],
-  "generated": "2026-12-22T10:37:37",
+  "slots_without_distributor": [],
+  "generated": "2026-12-22T10:53:18",
   "replanned_rooms": true
  },
  "online_courses": [

@@ -10,13 +10,8 @@
   "stack_rounds": 5,
   "eng_2569_blocked_days": 13,
   "people_in_round": 32,
-  "slots_without_distributor": [
-   "2027-01-22 09:00-12:00",
-   "2027-01-23 08:00-10:00",
-   "2027-01-23 10:00-12:00",
-   "2027-01-23 12:00-14:00"
-  ],
-  "generated": "2026-12-22T10:37:37"
+  "slots_without_distributor": [],
+  "generated": "2026-12-22T10:53:18"
  },
  "rooms": [
   {
@@ -1182,13 +1177,13 @@
   "veeraphat.han@cmu.ac.th|2027-01-18": [
    ""
   ],
-  "sapanyu.wong@cmu.ac.th|2027-01-20": [
-   ""
-  ],
   "sakawkawin.kan@cmu.ac.th|2027-01-20": [
    ""
   ],
   "araya.fa@cmu.ac.th|2027-01-20": [
+   ""
+  ],
+  "sapanyu.wong@cmu.ac.th|2027-01-20": [
    ""
   ]
  },
@@ -1320,13 +1315,6 @@
    "reason": "คุมสอบภาษาอังกฤษพื้นฐาน 001201 ช่วง P3"
   },
   {
-   "email": "sapanyu.wong@cmu.ac.th",
-   "name": "สัพพัญญู",
-   "date": "2027-01-20",
-   "period": "(ทั้งวัน)",
-   "reason": "ช่วยอาจารย์คุมสอบออนไลน์ 140104 ช่วง 12:00-15:00"
-  },
-  {
    "email": "sakawkawin.kan@cmu.ac.th",
    "name": "สกาวกวิน",
    "date": "2027-01-20",
@@ -1336,6 +1324,13 @@
   {
    "email": "araya.fa@cmu.ac.th",
    "name": "อารยา",
+   "date": "2027-01-20",
+   "period": "(ทั้งวัน)",
+   "reason": "ช่วยอาจารย์คุมสอบออนไลน์ 140104 ช่วง 12:00-15:00"
+  },
+  {
+   "email": "sapanyu.wong@cmu.ac.th",
+   "name": "สัพพัญญู",
    "date": "2027-01-20",
    "period": "(ทั้งวัน)",
    "reason": "ช่วยอาจารย์คุมสอบออนไลน์ 140104 ช่วง 12:00-15:00"
