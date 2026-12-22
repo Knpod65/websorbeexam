@@ -27,7 +27,7 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function distinctRooms_',
   'function perPersonCap_', 'function dutyBand_',
@@ -704,6 +704,25 @@ console.log('\n── G2) ห้องที่แยกต้องเดิน
   console.log('  คร่อมสองชั้น → ' + cf.join(', '));
   check(new Set(crossFloor.map(r => r.floor)).size === 1, 'G2: เลือกชั้นเดียวกันเมื่อชั้นนั้นพอ');
   check(crossFloor.length === 2, 'G2: ใช้ห้องน้อยที่สุดที่พอ');
+
+  /* ── ห้องที่คั่นกลางต้องนับห้องจริง ไม่ใช่ห้องที่ว่างอยู่ ──
+     คนเดินต้องเดินผ่านห้องที่มีคนสอบและห้องที่ปิดใช้งานเหมือนกัน
+     เคสจริง: PSB1202 กับ PSB1203 ปิดอยู่ จึงไม่เคยอยู่ในรายการห้องว่าง
+     แบบเดิมนับจากรายการ PSB1201 กับ PSB1204 เลยได้ 0 เหมือนติดกัน */
+  {
+    // สองชุดที่นั่งพอเท่ากัน ห้องเท่ากัน ต่างกันแค่ชิดหรือห่าง
+    const pick = pickRooms_(60, [R('PSB1201', 32, 2, PS), R('PSB1204', 32, 2, PS),
+                                 R('PSB1207', 32, 2, PS), R('PSB1208', 32, 2, PS)]);
+    const got = pick.map(r => r.code).sort().join('+');
+    console.log('  เลือกชุดที่ชิดกันจริง → ' + got);
+    check(got === 'PSB1207+PSB1208',
+      'G2: เอาห้องที่ติดกันจริง ไม่ใช่ห้องที่ดูติดกันเพราะห้องคั่นถูกใช้อยู่ (ได้ ' + got + ')');
+  }
+  {
+    // ห้องคนละอาคารแต่ชั้นเดียวกัน ห้ามเอาเลขห้องมาลบกันข้ามอาคาร
+    const pick = pickRooms_(100, [R('AUD50', 60, 3, Y50), R('PSB1302', 60, 3, PS)]);
+    check(pick && pick.length === 2, 'G2: ข้ามอาคารได้เมื่อจำเป็น แม้เลขห้องห่างกันมาก');
+  }
 
   // ชั้นเดียวไม่พอจริง → ยอมข้ามชั้นได้ แต่ต้องอยู่อาคารเดียวกัน
   const mustCross = pickRooms_(120, [R('PSB1207', 50, 2, PS), R('PSB1208', 50, 2, PS),

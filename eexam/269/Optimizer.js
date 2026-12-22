@@ -302,10 +302,31 @@ function pickRooms_(students, rooms) {
     }
     return m;
   };
-  // ห้องอื่นที่ถูกคั่นกลาง — 0 = ชุดห้องเรียงติดกันตามตำแหน่งจริง
+  /* ห้องอื่นที่ถูกคั่นกลาง — 0 = ชุดห้องเรียงติดกันตามตำแหน่งจริง
+     นับ "ห้องจริงบนระเบียง" ไม่ใช่ "ห้องว่างในรายการ" เพราะคนเดินต้องเดินผ่าน
+     ห้องที่มีคนสอบอยู่และห้องที่ปิดใช้งานเหมือนกัน — ดู roomPos_
+     แยกนับทีละอาคาร-ชั้น แล้วบวกกัน ห้องคนละชั้นไม่ได้อยู่บนระเบียงเดียวกัน
+     จึงเอาเลขมาลบกันตรง ๆ ไม่ได้ (ส่วนความต่างของชั้นมี spread ดูแลอยู่แล้ว) */
   const gapOfPick = function (pick) {
-    const idx = pick.map(function (r) { return order.indexOf(r); }).sort(function (a, b) { return a - b; });
-    return (idx[idx.length - 1] - idx[0]) - (idx.length - 1);
+    const byCorridor = {};
+    let unknown = false;
+    pick.forEach(function (r) {
+      const pos = roomPos_(r);
+      if (pos === null) { unknown = true; return; }
+      const k = String(r.building || r.zone || '') + '|' + floorNum_(r);
+      (byCorridor[k] = byCorridor[k] || []).push(pos);
+    });
+    if (unknown) {                       // รหัสไม่มีเลขให้วัด ถอยไปนับลำดับในรายการ
+      const idx = pick.map(function (r) { return order.indexOf(r); })
+        .sort(function (a, b) { return a - b; });
+      return (idx[idx.length - 1] - idx[0]) - (idx.length - 1);
+    }
+    let g = 0;
+    Object.keys(byCorridor).forEach(function (k) {
+      const v = byCorridor[k].sort(function (a, b) { return a - b; });
+      g += (v[v.length - 1] - v[0]) - (v.length - 1);
+    });
+    return g;
   };
   const better = function (a, b) {              // a ดีกว่า b ไหม (จำนวนห้องเท่ากันแล้ว)
     if (!b) return true;
@@ -389,6 +410,24 @@ function walkCost_(x, y) {
     if (c < best) best = c;
   });
   return best;
+}
+
+/**
+ * ตำแหน่งของห้องตามแนวทางเดิน = เลขท้ายของรหัสห้อง (หรือ Sort_Key ถ้ามี)
+ *
+ * เลขห้องของคณะเรียงตามบานประตูจริง PSB1201 ถึง PSB1208 ไล่ไปตามระเบียงชั้น 2
+ * จึงใช้ผลต่างของเลขวัด "ต้องเดินผ่านกี่ห้อง" ได้ตรงกว่าการนับลำดับในรายการห้องว่าง
+ *
+ * ⚠️ ห้ามนับจากรายการห้องว่าง ห้องที่มีคนสอบอยู่กับห้องที่ปิดใช้งานจะล่องหน
+ *    (PSB1202 กับ PSB1203 ปิดอยู่) แล้ว PSB1201 กับ PSB1204 จะดูเหมือนติดกัน
+ *    ทั้งที่ห่างกันสามบาน คนเดินต้องเดินผ่านมันอยู่ดีไม่ว่าห้องนั้นจะมีสอบหรือไม่
+ *
+ * คืน null ถ้ารหัสไม่มีตัวเลขเลย (MR1 STRAT) ผู้เรียกต้องถอยไปใช้วิธีอื่น
+ */
+function roomPos_(r) {
+  const key = String((r && r.sortKey) || (r && r.code) || '');
+  const m = key.match(/(\d+)\s*$/);
+  return m ? Number(m[1]) : null;
 }
 
 /**
