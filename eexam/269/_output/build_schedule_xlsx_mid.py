@@ -10,6 +10,11 @@ import json, collections, datetime, io, os
 import pandas as pd
 
 web = json.load(io.open('web_data_mid.json', encoding='utf-8'))
+# วิชาที่สอบออนไลน์ทั้งวิชา — ไม่อยู่ในผังห้องของผู้ดูแล จึงอ่านจากผล optimizer ตรง ๆ
+# (กติกาอยู่ที่ _data/online_courses_2-2569.json · ตัวเลขมาจากทะเบียนของเรา)
+_opt = 'opt_output_MID.json'
+ONLINE = json.load(io.open(_opt, encoding='utf-8')).get('online_courses', []) \
+    if os.path.exists(_opt) else []
 BASE = 'admin_baseline_mid.json'
 adm = json.load(io.open(BASE, encoding='utf-8')) if os.path.exists(BASE) else None
 
@@ -37,6 +42,10 @@ duties = web['duties']
 rows = []
 for k, cards in sorted(web['rooms'].items()):
     date, time, room = k.split('|')
+    # ตอนที่สอบออนไลน์และห้องที่คณะกันให้เฉย ๆ ออกเป็นแถวของตัวเองด้านล่าง (ข้อ 1ข)
+    # ไม่ให้ผ่านทางนี้ ไม่งั้นจะได้สองแถวต่อหนึ่งตอน
+    if any(c.get('online') or c.get('selfRun') for c in cards):
+        continue
     here = [d for d in duties if d['date'] == date and d['time'] == time and d['room'] == room]
     slot = [d for d in duties if d['date'] == date and d['time'] == time]
     teach = sorted({c['teacher'] for c in cards if c.get('facultyHere') and c['teacher']})
@@ -60,7 +69,48 @@ for k, cards in sorted(web['rooms'].items()):
                                        if d['date'] == date and d['role'] == 'opener'})),
         'หมายเหตุ': ' · '.join(sorted({c['merged'] for c in cards if c.get('merged')})),
     })
-df_rooms = pd.DataFrame(rows).sort_values(['วันที่', 'เวลา', 'ห้องสอบ'])
+# ── 1ข. วิชาที่สอบออนไลน์ทั้งวิชา — แถวละตอน ──
+#
+# ต่างจากห้องสอบปกติตรงที่ "ห้อง" ไม่ใช่ห้องจริง จึงยุบรวมเป็นแถวเดียวไม่ได้
+# ตารางต้องอ่านได้ว่าตอนไหนเป็นของอาจารย์คนไหน และใครไปช่วยคุมให้ใคร
+#   • ตอนออนไลน์: ไม่มีคนคุม ไม่มีคนจ่ายข้อสอบ ไม่มีคนเปิดห้อง
+#   • ผู้ช่วยคุมขึ้นชื่อในตาราง แต่ไม่ใช่ใบเวร จึงไม่อยู่ในชีตเวรรายคน
+#   • แถว on-site จองห้องจริง แต่ยังไม่ขอคนคุมและคนจ่ายข้อสอบ
+online_rows = []
+for oc in ONLINE:
+    date, time = oc['date'], oc['start'] + '-' + oc['end']
+    per = PER.get(oc['period'] if oc.get('period') else period_of(time), '')
+    for x in oc['sections']:
+        online_rows.append({
+            'วันที่': date, 'วัน': dtext(date), 'เวลา': time, 'ช่วง': per,
+            'ห้องสอบ': oc.get('room_label', 'online'),
+            'กระบวนวิชา': oc['code'], 'ตอน': x['sec'], 'ชื่อวิชา': x['title'],
+            'นศ.': x['students'], 'พนักงานที่ต้องการ': 0,
+            'อาจารย์ประจำวิชา': x['lecturer'], 'อาจารย์ที่ไม่ได้อยู่ห้องนี้': '',
+            'กรรมการคุมสอบ': x['helper'] or '',
+            'ผู้จ่ายข้อสอบมาช่วยคุม': '', 'ผู้จ่ายข้อสอบ': '', 'ผู้เปิดห้อง': '',
+            'หมายเหตุ': 'สอบออนไลน์ อาจารย์คุมเอง'
+                        + (' · %s ไปช่วยคุม (ไม่นับเป็นเวร)' % x['helper'] if x['helper'] else ''),
+        })
+    o = oc.get('onsite')
+    # ที่นั่ง on-site อาจกินหลายห้องถ้าไม่มีห้องเดียวที่รับไหว — แถวละห้อง
+    for o_ in (o.get('placed') or []) if o else []:
+        online_rows.append({
+            'วันที่': date, 'วัน': dtext(date), 'เวลา': time, 'ช่วง': per,
+            'ห้องสอบ': rm(o_['room']),
+            'กระบวนวิชา': oc['code'], 'ตอน': o['sec'],
+            'ชื่อวิชา': (oc['sections'][0]['title'] if oc['sections'] else '') + ' (ที่นั่ง on-site)',
+            'นศ.': o_['students'], 'พนักงานที่ต้องการ': 0,
+            'อาจารย์ประจำวิชา': '', 'อาจารย์ที่ไม่ได้อยู่ห้องนี้': '',
+            'กรรมการคุมสอบ': '', 'ผู้จ่ายข้อสอบมาช่วยคุม': '', 'ผู้จ่ายข้อสอบ': '',
+            'ผู้เปิดห้อง': ', '.join(sorted({nm[d['pid']] for d in duties
+                                            if d['date'] == date and d['role'] == 'opener'})),
+            'หมายเหตุ': 'คณะกันห้องให้ ไม่จัดคนคุมและคนจ่ายข้อสอบ อาจารย์ดูแลเอง'
+                        + (' · แยก %s' % ' + '.join(x['room'] for x in o['placed'])
+                           if len(o.get('placed') or []) > 1 else ''),
+        })
+
+df_rooms = pd.DataFrame(rows + online_rows).sort_values(['วันที่', 'เวลา', 'ห้องสอบ', 'ตอน'])
 
 # ── 2. เวรรายคน ──
 rows = []

@@ -10,7 +10,7 @@ optimizer จึงรับผิดชอบเฉพาะ "ใครไป�
 เวรสอบภาษาอังกฤษพื้นฐาน 2/2569 วันที่ 18 ม.ค. ยังไม่อยู่ในแฟ้มนั้น
 จึงใส่เป็น "วันไม่ว่างรายช่วง" แบบกฎแข็ง ไม่ให้จัดเวรทับ
 """
-import json, io, openpyxl, datetime, collections
+import json, io, csv, openpyxl, datetime, collections
 
 ROUND = '2/2569-MID'
 plan = json.load(io.open('mid_room_plan.json', encoding='utf-8'))
@@ -31,6 +31,22 @@ mail = {}
 for em, c in contacts.items():
     if c.get('Type') != 'faculty':
         mail.setdefault(staffname(c.get('Name')), em.strip())
+
+MONTHS_ = {'JAN': 1, 'FEB': 2, 'MAR': 3, 'APR': 4, 'MAY': 5, 'JUN': 6,
+           'JUL': 7, 'AUG': 8, 'SEP': 9, 'OCT': 10, 'NOV': 11, 'DEC': 12}
+
+
+def parse_mid_(s):
+    """'20 JAN 2027 12:00-15:00' -> ('2027-01-20', ('12:00', '15:00'))"""
+    d, mon, yr, rng = s.split()
+    a, b = rng.split('-')
+    return '%s-%02d-%02d' % (yr, MONTHS_[mon.upper()], int(d)), (a, b)
+
+
+def period_of_(start):
+    """ช่วงตัดสินจากเวลาเริ่มสอบอย่างเดียว — กติกาเดียวกับ periodOfStart_ ใน Swap.js"""
+    return 'P1' if start < '12:00' else ('P2' if start < '15:30' else 'P3')
+
 
 # ── สแตคสะสมจากแฟ้มผู้ดูแล ──
 wb = openpyxl.load_workbook('../_data/stack_all_rounds.xlsx', data_only=True)
@@ -117,6 +133,200 @@ for date, per, code, who in ENG_2569:
                         'reason': 'คุมสอบภาษาอังกฤษพื้นฐาน %s ช่วง %s' % (code, per)})
             eng_blocked += 1
 
+# ── ⭐ วิชาที่สอบออนไลน์ทั้งวิชา (เช่น 140104) ──
+#
+# ลักษณะเฉพาะ: ทุกตอนสอบพร้อมกันผ่านระบบออนไลน์ อาจารย์คุมเอง
+#   • ตอนออนไลน์ไม่ใช้ห้อง ไม่ต้องมีคนคุม ไม่ต้องมีคนจ่ายข้อสอบ ไม่ต้องเปิดห้อง
+#   • แต่คณะส่งพนักงานไป "ช่วยคุม" ให้อาจารย์คนละ 1 คน ที่ตอนใหญ่ที่สุดของเขา
+#   • ใบช่วยคุมไม่นับเป็นเวร (ไม่เข้า stack ไม่เข้าใบเบิก) — ยึดตามรอบ 1/2569
+#     แต่กันทั้งวันไม่ให้รับเวรอื่น ด้วยเหตุผลเดียวกับเวรสอบภาษาอังกฤษ คือกฎ 1 งาน/วัน
+#   • ถ้ามีนักศึกษาขอสอบ on-site จะมีอีก 1 แถวที่จองห้องจริง แต่ยังไม่มีคนคุม/คนจ่าย
+#
+# ⚠️ รายชื่อตอน จำนวนนักศึกษา และชื่ออาจารย์ ดึงจากทะเบียนของเราเอง
+#    (_data/instructors_2-2569.json) ไฟล์กติกาเก็บแค่กติกา ไม่เก็บตัวเลข
+# ห้องที่กันไว้ทั้งรอบ — ไม่ใช่การปิดห้องถาวร ทะเบียนห้องยังเป็น Active ตามเดิม
+BLOCKS = json.load(io.open('../_data/room_blocks_2-2569.json', encoding='utf-8'))
+BLOCKED = {b['room']: b['reason'] for b in BLOCKS['blocked']}
+_clash = sorted({a['room'] for a in plan['allocations'] if a['room'] in BLOCKED})
+if _clash:
+    raise SystemExit('ผังมีตอนสอบอยู่ในห้องที่กันไว้ทั้งรอบ: %s' % ', '.join(_clash))
+plan['rooms'] = [r for r in plan['rooms'] if r['code'] not in BLOCKED]
+
+# ย้ายห้องของตอนสอบ ทับผังของผู้ดูแล — เฉพาะรอบนี้
+#
+# ⚠️ ต้องจับคู่กับ "ผังก่อนย้าย" ทุกแถวก่อน แล้วค่อยเขียนทับทีเดียว
+#    เพราะรายการย้ายมักเป็นการสลับห้องกัน (A→B คู่กับ B→A)
+#    ถ้าไล่เขียนทีละแถว แถวหลังจะไปเจอห้องที่แถวแรกเพิ่งย้ายมา แล้วพังเงียบ ๆ
+OVERRIDES = json.load(io.open('../_data/room_overrides_2-2569.json', encoding='utf-8'))
+_moves = []
+for mv in OVERRIDES['moves']:
+    hit = [a for a in plan['allocations']
+           if a['course'] == mv['course'] and a['sec'] == mv['sec']
+           and a['date'] == mv['date'] and a['start'] == mv['start']
+           and a['room'] == mv['from']]
+    if len(hit) != 1:
+        raise SystemExit('ย้ายห้อง %s/%s %s %s จาก %s: หาแถวที่ตรงได้ %d แถว (ต้องได้ 1)'
+                         % (mv['course'], mv['sec'], mv['date'], mv['start'],
+                            mv['from'], len(hit)))
+    if mv['to'] in BLOCKED:
+        raise SystemExit('ย้ายห้องไป %s ไม่ได้ ห้องนี้ถูกกันไว้ทั้งรอบ (%s)'
+                         % (mv['to'], BLOCKED[mv['to']]))
+    _moves.append((hit[0], mv))
+for a, mv in _moves:
+    a['room'] = mv['to']
+# หลังย้ายแล้วต้องไม่มีห้องไหนถูกจองโดยคนละวิชาในช่วงเดียวกัน
+# หลายตอนของวิชาเดียวกันในห้องเดียวเป็นเรื่องปกติ (อาจารย์คนเดียวคุมรวม)
+_seen = {}
+for a in plan['allocations']:
+    _seen.setdefault((a['date'], a['start'], a['room']), set()).add(a['course'])
+for k, v in sorted(_seen.items()):
+    if len(v) > 1:
+        raise SystemExit('หลังย้ายห้อง: %s %s ห้อง %s ถูกใช้โดย %s'
+                         % (k[0], k[1], k[2], ', '.join(sorted(v))))
+if _moves:
+    print('ย้ายห้องตามที่ผู้ดูแลสั่ง %d แถว: %s'
+          % (len(_moves), ' · '.join('%s/%s %s→%s' % (m['course'], m['sec'], m['from'], m['to'])
+                                     for _, m in _moves)))
+
+ONLINE_SPEC = json.load(io.open('../_data/online_courses_2-2569.json', encoding='utf-8'))
+REG_2569 = json.load(io.open('../_data/instructors_2-2569.json', encoding='utf-8'))['sections']
+
+ROOM_SEATS = {r['code']: int(r['seats'] or 0) for r in plan['rooms']}
+# ผังของผู้ดูแลเว้นโซน/ตึกว่างไว้ในห้องที่รอบนี้ไม่ได้ใช้ (เช่น PSB1101)
+# ห้องที่เพิ่งถูกดึงมาใช้จึงต้องอ่านโซนจากทะเบียนห้องจริง ไม่ใช่ปล่อยว่าง
+# โซนว่างจะกลายเป็นโซนปลอมใน planDistributors_ แม้ตอนนี้ยังไม่ทำให้ผลเพี้ยนก็ตาม
+_reg_rooms = {r['Room_Code']: r for r in
+              csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig'))}
+ROOM_ZONE = {}
+for r in plan['rooms']:
+    z, b = r.get('zone') or '', r.get('building') or ''
+    reg = _reg_rooms.get(r['code'], {})
+    ROOM_ZONE[r['code']] = (z or reg.get('Zone', ''), b or reg.get('Building', ''))
+
+online_out = []
+online_blocked = 0
+for spec in ONLINE_SPEC['courses']:
+    code = spec['code']
+    secs = []
+    for key, v in REG_2569.items():
+        c, sec = key.split('|')
+        if c != code:
+            continue
+        n = int(v.get('regist') or 0)
+        if n == 0 and not spec.get('include_empty_sections'):
+            continue
+        mid = str(v.get('mid') or '').strip()
+        if not mid:
+            raise SystemExit('%s ตอน %s ไม่มีวันเวลาสอบกลางภาคในทะเบียน' % (code, sec))
+        secs.append({'sec': sec, 'students': n, 'title': v.get('title', ''),
+                     'lecturer': (v.get('lecturers') or [''])[0], 'mid': mid})
+    if not secs:
+        raise SystemExit('ไม่พบตอนของวิชา %s ในทะเบียน 2/2569' % code)
+
+    # วันเวลาสอบต้องเป็นชุดเดียวกันทั้งวิชา ไม่งั้นกติกา "ช่วยคุมช่วงเดียว" ใช้ไม่ได้
+    when = {x['mid'] for x in secs}
+    if len(when) != 1:
+        raise SystemExit('%s มีวันเวลาสอบไม่ตรงกัน: %s' % (code, sorted(when)))
+    date, times = parse_mid_(secs[0]['mid'])
+    start, end = times
+
+    # ตอนใหญ่ที่สุดของอาจารย์แต่ละคน — เสมอกันให้เลขตอนน้อยกว่า
+    by_lec = collections.defaultdict(list)
+    for x in secs:
+        by_lec[x['lecturer']].append(x)
+    biggest, totals = {}, {}
+    for lec, rows in by_lec.items():
+        rows.sort(key=lambda r: (-r['students'], r['sec']))
+        biggest[lec] = rows[0]['sec']
+        totals[lec] = sum(r['students'] for r in rows)
+
+    # จับคู่ผู้ช่วย: คู่ที่ระบุไว้ก่อน ที่เหลือเรียงตามยอดนักศึกษารวมของอาจารย์ มากไปน้อย
+    pool = list(spec['helpers']['pool'])
+    prefer = spec['helpers'].get('prefer', {})
+    pair = {}
+    for lec, who in prefer.items():
+        if lec in by_lec and who in pool:
+            pair[lec] = who
+            pool.remove(who)
+    for lec in sorted(by_lec, key=lambda L: (-totals[L], L)):
+        if lec in pair or not pool:
+            continue
+        pair[lec] = pool.pop(0)
+    if len(pair) < len(by_lec):
+        raise SystemExit('%s: ผู้ช่วยไม่พอ มีอาจารย์ %d คน แต่ pool มี %d คน'
+                         % (code, len(by_lec), len(spec['helpers']['pool'])))
+
+    for x in secs:
+        x['helper'] = pair.get(x['lecturer'], '') if x['sec'] == biggest[x['lecturer']] else ''
+    secs.sort(key=lambda r: r['sec'])
+
+    # ผู้ช่วยต้องว่างทั้งวัน — กฎ 1 งาน/วัน เหมือนเวรสอบภาษาอังกฤษ
+    for who in set(pair.values()):
+        em = mail.get(who)
+        if not em:
+            raise SystemExit('ผู้ช่วยคุม %s: หาอีเมลไม่เจอ' % who)
+        if '' not in unavail[em + '|' + date]:
+            unavail[em + '|' + date].append('')
+            log.append({'email': em, 'name': who, 'date': date, 'period': '(ทั้งวัน)',
+                        'reason': 'ช่วยอาจารย์คุมสอบออนไลน์ %s ช่วง %s-%s' % (code, start, end)})
+            online_blocked += 1
+
+    # แถว on-site: จองห้องจริง แต่ไม่ขอคนคุมและไม่ขอคนจ่ายข้อสอบ
+    onsite = spec.get('onsite')
+    if onsite:
+        # ที่นั่ง on-site อาจต้องใช้มากกว่าหนึ่งห้อง ถ้าไม่มีห้องเดียวที่รับไหว
+        # เติมห้องแรกให้เต็มที่นั่งสอบก่อน แล้วล้นไปห้องถัดไปตามลำดับที่เขียนไว้
+        want = list(onsite.get('rooms') or ([onsite['room']] if onsite.get('room') else []))
+        if not want:
+            raise SystemExit('%s on-site: ไม่ได้ระบุห้อง' % code)
+        busy = {a['room'] for a in plan['allocations']
+                if a['date'] == date and a['start'] == start}
+        for room in want:
+            if room in BLOCKED:
+                raise SystemExit('%s on-site: ห้อง %s ถูกกันไว้ทั้งรอบ (%s)'
+                                 % (code, room, BLOCKED[room]))
+            if room not in ROOM_SEATS:
+                raise SystemExit('%s on-site: ไม่รู้จักห้อง %s' % (code, room))
+            if room in busy:
+                raise SystemExit('%s on-site: ห้อง %s ถูกใช้แล้วช่วง %s %s'
+                                 % (code, room, date, start))
+        seats = sum(ROOM_SEATS[r] for r in want)
+        if onsite['students'] > seats:
+            raise SystemExit('%s on-site: %d คน เกินที่นั่งสอบรวมของ %s (%d ที่)'
+                             % (code, onsite['students'], ' + '.join(want), seats))
+        left = onsite['students']
+        onsite_rooms = []
+        for room in want:
+            if left <= 0:
+                break
+            take = min(left, ROOM_SEATS[room])
+            left -= take
+            onsite_rooms.append({'room': room, 'students': take, 'seats': ROOM_SEATS[room]})
+            zone, building = ROOM_ZONE[room]
+            plan['allocations'].append({
+                'sectionKey': '%s|%s|%s|000' % (ROUND, code, onsite['sec']),
+                'course': code, 'sec': onsite['sec'], 'lab': '000',
+                'room': room, 'zone': zone, 'building': building,
+                'date': date, 'start': start, 'end': end,
+                'period': period_of_(start),
+                'students': take,
+                'staffNeeded': 0, 'hasFaculty': False, 'facultyEmail': '', 'facultyName': '',
+                'merged': '', 'distHelp': '',
+                'noDuty': True, 'noDist': True,
+            })
+        onsite = dict(onsite, rooms=want, placed=onsite_rooms)
+
+    online_out.append({'code': code, 'title': spec.get('title', ''),
+                       'date': date, 'start': start, 'end': end,
+                       'room_label': spec.get('room_label', 'online'),
+                       'needsInvigilator': spec.get('needs_invigilator', False),
+                       'needsDistributor': spec.get('needs_distributor', False),
+                       'needsOpener': spec.get('needs_opener', False),
+                       'helperCountsAsDuty': False,
+                       'biggestOf': biggest, 'pair': pair,
+                       'sections': secs,
+                       'onsite': dict(onsite, period=period_of_(start)) if onsite else None})
+
 out = {
     'meta': {'session': ROUND, 'term': '2/2569', 'scenario': 'MID',
              'scenario_name': 'จัดเวรใหม่จากสแตครวมทุกรอบ',
@@ -135,6 +345,7 @@ out = {
     'contacts': contacts, 'settings': settings,
     'stack_people': stack_people, 'stack_cell_rows': cell_rows,
     'dist_stack_people': dist_people, 'dist_stack_cell_rows': [],
+    'online_courses': online_out,
 }
 json.dump(out, io.open('opt_input_MID.json', 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)

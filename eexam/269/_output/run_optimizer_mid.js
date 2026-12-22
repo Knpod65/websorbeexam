@@ -82,7 +82,9 @@ const ctx = {
 const allocations = input.allocations.map(a => Object.assign({}, a, {
   window: slotsCovering_(a.start, a.end),
   seats: [], hasRealIds: false, borrowed: false, isExtra: false,
-  noDuty: false, noDist: !!a.noDist, seq: 1,
+  // noDuty = แถวที่คณะกันห้องให้เฉย ๆ ไม่จัดคนคุม (เช่น ที่นั่ง on-site ของวิชาออนไลน์)
+  // ต้องรับค่าจากอินพุต ไม่ใช่ตั้ง false ตายตัว ไม่งั้น staffNeeded จะถูกคิดใหม่
+  noDuty: !!a.noDuty, noDist: !!a.noDist, seq: 1,
 }));
 
 console.log('── A) ผังห้อง (ของผู้ดูแล ไม่จัดใหม่) ──');
@@ -299,7 +301,8 @@ openers.forEach(o => (o.emails || [o.email]).filter(Boolean).forEach(e => {
 console.log('เช็กวันไม่ว่าง: ฝ่า ' + bad + ' ใบ (ต้องเป็น 0)');
 
 fs.writeFileSync(path.join(__dirname, 'opt_output_MID.json'), JSON.stringify({
-  meta: input.meta, allocations, duties: asg.duties, shortages: asg.shortages,
+  meta: input.meta, online_courses: input.online_courses || [],
+  allocations, duties: asg.duties, shortages: asg.shortages,
   baseCap: asg.baseCap, totalNeed: asg.totalNeed, openers, perPersonLoad: perPerson,
   slots: Object.keys(slots).map(k => ({ key: k, date: slots[k].date, start: slots[k].start,
     end: slots[k].end, period: slots[k].period,

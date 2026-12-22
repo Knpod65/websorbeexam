@@ -343,6 +343,45 @@ if not OPTIMIZED:
 
 # ── โหมด optimizer: เปลี่ยนเฉพาะ "ใครได้เวรไหน" ผังห้องยังเป็นของผู้ดูแล ──
 if OPTIMIZED:
+    # ย้ายห้องตามที่ผู้ดูแลสั่ง — ต้องทำก่อนเทียบกับผล optimizer
+    # เพราะ rooms ที่สร้างไว้ข้างบนมาจากผังเดิม ส่วนผล optimizer เป็นผังหลังย้าย
+    # ⚠️ ทำเฉพาะในโหมด --optimized เท่านั้น
+    #    โหมดปกติเป็นคนเขียน mid_room_plan.json ถ้าย้ายตรงนั้นด้วย
+    #    รอบหน้า prepare_data_mid.py จะหาห้องต้นทางไม่เจอ แล้วฟ้องทันที
+    _ov = json.load(io.open('../_data/room_overrides_2-2569.json', encoding='utf-8'))
+    _pending = []
+    for mv in _ov['moves']:
+        t = '%s-%s' % (mv['start'], mv.get('end', ''))
+        for k in list(rooms):
+            d, tm, rm_ = k.split('|')
+            if d != mv['date'] or not tm.startswith(mv['start'] + '-') or rm_ != mv['from']:
+                continue
+            if not any(str(c['code']) == mv['course'] and str(c['sec']) == mv['sec']
+                       for c in rooms[k]):
+                continue
+            _pending.append((k, '%s|%s|%s' % (d, tm, mv['to'])))
+    if len(_pending) != len(_ov['moves']):
+        raise SystemExit('ย้ายห้อง: จับคู่กับผังได้ %d แถว จากที่สั่งไว้ %d แถว'
+                         % (len(_pending), len(_ov['moves'])))
+    _buf = {}
+    for k, _ in _pending:
+        _buf[k] = rooms.pop(k)
+    for (k, nk), (_, _2) in zip(_pending, _pending):
+        if nk in rooms:
+            raise SystemExit('ย้ายห้อง: ปลายทาง %s มีตอนสอบอยู่แล้ว' % nk)
+        for c in _buf[k]:
+            c['room'] = nk.split('|')[2]
+        rooms[nk] = _buf[k]
+    # หมายเหตุ "อาจารย์อยู่ห้อง ..." คิดไว้ตั้งแต่ก่อนย้าย ต้องตามไปแก้ด้วย
+    # ไม่งั้นหน้าเว็บจะชี้ไปห้องเดิมที่ตอนนี้เป็นของวิชาอื่นไปแล้ว
+    _rename = {mv['from']: mv['to'] for mv in _ov['moves']}
+    for cards in rooms.values():
+        for c in cards:
+            if c.get('facultyRoom') in _rename:
+                c['facultyRoom'] = _rename[c['facultyRoom']]
+    if _pending:
+        print('ย้ายห้องตามที่ผู้ดูแลสั่ง %d แถว' % len(_pending))
+
     OUT = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
     email2name = {}
     for em, c in byemail_src.items():
@@ -405,6 +444,52 @@ if OPTIMIZED:
                 c['distHelp'] = email2name.get(h) or h
     if miss:
         raise SystemExit('หาตอนสอบในผล optimizer ไม่เจอ: %s' % (miss[:5],))
+    # ── วิชาที่สอบออนไลน์ทั้งวิชา ──
+    #
+    # ไม่อยู่ในผังห้องของผู้ดูแล (ไม่ใช้ห้องจริง) จึงเติมเข้า rooms ตรงนี้
+    # หลังการเช็คกับผล optimizer แล้ว ไม่งั้นจะถูกฟ้องว่า "หาตอนในผล optimizer ไม่เจอ"
+    #
+    # คีย์ห้องเป็น online#<ตอน> เพื่อให้แต่ละตอนเป็นแถวของตัวเองในตาราง
+    # ถ้าใช้ online เฉย ๆ ทุกตอนจะถูกยุบรวมเป็นแถวเดียวเหมือนห้องสอบจริง
+    # แล้วจะอ่านไม่ออกว่าตอนไหนเป็นของอาจารย์คนไหน และใครไปช่วยคุมให้ใคร
+    n_online = 0
+    for oc in OUT.get('online_courses', []):
+        time = oc['start'] + '-' + oc['end']
+        lbl = oc.get('room_label', 'online')
+        for x in oc['sections']:
+            rooms['%s|%s|%s#%s' % (oc['date'], time, lbl, x['sec'])] = [{
+                'code': oc['code'], 'sec': x['sec'], 'name': x['title'],
+                'room': lbl, 'n': x['students'], 'full': 0,
+                'teacher': x['lecturer'], 'teacherOptions': None,
+                'facultyHere': bool(x['lecturer']), 'facultyRoom': None,
+                'need': 0, 'distHelp': None, 'helper': x['helper'] or None,
+                'online': True, 'range': '(สอบออนไลน์)', 'squeeze': 0, 'added': False,
+                'key': '%s/%s' % (oc['code'], x['sec']),
+            }]
+            n_online += 1
+        o = oc.get('onsite')
+        # แถว on-site ใช้ห้องจริง และอยู่ในผล optimizer แล้ว (staffNeeded 0)
+        # คนเปิดห้องของวันนั้นยังดูแลให้ตามปกติ จึงไม่ติดธง online
+        # ถ้าไม่มีห้องเดียวที่รับไหว จะถูกแยกเป็นหลายห้อง — ออกเป็นแถวละห้อง
+        for o_ in (o.get('placed') or []) if o else []:
+            rooms['%s|%s|%s' % (oc['date'], time, o_['room'])] = [{
+                'code': oc['code'], 'sec': o['sec'],
+                'name': (oc['sections'][0]['title'] if oc['sections'] else '') + ' (ที่นั่ง on-site)',
+                'room': o_['room'], 'n': o_['students'], 'full': 0,
+                'teacher': '', 'teacherOptions': None,
+                'facultyHere': False, 'facultyRoom': None,
+                'need': 0, 'distHelp': None, 'helper': None, 'online': False,
+                # selfRun = ห้องที่คณะกันให้เฉย ๆ อาจารย์ดูแลเอง ไม่ใช่ห้องที่ยังหาคนคุมไม่ได้
+                # ⚠️ ห้ามใช้ช่อง merged มาเขียนหมายเหตุ เพราะหน้าเว็บผูกข้อความ
+                #    "รวมห้อง: อาจารย์ท่านเดียวกันคุมหลายตอน" ไว้กับช่องนั้นตายตัว
+                'selfRun': True,
+                'range': '(ที่นั่งสำรอง)', 'squeeze': 0, 'added': True,
+                'key': '%s/%s' % (oc['code'], o['sec']),
+            }]
+            n_online += 1
+    if n_online:
+        print('วิชาที่สอบออนไลน์: เพิ่ม %d แถว (ไม่มีใบเวร ไม่เข้าสแตค)' % n_online)
+
     print('ใช้ผลจาก optimizer: เวร %d ใบ (คุมสอบ %d · จ่ายข้อสอบ %d · เปิดห้อง %d)'
           % (len(duties), sum(1 for d in duties if d['role'] == 'proctor'),
              sum(1 for d in duties if d['role'] == 'dist'),
