@@ -72,6 +72,38 @@ for i, r in enumerate(load):
                    'roundOpener': r['เปิดห้อง'] or 0, 'roundTotal': r['รวมเวรรอบนี้'] or 0})
 byname = {p['name']: p for p in people}
 
+# ── สถิติรวมของทีม ──
+# ⚠️ แถวสรุปท้ายแฟ้ม Downloads เป็นตัวเลขที่พิมพ์ไว้ตอนทำแฟ้ม ไม่เดินตามผล
+#    optimize รอบล่าสุด เคยค้างมาแล้ว: หน้าเว็บขึ้น "สแตครวมหลัง 7–21 ค่ากลาง 15"
+#    ซึ่งเป็นของผังเก่า ส่วนกราฟจุดด้านล่างคิดจากคนจริงได้ 8–21 ค่ากลาง 14
+#    จึงโชว์ค่ากลางคนละตัวในหน้าเดียวกัน
+#    กติกา: คิดจาก people ทุกครั้ง ทับค่าที่อ่านมาจากแฟ้มให้หมด
+#    (คงชื่อแถวเดิมไว้ เพราะหน้าเว็บหาด้วย startsWith)
+def _stat(vals):
+    v = sorted(x for x in vals if x is not None)
+    if not v: return None
+    n = len(v)
+    med = v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+    mean = sum(v) / n
+    sd = (sum((x - mean) ** 2 for x in v) / n) ** 0.5
+    return {'min': float(v[0]), 'max': float(v[-1]), 'median': float(med),
+            'mean': round(mean, 2), 'sd': round(sd, 2), 'n': n}
+
+_FIELD = {'เวรรอบนี้': 'roundTotal', 'สแตครวมก่อน': 'stackBefore',
+          'สแตครวมหลัง': 'stackAfter', 'สแตคจ่ายก่อน': 'distBefore',
+          'สแตคจ่ายหลัง': 'distAfter'}
+def refresh_team_stats():
+    """เรียกท้ายสุดเท่านั้น — เส้นทาง --optimized เขียนทับ stackAfter/distAfter
+       ของทุกคนทีหลัง ถ้าคิดสถิติก่อนหน้านั้นจะได้ตัวเลขของผังเก่า"""
+    for name in list(teamStats):
+        f = next((v for k, v in _FIELD.items() if name.startswith(k)), None)
+        st_ = _stat([pp.get(f) for pp in people]) if f else None
+        if st_: teamStats[name] = st_
+    miss = [k for k in _FIELD if not any(n.startswith(k) for n in teamStats)]
+    if miss:
+        print('⚠️ แฟ้มต้นทางไม่มีแถวสรุปของ: %s — หน้าเว็บจะไม่มีเส้นค่ากลางของชุดนั้น'
+              % ', '.join(miss))
+
 # ── สแตคสะสมรายช่อง (วัน × ช่วงเวลา) ของแต่ละคน "ก่อนถึงรอบนี้" ──
 # แหล่งเดียว เชื่อถือได้: แฟ้มสแตคของผู้ดูแล _data/stack_all_rounds.xlsx
 # ชีต "รวมทุกรอบ" รวมร่างทุกรอบไว้แล้ว — ปลาย 2/68 · กลาง 1/69 · ปลาย 1/69
@@ -616,6 +648,7 @@ OPEN_CLASH = ['23 ม.ค. เช้า: อ.พรชนก เรืองว�
               'ห้อง PSB1207 (127100/701) จึงไม่มีอาจารย์ ใช้พนักงานเต็มโควตา 2 คน คือ '
               + _psb1207]
 
+refresh_team_stats()
 DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'cellHistory': True,
         'summary': {'rooms': len(rooms), 'slots': len(slots), 'duties': len(duties),
