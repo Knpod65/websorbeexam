@@ -6,6 +6,9 @@
  * จึงข้าม planRooms_ ไปเลย แล้วรันตั้งแต่ขั้นกระจายข้อสอบเป็นต้นไป
  */
 const fs = require('fs'), path = require('path');
+// --replan-rooms = เปิดขั้น A ให้ตัวจัดร่างจัดห้องใหม่เองทั้งรอบ
+// แทนที่จะรับผังห้องของผู้ดูแลมาใช้ตามเดิม
+const REPLAN = process.argv.includes('--replan-rooms');
 const REPO = '/Users/kinompungpound/eexam/269';
 const R = f => fs.readFileSync(path.join(REPO, f), 'utf8');
 
@@ -27,19 +30,26 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function staffNeeded_',
+// ขั้น A ใช้ชุดฟังก์ชันจัดห้องเพิ่ม — ชุดเดียวกับที่ run_optimizer.js (รอบ 1) ใช้
+const ROOM_FNS = REPLAN ? ['function usableSeats_', 'function maxSeats_',
+  'function seatSqueeze_', 'function pickRooms_', 'function roomOrder_',
+  'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
+  'function splitStudents_', 'function facultyRoomIndex_',
+  'function mergeFacultySections_'] : [];
+code += grab(R('Optimizer.js'), ROOM_FNS.concat(['const OPT = {', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function distinctRooms_',
   'function perPersonCap_',
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_',
   'function gapOf_', 'function attachGaps_', 'function fairIndex_', 'function teamMedianRate_',
   'function capFor_', 'function pickScore_', 'function canTakeMoreToday_',
-  'function proposeOpenerRotation_', 'function addDays_']);
+  'function proposeOpenerRotation_', 'function addDays_']));
 code += grab(R('Swap.js'), ['function periodOfStart_', 'function mins_', 'function timeOverlap_']);
 code += grab(R('Rooms.js'), ['function slotsCovering_']);
-code += grab(R('Optimize.js'), ['function planDistributors_', 'function isBlocked_',
+code += grab(R('Optimize.js'), (REPLAN ? ['function roomFreeFor_', 'function planRooms_'] : [])
+  .concat(['function planDistributors_', 'function isBlocked_',
   'function assignDuties_', 'function planOpeners_',
   // สเต็ป E2/E3 ของ optimizer — ใช้ตัวเดียวกับที่แอพ GAS เรียก
-  'function balanceWeekendPairs_', 'function balancePeriodMix_']);
+  'function balanceWeekendPairs_', 'function balancePeriodMix_']));
 code += 'function ymd_(v){return String(v).slice(0,10);}\n' +
         'function hm_(v){return String(v).slice(0,5);}\n' +
         'function weekdayOf_(d){var t=new Date(d+"T00:00:00Z");var w=t.getUTCDay();return w===0?7:w;}\n';
@@ -78,19 +88,104 @@ const ctx = {
   distStacks: buildStackSet_(input.dist_stack_people, input.dist_stack_cell_rows),
 };
 
-/* ผังห้องของผู้ดูแล — เติมเฉพาะช่องที่ planRooms_ เคยเติมให้ แล้วส่งต่อตามเดิม */
-const allocations = input.allocations.map(a => Object.assign({}, a, {
-  window: slotsCovering_(a.start, a.end),
-  seats: [], hasRealIds: false, borrowed: false, isExtra: false,
-  // noDuty = แถวที่คณะกันห้องให้เฉย ๆ ไม่จัดคนคุม (เช่น ที่นั่ง on-site ของวิชาออนไลน์)
-  // ต้องรับค่าจากอินพุต ไม่ใช่ตั้ง false ตายตัว ไม่งั้น staffNeeded จะถูกคิดใหม่
-  noDuty: !!a.noDuty, noDist: !!a.noDist, seq: 1,
-}));
-
-console.log('── A) ผังห้อง (ของผู้ดูแล ไม่จัดใหม่) ──');
-console.log('ห้อง-ตอน ' + allocations.length + ' · ห้องที่ใช้ ' +
-  new Set(allocations.map(a => a.room)).size + ' · อาจารย์คุมเอง ' +
-  allocations.filter(a => a.hasFaculty).length);
+let allocations, roomProblems = [], mergeMap = {};
+if (REPLAN) {
+  console.log('── A) จัดห้องใหม่ทั้งรอบ ──');
+  /* อาจารย์คนเดียวสอบหลายตอนพร้อมกัน -> รวมเป็นตอนเดียว กันขาดคนคุมห้องที่สอง
+     ต้องทำก่อนจัดห้อง ด้วยกติกาเดียวกับแอพ ไม่ใช่เดาเอง */
+  const fm = mergeFacultySections_(input.sections, input.rooms);
+  mergeMap = fm.mergeMap;
+  if (Object.keys(mergeMap).length) {
+    console.log('รวมตอนอาจารย์คนเดียวกัน ' + Object.keys(mergeMap).length + ' กลุ่ม:');
+    Object.keys(mergeMap).forEach(k => console.log('  ' + k + ' <- ' + mergeMap[k].join(', ')));
+  }
+  /* ที่นั่งที่คณะกันห้องให้เฉย ๆ (on-site ของวิชาออนไลน์) ไม่ผ่านการจัดห้อง
+     planRooms_ บังคับให้ตอนที่ไม่ขอคนคุมอยู่ห้องเดียว เพราะปกติไม่มีใครดูห้องที่สอง
+     แต่เคสนี้ผู้ดูแลเจาะจงเองว่าใช้สองห้องและอาจารย์ดูแลเอง จึงกันห้องไว้ตรง ๆ
+     แล้วบอก planRooms_ ว่าห้องพวกนั้นไม่ว่างในช่วงนั้น ผ่าน slotMap ตามกลไกเดิม */
+  const reserved = [];
+  const skipKeys = new Set();
+  (input.online_courses || []).forEach(oc => {
+    const o = oc.onsite;
+    if (!o || !(o.rooms || []).length) return;
+    const idx = slotsCovering_(oc.start, oc.end);
+    let left = Number(o.students || 0);
+    o.rooms.forEach(code => {
+      const r = input.rooms.find(x => x.code === code);
+      if (!r) throw new Error('ที่นั่ง on-site: ไม่รู้จักห้อง ' + code);
+      const bits = TIME_SLOTS.map((_, i) => idx.indexOf(i) >= 0 ? '0' : '1').join('');
+      ctx.slotMap[code + '|' + oc.date] = { bits: bits };
+      // แบ่งตามที่นั่งที่ "ใช้ได้จริง" คือหักที่เผื่อออกแล้ว
+      // ถ้าแบ่งตามความจุเต็ม ห้องแรกจะกินที่เผื่อหมดแล้วขึ้นเป็นเกิน 100% ในหน้าเว็บ
+      const take = Math.min(left, usableSeats_(r.seats));
+      left -= take;
+      if (take <= 0) return;
+      reserved.push({
+        sectionKey: oc.round_key || (input.meta.round + '|' + oc.code + '|' + o.sec + '|000'),
+        course: oc.code, sec: o.sec, lab: '000',
+        room: code, zone: r.zone, building: r.building,
+        date: oc.date, start: oc.start, end: oc.end, period: oc.period,
+        students: take, staffNeeded: 0, hasFaculty: false,
+        facultyEmail: '', facultyName: '', merged: '', distHelp: '',
+        window: idx, seats: [], hasRealIds: false, borrowed: false, isExtra: true,
+        noDuty: true, noDist: true, seq: 1,
+      });
+    });
+    if (left > 0) throw new Error('ที่นั่ง on-site: ห้องที่กันไว้ไม่พอ เหลือ ' + left + ' คน');
+    skipKeys.add(oc.code + '|' + o.sec);
+  });
+  ctx.sections = fm.sections.filter(s =>
+    !skipKeys.has(String(s.Course_Code) + '|' + String(s.Sec)));
+  const rp = planRooms_(ctx);
+  allocations = rp.allocations.concat(reserved);
+  roomProblems = rp.problems || [];
+  if (reserved.length) {
+    console.log('กันห้องให้ที่นั่ง on-site ' + reserved.length + ' ห้อง: ' +
+      reserved.map(a => a.room + ' ' + a.students + ' คน').join(' · '));
+  }
+  console.log('ตอนทั้งหมด ' + fm.sections.length + ' · จัดห้องได้ ' +
+    new Set(allocations.map(a => a.sectionKey)).size + ' ตอน · ใช้ห้องรวม ' + allocations.length);
+  if (roomProblems.length) {
+    console.log('ปัญหาจัดห้อง ' + roomProblems.length + ' เรื่อง:');
+    roomProblems.forEach(x => console.log('  - ' + x.detail));
+  }
+  /* ที่นั่งที่คณะกันห้องให้เฉย ๆ ไม่ต้องจัดคนคุมและคนจ่ายข้อสอบ
+     ผังของผู้ดูแลมีธงนี้มาให้ แต่พอจัดห้องเองต้องตีกลับจากกติกาของวิชาออนไลน์ */
+  const noDutySecs = new Set();
+  (input.online_courses || []).forEach(oc => {
+    const o = oc.onsite;
+    if (o) noDutySecs.add(oc.code + '|' + o.sec);
+  });
+  allocations.forEach(a => {
+    if (noDutySecs.has(a.course + '|' + a.sec)) {
+      a.noDuty = true; a.noDist = true; a.staffNeeded = 0;
+    }
+  });
+  const walk = [];
+  const byKey = {};
+  allocations.forEach(a => { (byKey[a.sectionKey] = byKey[a.sectionKey] || []).push(a); });
+  Object.keys(byKey).forEach(k => {
+    const g = byKey[k];
+    if (g.length < 2) return;
+    const fl = g.map(a => (input.rooms.find(r => r.code === a.room) || {}).floor);
+    walk.push('  ' + g[0].course + '/' + g[0].sec + ' ' + g[0].date + ' ' + g[0].start +
+      ' -> ' + g.map((a, i) => a.room + '(ช.' + fl[i] + ')').join(' + '));
+  });
+  if (walk.length) { console.log('ตอนที่แยกห้อง ' + walk.length + ' ตอน:'); walk.forEach(x => console.log(x)); }
+} else {
+  /* ผังห้องของผู้ดูแล — เติมเฉพาะช่องที่ planRooms_ เคยเติมให้ แล้วส่งต่อตามเดิม */
+  allocations = input.allocations.map(a => Object.assign({}, a, {
+    window: slotsCovering_(a.start, a.end),
+    seats: [], hasRealIds: false, borrowed: false, isExtra: false,
+    // noDuty = แถวที่คณะกันห้องให้เฉย ๆ ไม่จัดคนคุม (เช่น ที่นั่ง on-site ของวิชาออนไลน์)
+    // ต้องรับค่าจากอินพุต ไม่ใช่ตั้ง false ตายตัว ไม่งั้น staffNeeded จะถูกคิดใหม่
+    noDuty: !!a.noDuty, noDist: !!a.noDist, seq: 1,
+  }));
+  console.log('── A) ผังห้อง (ของผู้ดูแล ไม่จัดใหม่) ──');
+  console.log('ห้อง-ตอน ' + allocations.length + ' · ห้องที่ใช้ ' +
+    new Set(allocations.map(a => a.room)).size + ' · อาจารย์คุมเอง ' +
+    allocations.filter(a => a.hasFaculty).length);
+}
 
 console.log('\n── B) กระจายข้อสอบ ──');
 const slots = planDistributors_(allocations);
@@ -301,7 +396,15 @@ openers.forEach(o => (o.emails || [o.email]).filter(Boolean).forEach(e => {
 console.log('เช็กวันไม่ว่าง: ฝ่า ' + bad + ' ใบ (ต้องเป็น 0)');
 
 fs.writeFileSync(path.join(__dirname, 'opt_output_MID.json'), JSON.stringify({
-  meta: input.meta, online_courses: input.online_courses || [],
+  // ธงบอกปลายทางว่าผังห้องในแฟ้มนี้ "ตัวจัดร่างเลือกเอง" ไม่ใช่ผังของผู้ดูแล
+  // build_web_mid.py ใช้ธงนี้ตัดสินว่าจะเอาห้องจากที่ไหน ถ้าไม่มีธงจะทำงานแบบเดิมทุกอย่าง
+  meta: Object.assign({}, input.meta, {
+    replanned_rooms: REPLAN,
+    room_plan_source: REPLAN
+      ? 'planRooms_ (ตัวจัดร่างจัดห้องเอง คิดระยะเดินและที่นั่งเผื่อพร้อมการเกลี่ยเวร)'
+      : (input.meta || {}).room_plan_source,
+  }),
+  online_courses: input.online_courses || [],
   allocations, duties: asg.duties, shortages: asg.shortages,
   baseCap: asg.baseCap, totalNeed: asg.totalNeed, openers, perPersonLoad: perPerson,
   slots: Object.keys(slots).map(k => ({ key: k, date: slots[k].date, start: slots[k].start,

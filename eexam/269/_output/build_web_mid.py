@@ -343,6 +343,77 @@ if not OPTIMIZED:
 
 # ── โหมด optimizer: เปลี่ยนเฉพาะ "ใครได้เวรไหน" ผังห้องยังเป็นของผู้ดูแล ──
 if OPTIMIZED:
+    OUT_PEEK = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
+    REPLANNED = bool((OUT_PEEK.get('meta') or {}).get('replanned_rooms'))
+
+    if REPLANNED:
+        # ── ผังห้องมาจากตัวจัดร่าง ไม่ใช่แฟ้มสรุปของผู้ดูแล ──
+        #
+        # โหมดนี้ทิ้ง rooms ที่สร้างจากชีต "จัดห้อง (ตามตอน)" ทั้งหมด แล้วสร้างใหม่
+        # จาก allocations เพราะเลขห้องคนละชุดกันแล้ว จะเทียบทีละห้องไม่ได้
+        #
+        # การตัดสินใจที่ผูกกับเลขห้องเดิม (MERGE / FACULTY_ELSEWHERE / EXTRA_NEED)
+        # ไม่ถูกใช้ในโหมดนี้ เพราะตัวจัดร่างรวมห้องและคิดจำนวนคนคุมให้เองอยู่แล้ว
+        # ด้วยกติกาเดียวกัน — ดูการ์ดที่ถูกรวมได้จากช่อง merged ของมันเอง
+        rooms = collections.defaultdict(list)
+        # ตอนที่ไม่อยู่ในทะเบียน (ที่นั่ง on-site ของวิชาออนไลน์) ไม่มีชื่อวิชาให้ดึง
+        ONSITE_TITLE = {}
+        for oc in (OUT_PEEK.get('online_courses') or []):
+            o = oc.get('onsite')
+            if o:
+                base = (oc['sections'][0]['title'] if oc.get('sections') else '')
+                ONSITE_TITLE[(oc['code'], str(o['sec']))] = base + ' (ที่นั่ง on-site)'
+        # ห้องที่อาจารย์ของตอนนั้นนั่งอยู่ — ใช้บอกห้องอื่นของตอนเดียวกันว่าท่านอยู่ไหน
+        fac_room = {}
+        for a in OUT_PEEK['allocations']:
+            if a.get('hasFaculty'):
+                fac_room[a['sectionKey']] = a['room']
+        for a in OUT_PEEK['allocations']:
+            time = a['start'] + '-' + a['end']
+            k = '%s|%s|%s' % (a['date'], time, a['room'])
+            subs = list(zip(str(a['course']).split('+'), str(a['sec']).split('+')))
+            cap = CAPS.get(a['room'], 0)
+            usable = max(0, cap - SEAT_BUFFER)
+            for i, (code, sec) in enumerate(subs):
+                sec3 = str(sec).zfill(3)
+                reg = REG_SEC.get(code + '|' + sec3, {})
+                lecs = reg.get('lecturers') or []
+                who = CONFIRMED.get((code, sec3))
+                teacher = who or (lecs[0] if len(lecs) == 1 else '')
+                opts = None if (who or len(lecs) <= 1) else lecs
+                # ตอนที่ถูกรวม: จำนวนคนของแต่ละตอนย่อยอ่านจากทะเบียน
+                # ตอนเดี่ยว: ใช้จำนวนในห้องนั้นจริง (ตอนที่แยกห้องจะไม่เท่ากับทั้งตอน)
+                # ⚠️ ทะเบียนเก็บจำนวนผู้ลงทะเบียนไว้ในช่อง 'regist' (เป็นสตริง)
+                #    ไม่ใช่ 'students' — ถ้าหยิบผิดช่องจะได้ 0 คนทุกตอนที่ถูกรวม
+                n = (int(str(reg.get('regist') or 0).strip() or 0) if len(subs) > 1
+                     else int(a['students'] or 0))
+                here = bool(a.get('hasFaculty')) and (
+                    not a.get('facultyEmail')
+                    or str(a['facultyEmail']).lower() == ('reg:' + teacher).lower())
+                rooms[k].append({
+                    'code': code, 'sec': str(sec),
+                    'name': (reg.get('title')
+                             or ONSITE_TITLE.get((code, str(sec)), '')),
+                    'room': a['room'], 'n': n,
+                    'full': round(a['students'] / usable * 100) if usable else 0,
+                    'teacher': teacher, 'teacherOptions': opts,
+                    'facultyHere': here and bool(teacher),
+                    'facultyRoom': (fac_room.get(a['sectionKey'])
+                                    if not a.get('hasFaculty') else None),
+                    'need': int(a.get('staffNeeded') or 0) if i == 0 else 0,
+                    'distHelp': None, 'range': '(ไม่มีรายชื่อจริง)',
+                    'squeeze': int(a.get('squeeze') or 0),
+                    'added': bool(a.get('isExtra')),
+                    'merged': ('อาจารย์ท่านเดียวกันคุมหลายตอนในเวลาเดียวกัน'
+                               if len(subs) > 1 else ''),
+                    'key': '%s/%s' % (code, sec),
+                })
+        print('ผังห้องจากตัวจัดร่าง: ห้อง-ตอน %d · ห้องที่ใช้ %d'
+              % (len(OUT_PEEK['allocations']),
+                 len({a['room'] for a in OUT_PEEK['allocations']})))
+        # เวรที่ผูกกับห้อง ต้องมาจากผลลัพธ์ชุดเดียวกัน ไม่ใช่ชีตเดิม
+        duties = []
+
     # ย้ายห้องตามที่ผู้ดูแลสั่ง — ต้องทำก่อนเทียบกับผล optimizer
     # เพราะ rooms ที่สร้างไว้ข้างบนมาจากผังเดิม ส่วนผล optimizer เป็นผังหลังย้าย
     # ⚠️ ทำเฉพาะในโหมด --optimized เท่านั้น
@@ -350,7 +421,7 @@ if OPTIMIZED:
     #    รอบหน้า prepare_data_mid.py จะหาห้องต้นทางไม่เจอ แล้วฟ้องทันที
     _ov = json.load(io.open('../_data/room_overrides_2-2569.json', encoding='utf-8'))
     _pending = []
-    for mv in _ov['moves']:
+    for mv in ([] if REPLANNED else _ov['moves']):
         t = '%s-%s' % (mv['start'], mv.get('end', ''))
         for k in list(rooms):
             d, tm, rm_ = k.split('|')
@@ -360,7 +431,7 @@ if OPTIMIZED:
                        for c in rooms[k]):
                 continue
             _pending.append((k, '%s|%s|%s' % (d, tm, mv['to'])))
-    if len(_pending) != len(_ov['moves']):
+    if not REPLANNED and len(_pending) != len(_ov['moves']):
         raise SystemExit('ย้ายห้อง: จับคู่กับผังได้ %d แถว จากที่สั่งไว้ %d แถว'
                          % (len(_pending), len(_ov['moves'])))
     _buf = {}
@@ -374,7 +445,9 @@ if OPTIMIZED:
         rooms[nk] = _buf[k]
     # หมายเหตุ "อาจารย์อยู่ห้อง ..." คิดไว้ตั้งแต่ก่อนย้าย ต้องตามไปแก้ด้วย
     # ไม่งั้นหน้าเว็บจะชี้ไปห้องเดิมที่ตอนนี้เป็นของวิชาอื่นไปแล้ว
-    _rename = {mv['from']: mv['to'] for mv in _ov['moves']}
+    # โหมดจัดห้องใหม่ไม่ได้ย้ายห้องตามไฟล์ จึงห้ามเปลี่ยนชื่อห้องตามไปด้วย
+    # ไม่งั้นหมายเหตุ "อาจารย์อยู่ห้อง ..." จะถูกเปลี่ยนไปชี้ห้องที่ไม่เกี่ยวกันเลย
+    _rename = {} if REPLANNED else {mv['from']: mv['to'] for mv in _ov['moves']}
     for cards in rooms.values():
         for c in cards:
             if c.get('facultyRoom') in _rename:
@@ -426,9 +499,13 @@ if OPTIMIZED:
     #    "ยังไม่มีผู้คุม" ทั้งที่มีคนอยู่จริง
     OPT_ALLOC = {}
     for a in OUT['allocations']:
-        kk = (a['date'], a['start'] + '-' + a['end'], a['room'],
-              str(a['course']), str(a['sec']).zfill(3))
-        OPT_ALLOC[kk] = a
+        # ตอนที่ถูกรวมเก็บเป็น course "A+B" sec "001+701" ในแถวเดียว
+        # แตกเป็นรายตอนย่อยด้วย ไม่งั้นหน้าเว็บหาแถวของตอนย่อยไม่เจอ
+        # (ใช้เพื่อดึงชื่อคนเดินส่งข้อสอบเป็นหลัก ส่วน need ดูหมายเหตุด้านล่าง)
+        pairs = list(zip(str(a['course']).split('+'), str(a['sec']).split('+')))
+        for code, sec in pairs:
+            OPT_ALLOC[(a['date'], a['start'] + '-' + a['end'], a['room'],
+                       str(code), str(sec).zfill(3))] = a
     miss = []
     for k, cs in rooms.items():
         date, time, rm = k.split('|')
@@ -438,7 +515,10 @@ if OPTIMIZED:
             if a is None:
                 miss.append((date, time, rm, c['code'], c['sec']))
                 continue
-            c['need'] = int(a.get('staffNeeded') or 0)
+            # โหมดจัดห้องใหม่ตั้ง need ไว้แล้วตอนสร้างการ์ด และตั้งไว้ที่ตอนแรกตอนเดียว
+            # ถ้าเขียนทับตรงนี้ ห้องที่รวมหลายตอนจะนับคนคุมซ้ำตามจำนวนตอน
+            if not REPLANNED:
+                c['need'] = int(a.get('staffNeeded') or 0)
             h = a.get('distHelps')
             if h:
                 c['distHelp'] = email2name.get(h) or h

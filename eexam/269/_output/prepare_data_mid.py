@@ -10,9 +10,13 @@ optimizer จึงรับผิดชอบเฉพาะ "ใครไป�
 เวรสอบภาษาอังกฤษพื้นฐาน 2/2569 วันที่ 18 ม.ค. ยังไม่อยู่ในแฟ้มนั้น
 จึงใส่เป็น "วันไม่ว่างรายช่วง" แบบกฎแข็ง ไม่ให้จัดเวรทับ
 """
-import json, io, csv, openpyxl, datetime, collections
+import json, io, csv, sys, openpyxl, datetime, collections
 
 ROUND = '2/2569-MID'
+# --replan-rooms = ให้ตัวจัดร่างจัดห้องใหม่เองทั้งรอบ (เปิดขั้น A planRooms_)
+# โหมดปกติยังรับผังห้องของผู้ดูแลมาตามเดิม
+REPLAN = '--replan-rooms' in sys.argv
+
 plan = json.load(io.open('mid_room_plan.json', encoding='utf-8'))
 base = json.load(io.open('opt_input_D.json', encoding='utf-8'))   # ทะเบียนคน/กติกา ไม่ผูกกับรอบ
 settings, contacts = base['settings'], base['contacts']
@@ -159,7 +163,9 @@ plan['rooms'] = [r for r in plan['rooms'] if r['code'] not in BLOCKED]
 #    ถ้าไล่เขียนทีละแถว แถวหลังจะไปเจอห้องที่แถวแรกเพิ่งย้ายมา แล้วพังเงียบ ๆ
 OVERRIDES = json.load(io.open('../_data/room_overrides_2-2569.json', encoding='utf-8'))
 _moves = []
-for mv in OVERRIDES['moves']:
+# โหมดจัดห้องใหม่ไม่ต้องย้ายตามไฟล์นี้ เพราะตัวจัดร่างเลือกห้องเองทั้งรอบ
+# (walkCost_ จะเลี่ยงการแยกห้องข้ามชั้นให้เองอยู่แล้ว)
+for mv in (OVERRIDES['moves'] if not REPLAN else []):
     hit = [a for a in plan['allocations']
            if a['course'] == mv['course'] and a['sec'] == mv['sec']
            and a['date'] == mv['date'] and a['start'] == mv['start']
@@ -281,7 +287,9 @@ for spec in ONLINE_SPEC['courses']:
             raise SystemExit('%s on-site: ไม่ได้ระบุห้อง' % code)
         busy = {a['room'] for a in plan['allocations']
                 if a['date'] == date and a['start'] == start}
-        for room in want:
+        # โหมดจัดห้องใหม่: ที่นั่ง on-site ไปเป็น "ตอนสอบ" ให้ตัวจัดร่างเลือกห้องเอง
+        # จึงไม่ต้องจองห้องตรงนี้ และไม่ต้องเทียบกับผังเดิมว่าห้องว่างไหม
+        for room in (want if not REPLAN else []):
             if room in BLOCKED:
                 raise SystemExit('%s on-site: ห้อง %s ถูกกันไว้ทั้งรอบ (%s)'
                                  % (code, room, BLOCKED[room]))
@@ -290,13 +298,13 @@ for spec in ONLINE_SPEC['courses']:
             if room in busy:
                 raise SystemExit('%s on-site: ห้อง %s ถูกใช้แล้วช่วง %s %s'
                                  % (code, room, date, start))
-        seats = sum(ROOM_SEATS[r] for r in want)
-        if onsite['students'] > seats:
+        seats = sum(ROOM_SEATS.get(r, 0) for r in want)
+        if not REPLAN and onsite['students'] > seats:
             raise SystemExit('%s on-site: %d คน เกินที่นั่งสอบรวมของ %s (%d ที่)'
                              % (code, onsite['students'], ' + '.join(want), seats))
         left = onsite['students']
         onsite_rooms = []
-        for room in want:
+        for room in (want if not REPLAN else []):
             if left <= 0:
                 break
             take = min(left, ROOM_SEATS[room])
@@ -327,6 +335,88 @@ for spec in ONLINE_SPEC['courses']:
                        'sections': secs,
                        'onsite': dict(onsite, period=period_of_(start)) if onsite else None})
 
+# ── ⭐ โหมดจัดห้องใหม่: ส่ง "ตอนสอบ" กับ "ห้องที่ใช้ได้" ให้ตัวจัดร่างเลือกเอง ──
+#
+# ผังของผู้ดูแลเก็บเป็น "แถวละห้อง" ตอนที่แยกห้องจึงมีหลายแถว
+# ต้องรวมกลับเป็นตอนเดียวพร้อมจำนวนนักศึกษารวม ตัวจัดร่างถึงจะเลือกห้องใหม่ได้
+#
+# ⚠️ ห้ามรวมตอนที่อาจารย์คนเดียวคุมหลายตอนเข้าด้วยกันเอง
+#    mergeFacultySections_ ในตัวรันเป็นคนทำ ด้วยกติกาเดียวกับแอพ
+sections_out = []
+ROOMS_FOR_PLAN = []
+if REPLAN:
+    # ⚠️ planRooms_ ถือว่า "อาจารย์คุมวิชาตนเอง" ก็ต่อเมื่อ contacts[อีเมล].Type == 'faculty'
+    #    รอบนี้อาจารย์ไม่มีอีเมลจริงในระบบ ใช้คีย์ 'reg:ชื่อ' จากทะเบียน
+    #    ถ้าไม่ขึ้นทะเบียนไว้ตรงนี้ ทุกห้องจะถูกคิดว่าไม่มีอาจารย์
+    #    แล้วคณะต้องส่งคนคุมเองทุกห้อง (เคยได้ 124 ใบ แทนที่จะเป็น 69)
+    for a in plan['allocations']:
+        em = (a.get('facultyEmail') or '').lower()
+        if em and em not in contacts:
+            contacts[em] = {'Email': em, 'Type': 'faculty',
+                            'Name': a.get('facultyName') or em}
+
+    ROOM_ZONE_CSV, ROOM_BLD_CSV = {}, {}
+    for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig')):
+        ROOM_ZONE_CSV[r['Room_Code']] = r.get('Zone') or ''
+        ROOM_BLD_CSV[r['Room_Code']] = r.get('Building') or ''
+
+    for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig')):
+        if str(r.get('Active', '')).upper() != 'TRUE':
+            continue
+        if int(r.get('Exam_Capacity') or 0) <= 0:
+            continue
+        if r['Room_Code'] in BLOCKED:
+            continue
+        ROOMS_FOR_PLAN.append({
+            'code': r['Room_Code'], 'seats': int(r['Exam_Capacity']),
+            'zone': r.get('Zone') or '', 'building': r.get('Building') or '',
+            'floor': r.get('Floor') or '', 'sortKey': r.get('Sort_Key') or '',
+            'active': True, 'borrowed': False,
+        })
+
+    _sec = collections.OrderedDict()
+    for a in plan['allocations']:
+        if a.get('noDuty'):
+            continue                      # ที่นั่ง on-site เติมทีหลัง พร้อมจำนวนที่ผู้ดูแลกำหนด
+        k = a['sectionKey']
+        if k not in _sec:
+            title = ''
+            for key, v in REG_2569.items():
+                if str(v.get('course') or '') == a['course'] and str(v.get('sec') or '') == a['sec']:
+                    title = v.get('title') or ''
+                    break
+            _sec[k] = {
+                'Section_Key': k, 'Course_Code': a['course'], 'Sec': a['sec'],
+                'Lab': a['lab'], 'Course_Title': title,
+                'Exam_Date': a['date'], 'Start_Time': a['start'], 'End_Time': a['end'],
+                'Students': 0, 'Responsible_Email': '',
+                'Include': 'TRUE', 'Is_Extra': 'FALSE',
+                # ผังเดิมเขียน zone เป็น 'PS' ทุกแถว ซึ่งเป็นค่าเริ่มต้น ไม่ใช่การล็อกโซน
+                # ถ้าส่งไปตรง ๆ planRooms_ จะหาห้องโซน 'PS' ไม่เจอเลย เพราะทะเบียน
+                # เก็บโซนเป็นชื่อตึก จึงส่งเป็นค่าว่าง = ไม่ล็อกโซน
+                'Room_Zone': '',
+            }
+        _sec[k]['Students'] += int(a['students'] or 0)
+        # ⚠️ ผังเก็บอีเมลอาจารย์ไว้เฉพาะ "แถวห้องที่อาจารย์อยู่" แถวอื่นของตอนเดียวกันเว้นว่าง
+        #    ถ้าหยิบจากแถวแรกที่เจอ ตอนที่อาจารย์ไม่ได้อยู่ห้องแรกจะเสียอาจารย์ไปเฉย ๆ
+        #    แล้วคณะต้องส่งคนคุมเพิ่มให้ห้องนั้นโดยไม่มีเหตุผล
+        if not _sec[k]['Responsible_Email'] and (a.get('facultyEmail') or ''):
+            _sec[k]['Responsible_Email'] = a['facultyEmail']
+    sections_out = list(_sec.values())
+
+    for oc in online_out:
+        o = oc.get('onsite')
+        if not o:
+            continue
+        sections_out.append({
+            'Section_Key': '%s|%s|%s|000' % (ROUND, oc['code'], o['sec']),
+            'Course_Code': oc['code'], 'Sec': o['sec'], 'Lab': '000',
+            'Course_Title': (oc['sections'][0]['title'] if oc['sections'] else ''),
+            'Exam_Date': oc['date'], 'Start_Time': oc['start'], 'End_Time': oc['end'],
+            'Students': o['students'], 'Responsible_Email': '',
+            'Include': 'TRUE', 'Is_Extra': 'TRUE', 'Room_Zone': '',
+        })
+
 out = {
     'meta': {'session': ROUND, 'term': '2/2569', 'scenario': 'MID',
              'scenario_name': 'จัดเวรใหม่จากสแตครวมทุกรอบ',
@@ -338,8 +428,12 @@ out = {
              'people_in_round': len(stack_people),
              'slots_without_distributor': ['%s %s-%s' % k for k in no_dist_slots],
              'generated': datetime.datetime.now().isoformat(timespec='seconds')},
-    'rooms': [dict(r, active=True) for r in plan['rooms']],
-    'allocations': plan['allocations'],
+    # โหมดจัดห้องใหม่ต้องส่งชั้นและ Sort_Key มาด้วย ไม่งั้น walkCost_/roomOrder_
+    # ไม่รู้ว่าห้องไหนอยู่ชั้นไหน แล้วจะเลือกชุดห้องโดยไม่สนระยะเดินเลย
+    # (ผังของผู้ดูแลไม่มีสองช่องนี้ จึงต้องอ่านจากทะเบียนห้องตรง ๆ)
+    'rooms': (ROOMS_FOR_PLAN if REPLAN else [dict(r, active=True) for r in plan['rooms']]),
+    'sections': sections_out,
+    'allocations': ([] if REPLAN else plan['allocations']),
     'room_locks': {}, 'staff_locks': {}, 'opener_dist_exceptions': [], 'handovers': [],
     'unavail': dict(unavail), 'unavail_log': log,
     'contacts': contacts, 'settings': settings,
