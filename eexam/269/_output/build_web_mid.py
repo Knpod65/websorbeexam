@@ -392,6 +392,9 @@ if OPTIMIZED:
                     or str(a['facultyEmail']).lower() == ('reg:' + teacher).lower())
                 rooms[k].append({
                     'code': code, 'sec': str(sec),
+                    # ที่นั่ง on-site: คณะกันห้องให้เฉย ๆ ไม่ได้ส่งใครไปคุมหรือจ่ายข้อสอบ
+                    # ถ้าไม่ติดธงนี้ ช่องกรรมการจะว่างเปล่าแล้วอ่านเหมือนยังหาคนไม่ได้
+                    'selfRun': (code, str(sec)) in ONSITE_TITLE,
                     'name': (reg.get('title')
                              or ONSITE_TITLE.get((code, str(sec)), '')),
                     'room': a['room'], 'n': n,

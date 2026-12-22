@@ -39,15 +39,26 @@ nm = {p['id']: p['name'] for p in web['people']}
 duties = web['duties']
 
 # ── 1. ตารางสอบรายห้อง ──
+# ช่อง placed มีเฉพาะตอนที่ผู้ดูแลเป็นคนวางห้องให้ที่นั่ง on-site เอง
+ONSITE_PLACED = any((oc.get('onsite') or {}).get('placed') for oc in (ONLINE or []))
 rows = []
 for k, cards in sorted(web['rooms'].items()):
     date, time, room = k.split('|')
-    # ตอนที่สอบออนไลน์และห้องที่คณะกันให้เฉย ๆ ออกเป็นแถวของตัวเองด้านล่าง (ข้อ 1ข)
-    # ไม่ให้ผ่านทางนี้ ไม่งั้นจะได้สองแถวต่อหนึ่งตอน
-    if any(c.get('online') or c.get('selfRun') for c in cards):
+    # ตอนที่สอบออนไลน์ออกเป็นแถวของตัวเองด้านล่าง (ข้อ 1ข) ไม่ให้ผ่านทางนี้
+    # ไม่งั้นจะได้สองแถวต่อหนึ่งตอน
+    if any(c.get('online') for c in cards):
+        continue
+    # ⚠️ ที่นั่ง on-site ข้ามได้ "ก็ต่อเมื่อ" ด้านล่างจะเติมกลับให้จริง
+    #    โหมดจัดห้องใหม่ ตัวจัดร่างเป็นคนวางห้องให้ ช่อง placed จึงว่าง
+    #    ถ้าข้ามทิ้งไปเฉย ๆ แถว on-site จะหายจากตารางไปทั้งแถว
+    if ONSITE_PLACED and cards and all(c.get('selfRun') for c in cards):
         continue
     here = [d for d in duties if d['date'] == date and d['time'] == time and d['room'] == room]
     slot = [d for d in duties if d['date'] == date and d['time'] == time]
+    # ที่นั่ง on-site: คณะกันห้องให้เฉย ๆ ไม่ได้ส่งคนคุมหรือคนจ่ายข้อสอบไป
+    # คนจ่ายข้อสอบของช่วงนั้นมีอยู่จริง แต่ไม่ได้เดินข้อสอบมาที่ห้องนี้
+    # ถ้าปล่อยให้ชื่อเขาขึ้นในแถวนี้ จะอ่านเหมือนคณะส่งคนมาดูแลห้องนี้ด้วย
+    SELF_RUN = bool(cards) and all(c.get('selfRun') for c in cards)
     teach = sorted({c['teacher'] for c in cards if c.get('facultyHere') and c['teacher']})
     away = sorted({'%s (ไปคุมที่ %s)' % (c['teacher'], c['facultyRoom'])
                    for c in cards if c['teacher'] and c.get('facultyRoom')})
@@ -64,10 +75,12 @@ for k, cards in sorted(web['rooms'].items()):
         'อาจารย์ที่ไม่ได้อยู่ห้องนี้': ', '.join(away),
         'กรรมการคุมสอบ': ', '.join(sorted(nm[d['pid']] for d in here if d['role'] == 'proctor')),
         'ผู้จ่ายข้อสอบมาช่วยคุม': ', '.join(sorted({c['distHelp'] for c in cards if c.get('distHelp')})),
-        'ผู้จ่ายข้อสอบ': ', '.join(sorted({nm[d['pid']] for d in slot if d['role'] == 'dist'})),
+        'ผู้จ่ายข้อสอบ': ('' if SELF_RUN else
+                        ', '.join(sorted({nm[d['pid']] for d in slot if d['role'] == 'dist'}))),
         'ผู้เปิดห้อง': ', '.join(sorted({nm[d['pid']] for d in duties
                                        if d['date'] == date and d['role'] == 'opener'})),
-        'หมายเหตุ': ' · '.join(sorted({c['merged'] for c in cards if c.get('merged')})),
+        'หมายเหตุ': ('คณะกันห้องให้ ไม่จัดคนคุมและคนจ่ายข้อสอบ อาจารย์ดูแลเอง' if SELF_RUN
+                    else ' · '.join(sorted({c['merged'] for c in cards if c.get('merged')}))),
     })
 # ── 1ข. วิชาที่สอบออนไลน์ทั้งวิชา — แถวละตอน ──
 #

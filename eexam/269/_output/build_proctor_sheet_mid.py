@@ -72,17 +72,48 @@ for key, secs in D['rooms'].items():
         blocks.setdefault((date, time), []).append({
             'course': s['code'], 'sec': s['sec'], 'room': room, 'n': s['n'],
             'teacher': teacher_short(s['teacher']) if s.get('facultyHere') else '',
+            'selfRun': bool(s.get('selfRun')),
             # คนจ่ายข้อสอบที่อยู่คุมห้องนี้ต่อ ถือเป็นกรรมการคุมสอบของห้องด้วย
             # จึงต้องมีชื่อในช่องนี้ ไม่ใช่โผล่แต่ช่องคนจ่าย
+            # วิชาที่สอบออนไลน์ไม่มีกรรมการคุมสอบของคณะ แต่มีผู้ช่วยที่กันไว้ให้
+            # อาจารย์คนละหนึ่งคน (สกาวกวิน สัพพัญญู อารยา) ต้องมีชื่อในช่องนี้ด้วย
+            # ไม่งั้นใบเซ็นชื่อจะขึ้นแต่ชื่ออาจารย์ แล้วผู้ช่วยไม่มีที่ลงชื่อ
             'staff': proctor.get((date, time, room), [])
                      + ([h.strip() for h in str(s['distHelp']).split(',') if h.strip()]
-                        if s.get('distHelp') else []),
+                        if s.get('distHelp') else [])
+                     + ([s['helper'].strip()] if s.get('helper') else []),
         })
 for v in blocks.values():                        # รหัสวิชา → ตอน → ห้อง
     v.sort(key=lambda r: (r['course'], r['sec'], r['room']))
 
+# ⚠️ ใบจ่ายข้อสอบออกเป็น "ช่วงรวม" ของคาบ ไม่ใช่ต่อหน้าต่างสอบ
+#    เสาร์ 23 ม.ค. เช้า ใบเดียวครอบ 08:00-12:00 ส่วนแถวห้องเป็น
+#    08:00-10:00 / 08:00-11:00 / 10:00-12:00 ถ้าเทียบสตริงเวลาตรง ๆ จะไม่เจอ
+#    แล้วช่องกรรมการจะขึ้นแต่ชื่อคนเปิดอาคาร เหมือนไม่มีคนจ่ายข้อสอบทั้งคาบ
+#    จึงต้องเทียบแบบเวลาทับกัน ปลายชนปลาย (12:00 ต่อ 12:00) ไม่ถือว่าทับ
+def _mins(t):
+    h, m = str(t).split(':')[:2]
+    return int(h) * 60 + int(m)
+
+def _span(time):
+    a, b = str(time).split('-')[:2]
+    return _mins(a), _mins(b)
+
+def dist_for(date, time):
+    a1, a2 = _span(time)
+    out = []
+    for (dt, tm), names in dist.items():
+        if dt != date:
+            continue
+        b1, b2 = _span(tm)
+        if a1 < b2 and b1 < a2:
+            for n in names:
+                if n not in out:
+                    out.append(n)
+    return out
+
 def pair(date, time):
-    d = ' , '.join(dist.get((date, time), []))
+    d = ' , '.join(dist_for(date, time))
     o = ' , '.join(sorted(set(opener.get(date, []))))
     if not d and not o: return '-'
     if not o: return '%s -' % d
@@ -90,6 +121,10 @@ def pair(date, time):
 
 def committee(r):
     staff = ', '.join(r['staff'])
+    # ที่นั่ง on-site ของวิชาออนไลน์: คณะกันห้องให้เฉย ๆ ไม่ได้ส่งใครไปคุม
+    # ปล่อยช่องว่างไว้จะอ่านเหมือนลืมใส่ จึงบอกให้ชัดเหมือนหน้าเผยแพร่
+    if not r['teacher'] and not staff and r.get('selfRun'):
+        return 'คณะกันห้องให้ อาจารย์ดูแลเอง'
     if r['teacher'] and staff: return '%s - %s' % (r['teacher'], staff)
     return r['teacher'] or staff
 
@@ -184,7 +219,11 @@ for date in D['days']:
         rows_ = blocks[(date, time)]
         r0 = row
         for i, r in enumerate(rows_):
-            put_row((time if i == 0 else None, r['course'], r['sec'], r['room'], r['n'],
+            # ⚠️ ตัด #<ตอน> ตอนเขียนลงช่องเท่านั้น ห้ามตัดใน blocks
+            #    เพราะคอลัมน์กรรมการผสานเซลล์ตาม "ห้อง" ถ้าทุกตอนกลายเป็น online เหมือนกัน
+            #    มันจะผสานรวดเดียวทั้ง 21 ตอน แล้วเหลือชื่ออาจารย์แค่แถวแรก
+            put_row((time if i == 0 else None, r['course'], r['sec'],
+                     str(r['room']).split('#')[0], r['n'],
                      committee(r), pair(date, time) if i == 0 else None),
                     first=(i == 0), last=(i == len(rows_) - 1))
         merge('A', r0, row - 1)
