@@ -323,9 +323,31 @@ footer{font-size:13px;color:var(--ink-3);display:flex;flex-direction:column;gap:
 .notice h2{font-size:16px}
 .notice ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;max-width:92ch}
 .pending{display:inline-block;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:6px;padding:0 6px;font-size:12.5px;font-weight:600}
+/* ── สารบัญจุดด้านซ้าย ──
+   หัวข้อเป็นจุด ไม่ใช่ตัวหนังสือ เพราะหน้านี้ใช้ความกว้างเต็มที่อยู่แล้ว
+   แถบข้อความจะไปเบียดตารางจนต้องเลื่อนแนวนอน ชื่อหัวข้อจึงโผล่ตอนชี้เท่านั้น
+   จุดที่สว่างคือส่วนที่กำลังอ่าน ขยับตามการเลื่อนหน้า — ดู markToc()
+   จอกว้างพอให้เนื้อหาอยู่กลางจะมีที่ว่างข้างซ้ายอยู่แล้ว ส่วนจอ 1100-1300px
+   ต้องดันเนื้อหาไปขวาให้แถบ ไม่งั้นจุดจะทับตัวหนังสือ ต่ำกว่านั้นซ่อนทั้งแถบ */
+.toc{position:fixed;top:50%;transform:translateY(-50%);left:max(14px,calc(50% - 634px));z-index:40;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.toc button{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;position:relative;display:block;color:var(--ink-3);font:inherit;font-size:12.5px;line-height:1}
+.toc .dot{display:block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink-3);box-sizing:border-box}
+/* ป้ายชื่อวางลอยออกจากกล่องของปุ่ม ไม่งั้นปุ่มจะกว้างเท่าชื่อ
+   แล้วแถบทั้งแถบจะทาบอยู่บนเนื้อหา กินคลิกที่ตั้งใจกดตารางข้างหลัง */
+.toc .tl{position:absolute;left:19px;top:50%;transform:translateY(-50%);white-space:nowrap;opacity:0;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:4px 8px;pointer-events:none}
+.toc button:hover .dot,.toc button:focus-visible .dot{border-color:var(--accent);background:var(--accent)}
+.toc button:hover .tl,.toc button:focus-visible .tl{opacity:1}
+.toc button[aria-current="true"]{color:var(--ink)}
+.toc button[aria-current="true"] .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
+@media (prefers-reduced-motion:no-preference){.toc .dot{transition:background .18s,border-color .18s,box-shadow .18s}.toc .tl{transition:opacity .15s}}
+@media (min-width:1100px) and (max-width:1299px){.wrap{padding-inline-start:68px}}
+@media (max-width:1099px){.toc{display:none}}
+.panel,.notice,.who,#distRow{scroll-margin-top:18px}
 </style>
 
 <div class="wrap">
+  <nav class="toc" id="toc" hidden aria-label="สารบัญ"></nav>
+
   <header class="top">
     <div class="title">
       <span class="eyebrow" id="roundLabel"></span>
@@ -351,7 +373,7 @@ footer{font-size:13px;color:var(--ink-3);display:flex;flex-direction:column;gap:
 
   <section class="who" id="whoPanel"></section>
 
-  <section class="panel">
+  <section class="panel" id="calPanel">
     <div class="panel-head">
       <h2 id="calTitle"></h2>
       <div class="legend" id="calLegend"></div>
@@ -371,7 +393,7 @@ footer{font-size:13px;color:var(--ink-3);display:flex;flex-direction:column;gap:
     </section>
   </div>
 
-  <section class="panel">
+  <section class="panel" id="tblPanel">
     <div class="panel-head">
       <h2 id="tblTitle"></h2>
       <div class="legend" id="roleLegend1"></div>
@@ -1199,10 +1221,66 @@ function renderStatic(){
   buildPicker();
 }
 
+/* ── สารบัญจุดด้านซ้าย ──
+   สร้างรายการใหม่ทุกครั้งที่ render เพราะบางส่วนซ่อนตามคนที่เลือก
+   อาจารย์ไม่มีส่วนสัดส่วนงาน ส่วนภาพรวมทั้งหมดไม่มีส่วนประวัติ
+   ⚠️ ถ้าจำรายการไว้ชุดเดียวแล้วไม่สร้างใหม่ จุดจะพาไปยังส่วนที่ถูกซ่อนอยู่
+      หน้าไม่ขยับ คนกดจะคิดว่าปุ่มเสีย */
+const TOC_SECTIONS = [
+  { id: 'notice',    th: 'ประกาศเพิ่มเติม', en: 'Announcement'  },
+  { id: 'whoPanel',  th: 'สรุป',            en: 'Summary'       },
+  { id: 'calPanel',  th: 'ปฏิทินเวร',       en: 'Duty calendar' },
+  { id: 'distRow',   th: 'สัดส่วนงาน',      en: 'Duty mix'      },
+  { id: 'tblPanel',  th: 'ตารางเวร',        en: 'Duty table'    },
+  { id: 'histPanel', th: 'ประวัติ',         en: 'History'       },
+  { id: 'loadPanel', th: 'ภาระเวร',         en: 'Workload'      }
+];
+let tocItems = [];
+function buildToc(){
+  const nav = document.getElementById('toc');
+  tocItems = [];
+  nav.innerHTML = '';
+  TOC_SECTIONS.forEach(sec => {
+    const el = document.getElementById(sec.id);
+    if (!el || el.hidden || !el.offsetParent) return;   // ส่วนที่ซ่อนอยู่ไม่ต้องมีจุด
+    /* ใช้ชื่อสั้นในตารางนี้ ไม่ใช่ข้อความ h2 ของส่วนนั้น
+       หัวข้อจริงเป็นประโยคยาวอย่าง "ปฏิทินการสอบ: จำนวนพนักงานที่ต้องใช้ในแต่ละช่วง"
+       ป้ายที่โผล่ข้างจุดจะยาวจนล้นจอ */
+    const label = EN() ? sec.en : sec.th;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<i class="dot"></i><span class="tl"></span>';
+    b.querySelector('.tl').textContent = label;
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    nav.appendChild(b);
+    tocItems.push({ b: b, el: el });
+  });
+  nav.hidden = tocItems.length < 2;                     // จุดเดียวไม่ใช่สารบัญ
+  markToc();
+}
+function markToc(){
+  if (!tocItems.length) return;
+  /* ส่วนที่กำลังอ่าน = ส่วนสุดท้ายที่ขอบบนเลยเส้น 140px ขึ้นไปแล้ว
+     เลื่อนถึงท้ายหน้าให้เป็นส่วนสุดท้ายเสมอ ไม่งั้นส่วนท้ายที่สั้นกว่าจอจะไม่เคยสว่าง */
+  const atEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+  let at = 0;
+  if (atEnd) at = tocItems.length - 1;
+  else tocItems.forEach((x, n) => { if (x.el.getBoundingClientRect().top <= 140) at = n; });
+  tocItems.forEach((x, n) => x.b.setAttribute('aria-current', String(n === at)));
+}
+let tocTick = 0;
+addEventListener('scroll', () => {
+  if (tocTick) return;                                  // อ่านตำแหน่งครั้งเดียวต่อเฟรม
+  tocTick = requestAnimationFrame(() => { tocTick = 0; markToc(); });
+}, { passive: true });
+addEventListener('resize', markToc, { passive: true });
+
 function render(){
   renderNotice(); renderWho(); renderCal(); renderHM(); renderHist();
   current === 'all' ? renderTeamTable() : renderMyTable();
   renderLoad();
+  buildToc();          // ท้ายสุด — ต้องรู้ก่อนว่าส่วนไหนถูกซ่อนในรอบนี้
 }
 function setLang(l){
   lang = l;
