@@ -29,7 +29,7 @@ code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'const OPT_RULE_DEFAULTS =
   'function parseQuotaTiers_', 'function quotaTiersText_', 'function quotaFor_', 'function optRules_']);
 code += 'globalThis.OPT_RULE_KEYS = Object.keys(OPT_RULE_DEFAULTS);\n';
 code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_',
-  'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_', 'function splitStudents_',
+  'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'const DOORS_PER_FLOOR_', 'function doorWalk_', 'function floorNum_', 'function walkCost_', 'function splitStudents_',
   'function facultyRoomIndex_', 'function staffNeeded_']);
 code += grab(R('Swap.js'), ['function periodOfStart_', 'function mins_', 'function timeOverlap_']);
 code += grab(R('Rooms.js'), ['function slotsCovering_']);

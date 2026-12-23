@@ -394,9 +394,19 @@ function pickRooms_(students, rooms) {
  * จึงคิดเป็น "ระยะเดิน" ไม่ใช่กำแพงห้ามข้าม
  */
 const BUILDING_LINKS_ = [
-  // cross = ค่าเดินข้ามทางเชื่อม คิดเท่ากับขึ้นบันได 1 ชั้น
-  { a: 'อาคารรัฐศาสตร์', b: 'อาคาร 50 ปี', floor: 2, cross: 1 }
+  /* cross = ค่าเดินข้ามทางเชื่อม คิดเท่ากับขึ้นบันได 1 ชั้น
+     doorA/doorB = ตำแหน่งปากทางเชื่อมของแต่ละฝั่ง ตามผังที่ผู้ดูแลให้ไว้
+                   ทางเชื่อมอยู่ตรงปากทางเข้า PSB1201 ไป PSB2204
+     ใช้วัดว่าจากห้องต้องเดินไปตามระเบียงอีกไกลแค่ไหนกว่าจะถึงปากทาง
+     ถ้าไม่มีสองค่านี้ PSB1208 ที่อยู่สุดระเบียงจะดูใกล้ AUD50 เท่ากับ PSB1201 */
+  { a: 'อาคารรัฐศาสตร์', b: 'อาคาร 50 ปี', floor: 2, cross: 1,
+    doorA: 1201, doorB: 2204 }
 ];
+
+/* เดินผ่านกี่บานประตูถึงจะเท่ากับขึ้นบันไดหนึ่งชั้น
+   ระเบียงชั้น 2 ของ PSB1 ยาว 7 บาน (1201 ถึง 1208) จึงยังไม่ถึงหนึ่งชั้นเต็ม
+   ตั้งใจให้ระยะตามระเบียงเป็นตัวตัดสินตอนคะแนนอื่นสูสี ไม่ใช่ตัวกลบความต่างของชั้น */
+const DOORS_PER_FLOOR_ = 8;
 
 /** ชั้นเป็นตัวเลข ไม่ระบุ = 9999 (ไปอยู่ท้ายสุดเสมอ) */
 function floorNum_(r) {
@@ -417,11 +427,27 @@ function walkCost_(x, y) {
   if (bx === by) return Math.abs(fx - fy);
   let best = Infinity;
   BUILDING_LINKS_.forEach(function (L) {
-    if (!((L.a === bx && L.b === by) || (L.b === bx && L.a === by))) return;
-    const c = Math.abs(fx - L.floor) + Math.abs(fy - L.floor) + Number(L.cross || 0);
+    const fwd = (L.a === bx && L.b === by);
+    if (!fwd && !(L.b === bx && L.a === by)) return;
+    const c = Math.abs(fx - L.floor) + Math.abs(fy - L.floor) + Number(L.cross || 0)
+      + doorWalk_(x, fwd ? L.doorA : L.doorB, L.floor)
+      + doorWalk_(y, fwd ? L.doorB : L.doorA, L.floor);
     if (c < best) best = c;
   });
   return best;
+}
+
+/**
+ * ระยะเดินตามระเบียงจากห้องถึงปากทางเชื่อม คิดเป็นหน่วยเดียวกับบันได
+ *
+ * นับเฉพาะห้องที่อยู่บนชั้นของทางเชื่อมเอง เพราะห้องชั้นอื่นต้องใช้บันได
+ * แล้วเราไม่มีข้อมูลว่าบันไดอยู่ตรงไหนของระเบียง จะเดาระยะให้ก็ไม่มีใครยืนยันได้
+ * คืน 0 ไปก่อนดีกว่าใส่ตัวเลขที่แต่งขึ้น — ส่วนต่างของชั้นมีเทอมอื่นคิดอยู่แล้ว
+ */
+function doorWalk_(r, doorPos, linkFloor) {
+  if (doorPos == null || floorNum_(r) !== linkFloor) return 0;
+  const p = roomPos_(r);
+  return p === null ? 0 : Math.abs(p - doorPos) / DOORS_PER_FLOOR_;
 }
 
 /**

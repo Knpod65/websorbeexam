@@ -33,7 +33,7 @@ code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)
 // ขั้น A ใช้ชุดฟังก์ชันจัดห้องเพิ่ม — ชุดเดียวกับที่ run_optimizer.js (รอบ 1) ใช้
 const ROOM_FNS = REPLAN ? ['function usableSeats_', 'function maxSeats_',
   'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_',
-  'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
+  'const BUILDING_LINKS_', 'const DOORS_PER_FLOOR_', 'function doorWalk_', 'function floorNum_', 'function walkCost_',
   'function splitStudents_', 'function facultyRoomIndex_',
   'function mergeFacultySections_'] : [];
 code += grab(R('Optimizer.js'), ROOM_FNS.concat(['const OPT = {', 'function staffNeeded_',

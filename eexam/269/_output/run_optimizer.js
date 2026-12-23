@@ -26,7 +26,7 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_', 'function distinctRooms_',
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'const DOORS_PER_FLOOR_', 'function doorWalk_', 'function floorNum_', 'function walkCost_', 'function distinctRooms_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function perPersonCap_',
   'function cellKey_', 'function spreadExcess_', 'function spreadScore_', 'function supplyShares_', 'function gapOf_', 'function attachGaps_',

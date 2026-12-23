@@ -27,7 +27,7 @@ let code = '';
 code += grab(R('Schema.js'), ['const STAFF_QUOTA = ', 'function quotaFor_']);
 code += 'globalThis.TIME_SLOTS=(function(){var o=[];for(var m=480;m<=1110;m+=30)' +
         "o.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2));return o;})();\n";
-code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_',
+code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_', 'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'const DOORS_PER_FLOOR_', 'function doorWalk_', 'function floorNum_', 'function walkCost_',
   'function splitStudents_', 'function facultyRoomIndex_', 'function staffNeeded_',
   'function distributorsNeeded_', 'function distCanInvigilate_', 'function distinctRooms_',
   'function perPersonCap_', 'function dutyBand_',
@@ -764,8 +764,28 @@ console.log('\n── G2) ห้องที่แยกต้องเดิน
     'G2: เหลือแต่ห้องคนละอาคารที่เชื่อมกันอยู่ → จัดให้ได้ ไม่ตีว่าเดินไม่ถึง');
   check(walkCost_(R('AUD50', 80, 3, Y50), R('PSB1302', 60, 3, PS)) === 3,
     'G2: AUD50(ช.3 PSB2) → PSB1302(ช.3 PSB1) = ลงชั้น2 + ข้ามทางเชื่อม + ขึ้นชั้น3 = 3');
-  check(walkCost_(R('PSB2201', 40, 2, Y50), R('PSB1204', 40, 2, PS)) === 1,
-    'G2: ชั้น 2 ทั้งคู่ = ข้ามทางเชื่อมเฉย ๆ ไม่ต้องขึ้นลงบันได');
+  /* ชั้น 2 ทั้งคู่ = ไม่ต้องขึ้นลงบันได เหลือค่าข้ามทางเชื่อม 1
+     บวกระยะเดินตามระเบียงไปถึงปากทาง ซึ่งอยู่ที่ PSB1201 ฝั่งหนึ่ง PSB2204 อีกฝั่งหนึ่ง
+     PSB2201 ห่างปากทาง 3 บาน · PSB1204 ห่างปากทาง 3 บาน · 8 บาน = บันได 1 ชั้น */
+  check(walkCost_(R('PSB2201', 40, 2, Y50), R('PSB1204', 40, 2, PS)) === 1 + 3/8 + 3/8,
+    'G2: ชั้น 2 ทั้งคู่ = ข้ามทางเชื่อม + เดินไประเบียงถึงปากทางทั้งสองฝั่ง');
+
+  /* ── ปากทางเชื่อมอยู่ตรงไหนก็มีผล ──
+     เคยคิดว่าห้องชั้น 2 ทุกห้องใกล้ AUD50 เท่ากัน ทั้งที่ PSB1208 อยู่สุดระเบียง
+     ต้องเดินผ่านอีกเจ็ดบานกว่าจะถึงปากทางที่ PSB1201 */
+  {
+    const aud = R('AUD50', 150, 3, Y50);
+    const near = walkCost_(R('PSB1201', 50, 2, PS), aud);
+    const far  = walkCost_(R('PSB1208', 25, 2, PS), aud);
+    console.log('  PSB1201→AUD50 = ' + near + ' · PSB1208→AUD50 = ' + far);
+    check(near === 2, 'G2: ห้องตรงปากทางเชื่อม ไม่ต้องเดินตามระเบียงเพิ่ม (ได้ ' + near + ')');
+    check(far === 2 + 7/8, 'G2: ห้องสุดระเบียงเดินไกลกว่าเจ็ดบาน (ได้ ' + far + ')');
+    check(far > near, 'G2: ห้องสุดระเบียงต้องไกลกว่าห้องตรงปากทาง');
+  }
+  /* ห้องที่ไม่ได้อยู่ชั้นของทางเชื่อม ไม่คิดระยะระเบียงให้
+     เพราะต้องใช้บันได แล้วเราไม่รู้ว่าบันไดอยู่ตรงไหน — ไม่เดาดีกว่าเดาผิด */
+  check(walkCost_(R('PSB1312', 25, 3, PS), R('AUD50', 150, 3, Y50)) === 3,
+    'G2: ห้องคนละชั้นกับทางเชื่อม ไม่บวกระยะระเบียงที่เดาไม่ได้');
   check(walkCost_(R('X', 10, 1, 'ตึกไกล'), R('PSB1204', 40, 2, PS)) === Infinity,
     'G2: อาคารที่ไม่มีทางเชื่อม = เดินไม่ถึง');
   check(pickRooms_(120, [R('X1', 60, 1, 'ตึกไกล'), R('PSB1302', 60, 3, PS)]) === null,
@@ -796,8 +816,19 @@ console.log('\n── G2) ห้องที่แยกต้องเดิน
     });
     const reg = c => regRooms.find(r => r.Room_Code === c);
     const asRoom = c => ({ code: c, building: reg(c).Building, floor: reg(c).Floor });
-    check(walkCost_(asRoom('AUD50'), asRoom('PSB1204')) === 2,
-      'G2: ทะเบียนจริง — AUD50 (PSB2 ชั้น 3) → PSB1204 (PSB1 ชั้น 2) = ลงบันได 1 ชั้น + ข้ามทางเชื่อม');
+    // AUD50 อยู่ชั้น 3 จึงไม่บวกระยะระเบียง · PSB1204 ห่างปากทาง PSB1201 สามบาน
+    check(walkCost_(asRoom('AUD50'), asRoom('PSB1204')) === 2 + 3/8,
+      'G2: ทะเบียนจริง — AUD50 (PSB2 ช.3) → PSB1204 (PSB1 ช.2) = บันได 1 ชั้น + ทางเชื่อม + ระเบียง 3 บาน');
+    /* ปากทางเชื่อมที่เขียนไว้ต้องเป็นห้องที่มีอยู่จริงและอยู่บนชั้นของทางเชื่อม
+       ถ้าพิมพ์เลขผิด doorWalk_ จะเงียบ ๆ คืนระยะที่ไม่มีความหมาย */
+    BUILDING_LINKS_.forEach(L => {
+      [[L.a, L.doorA], [L.b, L.doorB]].forEach(([bld, door]) => {
+        const hit = regRooms.find(r => roomPos_({ code: r.Room_Code, sortKey: r.Sort_Key }) === door
+                                    && r.Building === bld);
+        check(!!hit && String(hit.Floor) === String(L.floor),
+          'G2: ปากทางเชื่อม ' + door + ' ของ ' + bld + ' เป็นห้องจริงบนชั้น ' + L.floor);
+      });
+    });
     check(walkCost_(asRoom('AUD50'), asRoom('PSB2204')) === 1,
       'G2: ทะเบียนจริง — AUD50 กับ PSB2204 อยู่อาคารเดียวกัน ต่างกันชั้นเดียว');
   }

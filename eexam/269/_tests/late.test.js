@@ -32,7 +32,7 @@ let code = '';
 code += grab(R('Schema.js'), ['const PERIOD_TIME = ', 'function quotaFor_',
   'function parseQuotaTiers_']);
 code += grab(R('Optimizer.js'), ['const OPT = {', 'function usableSeats_', 'function maxSeats_',
-  'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'function floorNum_', 'function walkCost_', 'function canTakeMoreToday_']);
+  'function seatSqueeze_', 'function pickRooms_', 'function roomPos_', 'function roomOrder_', 'const BUILDING_LINKS_', 'const DOORS_PER_FLOOR_', 'function doorWalk_', 'function floorNum_', 'function walkCost_', 'function canTakeMoreToday_']);
 code += grab(R('Swap.js'), ['function mins_', 'function dutyWindow_', 'function timeOverlap_']);
 code += grab(R('Optimize.js'), ['function isBlocked_', 'function roomFreeFor_']);
 code += grab(R('Rooms.js'), ['function slotsCovering_']);
