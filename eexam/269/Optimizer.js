@@ -264,9 +264,17 @@ function pickRooms_(students, rooms) {
 
   const avail = rooms.slice().filter(function (r) { return usableSeats_(r.seats) > 0; });
 
-  // 1) ห้องเดียวพอไหม — เลือกใบที่เหลือว่างน้อยสุด
+  /* 1) ห้องเดียวพอไหม — เลือกใบที่เหลือว่างน้อยสุด เสมอกันเอาชั้นต่ำก่อน
+     ชั้นมาทีหลังที่นั่ง ไม่ใช่มาก่อน ชั้น 1 มีห้องเดียวคือ PSB1101 ที่จุ 150 คน
+     ถ้าให้ชั้นนำหน้า ตอนที่มีนักศึกษาสิบกว่าคนจะคว้าห้องนั้นไปทั้งใบ
+     แล้วตอนใหญ่ ๆ ที่เหลือต้องขึ้นไปแยกห้องบนชั้น 3 แทน
+     เสมอกันจริงมีอยู่หลายคู่ 44 ที่นั่ง (1205/1206 ชั้น 2 กับ 1308/1309 ชั้น 3)
+     25 ที่นั่ง (1207/1208 กับ 1311/1312) และ 150 ที่นั่ง (PSB1101 ชั้น 1 กับ AUD50 ชั้น 3) */
   const single = avail.filter(function (r) { return usableSeats_(r.seats) >= need; })
-    .sort(function (a, b) { return usableSeats_(a.seats) - usableSeats_(b.seats); });
+    .sort(function (a, b) {
+      const d = usableSeats_(a.seats) - usableSeats_(b.seats);
+      return d !== 0 ? d : roomOrder_(a, b);     // roomOrder_ = ชั้นต่ำก่อน แล้วรหัสห้อง
+    });
   if (single.length) return [single[0]];
 
   /* 2) ต้องแยกห้อง — ห้องที่แยกต้องเดินถึงกันได้จริง
@@ -280,6 +288,7 @@ function pickRooms_(students, rooms) {
        3) เสมอกันอีก เอาชุดที่ห้องเรียงติดกันตามตำแหน่งจริง ไม่มีห้องอื่นคั่นกลาง
           (ชั้นเดียวกันก็ยังมีใกล้-ไกลตามทางเดิน ห้องถัดกันย่อมใกล้กว่าห้องหัวท้ายระเบียง)
        4) เสมอกันอีก เอาชุดที่เหลือที่นั่งว่างน้อยที่สุด
+       5) เสมอกันอีก เอาชุดที่อยู่ชั้นต่ำกว่า — คนไม่ต้องขึ้นบันไดถ้าไม่จำเป็น
      ห้องที่เดินไม่ถึงกันเลย (ต้องออกไปข้างนอก) ไม่จับคู่ให้เอง */
   const seatsOf = function (r) { return usableSeats_(r.seats); };
   const order = avail.slice().sort(roomOrder_);          // ตำแหน่งจริง: ชั้น → รหัส/Sort_Key
@@ -333,7 +342,10 @@ function pickRooms_(students, rooms) {
     if (a.spread !== b.spread) return a.spread < b.spread;
     if (a.gap !== b.gap) return a.gap < b.gap;
     if (a.waste !== b.waste) return a.waste < b.waste;
-    return roomOrder_(a.pick[0], b.pick[0]) < 0;   // กันผลแกว่งเมื่อเสมอกันหมด
+    /* เสมอกันหมด เอาชุดที่อยู่ชั้นต่ำกว่า — roomOrder_ เรียงชั้นก่อนรหัสห้อง
+       และ pick เรียงด้วย roomOrder_ มาแล้ว pick[0] จึงเป็นห้องชั้นต่ำสุดของชุด
+       ผลพลอยได้คือกันผลแกว่ง ชุดที่เสมอกันจะได้คำตอบเดิมทุกครั้งที่รัน */
+    return roomOrder_(a.pick[0], b.pick[0]) < 0;
   };
 
   /* ไล่ชุดห้องขนาด k ทั้งหมด (k เริ่มจากน้อยที่สุด) ตัดกิ่งด้วยที่นั่งที่เหลือ
