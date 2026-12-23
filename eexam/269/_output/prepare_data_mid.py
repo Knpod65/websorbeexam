@@ -287,7 +287,9 @@ for spec in ONLINE_SPEC['courses']:
     secs.sort(key=lambda r: r['sec'])
 
     # ผู้ช่วยต้องว่างทั้งวัน — กฎ 1 งาน/วัน เหมือนเวรสอบภาษาอังกฤษ
-    for who in set(pair.values()):
+    # เรียงชื่อก่อน เพื่อให้ลำดับบรรทัดในบันทึกวันไม่ว่างคงที่ทุกครั้งที่รัน
+    # (set ของ python สลับลำดับได้ตามการสุ่ม hash แม้คู่ที่จับได้จะเหมือนเดิม)
+    for who in sorted(set(pair.values())):
         em = mail.get(who)
         if not em:
             raise SystemExit('ผู้ช่วยคุม %s: หาอีเมลไม่เจอ' % who)
