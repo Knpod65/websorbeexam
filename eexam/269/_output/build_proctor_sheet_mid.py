@@ -71,7 +71,12 @@ for key, secs in D['rooms'].items():
     for s in secs:
         blocks.setdefault((date, time), []).append({
             'course': s['code'], 'sec': s['sec'], 'room': room, 'n': s['n'],
-            'teacher': teacher_short(s['teacher']) if s.get('facultyHere') else '',
+            # อาจารย์ยกเวรวิชาตนเองให้คนอื่น ต้องขึ้นชื่อคนที่ไปจริง พร้อมบอกว่าแทนใคร
+            # ใบนี้คือใบที่คนหน้างานใช้ตามตัว ถ้าเขียนชื่อคนที่ไม่ได้มาจะหากันไม่เจอ
+            'teacher': ('%s แทน %s' % (s['facultyStandIn'],
+                                       teacher_short(s.get('facultyGone') or s['teacher']))
+                        if s.get('facultyStandIn')
+                        else teacher_short(s['teacher']) if s.get('facultyHere') else ''),
             'selfRun': bool(s.get('selfRun')),
             # คนจ่ายข้อสอบที่อยู่คุมห้องนี้ต่อ ถือเป็นกรรมการคุมสอบของห้องด้วย
             # จึงต้องมีชื่อในช่องนี้ ไม่ใช่โผล่แต่ช่องคนจ่าย

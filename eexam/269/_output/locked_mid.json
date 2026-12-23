@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "locked_at": "2026-12-23T14:14:42",
+ "locked_at": "2026-12-23T17:15:55",
  "locked_by": "pungpoundpound@gmail.com",
  "note": [
   "ร่างทางการของรอบนี้ — ตรึงตอนผู้ดูแลกดล็อก ไม่คำนวณสดทีหลัง",
@@ -10,21 +10,21 @@
   "ล็อกใหม่ด้วย --relock เท่ากับคำนวณสแตคของรอบนี้ใหม่ทั้งชุด"
  ],
  "source": {
-  "opt_output_MID.json": "a1a83e70b23ab7a1a838eba43d0272891b96871b82338ae7f559cb0042ad47d6",
-  "web_data_mid.json": "86f6dad3462a2697dfe36077c24b4cc6afacf3499a3d2a3a7b5408b4b08e25dc",
+  "opt_output_MID.json": "11e59d08982d7baf23e659cdd021fcb9dd4b43686004aad86842420a0c232ad2",
+  "web_data_mid.json": "5566259d8b4c40e01475f87d9f7aeeebadc927de72ae2ee569b9ebc587db68df",
   "opt_input_MID.json": "1f198d2335f72be2c3c56a23f4f590f7723ee493b36c044c443c4608e1e8c20c",
   "admin_snapshot_mid.json": "8bed2bbb5266a6ccd6df3a9b1a00eae2774e31e32604434a2d10b388a80ae3b2"
  },
  "page": {
-  "_web_mid.html": "28c8c3decfcc49c2594f45a69a52cf1402dd9c237585d1ef5322f265a3264dd4"
+  "_web_mid.html": "97af04fd682cd2d8cd67b6b6e5379f63ddea5a1f81c2c7a16167ff492269268c"
  },
  "summary": {
   "duties": 152,
-  "staffDuties": 95,
-  "คุมสอบ": 68,
+  "staffDuties": 96,
+  "คุมสอบ": 69,
   "จ่ายข้อสอบ": 20,
   "เปิดห้อง": 7,
-  "อาจารย์คุมวิชาตนเอง": 57,
+  "อาจารย์คุมวิชาตนเอง": 56,
   "people": 32,
   "rooms": 66,
   "slots": 24
@@ -86,24 +86,6 @@
   },
   {
    "id": "DTY-2/2569-MID-000004",
-   "seq": 10,
-   "email": "sakawkawin.kan@cmu.ac.th",
-   "name": "สกาวกวิน",
-   "kind": "staff",
-   "date": "2027-01-18",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 1,
-   "role": "คุมสอบ",
-   "room": "PSB1205",
-   "zone": "PS",
-   "sectionKey": "2/2569-MID|128305|001|000",
-   "course": "128305",
-   "sec": "001"
-  },
-  {
-   "id": "DTY-2/2569-MID-000005",
    "seq": 14,
    "email": "wipawee.s@cmu.ac.th",
    "name": "ณัฏฐพัชร",
@@ -118,6 +100,24 @@
    "zone": "PS",
    "sectionKey": "2/2569-MID|128447|001|000",
    "course": "128447",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000005",
+   "seq": 10,
+   "email": "sakawkawin.kan@cmu.ac.th",
+   "name": "สกาวกวิน",
+   "kind": "staff",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "weekday": 1,
+   "role": "คุมสอบ",
+   "room": "PSB1302",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|128305|001|000",
+   "course": "128305",
    "sec": "001"
   },
   {
@@ -158,24 +158,6 @@
   },
   {
    "id": "DTY-2/2569-MID-000008",
-   "seq": 11,
-   "email": "reg:วรพงศ์ ตระการศิรินนท์",
-   "name": "วรพงศ์",
-   "kind": "faculty",
-   "date": "2027-01-18",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 1,
-   "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1205",
-   "zone": "PS",
-   "sectionKey": "2/2569-MID|128305|001|000",
-   "course": "128305",
-   "sec": "001"
-  },
-  {
-   "id": "DTY-2/2569-MID-000009",
    "seq": 15,
    "email": "reg:ฐิติวุฒิ บุญยวงศ์วิวัชร",
    "name": "ฐิติวุฒิ",
@@ -190,6 +172,24 @@
    "zone": "PS",
    "sectionKey": "2/2569-MID|128447|001|000",
    "course": "128447",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000009",
+   "seq": 11,
+   "email": "reg:วรพงศ์ ตระการศิรินนท์",
+   "name": "วรพงศ์",
+   "kind": "faculty",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "period": "P2",
+   "weekday": 1,
+   "role": "อาจารย์คุมวิชาตนเอง",
+   "room": "PSB1302",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|128305|001|000",
+   "course": "128305",
    "sec": "001"
   },
   {
@@ -1454,6 +1454,24 @@
   },
   {
    "id": "DTY-2/2569-MID-000080",
+   "seq": 91,
+   "email": "mathawee.m@cmu.ac.th",
+   "name": "มาธวี",
+   "kind": "staff",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 4,
+   "role": "คุมสอบ",
+   "room": "PSB1207",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|126347|001|000",
+   "course": "126347",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000081",
    "seq": 90,
    "email": "wipawee.s@cmu.ac.th",
    "name": "ณัฏฐพัชร",
@@ -1471,7 +1489,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000081",
+   "id": "DTY-2/2569-MID-000082",
    "seq": 92,
    "email": "kotchakarn.th@cmu.ac.th",
    "name": "กชกานต์",
@@ -1489,7 +1507,7 @@
    "sec": "004"
   },
   {
-   "id": "DTY-2/2569-MID-000082",
+   "id": "DTY-2/2569-MID-000083",
    "seq": 88,
    "email": "pitcha.k@cmu.ac.th",
    "name": "พิชชา",
@@ -1507,7 +1525,7 @@
    "sec": "006"
   },
   {
-   "id": "DTY-2/2569-MID-000083",
+   "id": "DTY-2/2569-MID-000084",
    "seq": 82,
    "email": "laddaporn.y@cmu.ac.th",
    "name": "ลัดดาภรณ์",
@@ -1525,7 +1543,7 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000084",
+   "id": "DTY-2/2569-MID-000085",
    "seq": 78,
    "email": "rungtiwa.p@cmu.ac.th",
    "name": "รุ่งทิวา",
@@ -1543,7 +1561,7 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000085",
+   "id": "DTY-2/2569-MID-000086",
    "seq": 81,
    "email": "reg:ศิรดา เขมานิฏฐาไท",
    "name": "ศิรดา",
@@ -1561,7 +1579,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000086",
+   "id": "DTY-2/2569-MID-000087",
    "seq": 85,
    "email": "reg:อัจฉรา บรรจงประเสริฐ",
    "name": "อัจฉรา",
@@ -1579,7 +1597,7 @@
    "sec": "005"
   },
   {
-   "id": "DTY-2/2569-MID-000087",
+   "id": "DTY-2/2569-MID-000088",
    "seq": 87,
    "email": "reg:lee kian cheng",
    "name": "LEE",
@@ -1595,24 +1613,6 @@
    "sectionKey": "2/2569-MID|126101|701|000",
    "course": "126101",
    "sec": "701"
-  },
-  {
-   "id": "DTY-2/2569-MID-000088",
-   "seq": 91,
-   "email": "reg:อัจฉรียา สายศิลป์",
-   "name": "อัจฉรียา",
-   "kind": "faculty",
-   "date": "2027-01-21",
-   "start": "15:30",
-   "end": "18:30",
-   "period": "P3",
-   "weekday": 4,
-   "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1207",
-   "zone": "PS",
-   "sectionKey": "2/2569-MID|126347|001|000",
-   "course": "126347",
-   "sec": "001"
   },
   {
    "id": "DTY-2/2569-MID-000089",
@@ -3672,13 +3672,13 @@
    "canProctor": true,
    "inDistPool": true,
    "stackBefore": 12,
-   "stackAfter": 15,
+   "stackAfter": 16,
    "distBefore": 5,
    "distAfter": 7,
-   "roundProctor": 1,
+   "roundProctor": 2,
    "roundDist": 2,
    "roundOpener": 0,
-   "roundTotal": 3,
+   "roundTotal": 4,
    "cells": {
     "before": [
      1,
@@ -3715,7 +3715,7 @@
      1,
      0,
      0,
-     0,
+     1,
      0,
      1,
      0,
@@ -4822,8 +4822,8 @@
    "min": 2.0,
    "max": 4.0,
    "median": 3.0,
-   "mean": 2.97,
-   "sd": 0.53,
+   "mean": 3.0,
+   "sd": 0.56,
    "n": 32
   },
   "สแตครวมก่อน": {
@@ -4838,8 +4838,8 @@
    "min": 8.0,
    "max": 21.0,
    "median": 14.0,
-   "mean": 14.31,
-   "sd": 2.58,
+   "mean": 14.34,
+   "sd": 2.59,
    "n": 32
   },
   "สแตคจ่ายก่อน (pool)": {
