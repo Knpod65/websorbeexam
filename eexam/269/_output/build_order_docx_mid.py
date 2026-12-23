@@ -34,7 +34,11 @@ TPL = sys.argv[1] if len(sys.argv) > 1 else \
       os.path.join(HERE, 'คำสั่งกรรมการคุมสอบรายบุคคล_ปลายภาค1-2569_ฉบับจัดทำ.docx')
 OUT = 'คำสั่งกรรมการคุมสอบรายบุคคล_กลางภาค2-2569.docx'
 
-out_ = json.load(open(os.path.join(HERE, 'opt_output_MID.json'), encoding='utf-8'))
+# หลังล็อกร่างแล้ว ใบคำสั่งต้องขึ้นชื่อคนที่ทำเวรจริง จึงอ่านตารางหลังแลกถ้ามี
+# (สแตคไม่เกี่ยวกับแฟ้มนี้ — อยู่ใน locked_mid.json ที่ไม่ขยับตามการแลก)
+_SRC = os.path.join(HERE, 'opt_output_MID.final.json')
+if not os.path.exists(_SRC): _SRC = os.path.join(HERE, 'opt_output_MID.json')
+out_ = json.load(open(_SRC, encoding='utf-8'))
 inp = json.load(open(os.path.join(HERE, 'opt_input_MID.json'), encoding='utf-8'))
 ALIAS = json.load(open(os.path.join(HERE, '../_data/name_aliases.json'), encoding='utf-8'))
 

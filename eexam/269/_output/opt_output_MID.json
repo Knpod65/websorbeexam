@@ -11,7 +11,7 @@
   "eng_2569_blocked_days": 13,
   "people_in_round": 32,
   "slots_without_distributor": [],
-  "generated": "2026-12-22T10:53:18",
+  "generated": "2026-12-23T13:45:47",
   "replanned_rooms": true
  },
  "online_courses": [
@@ -229,7 +229,7 @@
    "course": "127100",
    "sec": "801",
    "lab": "000",
-   "room": "PSB1206",
+   "room": "PSB1201",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -241,10 +241,26 @@
     "to": 660
    },
    "period": "P1",
-   "students": 42,
+   "students": 46,
    "idFrom": "",
    "idTo": "",
    "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
     {
      "id": "",
      "placeholder": true
@@ -419,8 +435,8 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 44,
-   "seatsUsable": 42,
+   "seatsMax": 50,
+   "seatsUsable": 48,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
@@ -444,26 +460,10 @@
     "to": 660
    },
    "period": "P1",
-   "students": 147,
+   "students": 143,
    "idFrom": "",
    "idTo": "",
    "seats": [
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
     {
      "id": "",
      "placeholder": true
@@ -3329,7 +3329,7 @@
    "course": "127318",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1201",
+   "room": "PSB1309",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -3341,10 +3341,209 @@
     "to": 900
    },
    "period": "P2",
-   "students": 47,
+   "students": 39,
    "idFrom": "",
    "idTo": "",
    "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    }
+   ],
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "hasRealIds": false,
+   "borrowed": false,
+   "squeeze": 0,
+   "seatsMax": 44,
+   "seatsUsable": 42,
+   "isExtra": false,
+   "extraKind": "",
+   "noDuty": false,
+   "noDist": false,
+   "staffNeeded": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|127318|001|000",
+   "course": "127318",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1310",
+   "zone": "PS",
+   "ownerFaculty": "",
+   "seq": 2,
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "window": {
+    "from": 720,
+    "to": 900
+   },
+   "period": "P2",
+   "students": 49,
+   "idFrom": "",
+   "idTo": "",
+   "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
     {
      "id": "",
      "placeholder": true
@@ -3539,212 +3738,13 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 50,
-   "seatsUsable": 48,
+   "seatsMax": 54,
+   "seatsUsable": 52,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
    "noDist": false,
    "staffNeeded": 1
-  },
-  {
-   "sectionKey": "2/2569-MID|127318|001|000",
-   "course": "127318",
-   "sec": "001",
-   "lab": "000",
-   "room": "PSB1205",
-   "zone": "PS",
-   "ownerFaculty": "",
-   "seq": 2,
-   "date": "2027-01-20",
-   "start": "12:00",
-   "end": "15:00",
-   "window": {
-    "from": 720,
-    "to": 900
-   },
-   "period": "P2",
-   "students": 41,
-   "idFrom": "",
-   "idTo": "",
-   "seats": [
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    }
-   ],
-   "hasFaculty": false,
-   "facultyEmail": "",
-   "hasRealIds": false,
-   "borrowed": false,
-   "squeeze": 0,
-   "seatsMax": 44,
-   "seatsUsable": 42,
-   "isExtra": false,
-   "extraKind": "",
-   "noDuty": false,
-   "noDist": false,
-   "staffNeeded": 2
   },
   {
    "sectionKey": "2/2569-MID|127314|001|000",
@@ -4110,7 +4110,7 @@
    "course": "127202",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1308",
+   "room": "PSB1301",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -4122,10 +4122,201 @@
     "to": 900
    },
    "period": "P2",
-   "students": 40,
+   "students": 32,
    "idFrom": "",
    "idTo": "",
    "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    }
+   ],
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "hasRealIds": false,
+   "borrowed": false,
+   "squeeze": 0,
+   "seatsMax": 42,
+   "seatsUsable": 40,
+   "isExtra": false,
+   "extraKind": "",
+   "noDuty": false,
+   "noDist": false,
+   "staffNeeded": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|127202|001|000",
+   "course": "127202",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1302",
+   "zone": "PS",
+   "ownerFaculty": "",
+   "seq": 2,
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "window": {
+    "from": 720,
+    "to": 900
+   },
+   "period": "P2",
+   "students": 47,
+   "idFrom": "",
+   "idTo": "",
+   "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
     {
      "id": "",
      "placeholder": true
@@ -4292,8 +4483,8 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 44,
-   "seatsUsable": 42,
+   "seatsMax": 60,
+   "seatsUsable": 58,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
@@ -4301,202 +4492,11 @@
    "staffNeeded": 1
   },
   {
-   "sectionKey": "2/2569-MID|127202|001|000",
-   "course": "127202",
-   "sec": "001",
-   "lab": "000",
-   "room": "PSB1309",
-   "zone": "PS",
-   "ownerFaculty": "",
-   "seq": 2,
-   "date": "2027-01-20",
-   "start": "12:00",
-   "end": "15:00",
-   "window": {
-    "from": 720,
-    "to": 900
-   },
-   "period": "P2",
-   "students": 39,
-   "idFrom": "",
-   "idTo": "",
-   "seats": [
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    }
-   ],
-   "hasFaculty": false,
-   "facultyEmail": "",
-   "hasRealIds": false,
-   "borrowed": false,
-   "squeeze": 0,
-   "seatsMax": 44,
-   "seatsUsable": 42,
-   "isExtra": false,
-   "extraKind": "",
-   "noDuty": false,
-   "noDist": false,
-   "staffNeeded": 2
-  },
-  {
    "sectionKey": "2/2569-MID|127205|001|000",
    "course": "127205",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1307",
+   "room": "PSB1201",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -4508,189 +4508,10 @@
     "to": 900
    },
    "period": "P2",
-   "students": 28,
+   "students": 41,
    "idFrom": "",
    "idTo": "",
    "seats": [
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    }
-   ],
-   "hasFaculty": false,
-   "facultyEmail": "",
-   "hasRealIds": false,
-   "borrowed": false,
-   "squeeze": 0,
-   "seatsMax": 32,
-   "seatsUsable": 30,
-   "isExtra": false,
-   "extraKind": "",
-   "noDuty": false,
-   "noDist": false,
-   "staffNeeded": 2
-  },
-  {
-   "sectionKey": "2/2569-MID|127205|001|000",
-   "course": "127205",
-   "sec": "001",
-   "lab": "000",
-   "room": "PSB1310",
-   "zone": "PS",
-   "ownerFaculty": "",
-   "seq": 2,
-   "date": "2027-01-20",
-   "start": "12:00",
-   "end": "15:00",
-   "window": {
-    "from": 720,
-    "to": 900
-   },
-   "period": "P2",
-   "students": 49,
-   "idFrom": "",
-   "idTo": "",
-   "seats": [
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
-    {
-     "id": "",
-     "placeholder": true
-    },
     {
      "id": "",
      "placeholder": true
@@ -4861,13 +4682,192 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 54,
-   "seatsUsable": 52,
+   "seatsMax": 50,
+   "seatsUsable": 48,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
    "noDist": false,
    "staffNeeded": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127205|001|000",
+   "course": "127205",
+   "sec": "001",
+   "lab": "000",
+   "room": "PSB1205",
+   "zone": "PS",
+   "ownerFaculty": "",
+   "seq": 2,
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "window": {
+    "from": 720,
+    "to": 900
+   },
+   "period": "P2",
+   "students": 36,
+   "idFrom": "",
+   "idTo": "",
+   "seats": [
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    },
+    {
+     "id": "",
+     "placeholder": true
+    }
+   ],
+   "hasFaculty": false,
+   "facultyEmail": "",
+   "hasRealIds": false,
+   "borrowed": false,
+   "squeeze": 0,
+   "seatsMax": 44,
+   "seatsUsable": 42,
+   "isExtra": false,
+   "extraKind": "",
+   "noDuty": false,
+   "noDist": false,
+   "staffNeeded": 2
   },
   {
    "sectionKey": "2/2569-MID|126102|001|000",
@@ -8114,7 +8114,7 @@
    "course": "128423",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1302",
+   "room": "PSB1308",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -8300,8 +8300,8 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 60,
-   "seatsUsable": 58,
+   "seatsMax": 44,
+   "seatsUsable": 42,
    "isExtra": false,
    "extraKind": "",
    "noDuty": false,
@@ -13450,7 +13450,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127318|001|000",
-   "room": "PSB1205",
+   "room": "PSB1309",
    "zone": "PS"
   },
   {
@@ -13462,7 +13462,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127318|001|000",
-   "room": "PSB1205",
+   "room": "PSB1309",
    "zone": "PS"
   },
   {
@@ -13474,7 +13474,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127202|001|000",
-   "room": "PSB1309",
+   "room": "PSB1301",
    "zone": "PS"
   },
   {
@@ -13486,7 +13486,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127202|001|000",
-   "room": "PSB1309",
+   "room": "PSB1301",
    "zone": "PS"
   },
   {
@@ -13498,7 +13498,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127205|001|000",
-   "room": "PSB1307",
+   "room": "PSB1205",
    "zone": "PS"
   },
   {
@@ -13510,7 +13510,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127205|001|000",
-   "room": "PSB1307",
+   "room": "PSB1205",
    "zone": "PS"
   },
   {
@@ -13522,7 +13522,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127318|001|000",
-   "room": "PSB1201",
+   "room": "PSB1310",
    "zone": "PS"
   },
   {
@@ -13534,7 +13534,7 @@
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|127318|001|000",
-   "room": "PSB1201",
+   "room": "PSB1310",
    "zone": "PS"
   },
   {
@@ -13546,7 +13546,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127202|001|000",
-   "room": "PSB1308",
+   "room": "PSB1302",
    "zone": "PS"
   },
   {
@@ -13558,7 +13558,7 @@
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|127202|001|000",
-   "room": "PSB1308",
+   "room": "PSB1302",
    "zone": "PS"
   },
   {
@@ -13570,7 +13570,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127205|001|000",
-   "room": "PSB1310",
+   "room": "PSB1201",
    "zone": "PS"
   },
   {
@@ -13582,7 +13582,7 @@
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|127205|001|000",
-   "room": "PSB1310",
+   "room": "PSB1201",
    "zone": "PS"
   },
   {
@@ -13594,7 +13594,7 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|128423|001|000",
-   "room": "PSB1302",
+   "room": "PSB1308",
    "zone": "PS"
   },
   {
@@ -13606,7 +13606,7 @@
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|128423|001|000",
-   "room": "PSB1302",
+   "room": "PSB1308",
    "zone": "PS"
   },
   {
@@ -14302,7 +14302,7 @@
    "weekday": 6,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127100|801|000",
-   "room": "PSB1206",
+   "room": "PSB1201",
    "zone": "PS"
   },
   {
@@ -14314,7 +14314,7 @@
    "weekday": 6,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127100|801|000",
-   "room": "PSB1206",
+   "room": "PSB1201",
    "zone": "PS"
   },
   {

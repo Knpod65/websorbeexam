@@ -11,7 +11,7 @@
   "eng_2569_blocked_days": 13,
   "people_in_round": 32,
   "slots_without_distributor": [],
-  "generated": "2026-12-22T10:53:18"
+  "generated": "2026-12-23T13:45:47"
  },
  "rooms": [
   {
@@ -1180,10 +1180,10 @@
   "sakawkawin.kan@cmu.ac.th|2027-01-20": [
    ""
   ],
-  "araya.fa@cmu.ac.th|2027-01-20": [
+  "sapanyu.wong@cmu.ac.th|2027-01-20": [
    ""
   ],
-  "sapanyu.wong@cmu.ac.th|2027-01-20": [
+  "araya.fa@cmu.ac.th|2027-01-20": [
    ""
   ]
  },
@@ -1322,15 +1322,15 @@
    "reason": "ช่วยอาจารย์คุมสอบออนไลน์ 140104 ช่วง 12:00-15:00"
   },
   {
-   "email": "araya.fa@cmu.ac.th",
-   "name": "อารยา",
+   "email": "sapanyu.wong@cmu.ac.th",
+   "name": "สัพพัญญู",
    "date": "2027-01-20",
    "period": "(ทั้งวัน)",
    "reason": "ช่วยอาจารย์คุมสอบออนไลน์ 140104 ช่วง 12:00-15:00"
   },
   {
-   "email": "sapanyu.wong@cmu.ac.th",
-   "name": "สัพพัญญู",
+   "email": "araya.fa@cmu.ac.th",
+   "name": "อารยา",
    "date": "2027-01-20",
    "period": "(ทั้งวัน)",
    "reason": "ช่วยอาจารย์คุมสอบออนไลน์ 140104 ช่วง 12:00-15:00"

@@ -24,6 +24,13 @@ OPTIMIZED = '--optimized' in sys.argv
 
 SRC = '/Users/kinompungpound/Downloads/สรุปตารางเวรคุมสอบกลางภาค_2-69_รวม_v3.xlsx'
 ROUND = '2/2569-MID'   # ข้อมูลจากแฟ้มสรุป v3 (มีสถานะคนใหม่ สแตคจ่ายข้อสอบ และสถิติรวม)
+# ── ร่างที่ล็อกแล้ว + ชั้นแลกเวร ──
+# หลังล็อกร่าง ตารางจริงอยู่ใน opt_output_MID.final.json (ร่างที่ล็อก + ใบยกเวร)
+# หน้าเว็บต้องขึ้นชื่อคนที่ทำเวรจริง ส่วนสแตคยังเป็นของเจ้าของเดิมตาม locked_mid.json
+# ซึ่งไม่ขยับตามการแลก — ตัวเลขสแตคในหน้านี้จึงอ่านจากทะเบียนคนเหมือนเดิม
+OPT_OUT = ('opt_output_MID.final.json'
+           if os.path.exists('opt_output_MID.final.json') else 'opt_output_MID.json')
+
 SNAP_SRC = 'admin_snapshot_mid.json'
 HAVE_SRC = os.path.exists(SRC)
 
@@ -62,7 +69,7 @@ else:
     _snap = json.load(io.open(SNAP_SRC, encoding='utf-8'))
     if _snap.get('round') != ROUND:
         raise SystemExit('สแน็ปช็อตเป็นของรอบ %s ไม่ใช่ %s' % (_snap.get('round'), ROUND))
-    _out0 = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
+    _out0 = json.load(io.open(OPT_OUT, encoding='utf-8'))
     if not (_out0.get('meta') or {}).get('replanned_rooms'):
         raise SystemExit(
             'ไม่พบแฟ้มสรุปของผู้ดูแล และผลการจัดร่างที่มีอยู่ยังเป็นผังห้องของผู้ดูแล\n'
@@ -195,15 +202,25 @@ for pp in people:
 
 
 # ── เวร ──
+# stackGot นับ "ใบที่นับสแตค" ต่อคน ซึ่งอิงเจ้าของตามร่างที่ล็อก ไม่ใช่คนที่ทำเวรจริง
 duties = []
-def add(name, date, time, period, role, room, code='', sec=''):
+stackGot = collections.Counter()
+def add(name, date, time, period, role, room, code='', sec='', swap=None, stackName=None):
+    # name = คนที่ทำเวรจริง (ขึ้นบนการ์ด) · stackName = คนที่นับสแตค (เจ้าของตามร่างที่ล็อก)
+    # สองค่านี้ต่างกันเฉพาะใบที่แลกกัน — การแลกไม่ย้ายตัวเลขสแตคไปไหน
     name = str(name).strip()
     if not name: return
     if name not in pid: raise SystemExit('ไม่รู้จักชื่อ: ' + name)
-    duties.append({'pid': pid[name], 'date': date, 'time': time, 'p': period,
-                   'role': role, 'room': room or None, 'count': 1,
-                   'course': code, 'sec': sec})
-    byname[name]['after'][cell(date, period)] += 1
+    row = {'pid': pid[name], 'date': date, 'time': time, 'p': period,
+           'role': role, 'room': room or None, 'count': 1,
+           'course': code, 'sec': sec}
+    # ใส่ช่องเพิ่มเฉพาะใบที่แลกจริง หน้าที่ยังไม่มีการแลกจะได้เหมือนเดิมทุกไบต์
+    if swap:
+        row['swapped'] = True
+        row['fromName'] = swap
+    duties.append(row)
+    byname[stackName or name]['after'][cell(date, period)] += 1
+    stackGot[(stackName or name, role)] += 1
 
 for r in proctor:
     for who in re.split(r'[,·]', str(r['ผู้คุมสอบ (พนักงาน)'] or '')):
@@ -563,12 +580,13 @@ if OPTIMIZED:
     if _pending:
         print('ย้ายห้องตามที่ผู้ดูแลสั่ง %d แถว' % len(_pending))
 
-    OUT = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
+    OUT = json.load(io.open(OPT_OUT, encoding='utf-8'))
     email2name = {}
     for em, c in byemail_src.items():
         email2name[em] = c
     ROLE = {'คุมสอบ': 'proctor', 'จ่ายข้อสอบ': 'dist'}
     duties.clear()
+    stackGot.clear()   # โหมดนี้ทิ้งเวรของผู้ดูแลทั้งชุด ตัวนับสแตคต้องล้างตามด้วย
     for q in people:
         q['after'] = [0] * 21
         q['roundProctor'] = q['roundDist'] = q['roundOpener'] = q['roundTotal'] = 0
@@ -581,8 +599,12 @@ if OPTIMIZED:
         # รหัสวิชา/ตอน อยู่ใน sectionKey = รอบ|รหัส|ตอน|แล็บ
         kk = str(d.get('sectionKey') or '').split('|')
         add(who, d['date'], d['start'] + '-' + d['end'], d['period'], ROLE[d['role']],
-            d.get('room'), kk[1] if len(kk) > 2 else '', kk[2] if len(kk) > 2 else '')
+            d.get('room'), kk[1] if len(kk) > 2 else '', kk[2] if len(kk) > 2 else '',
+            swap=d.get('fromName'),
+            stackName=email2name.get(d['fromEmail']) if d.get('fromEmail') else None)
     # เปิดห้องนับวันละ 1 ใบ ลงที่ช่วงแรกของวัน เหมือนโหมดผู้ดูแล
+    _opswap = {(x['date'], x['email']): x.get('fromName')
+               for x in OUT['duties'] if x['role'] == 'เปิดห้อง' and x.get('swapped')}
     for o in OUT['openers']:
         ems = o.get('emails') or ([o['email']] if o.get('email') else [])
         ps = sorted({str(x['ช่วง']) for x in place if str(x['วันที่']) == o['date']})
@@ -590,12 +612,16 @@ if OPTIMIZED:
             who = email2name.get(em)
             if not who:
                 raise SystemExit('ไม่รู้จักคนเปิดห้อง: ' + em)
-            add(who, o['date'], PERIOD_TIME.get((o['date'], ps[0]), ''), ps[0], 'opener', None)
+            _sw = _opswap.get((o['date'], em))
+            add(who, o['date'], PERIOD_TIME.get((o['date'], ps[0]), ''), ps[0], 'opener', None,
+                swap=_sw, stackName=_sw or None)
     for q in people:
         n = q['name']
-        q['roundProctor'] = sum(1 for d in duties if d['pid'] == q['id'] and d['role'] == 'proctor')
-        q['roundDist'] = sum(1 for d in duties if d['pid'] == q['id'] and d['role'] == 'dist')
-        q['roundOpener'] = sum(1 for d in duties if d['pid'] == q['id'] and d['role'] == 'opener')
+        # ⛔ นับจาก stackGot (เจ้าของตามร่างที่ล็อก) ไม่ใช่จาก duties ที่เป็นคนทำจริง
+        #    ไม่งั้นคนรับแลกจะสแตคเพิ่ม และคนยกออกจะสแตคลด ซึ่งผิดกติกาของรอบนี้
+        q['roundProctor'] = stackGot[(n, 'proctor')]
+        q['roundDist'] = stackGot[(n, 'dist')]
+        q['roundOpener'] = stackGot[(n, 'opener')]
         q['roundTotal'] = q['roundProctor'] + q['roundDist'] + q['roundOpener']
         q['stackAfter'] = (q['stackBefore'] or 0) + q['roundTotal']
         q['distAfter'] = (q['distBefore'] or 0) + q['roundDist'] \
@@ -741,7 +767,8 @@ DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'cellHistory': True,
         'summary': {'rooms': len(rooms), 'slots': len(slots), 'duties': len(duties),
                     'counted': len(duties), 'cap': 3,
-                    'swaps': 0, 'added': 0, 'ext': 0},
+                    'swaps': sum(1 for d in duties if d.get('swapped')),
+                    'added': 0, 'ext': 0},
         'addedSections': [], 'days': days, 'slots': slots,
         'stackCols': ['จ.-P1','จ.-P2','จ.-P3','อ.-P1','อ.-P2','อ.-P3','พ.-P1','พ.-P2','พ.-P3',
                       'พฤ.-P1','พฤ.-P2','พฤ.-P3','ศ.-P1','ศ.-P2','ศ.-P3','ส.-P1','ส.-P2','ส.-P3',
@@ -750,15 +777,39 @@ DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'duties': duties, 'rooms': rooms,
         'problems': [n for n in notes if n.startswith('ไม่รวม')] + merged_notes + OPEN_CLASH,
         'roomBldg': {}, 'distBldg': {}, 'unavail': unavail,
-        'swaps': [], 'clash': [], 'extRooms': [],
+        'swaps': [{'name': pname[d['pid']], 'from': d['fromName'], 'date': d['date'],
+                   'time': d['time'], 'role': d['role']}
+                  for d in duties if d.get('swapped')],
+        'clash': [], 'extRooms': [],
         'engDuties': eng_duties, 'engClash': eng_clash,
         'notices': merged_notes + OPEN_CLASH, 'assumptions': notes + merged_notes,
         'teamStats': teamStats, 'teacherFrom': REG_TERM}
 json.dump(DATA, open('web_data_mid.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
+# ── ตรวจกับร่างที่ล็อกไว้ ──
+# ถ้ารอบนี้ล็อกแล้ว ตัวเลขสแตคบนหน้าเว็บต้องเท่ากับที่ตรึงไว้ทุกช่อง ไม่ว่าจะแลกกันไปกี่ใบ
+if os.path.exists('locked_mid.json'):
+    _L = json.load(io.open('locked_mid.json', encoding='utf-8'))
+    if _L['round'] == ROUND:
+        _bn = {p['name']: p for p in people}
+        _off = []
+        for _s in _L['stack']:
+            _p = _bn.get(_s['name'])
+            if not _p:
+                _off.append('%s: ไม่มีในหน้าเว็บ' % _s['name']); continue
+            for _f in ('roundProctor', 'roundDist', 'roundOpener', 'roundTotal', 'stackAfter'):
+                if (_p[_f] or 0) != (_s[_f] or 0):
+                    _off.append('%s %s: ล็อกไว้ %s ≠ หน้าเว็บ %s' % (_s['name'], _f, _s[_f], _p[_f]))
+            if _p['after'] != _s['cells']['after']:
+                _off.append('%s: ช่องสแตครายวัน-ช่วงไม่ตรงกับที่ล็อก' % _s['name'])
+        if _off:
+            raise SystemExit('สแตคบนหน้าเว็บไม่ตรงกับร่างที่ล็อก — การแลกเวรต้องไม่ขยับสแตค:\n  '
+                             + '\n  '.join(_off))
+        print('สแตคตรงกับร่างที่ล็อกเมื่อ %s ทุกช่อง (%d คน)' % (_L['locked_at'], len(_L['stack'])))
+
 # ── ตรวจกับหน้า "ภาระรายคน" ──
 got = collections.Counter()
-for d in duties: got[(d['pid'], d['role'])] += 1
+for (n_, role_), v in stackGot.items(): got[(pid[n_], role_)] = v
 bad = []
 for r in load:
     n = str(r['ชื่อ']).strip()
