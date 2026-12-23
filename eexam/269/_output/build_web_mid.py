@@ -8,6 +8,10 @@
 ⚠️ ไฟล์สรุปมีสแตคสะสมเป็น "ยอดรวมต่อคน" เท่านั้น ไม่มีรายละเอียดรายวัน–ช่วง
    สแตคสะสมรายช่องมาจาก _data/stack_all_rounds.xlsx ชีต "รวมทุกรอบ" ของผู้ดูแล
    ตรวจทุกคนว่าผลรวม 21 ช่องเท่ากับคอลัมน์รวม และเท่ากับสแตครวมก่อนในหน้าภาระรายคน
+
+ถ้าแฟ้มสรุปไม่อยู่ในเครื่อง โหมด --optimized ยังทำงานได้ โดยอ่านผังห้องและวันเวลา
+จาก opt_output_MID.json ตรง ๆ และอ่านทะเบียนคนจากสแน็ปช็อต admin_snapshot_mid.json
+ซึ่งสคริปต์นี้เขียนทับให้เองทุกครั้งที่ยังอ่านแฟ้มจริงได้ — ดูหัวข้อ "แฟ้มของผู้ดูแลหายไป"
 """
 import openpyxl, json, collections, datetime, re, csv, io, os, sys
 
@@ -15,23 +19,78 @@ import openpyxl, json, collections, datetime, re, csv, io, os, sys
 #   รอบแรก  python3 build_web_mid.py            → หน้าเว็บตามที่ผู้ดูแลจัดเอง + เขียน mid_room_plan.json
 #   รอบสอง  python3 build_web_mid.py --optimized → หน้าเว็บจากผลของ optimizer (opt_output_MID.json)
 # ต้องรันรอบแรกก่อนเสมอ เพราะ optimizer ใช้ผังห้องจากรอบแรก
+# แล้วรัน inject_web_data_mid.py ต่อ เพื่อวางข้อมูลลงในบรรทัด const DATA ของหน้าเว็บ
 OPTIMIZED = '--optimized' in sys.argv
 
 SRC = '/Users/kinompungpound/Downloads/สรุปตารางเวรคุมสอบกลางภาค_2-69_รวม_v3.xlsx'
 ROUND = '2/2569-MID'   # ข้อมูลจากแฟ้มสรุป v3 (มีสถานะคนใหม่ สแตคจ่ายข้อสอบ และสถิติรวม)
-wb = openpyxl.load_workbook(SRC, data_only=True)
+SNAP_SRC = 'admin_snapshot_mid.json'
+HAVE_SRC = os.path.exists(SRC)
 
-def rows(t):
-    ws = wb[t]; it = ws.iter_rows(values_only=True)
-    head = [str(x).strip() if x is not None else '' for x in next(it)]
-    return [dict(zip(head, r)) for r in it if any(x is not None for x in r)]
+# ── แฟ้มของผู้ดูแลหายไป ──
+# สิ่งที่ต้องใช้จากแฟ้มนั้นมีสามอย่าง: ทะเบียนคน (ชื่อ · สแตคก่อน · คนใหม่ · กลุ่มจ่ายข้อสอบ)
+# หน้าสมมติฐาน และบันทึกการรวมห้อง ทั้งสามอย่างไม่เปลี่ยนตามการจัดร่าง จึงเก็บสแน็ปช็อตไว้
+# ส่วนผังห้อง วันเวลา และใครได้เวรไหน อ่านจาก opt_output_MID.json ได้ครบอยู่แล้ว
+#
+# ⚠️ โหมดแรก (ไม่ใส่ --optimized) ยังต้องใช้แฟ้มจริงเสมอ เพราะโหมดนั้นคือการอ่าน
+#    "ผังที่ผู้ดูแลจัดมาเอง" เพื่อส่งให้ตัวจัดร่าง ไม่มีอะไรในเครื่องแทนผังนั้นได้
+#    ถ้ายอมให้รันต่อ มันจะเขียน mid_room_plan.json เปล่า ๆ ทับของเดิมเงียบ ๆ
+if HAVE_SRC:
+    wb = openpyxl.load_workbook(SRC, data_only=True)
 
-place   = rows('จัดห้อง (ตามตอน)')
-proctor = rows('ผู้คุมสอบ (ตามห้อง)')
-dist    = rows('จ่ายข้อสอบ')
-opener  = rows('เปิดห้อง')
-load    = rows('ภาระรายคน')
-notes   = [c[0].value for c in wb['สมมติฐานและการตรวจ'].iter_rows() if c[0].value]
+    def rows(t):
+        ws = wb[t]; it = ws.iter_rows(values_only=True)
+        head = [str(x).strip() if x is not None else '' for x in next(it)]
+        return [dict(zip(head, r)) for r in it if any(x is not None for x in r)]
+
+    place   = rows('จัดห้อง (ตามตอน)')
+    proctor = rows('ผู้คุมสอบ (ตามห้อง)')
+    dist    = rows('จ่ายข้อสอบ')
+    opener  = rows('เปิดห้อง')
+    load    = rows('ภาระรายคน')
+    notes   = [c[0].value for c in wb['สมมติฐานและการตรวจ'].iter_rows() if c[0].value]
+    snap_merged = None
+else:
+    if not OPTIMIZED:
+        raise SystemExit(
+            'ไม่พบแฟ้มสรุปของผู้ดูแล: %s\n'
+            'โหมดแรกอ่านผังห้องที่ผู้ดูแลจัดมาเอง จึงต้องมีแฟ้มนั้น ไม่มีอะไรแทนได้\n'
+            'ถ้าจะสร้างหน้าเว็บจากผลการจัดร่างที่มีอยู่แล้ว ใส่ --optimized' % SRC)
+    if not os.path.exists(SNAP_SRC):
+        raise SystemExit('ไม่พบทั้งแฟ้มสรุปของผู้ดูแลและสแน็ปช็อต %s — '
+                         'สร้างสแน็ปช็อตด้วย seed_admin_snapshot_mid.py ก่อน' % SNAP_SRC)
+    _snap = json.load(io.open(SNAP_SRC, encoding='utf-8'))
+    if _snap.get('round') != ROUND:
+        raise SystemExit('สแน็ปช็อตเป็นของรอบ %s ไม่ใช่ %s' % (_snap.get('round'), ROUND))
+    _out0 = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
+    if not (_out0.get('meta') or {}).get('replanned_rooms'):
+        raise SystemExit(
+            'ไม่พบแฟ้มสรุปของผู้ดูแล และผลการจัดร่างที่มีอยู่ยังเป็นผังห้องของผู้ดูแล\n'
+            'โหมดนั้นต้องเทียบการ์ดทีละห้องกับแฟ้มจริง จึงขาดแฟ้มไม่ได้\n'
+            'ทางออก: จัดห้องใหม่ด้วย --replan-rooms หรือหาแฟ้มสรุปกลับมา')
+    # ผังห้องและวันเวลาสร้างจากผลการจัดร่าง ให้มีคอลัมน์เท่าที่โค้ดข้างล่างใช้จริง
+    # อาคารมาจากทะเบียนห้อง ไม่ใช่จากแฟ้มสรุป (ทะเบียนเป็นแหล่งเดียวกับที่ตัวจัดร่างใช้)
+    _BLDG0 = {r['Room_Code']: (r.get('Building') or '')
+              for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig'))}
+    # ช่วงตัดสินจากเวลาเริ่มสอบอย่างเดียว ตามกติกาเดิมของรอบนี้
+    # แถวที่นั่ง on-site ของวิชาออนไลน์ไม่มีช่อง period ติดมา จึงคิดเองจากเวลาเริ่ม
+    def _per(a):
+        return a.get('period') or ('P1' if a['start'] < '12:00'
+                                   else 'P2' if a['start'] < '15:30' else 'P3')
+    place = [{'วันที่': a['date'], 'เวลา': a['start'] + '-' + a['end'],
+              'ช่วง': _per(a), 'ห้อง': a['room'],
+              'อาคาร': _BLDG0.get(a['room'], ''),
+              'รหัสวิชา': a['course'], 'ตอน': a['sec'],
+              'นศ.ในห้อง': a.get('students') or 0, '% ใช้ที่นั่ง': 0}
+             for a in _out0['allocations']]
+    # เวรทุกใบถูกสร้างใหม่จากผลการจัดร่างในบล็อก --optimized อยู่แล้ว
+    # สามชีตนี้จึงไม่ต้องมี ปล่อยว่างไว้ ลูปที่วนมันกลายเป็นไม่ทำอะไร
+    proctor, dist, opener = [], [], []
+    load = _snap['load']
+    notes = _snap['notes']
+    snap_merged = _snap['merged_notes']
+    print('⚠️ ไม่มีแฟ้มสรุปของผู้ดูแล — ใช้ทะเบียนคนจาก %s และผังห้องจาก opt_output_MID.json'
+          % SNAP_SRC)
 
 STACK_IDX = [1, 2, 3, 4, 5, 6, 7]                 # จันทร์→อาทิตย์
 def cell(date, period):
@@ -184,10 +243,12 @@ REG_TERM, REG_SEC = REG['term'], REG['sections']
 need_ask = []
 
 # ── ห้องสอบ ──
+# การ์ดชุดนี้เป็นผังของผู้ดูแล โหมด --optimized --replan-rooms ทิ้งทั้งชุดแล้วสร้างใหม่
+# จาก opt_output_MID.json จึงไม่ต้องสร้างเมื่อไม่มีแฟ้มสรุป (ชีตต้นทางก็ไม่มีให้อ่าน)
 rooms = collections.defaultdict(list)
 need = {(str(r['วันที่']), str(r['เวลา']), r['ห้อง'], str(r['รหัสวิชา']), str(r['ตอน'])): r
         for r in proctor}
-for r in place:
+for r in (place if HAVE_SRC else []):
     k = '%s|%s|%s' % (str(r['วันที่']), str(r['เวลา']), r['ห้อง'])
     pr = need.get((str(r['วันที่']), str(r['เวลา']), r['ห้อง'], str(r['รหัสวิชา']), str(r['ตอน'])), {})
     code, sec = str(r['รหัสวิชา']), str(r['ตอน']).zfill(3)
@@ -248,8 +309,10 @@ MERGE = [
 ]
 def quota(n):
     return 1 if n <= 10 else 2 if n <= 70 else 3 if n <= 150 else 4
-merged_notes = []
-for m in MERGE:
+# ไม่มีแฟ้มสรุป = ไม่มีผังเดิมให้รวม บันทึกการรวมห้องจึงมาจากสแน็ปช็อต
+# (ตัวจัดร่างรวมห้องเองด้วยกติกาเดียวกัน การ์ดของมันมีช่อง merged ของตัวเองอยู่แล้ว)
+merged_notes = [] if HAVE_SRC else list(snap_merged)
+for m in (MERGE if HAVE_SRC else []):
     keys = ['%s|%s|%s' % (m['date'], m['time'], r) for r in m['rooms']]
     group = [c for k in keys for c in rooms.get(k, [])]
     if not group: raise SystemExit('รวมห้องไม่สำเร็จ ไม่พบ: ' + ', '.join(keys))
@@ -443,6 +506,16 @@ if OPTIMIZED:
                                if len(subs) > 1 else ''),
                     'key': '%s/%s' % (code, sec),
                 })
+        # ตอนที่มีอาจารย์หลายคนและยังไม่ยืนยัน ต้องเก็บจากการ์ดชุดใหม่
+        # (ชุดเดิมมาจากชีตของผู้ดูแล ซึ่งถูกทิ้งไปทั้งชุดแล้ว)
+        need_ask = []
+        for _k, _cs in rooms.items():
+            _d, _t, _rm = _k.split('|')
+            for _c in _cs:
+                if _c['teacherOptions'] and (_c['code'], str(_c['sec']).zfill(3)) \
+                        not in [x[0] for x in need_ask]:
+                    need_ask.append([(_c['code'], str(_c['sec']).zfill(3)), _d, _t, _rm,
+                                     _c['name'], _c['teacherOptions']])
         print('ผังห้องจากตัวจัดร่าง: ห้อง-ตอน %d · ห้องที่ใช้ %d'
               % (len(OUT_PEEK['allocations']),
                  len({a['room'] for a in OUT_PEEK['allocations']})))
@@ -648,6 +721,21 @@ OPEN_CLASH = ['23 ม.ค. เช้า: อ.พรชนก เรืองว�
               'ห้อง PSB1207 (127100/701) จึงไม่มีอาจารย์ ใช้พนักงานเต็มโควตา 2 คน คือ '
               + _psb1207]
 
+# ── เก็บสิ่งที่มาจากแฟ้มของผู้ดูแลไว้ใช้วันที่แฟ้มไม่อยู่ ──
+# เขียนทับทุกครั้งที่ยังอ่านแฟ้มจริงได้ เก็บเฉพาะสามอย่างที่สร้างจากที่อื่นไม่ได้
+# ตัวเลขเวรรอบนี้ในทะเบียนคนเป็นของผู้ดูแล ไม่ใช่ของตัวจัดร่าง — load ไม่เคยถูกแก้
+if HAVE_SRC:
+    _COLS = ['ชื่อ', 'สถานะ', 'คุมสอบ', 'จ่ายข้อสอบ', 'เปิดห้อง', 'รวมเวรรอบนี้',
+             'สแตครวมก่อน', 'สแตครวมหลัง', 'สแตคจ่ายข้อสอบก่อน (3 รอบ)',
+             'สแตคจ่ายข้อสอบหลัง', 'เพิ่ม']
+    _snap_load = [{c: r.get(c) for c in _COLS} for r in load]
+    _snap_load += [dict({c: None for c in _COLS}, **{'ชื่อ': n}) for n in teamStats]
+    json.dump({'round': ROUND,
+               'source': 'อ่านจาก %s เมื่อ %s' % (os.path.basename(SRC),
+                                                   datetime.date.today().isoformat()),
+               'load': _snap_load, 'notes': notes, 'merged_notes': merged_notes},
+              io.open(SNAP_SRC, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
 refresh_team_stats()
 DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'cellHistory': True,
@@ -686,6 +774,7 @@ print('ชื่อวิชา %d/%d ตอน · อาจารย์คน�
 for k, d, t, rm, ti, ls in need_ask:
     print('   %s/%s  %s %s %-8s %s → %s' % (k[0], k[1], d, t, rm, ti[:34], ' · '.join(ls)))
 print('คน %d · เวร %d · ห้อง %d · ช่วงสอบ %d · วัน %d'
-      % (len(people), len(duties), len(place), len(slots), len(opener)))
+      % (len(people), len(duties), len(place), len(slots),
+         len({s['date'] for s in slots})))
 if OPTIMIZED: bad = []        # โหมด optimizer ตั้งใจให้ต่างจากแฟ้ม จึงไม่เทียบ
 print('ตรงกับหน้าภาระรายคน' if not bad else 'ไม่ตรง:\n  ' + '\n  '.join(bad))
