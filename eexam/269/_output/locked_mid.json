@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "locked_at": "2026-12-23T17:15:55",
+ "locked_at": "2026-12-23T17:27:56",
  "locked_by": "pungpoundpound@gmail.com",
  "note": [
   "ร่างทางการของรอบนี้ — ตรึงตอนผู้ดูแลกดล็อก ไม่คำนวณสดทีหลัง",
@@ -10,13 +10,13 @@
   "ล็อกใหม่ด้วย --relock เท่ากับคำนวณสแตคของรอบนี้ใหม่ทั้งชุด"
  ],
  "source": {
-  "opt_output_MID.json": "11e59d08982d7baf23e659cdd021fcb9dd4b43686004aad86842420a0c232ad2",
-  "web_data_mid.json": "5566259d8b4c40e01475f87d9f7aeeebadc927de72ae2ee569b9ebc587db68df",
+  "opt_output_MID.json": "bdd5792c4709e78a151496962f6b98568915ab95a8b3a49dbeaf25e3b94e17ac",
+  "web_data_mid.json": "9efaa6d0930b29bb7029a6e1ef76abd55b041f67b2095d074ab941120a91d743",
   "opt_input_MID.json": "1f198d2335f72be2c3c56a23f4f590f7723ee493b36c044c443c4608e1e8c20c",
   "admin_snapshot_mid.json": "8bed2bbb5266a6ccd6df3a9b1a00eae2774e31e32604434a2d10b388a80ae3b2"
  },
  "page": {
-  "_web_mid.html": "97af04fd682cd2d8cd67b6b6e5379f63ddea5a1f81c2c7a16167ff492269268c"
+  "_web_mid.html": "72834053b266493f6da7d89a77850b44b8f8c9131d39d2e6a620441eb1899890"
  },
  "summary": {
   "duties": 152,
@@ -60,7 +60,7 @@
    "period": "P1",
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1204",
+   "room": "PSB1301",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126326|001|000+2/2569-MID|126326|701|000",
    "course": "126326",
