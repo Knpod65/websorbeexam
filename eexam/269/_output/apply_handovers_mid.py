@@ -94,8 +94,67 @@ for h in list(pending):
         waiting.append(h)
         pending.remove(h)
 
+# ── สลับหน้าที่กันในช่วงเดียวกัน ──
+# การยกทางเดียวทำไม่ได้ เพราะตอนตรวจทีละใบ อีกฝ่ายยังถือเวรเดิมอยู่ จึงชนกันเองเสมอ
+# คู่ที่อ้าง Swap_With หากันจึงต้องย้ายพร้อมกันทีเดียว แล้วค่อยตรวจว่าปลายทางถูกต้อง
+# ต้องลองใหม่ทุกรอบของการยกทอด เพราะเจ้าของใบอาจเพิ่งเปลี่ยนมือในรอบก่อนหน้า
+# สแตคไม่ขยับอยู่แล้ว เพราะนับจากเจ้าของตามร่างที่ล็อก ไม่ใช่เจ้าของหลังแลก
+swapped_pairs = []
+
+def try_swaps():
+    by_did = {d['id']: d for d in duties}
+    n = 0
+    for h in list(pending):
+        other_id = h.get('Swap_With')
+        if not other_id or h not in pending:
+            continue
+        mate = next((x for x in pending if x.get('Duty_ID') == other_id
+                     and x.get('Swap_With') == h.get('Duty_ID')), None)
+        if not mate:
+            continue
+        dA, dB = by_did.get(h['Duty_ID']), by_did.get(other_id)
+        if not dA or not dB:
+            continue
+        aFrm, _ = find_email(h, 'From_Email', 'From_Name')
+        aTo, _ = find_email(h, 'To_Email', 'To_Name')
+        bFrm, _ = find_email(mate, 'From_Email', 'From_Name')
+        bTo, _ = find_email(mate, 'To_Email', 'To_Name')
+        if not (aFrm and aTo and bFrm and bTo):
+            continue
+        if (dA['date'], dA['period']) != (dB['date'], dB['period']):
+            continue
+        if dA['owner'] != aFrm or dB['owner'] != bFrm:
+            continue          # ทอดก่อนหน้ายังไม่ลง รอบถัดไปค่อยลองใหม่
+        if aTo != bFrm or bTo != aFrm:
+            continue
+        ok = True
+        for d, to in ((dA, aTo), (dB, bTo)):
+            st = STACK.get(to)
+            if d['role'] == 'คุมสอบ' and st and not st['canProctor']:
+                ok = False
+            if d['role'] == 'จ่ายข้อสอบ' and st and not st['inDistPool'] \
+               and not h.get('Allow_Outside_Pool'):
+                ok = False
+        if not ok:
+            continue          # ปล่อยให้วนรอบปกติปฏิเสธพร้อมเหตุผลที่อ่านออก
+        for d, to in ((dA, aTo), (dB, bTo)):
+            # ต้องอ้างเจ้าของ "ตามร่างที่ล็อก" ไม่ใช่คนที่ถืออยู่ระหว่างทาง
+            # เพราะสแตคถูกนับเข้าที่ fromEmail ถ้าชี้ผิด สแตคจะย้ายไปอยู่กับคนกลาง
+            d['fromEmail'] = d['email']
+            d['fromName'] = NAME.get(d['email'], '')
+            d['owner'] = to
+            d['swapped'] = True
+        applied.append((h, dA))
+        applied.append((mate, dB))
+        swapped_pairs.append((h, mate))
+        pending.remove(h)
+        pending.remove(mate)
+        n += 1
+    return n
+
 # ยกต่อกันเป็นทอด ๆ: ใบที่สองหาเวรไม่เจอถ้าทำรอบเดียว จึงวนจนกว่าจะไม่มีอะไรขยับ
 for _ in range(6):
+    try_swaps()
     again = []
     for h in pending:
         frm, why = find_email(h, 'From_Email', 'From_Name')
