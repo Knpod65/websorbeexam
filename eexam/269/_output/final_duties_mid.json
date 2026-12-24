@@ -1,14 +1,14 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-24T14:57:07",
- "lockedAt": "2026-12-24T13:42:05",
+ "generated": "2026-12-24T15:36:20",
+ "lockedAt": "2026-12-24T14:57:14",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
   "email = เจ้าของตามร่างที่ล็อก (ตัวนับสแตค) · owner = คนที่ทำเวรจริง"
  ],
  "summary": {
   "duties": 156,
-  "swapped": 26,
+  "swapped": 29,
   "waiting": 0,
   "refused": 0,
   "roomMoves": 0
@@ -273,10 +273,10 @@
    "sectionKey": "2/2569-MID|126428|001|000",
    "course": "126428",
    "sec": "001",
-   "owner": "kotchakarn.th@cmu.ac.th",
-   "swapped": false,
-   "fromEmail": "",
-   "fromName": ""
+   "owner": "sakawkawin.kan@cmu.ac.th",
+   "swapped": true,
+   "fromEmail": "kotchakarn.th@cmu.ac.th",
+   "fromName": "กชกานต์"
   },
   {
    "id": "DTY-2/2569-MID-000013",
@@ -2957,10 +2957,10 @@
    "sectionKey": "2/2569-MID|126452|001|000",
    "course": "126452",
    "sec": "001",
-   "owner": "pitcharee.l@cmu.ac.th",
-   "swapped": false,
-   "fromEmail": "",
-   "fromName": ""
+   "owner": "sakawkawin.kan@cmu.ac.th",
+   "swapped": true,
+   "fromEmail": "pitcharee.l@cmu.ac.th",
+   "fromName": "พิชชารีย์"
   },
   {
    "id": "DTY-2/2569-MID-000135",
@@ -3331,10 +3331,10 @@
    "sectionKey": "2/2569-MID|126441|001|000",
    "course": "126441",
    "sec": "001",
-   "owner": "supheerutai.b@cmu.ac.th",
-   "swapped": false,
-   "fromEmail": "",
-   "fromName": ""
+   "owner": "sakawkawin.kan@cmu.ac.th",
+   "swapped": true,
+   "fromEmail": "supheerutai.b@cmu.ac.th",
+   "fromName": "สุภีฤทัย"
   },
   {
    "id": "DTY-2/2569-MID-000152",
