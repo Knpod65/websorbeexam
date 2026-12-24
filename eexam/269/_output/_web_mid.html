@@ -107,6 +107,7 @@ h2{font-size:19px;font-weight:600}
 .swk{display:inline-block;width:11px;height:11px;border-left:2px solid var(--ink);margin-right:5px;vertical-align:-1px;opacity:.8}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .sw.proctor{background:var(--proctor)}.sw.dist{background:var(--dist)}.sw.opener{background:var(--opener)}
+.sw.eng{background:var(--eng)}
 .sw.none{background:var(--empty);border:1px dashed var(--line)}
 .sw.unav{background:repeating-linear-gradient(135deg,var(--ink-3) 0 1.5px,transparent 1.5px 5px)}
 
@@ -124,6 +125,7 @@ h2{font-size:19px;font-weight:600}
 .cell.we.noexam{background:var(--weekend);border-color:transparent}
 .cell .bar{flex:1;border-radius:3px;display:flex;align-items:center;justify-content:center;min-height:0;line-height:1}
 .cell .bar.proctor{background:var(--proctor)}.cell .bar.dist{background:var(--dist)}.cell .bar.opener{background:var(--opener)}
+.cell .bar.eng{background:var(--eng)}
 .cell.heat{color:var(--ink);font-family:var(--font-display);font-size:15px;align-items:center}
 .cell.unav::after{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink-3) 55%,transparent) 0 1.5px,transparent 1.5px 6px);pointer-events:none}
 .cell[data-tip]{cursor:help}
@@ -466,7 +468,7 @@ const L = {
     monFull:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
     per:{P1:'เช้า',P2:'บ่าย',P3:'เย็น'},
     role:{proctor:'คุมสอบ',dist:'จ่ายข้อสอบ',opener:'เปิดห้อง',own:'คุมสอบรายวิชาของตน'},
-    roleShort:{proctor:'คุม',dist:'จ่าย',opener:'เปิด',own:'คุม'},
+    roleShort:{proctor:'คุม',dist:'จ่าย',opener:'เปิด',own:'คุม',eng:'อังกฤษ'},
     sec:'ตอน', day:'วัน', days:'วัน', duty:'เวร', duties:'เวร', rooms:'ห้อง', pairs:'คู่', times:'ครั้ง', people:'คน',
   },
   en: {
@@ -475,7 +477,7 @@ const L = {
     monFull:['January','February','March','April','May','June','July','August','September','October','November','December'],
     per:{P1:'Morning',P2:'Afternoon',P3:'Evening'},
     role:{proctor:'Proctor',dist:'Exam distribution',opener:'Room opening',own:'Proctor (own course)'},
-    roleShort:{proctor:'Proc',dist:'Dist',opener:'Open',own:'Proc'},
+    roleShort:{proctor:'Proc',dist:'Dist',opener:'Open',own:'Proc',eng:'Eng'},
     sec:'Sec', day:'day', days:'days', duty:'duty', duties:'duties', rooms:'rooms', pairs:'pairs', times:'times', people:'people',
   }
 };
@@ -740,15 +742,20 @@ function renderCal(){
   DATA.slots.forEach(s => (examCells[s.date+'|'+s.p] ||= []).push(s.time));
   const mine = current !== 'all';
   const p = byId[current];
+  // เวรของกลุ่มวิชาภาษาอังกฤษ — ขึ้นในปฏิทินด้วย เพราะวันนั้นเขาต้องไปยืนจริง
+  // แต่เป็นแถบสีของตัวเอง ไม่ปนกับสามบทบาทของเรา และไม่เข้าสแตค
+  const engD = mine ? (DATA.engDuties || []).filter(x => x.pid === current)
+    .map(x => ({...x, role: 'eng'})) : [];
+  const engName = en ? 'English group' : 'กลุ่มวิชาภาษาอังกฤษ';
   document.getElementById('calTitle').textContent = mine ? (en?'My duty calendar':'ปฏิทินเวรของท่านในรอบนี้') : (en?'Exam calendar: staff required per session':'ปฏิทินการสอบ: จำนวนพนักงานที่ต้องใช้ในแต่ละช่วง');
   document.getElementById('calLegend').innerHTML = mine
-    ? `<span><i class="sw proctor"></i>${p.kind==='teacher'?w.role.own:w.role.proctor}</span>${p.kind==='staff'?`<span><i class="sw dist"></i>${w.role.dist}</span><span><i class="sw opener"></i>${w.role.opener}</span>`:''}<span><i class="sw none"></i>${en?'Exam, no duty for you':'มีการสอบ แต่ไม่มีเวรของท่าน'}</span>${unavBy[current]?`<span><i class="sw unav"></i>${en?'Reported unavailable':'วันที่แจ้งไม่สะดวก'}</span>`:''}`
+    ? `<span><i class="sw proctor"></i>${p.kind==='teacher'?w.role.own:w.role.proctor}</span>${p.kind==='staff'?`<span><i class="sw dist"></i>${w.role.dist}</span><span><i class="sw opener"></i>${w.role.opener}</span>`:''}${engD.length?`<span><i class="sw eng"></i>${engName}</span>`:''}<span><i class="sw none"></i>${en?'Exam, no duty for you':'มีการสอบ แต่ไม่มีเวรของท่าน'}</span>${unavBy[current]?`<span><i class="sw unav"></i>${en?'Reported unavailable':'วันที่แจ้งไม่สะดวก'}</span>`:''}`
     : `<span class="ramp">${en?'Fewer':'น้อย'} ${[1,2,3,4,5,6].map(i=>`<i style="background:var(--s${i})"></i>`).join('')} ${en?'More':'มาก'}</span><span>${en?'Number = staff duties in that session':'ตัวเลข = จำนวนเวรของพนักงานในช่วงนั้น'}</span>`;
   let h = '<div></div>' + days.map(d => { const o=dObj(d); return `<div class="ch${isWE(d)?' we':''}">${w.dow[o.getDay()]}<b>${o.getDate()}</b>${o.getDate()===1||d===days[0]?w.mon[o.getMonth()]:''}</div>`; }).join('');
   const counts = {};
   staffDuties.forEach(d => { const k=d.date+'|'+d.p; counts[k]=(counts[k]||0)+1; });
   const maxC = Math.max(...Object.values(counts));
-  const myD = mine ? (dutiesBy[current]||[]) : [];
+  const myD = mine ? [...(dutiesBy[current]||[]), ...engD] : [];
   PERIODS.forEach(per => {
     h += `<div class="rh"><b>${perName(per.p)}</b>${per.p} · ${per.t}</div>`;
     days.forEach(d => {
@@ -766,7 +773,7 @@ function renderCal(){
         const swapOf = roleKeys.map(k => k.includes('|s'));
         const newOf = roleKeys.map(k => k.includes('|n'));
         const extOf = roleKeys.map(k => k.includes('|e'));
-        const tipTxt = `<b>${dayShort(d)} · ${perName(per.p)}</b><br>` + ds.map(x => `${w.role[x.role]} ${x.time}${x.room?' · '+esc(roomText(x.room)):''}${x.ext?' · '+esc(x.ext):''}${x.swapped?(en?' · swapped in from '+esc(firstName(x.fromName||'')):' · ได้จากการแลกกับ '+esc(firstName(x.fromName||''))):''}`).join('<br>');
+        const tipTxt = `<b>${dayShort(d)} · ${perName(per.p)}</b><br>` + ds.map(x => `${x.role==='eng'?engName:w.role[x.role]} ${x.time}${x.room?' · '+esc(roomText(x.room)):''}${x.ext?' · '+esc(x.ext):''}${x.role==='eng'?(en?' · not counted in your stack':' · ไม่นับสแตค'):''}${x.swapped?(en?' · swapped in from '+esc(firstName(x.fromName||'')):' · ได้จากการแลกกับ '+esc(firstName(x.fromName||''))):''}`).join('<br>');
         h += `<div class="cell${we}${un}" data-tip="${esc(tipTxt)}">${roles.map((r,ri) => `<div class="bar ${r}${swapOf[ri]?' swap':''}${newOf[ri]?' nw':''}${extOf[ri]?' ext':''}">${w.roleShort[r]}</div>`).join('')}</div>`;
       } else {
         const c = counts[key]||0;
