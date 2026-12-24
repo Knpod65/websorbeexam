@@ -264,8 +264,8 @@ if eng:
             secs = eng[k]
             code = secs[0].split('/')[0]
             sec_txt = ', '.join(x.split('/')[1] for x in secs)
-            room = k[2] + (' (ปิดใช้งาน รอย้าย)' if k[2] == 'PSB1101' else '')
-            put_row((k[1], code, sec_txt, room, None, k[3], None),
+            # ห้องตามคำสั่งของเขา ไม่กำกับเรื่อง PSB1101 ปิดใช้งาน — แจ้งคณะมนุษยศาสตร์ไปแล้ว
+            put_row((k[1], code, sec_txt, k[2], None, k[3], None),
                     first=True, last=True)
 
 # ตั้งค่าหน้ากระดาษแบบเดียวกับเล่มของผู้ดูแล: A4 แนวตั้ง ย่อให้พอดีความกว้าง
