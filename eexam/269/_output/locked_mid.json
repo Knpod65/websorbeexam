@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "locked_at": "2026-12-23T17:27:56",
+ "locked_at": "2026-12-24T13:11:16",
  "locked_by": "pungpoundpound@gmail.com",
  "note": [
   "ร่างทางการของรอบนี้ — ตรึงตอนผู้ดูแลกดล็อก ไม่คำนวณสดทีหลัง",
@@ -10,29 +10,29 @@
   "ล็อกใหม่ด้วย --relock เท่ากับคำนวณสแตคของรอบนี้ใหม่ทั้งชุด"
  ],
  "source": {
-  "opt_output_MID.json": "bdd5792c4709e78a151496962f6b98568915ab95a8b3a49dbeaf25e3b94e17ac",
-  "web_data_mid.json": "9efaa6d0930b29bb7029a6e1ef76abd55b041f67b2095d074ab941120a91d743",
+  "opt_output_MID.json": "e30df4dd11b1041ebb87b50165034ebdbc6b56d493445f66ef99295c48f83d27",
+  "web_data_mid.json": "d0bf2c5b753e273960f80ab2724f7b5e20c57b6bb0363be4273d9721a23a7603",
   "opt_input_MID.json": "1f198d2335f72be2c3c56a23f4f590f7723ee493b36c044c443c4608e1e8c20c",
   "admin_snapshot_mid.json": "8bed2bbb5266a6ccd6df3a9b1a00eae2774e31e32604434a2d10b388a80ae3b2"
  },
  "page": {
-  "_web_mid.html": "72834053b266493f6da7d89a77850b44b8f8c9131d39d2e6a620441eb1899890"
+  "_web_mid.html": "9f4e7793146d684f99fe09df657b5bdb7f20204b53cda9778b61b351b7dfbad0"
  },
  "summary": {
-  "duties": 152,
-  "staffDuties": 96,
-  "คุมสอบ": 69,
+  "duties": 156,
+  "staffDuties": 100,
+  "คุมสอบ": 73,
   "จ่ายข้อสอบ": 20,
   "เปิดห้อง": 7,
   "อาจารย์คุมวิชาตนเอง": 56,
   "people": 32,
-  "rooms": 66,
+  "rooms": 68,
   "slots": 24
  },
  "duties": [
   {
    "id": "DTY-2/2569-MID-000001",
-   "seq": 7,
+   "seq": 0,
    "email": "mathawee.m@cmu.ac.th",
    "name": "มาธวี",
    "kind": "staff",
@@ -50,7 +50,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000002",
-   "seq": 8,
+   "seq": 1,
    "email": "reg:matthew robson",
    "name": "MATTHEW",
    "kind": "faculty",
@@ -68,7 +68,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000003",
-   "seq": 0,
+   "seq": 2,
    "email": "chanachon.th@cmu.ac.th",
    "name": "ชนะชล",
    "kind": "staff",
@@ -86,7 +86,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000004",
-   "seq": 14,
+   "seq": 3,
    "email": "wipawee.s@cmu.ac.th",
    "name": "ณัฏฐพัชร",
    "kind": "staff",
@@ -104,7 +104,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000005",
-   "seq": 10,
+   "seq": 4,
    "email": "sakawkawin.kan@cmu.ac.th",
    "name": "สกาวกวิน",
    "kind": "staff",
@@ -122,7 +122,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000006",
-   "seq": 12,
+   "seq": 5,
    "email": "thitaree.b@cmu.ac.th",
    "name": "ฐิตารีย์",
    "kind": "staff",
@@ -140,7 +140,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000007",
-   "seq": 9,
+   "seq": 6,
    "email": "phusanisa.sai@cmu.ac.th",
    "name": "ภูษณิศา",
    "kind": "staff",
@@ -158,7 +158,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000008",
-   "seq": 15,
+   "seq": 7,
    "email": "reg:ฐิติวุฒิ บุญยวงศ์วิวัชร",
    "name": "ฐิติวุฒิ",
    "kind": "faculty",
@@ -176,7 +176,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000009",
-   "seq": 11,
+   "seq": 8,
    "email": "reg:วรพงศ์ ตระการศิรินนท์",
    "name": "วรพงศ์",
    "kind": "faculty",
@@ -194,7 +194,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000010",
-   "seq": 13,
+   "seq": 9,
    "email": "reg:วรรณภา ลีระศิริ",
    "name": "วรรณภา",
    "kind": "faculty",
@@ -212,7 +212,7 @@
   },
   {
    "id": "DTY-2/2569-MID-000011",
-   "seq": 17,
+   "seq": 10,
    "email": "sapanyu.wong@cmu.ac.th",
    "name": "สัพพัญญู",
    "kind": "staff",
@@ -222,7 +222,7 @@
    "period": "P3",
    "weekday": 1,
    "role": "คุมสอบ",
-   "room": "AUD50",
+   "room": "PSB1301",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126428|001|000",
    "course": "126428",
@@ -230,7 +230,79 @@
   },
   {
    "id": "DTY-2/2569-MID-000012",
-   "seq": 16,
+   "seq": 11,
+   "email": "kotchakarn.th@cmu.ac.th",
+   "name": "กชกานต์",
+   "kind": "staff",
+   "date": "2027-01-18",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 1,
+   "role": "คุมสอบ",
+   "room": "PSB1307",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|126428|001|000",
+   "course": "126428",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000013",
+   "seq": 12,
+   "email": "rungtiwa.p@cmu.ac.th",
+   "name": "รุ่งทิวา",
+   "kind": "staff",
+   "date": "2027-01-18",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 1,
+   "role": "คุมสอบ",
+   "room": "PSB1307",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|126428|001|000",
+   "course": "126428",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000014",
+   "seq": 13,
+   "email": "ratchaneewan.p@cmu.ac.th",
+   "name": "รัชนีวรรณ",
+   "kind": "staff",
+   "date": "2027-01-18",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 1,
+   "role": "คุมสอบ",
+   "room": "PSB1311",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|126428|001|000",
+   "course": "126428",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000015",
+   "seq": 14,
+   "email": "wachiravut.ya@cmu.ac.th",
+   "name": "วชิราวุธ",
+   "kind": "staff",
+   "date": "2027-01-18",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 1,
+   "role": "คุมสอบ",
+   "room": "PSB1311",
+   "zone": "PS",
+   "sectionKey": "2/2569-MID|126428|001|000",
+   "course": "126428",
+   "sec": "001"
+  },
+  {
+   "id": "DTY-2/2569-MID-000016",
+   "seq": 15,
    "email": "atikant.s@cmu.ac.th",
    "name": "อติกานต์",
    "kind": "staff",
@@ -247,8 +319,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000013",
-   "seq": 18,
+   "id": "DTY-2/2569-MID-000017",
+   "seq": 16,
    "email": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
    "name": "กัญญณัฏฐา",
    "kind": "faculty",
@@ -258,15 +330,15 @@
    "period": "P3",
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "AUD50",
+   "room": "PSB1301",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126428|001|000",
    "course": "126428",
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000014",
-   "seq": 21,
+   "id": "DTY-2/2569-MID-000018",
+   "seq": 17,
    "email": "isaree.ph@cmu.ac.th",
    "name": "อิสรีย์",
    "kind": "staff",
@@ -283,8 +355,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000015",
-   "seq": 20,
+   "id": "DTY-2/2569-MID-000019",
+   "seq": 18,
    "email": "thanapat.p@cmu.ac.th",
    "name": "ธนภัทร",
    "kind": "staff",
@@ -301,8 +373,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000016",
-   "seq": 23,
+   "id": "DTY-2/2569-MID-000020",
+   "seq": 19,
    "email": "nattaya.siri@cmu.ac.th",
    "name": "ณัฐธยาน์",
    "kind": "staff",
@@ -319,8 +391,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000017",
-   "seq": 19,
+   "id": "DTY-2/2569-MID-000021",
+   "seq": 20,
    "email": "wachirawit.s@cmu.ac.th",
    "name": "วชิรวิทย์",
    "kind": "staff",
@@ -337,8 +409,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000018",
-   "seq": 22,
+   "id": "DTY-2/2569-MID-000022",
+   "seq": 21,
    "email": "reg:นรุตม์ เจริญศรี",
    "name": "นรุตม์",
    "kind": "faculty",
@@ -355,8 +427,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000019",
-   "seq": 24,
+   "id": "DTY-2/2569-MID-000023",
+   "seq": 22,
    "email": "reg:พฤดี หงุ่ยตระกูล",
    "name": "พฤดี",
    "kind": "faculty",
@@ -373,8 +445,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000020",
-   "seq": 1,
+   "id": "DTY-2/2569-MID-000024",
+   "seq": 23,
    "email": "thiraphan.y@cmu.ac.th",
    "name": "ธีราภัณฑ์",
    "kind": "staff",
@@ -391,8 +463,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000021",
-   "seq": 28,
+   "id": "DTY-2/2569-MID-000025",
+   "seq": 24,
    "email": "laddaporn.y@cmu.ac.th",
    "name": "ลัดดาภรณ์",
    "kind": "staff",
@@ -409,8 +481,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000022",
-   "seq": 32,
+   "id": "DTY-2/2569-MID-000026",
+   "seq": 25,
    "email": "wachiravut.ya@cmu.ac.th",
    "name": "วชิราวุธ",
    "kind": "staff",
@@ -427,8 +499,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000023",
-   "seq": 30,
+   "id": "DTY-2/2569-MID-000027",
+   "seq": 26,
    "email": "veeraphat.han@cmu.ac.th",
    "name": "วีรภัทร์",
    "kind": "staff",
@@ -445,8 +517,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000024",
-   "seq": 26,
+   "id": "DTY-2/2569-MID-000028",
+   "seq": 27,
    "email": "napaksurang.t@cmu.ac.th",
    "name": "ณภัคสุรางค์",
    "kind": "staff",
@@ -463,8 +535,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000025",
-   "seq": 25,
+   "id": "DTY-2/2569-MID-000029",
+   "seq": 28,
    "email": "phatlapha.o@cmu.ac.th",
    "name": "ภัทรลภา",
    "kind": "staff",
@@ -481,7 +553,7 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000026",
+   "id": "DTY-2/2569-MID-000030",
    "seq": 29,
    "email": "reg:ธันยวัฒน์ รัตนสัค",
    "name": "ธันยวัฒน์",
@@ -499,8 +571,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000027",
-   "seq": 33,
+   "id": "DTY-2/2569-MID-000031",
+   "seq": 30,
    "email": "reg:วรพงศ์ ตระการศิรินนท์",
    "name": "วรพงศ์",
    "kind": "faculty",
@@ -517,7 +589,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000028",
+   "id": "DTY-2/2569-MID-000032",
    "seq": 31,
    "email": "reg:พิกุล อิทธิหิรัญวงศ์",
    "name": "พิกุล",
@@ -535,8 +607,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000029",
-   "seq": 27,
+   "id": "DTY-2/2569-MID-000033",
+   "seq": 32,
    "email": "reg:ราม โชติคุต",
    "name": "ราม",
    "kind": "faculty",
@@ -553,8 +625,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000030",
-   "seq": 35,
+   "id": "DTY-2/2569-MID-000034",
+   "seq": 33,
    "email": "sarat.khattiya@cmu.ac.th",
    "name": "สารัตถ์",
    "kind": "staff",
@@ -571,8 +643,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000031",
-   "seq": 39,
+   "id": "DTY-2/2569-MID-000035",
+   "seq": 34,
    "email": "pitcharee.l@cmu.ac.th",
    "name": "พิชชารีย์",
    "kind": "staff",
@@ -589,8 +661,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000032",
-   "seq": 37,
+   "id": "DTY-2/2569-MID-000036",
+   "seq": 35,
    "email": "sirima.ch@cmu.ac.th",
    "name": "สิริมา",
    "kind": "staff",
@@ -607,8 +679,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000033",
-   "seq": 34,
+   "id": "DTY-2/2569-MID-000037",
+   "seq": 36,
    "email": "warinthorn.s@cmu.ac.th",
    "name": "วรินทร",
    "kind": "staff",
@@ -625,8 +697,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000034",
-   "seq": 36,
+   "id": "DTY-2/2569-MID-000038",
+   "seq": 37,
    "email": "reg:ธันยวัฒน์ รัตนสัค",
    "name": "ธันยวัฒน์",
    "kind": "faculty",
@@ -643,8 +715,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000035",
-   "seq": 40,
+   "id": "DTY-2/2569-MID-000039",
+   "seq": 38,
    "email": "reg:นรุตม์ เจริญศรี",
    "name": "นรุตม์",
    "kind": "faculty",
@@ -661,8 +733,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000036",
-   "seq": 38,
+   "id": "DTY-2/2569-MID-000040",
+   "seq": 39,
    "email": "reg:พิกุล อิทธิหิรัญวงศ์",
    "name": "พิกุล",
    "kind": "faculty",
@@ -679,8 +751,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000037",
-   "seq": 41,
+   "id": "DTY-2/2569-MID-000041",
+   "seq": 40,
    "email": "pornchanok.s@cmu.ac.th",
    "name": "พรชนก",
    "kind": "staff",
@@ -697,8 +769,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000038",
-   "seq": 42,
+   "id": "DTY-2/2569-MID-000042",
+   "seq": 41,
    "email": "reg:matthew robson",
    "name": "MATTHEW",
    "kind": "faculty",
@@ -715,8 +787,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000039",
-   "seq": 2,
+   "id": "DTY-2/2569-MID-000043",
+   "seq": 42,
    "email": "chanachon.th@cmu.ac.th",
    "name": "ชนะชล",
    "kind": "staff",
@@ -733,8 +805,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000040",
-   "seq": 45,
+   "id": "DTY-2/2569-MID-000044",
+   "seq": 43,
    "email": "atikant.s@cmu.ac.th",
    "name": "อติกานต์",
    "kind": "staff",
@@ -751,7 +823,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000041",
+   "id": "DTY-2/2569-MID-000045",
    "seq": 44,
    "email": "ketsinee.s@cmu.ac.th",
    "name": "สิรินภัทร",
@@ -769,8 +841,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000042",
-   "seq": 57,
+   "id": "DTY-2/2569-MID-000046",
+   "seq": 45,
    "email": "sirima.ch@cmu.ac.th",
    "name": "สิริมา",
    "kind": "staff",
@@ -787,8 +859,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000043",
-   "seq": 52,
+   "id": "DTY-2/2569-MID-000047",
+   "seq": 46,
    "email": "phusanisa.sai@cmu.ac.th",
    "name": "ภูษณิศา",
    "kind": "staff",
@@ -805,8 +877,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000044",
-   "seq": 51,
+   "id": "DTY-2/2569-MID-000048",
+   "seq": 47,
    "email": "waricha.s@cmu.ac.th",
    "name": "วริชา",
    "kind": "staff",
@@ -823,8 +895,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000045",
-   "seq": 50,
+   "id": "DTY-2/2569-MID-000049",
+   "seq": 48,
    "email": "chaitri.s@cmu.ac.th",
    "name": "ชัยตรี",
    "kind": "staff",
@@ -841,7 +913,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000046",
+   "id": "DTY-2/2569-MID-000050",
    "seq": 49,
    "email": "supheerutai.b@cmu.ac.th",
    "name": "สุภีฤทัย",
@@ -859,8 +931,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000047",
-   "seq": 55,
+   "id": "DTY-2/2569-MID-000051",
+   "seq": 50,
    "email": "pitcharee.l@cmu.ac.th",
    "name": "พิชชารีย์",
    "kind": "staff",
@@ -877,8 +949,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000048",
-   "seq": 59,
+   "id": "DTY-2/2569-MID-000052",
+   "seq": 51,
    "email": "thanapat.p@cmu.ac.th",
    "name": "ธนภัทร",
    "kind": "staff",
@@ -895,8 +967,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000049",
-   "seq": 48,
+   "id": "DTY-2/2569-MID-000053",
+   "seq": 52,
    "email": "napaksurang.t@cmu.ac.th",
    "name": "ณภัคสุรางค์",
    "kind": "staff",
@@ -913,8 +985,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000050",
-   "seq": 47,
+   "id": "DTY-2/2569-MID-000054",
+   "seq": 53,
    "email": "wachirawit.s@cmu.ac.th",
    "name": "วชิรวิทย์",
    "kind": "staff",
@@ -931,8 +1003,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000051",
-   "seq": 53,
+   "id": "DTY-2/2569-MID-000055",
+   "seq": 54,
    "email": "ratchaneewan.p@cmu.ac.th",
    "name": "รัชนีวรรณ",
    "kind": "staff",
@@ -949,8 +1021,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000052",
-   "seq": 43,
+   "id": "DTY-2/2569-MID-000056",
+   "seq": 55,
    "email": "pitcha.k@cmu.ac.th",
    "name": "พิชชา",
    "kind": "staff",
@@ -967,8 +1039,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000053",
-   "seq": 46,
+   "id": "DTY-2/2569-MID-000057",
+   "seq": 56,
    "email": "reg:กมลพร กัญชนะ",
    "name": "กมลพร",
    "kind": "faculty",
@@ -985,8 +1057,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000054",
-   "seq": 58,
+   "id": "DTY-2/2569-MID-000058",
+   "seq": 57,
    "email": "reg:พินสุดา วงศ์อนันต์",
    "name": "พินสุดา",
    "kind": "faculty",
@@ -1003,8 +1075,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000055",
-   "seq": 56,
+   "id": "DTY-2/2569-MID-000059",
+   "seq": 58,
    "email": "reg:วันพัฒน์ ยังมีวิทยา",
    "name": "วันพัฒน์",
    "kind": "faculty",
@@ -1021,8 +1093,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000056",
-   "seq": 60,
+   "id": "DTY-2/2569-MID-000060",
+   "seq": 59,
    "email": "reg:พนม กุณาวงค์",
    "name": "พนม",
    "kind": "faculty",
@@ -1039,8 +1111,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000057",
-   "seq": 54,
+   "id": "DTY-2/2569-MID-000061",
+   "seq": 60,
    "email": "reg:มานิตา หนูสวัสดิ์",
    "name": "มานิตา",
    "kind": "faculty",
@@ -1057,7 +1129,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000058",
+   "id": "DTY-2/2569-MID-000062",
    "seq": 61,
    "email": "mathawee.m@cmu.ac.th",
    "name": "มาธวี",
@@ -1075,7 +1147,7 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000059",
+   "id": "DTY-2/2569-MID-000063",
    "seq": 62,
    "email": "reg:วันพัฒน์ ยังมีวิทยา",
    "name": "วันพัฒน์",
@@ -1093,7 +1165,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000060",
+   "id": "DTY-2/2569-MID-000064",
    "seq": 63,
    "email": "phatlapha.o@cmu.ac.th",
    "name": "ภัทรลภา",
@@ -1111,7 +1183,7 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000061",
+   "id": "DTY-2/2569-MID-000065",
    "seq": 64,
    "email": "reg:นรุตม์ เจริญศรี",
    "name": "นรุตม์",
@@ -1129,8 +1201,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000062",
-   "seq": 3,
+   "id": "DTY-2/2569-MID-000066",
+   "seq": 65,
    "email": "thiraphan.y@cmu.ac.th",
    "name": "ธีราภัณฑ์",
    "kind": "staff",
@@ -1147,7 +1219,7 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000063",
+   "id": "DTY-2/2569-MID-000067",
    "seq": 66,
    "email": "thitaree.b@cmu.ac.th",
    "name": "ฐิตารีย์",
@@ -1165,8 +1237,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000064",
-   "seq": 70,
+   "id": "DTY-2/2569-MID-000068",
+   "seq": 67,
    "email": "nattaya.siri@cmu.ac.th",
    "name": "ณัฐธยาน์",
    "kind": "staff",
@@ -1183,8 +1255,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000065",
-   "seq": 74,
+   "id": "DTY-2/2569-MID-000069",
+   "seq": 68,
    "email": "sarat.khattiya@cmu.ac.th",
    "name": "สารัตถ์",
    "kind": "staff",
@@ -1201,8 +1273,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000066",
-   "seq": 72,
+   "id": "DTY-2/2569-MID-000070",
+   "seq": 69,
    "email": "thanapat.p@cmu.ac.th",
    "name": "ธนภัทร",
    "kind": "staff",
@@ -1219,8 +1291,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000067",
-   "seq": 76,
+   "id": "DTY-2/2569-MID-000071",
+   "seq": 70,
    "email": "wachiravut.ya@cmu.ac.th",
    "name": "วชิราวุธ",
    "kind": "staff",
@@ -1237,8 +1309,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000068",
-   "seq": 68,
+   "id": "DTY-2/2569-MID-000072",
+   "seq": 71,
    "email": "ratchaneewan.p@cmu.ac.th",
    "name": "รัชนีวรรณ",
    "kind": "staff",
@@ -1255,8 +1327,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000069",
-   "seq": 65,
+   "id": "DTY-2/2569-MID-000073",
+   "seq": 72,
    "email": "wachirawit.s@cmu.ac.th",
    "name": "วชิรวิทย์",
    "kind": "staff",
@@ -1273,8 +1345,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000070",
-   "seq": 67,
+   "id": "DTY-2/2569-MID-000074",
+   "seq": 73,
    "email": "reg:อัจฉรา บรรจงประเสริฐ",
    "name": "อัจฉรา",
    "kind": "faculty",
@@ -1291,8 +1363,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000071",
-   "seq": 71,
+   "id": "DTY-2/2569-MID-000075",
+   "seq": 74,
    "email": "reg:ปฐมาวดี จงรักษ์",
    "name": "ปฐมาวดี",
    "kind": "faculty",
@@ -1309,7 +1381,7 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000072",
+   "id": "DTY-2/2569-MID-000076",
    "seq": 75,
    "email": "reg:วรรณภา ลีระศิริ",
    "name": "วรรณภา",
@@ -1327,8 +1399,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000073",
-   "seq": 73,
+   "id": "DTY-2/2569-MID-000077",
+   "seq": 76,
    "email": "reg:ไกรวุฒิ ใจคำปัน",
    "name": "ไกรวุฒิ",
    "kind": "faculty",
@@ -1345,7 +1417,7 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000074",
+   "id": "DTY-2/2569-MID-000078",
    "seq": 77,
    "email": "reg:สุพิชฌาย์ ปัญญา",
    "name": "สุพิชฌาย์",
@@ -1363,8 +1435,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000075",
-   "seq": 69,
+   "id": "DTY-2/2569-MID-000079",
+   "seq": 78,
    "email": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
    "name": "กัญญณัฏฐา",
    "kind": "faculty",
@@ -1381,7 +1453,7 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000076",
+   "id": "DTY-2/2569-MID-000080",
    "seq": 79,
    "email": "araya.fa@cmu.ac.th",
    "name": "อารยา",
@@ -1399,7 +1471,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000077",
+   "id": "DTY-2/2569-MID-000081",
    "seq": 80,
    "email": "sapanyu.wong@cmu.ac.th",
    "name": "สัพพัญญู",
@@ -1417,8 +1489,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000078",
-   "seq": 84,
+   "id": "DTY-2/2569-MID-000082",
+   "seq": 81,
    "email": "sakawkawin.kan@cmu.ac.th",
    "name": "สกาวกวิน",
    "kind": "staff",
@@ -1435,8 +1507,8 @@
    "sec": "005"
   },
   {
-   "id": "DTY-2/2569-MID-000079",
-   "seq": 86,
+   "id": "DTY-2/2569-MID-000083",
+   "seq": 82,
    "email": "ketsinee.s@cmu.ac.th",
    "name": "สิรินภัทร",
    "kind": "staff",
@@ -1453,8 +1525,8 @@
    "sec": "701"
   },
   {
-   "id": "DTY-2/2569-MID-000080",
-   "seq": 91,
+   "id": "DTY-2/2569-MID-000084",
+   "seq": 83,
    "email": "mathawee.m@cmu.ac.th",
    "name": "มาธวี",
    "kind": "staff",
@@ -1471,8 +1543,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000081",
-   "seq": 90,
+   "id": "DTY-2/2569-MID-000085",
+   "seq": 84,
    "email": "wipawee.s@cmu.ac.th",
    "name": "ณัฏฐพัชร",
    "kind": "staff",
@@ -1489,8 +1561,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000082",
-   "seq": 92,
+   "id": "DTY-2/2569-MID-000086",
+   "seq": 85,
    "email": "kotchakarn.th@cmu.ac.th",
    "name": "กชกานต์",
    "kind": "staff",
@@ -1507,8 +1579,8 @@
    "sec": "004"
   },
   {
-   "id": "DTY-2/2569-MID-000083",
-   "seq": 88,
+   "id": "DTY-2/2569-MID-000087",
+   "seq": 86,
    "email": "pitcha.k@cmu.ac.th",
    "name": "พิชชา",
    "kind": "staff",
@@ -1525,8 +1597,8 @@
    "sec": "006"
   },
   {
-   "id": "DTY-2/2569-MID-000084",
-   "seq": 82,
+   "id": "DTY-2/2569-MID-000088",
+   "seq": 87,
    "email": "laddaporn.y@cmu.ac.th",
    "name": "ลัดดาภรณ์",
    "kind": "staff",
@@ -1543,8 +1615,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000085",
-   "seq": 78,
+   "id": "DTY-2/2569-MID-000089",
+   "seq": 88,
    "email": "rungtiwa.p@cmu.ac.th",
    "name": "รุ่งทิวา",
    "kind": "staff",
@@ -1561,8 +1633,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000086",
-   "seq": 81,
+   "id": "DTY-2/2569-MID-000090",
+   "seq": 89,
    "email": "reg:ศิรดา เขมานิฏฐาไท",
    "name": "ศิรดา",
    "kind": "faculty",
@@ -1579,8 +1651,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000087",
-   "seq": 85,
+   "id": "DTY-2/2569-MID-000091",
+   "seq": 90,
    "email": "reg:อัจฉรา บรรจงประเสริฐ",
    "name": "อัจฉรา",
    "kind": "faculty",
@@ -1597,8 +1669,8 @@
    "sec": "005"
   },
   {
-   "id": "DTY-2/2569-MID-000088",
-   "seq": 87,
+   "id": "DTY-2/2569-MID-000092",
+   "seq": 91,
    "email": "reg:lee kian cheng",
    "name": "LEE",
    "kind": "faculty",
@@ -1615,8 +1687,8 @@
    "sec": "701"
   },
   {
-   "id": "DTY-2/2569-MID-000089",
-   "seq": 93,
+   "id": "DTY-2/2569-MID-000093",
+   "seq": 92,
    "email": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
    "name": "กัญญณัฏฐา",
    "kind": "faculty",
@@ -1633,8 +1705,8 @@
    "sec": "004"
   },
   {
-   "id": "DTY-2/2569-MID-000090",
-   "seq": 89,
+   "id": "DTY-2/2569-MID-000094",
+   "seq": 93,
    "email": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
    "name": "พิชญ์อาภา",
    "kind": "faculty",
@@ -1651,8 +1723,8 @@
    "sec": "006"
   },
   {
-   "id": "DTY-2/2569-MID-000091",
-   "seq": 83,
+   "id": "DTY-2/2569-MID-000095",
+   "seq": 94,
    "email": "reg:เบญจมาศ นิลสุวรรณ์",
    "name": "เบญจมาศ",
    "kind": "faculty",
@@ -1669,8 +1741,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000092",
-   "seq": 96,
+   "id": "DTY-2/2569-MID-000096",
+   "seq": 95,
    "email": "isaree.ph@cmu.ac.th",
    "name": "อิสรีย์",
    "kind": "staff",
@@ -1687,8 +1759,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000093",
-   "seq": 95,
+   "id": "DTY-2/2569-MID-000097",
+   "seq": 96,
    "email": "waricha.s@cmu.ac.th",
    "name": "วริชา",
    "kind": "staff",
@@ -1705,8 +1777,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000094",
-   "seq": 98,
+   "id": "DTY-2/2569-MID-000098",
+   "seq": 97,
    "email": "supheerutai.b@cmu.ac.th",
    "name": "สุภีฤทัย",
    "kind": "staff",
@@ -1723,8 +1795,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000095",
-   "seq": 94,
+   "id": "DTY-2/2569-MID-000099",
+   "seq": 98,
    "email": "warinthorn.s@cmu.ac.th",
    "name": "วรินทร",
    "kind": "staff",
@@ -1741,8 +1813,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000096",
-   "seq": 97,
+   "id": "DTY-2/2569-MID-000100",
+   "seq": 99,
    "email": "reg:พฤดี หงุ่ยตระกูล",
    "name": "พฤดี",
    "kind": "faculty",
@@ -1759,8 +1831,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000097",
-   "seq": 99,
+   "id": "DTY-2/2569-MID-000101",
+   "seq": 100,
    "email": "reg:matthew robson",
    "name": "MATTHEW",
    "kind": "faculty",
@@ -1777,8 +1849,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000098",
-   "seq": 4,
+   "id": "DTY-2/2569-MID-000102",
+   "seq": 101,
    "email": "chanachon.th@cmu.ac.th",
    "name": "ชนะชล",
    "kind": "staff",
@@ -1795,8 +1867,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000099",
-   "seq": 100,
+   "id": "DTY-2/2569-MID-000103",
+   "seq": 102,
    "email": "reg:ฉัตรทิพย์ ชัยฉกรรจ์",
    "name": "ฉัตรทิพย์",
    "kind": "faculty",
@@ -1813,7 +1885,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000100",
+   "id": "DTY-2/2569-MID-000104",
    "seq": 103,
    "email": "ketsinee.s@cmu.ac.th",
    "name": "สิรินภัทร",
@@ -1831,8 +1903,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000101",
-   "seq": 102,
+   "id": "DTY-2/2569-MID-000105",
+   "seq": 104,
    "email": "mathawee.m@cmu.ac.th",
    "name": "มาธวี",
    "kind": "staff",
@@ -1849,7 +1921,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000102",
+   "id": "DTY-2/2569-MID-000106",
    "seq": 105,
    "email": "sirima.ch@cmu.ac.th",
    "name": "สิริมา",
@@ -1867,8 +1939,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000103",
-   "seq": 107,
+   "id": "DTY-2/2569-MID-000107",
+   "seq": 106,
    "email": "veeraphat.han@cmu.ac.th",
    "name": "วีรภัทร์",
    "kind": "staff",
@@ -1885,8 +1957,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000104",
-   "seq": 109,
+   "id": "DTY-2/2569-MID-000108",
+   "seq": 107,
    "email": "chaitri.s@cmu.ac.th",
    "name": "ชัยตรี",
    "kind": "staff",
@@ -1903,8 +1975,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000105",
-   "seq": 101,
+   "id": "DTY-2/2569-MID-000109",
+   "seq": 108,
    "email": "pornchanok.s@cmu.ac.th",
    "name": "พรชนก",
    "kind": "staff",
@@ -1921,8 +1993,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000106",
-   "seq": 104,
+   "id": "DTY-2/2569-MID-000110",
+   "seq": 109,
    "email": "reg:สุพิชฌาย์ ปัญญา",
    "name": "สุพิชฌาย์",
    "kind": "faculty",
@@ -1939,8 +2011,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000107",
-   "seq": 106,
+   "id": "DTY-2/2569-MID-000111",
+   "seq": 110,
    "email": "reg:อัจฉรียา สายศิลป์",
    "name": "อัจฉรียา",
    "kind": "faculty",
@@ -1957,8 +2029,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000108",
-   "seq": 108,
+   "id": "DTY-2/2569-MID-000112",
+   "seq": 111,
    "email": "reg:กมลพร กัญชนะ",
    "name": "กมลพร",
    "kind": "faculty",
@@ -1975,8 +2047,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000109",
-   "seq": 110,
+   "id": "DTY-2/2569-MID-000113",
+   "seq": 112,
    "email": "reg:ไกรวุฒิ ใจคำปัน",
    "name": "ไกรวุฒิ",
    "kind": "faculty",
@@ -1993,8 +2065,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000110",
-   "seq": 112,
+   "id": "DTY-2/2569-MID-000114",
+   "seq": 113,
    "email": "wachirawit.s@cmu.ac.th",
    "name": "วชิรวิทย์",
    "kind": "staff",
@@ -2011,8 +2083,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000111",
-   "seq": 111,
+   "id": "DTY-2/2569-MID-000115",
+   "seq": 114,
    "email": "phatlapha.o@cmu.ac.th",
    "name": "ภัทรลภา",
    "kind": "staff",
@@ -2029,8 +2101,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000112",
-   "seq": 113,
+   "id": "DTY-2/2569-MID-000116",
+   "seq": 115,
    "email": "reg:กมลพร กัญชนะ",
    "name": "กมลพร",
    "kind": "faculty",
@@ -2047,8 +2119,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000113",
-   "seq": 114,
+   "id": "DTY-2/2569-MID-000117",
+   "seq": 116,
    "email": "reg:lee kian cheng",
    "name": "LEE",
    "kind": "faculty",
@@ -2065,8 +2137,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000114",
-   "seq": 120,
+   "id": "DTY-2/2569-MID-000118",
+   "seq": 117,
    "email": "kotchakarn.th@cmu.ac.th",
    "name": "กชกานต์",
    "kind": "staff",
@@ -2083,8 +2155,8 @@
    "sec": "801"
   },
   {
-   "id": "DTY-2/2569-MID-000115",
-   "seq": 121,
+   "id": "DTY-2/2569-MID-000119",
+   "seq": 118,
    "email": "thitaree.b@cmu.ac.th",
    "name": "ฐิตารีย์",
    "kind": "staff",
@@ -2101,8 +2173,8 @@
    "sec": "801"
   },
   {
-   "id": "DTY-2/2569-MID-000116",
-   "seq": 118,
+   "id": "DTY-2/2569-MID-000120",
+   "seq": 119,
    "email": "sarat.khattiya@cmu.ac.th",
    "name": "สารัตถ์",
    "kind": "staff",
@@ -2119,8 +2191,8 @@
    "sec": "801"
   },
   {
-   "id": "DTY-2/2569-MID-000117",
-   "seq": 119,
+   "id": "DTY-2/2569-MID-000121",
+   "seq": 120,
    "email": "wachiravut.ya@cmu.ac.th",
    "name": "วชิราวุธ",
    "kind": "staff",
@@ -2137,8 +2209,8 @@
    "sec": "801"
   },
   {
-   "id": "DTY-2/2569-MID-000118",
-   "seq": 117,
+   "id": "DTY-2/2569-MID-000122",
+   "seq": 121,
    "email": "ketsinee.s@cmu.ac.th",
    "name": "สิรินภัทร",
    "kind": "staff",
@@ -2155,8 +2227,8 @@
    "sec": "701"
   },
   {
-   "id": "DTY-2/2569-MID-000119",
-   "seq": 116,
+   "id": "DTY-2/2569-MID-000123",
+   "seq": 122,
    "email": "sakawkawin.kan@cmu.ac.th",
    "name": "สกาวกวิน",
    "kind": "staff",
@@ -2173,8 +2245,8 @@
    "sec": "701"
   },
   {
-   "id": "DTY-2/2569-MID-000120",
-   "seq": 124,
+   "id": "DTY-2/2569-MID-000124",
+   "seq": 123,
    "email": "rungtiwa.p@cmu.ac.th",
    "name": "รุ่งทิวา",
    "kind": "staff",
@@ -2191,8 +2263,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000121",
-   "seq": 123,
+   "id": "DTY-2/2569-MID-000125",
+   "seq": 124,
    "email": "wipawee.s@cmu.ac.th",
    "name": "ณัฏฐพัชร",
    "kind": "staff",
@@ -2209,8 +2281,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000122",
-   "seq": 127,
+   "id": "DTY-2/2569-MID-000126",
+   "seq": 125,
    "email": "sapanyu.wong@cmu.ac.th",
    "name": "สัพพัญญู",
    "kind": "staff",
@@ -2227,8 +2299,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000123",
-   "seq": 125,
+   "id": "DTY-2/2569-MID-000127",
+   "seq": 126,
    "email": "araya.fa@cmu.ac.th",
    "name": "อารยา",
    "kind": "staff",
@@ -2245,8 +2317,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000124",
-   "seq": 126,
+   "id": "DTY-2/2569-MID-000128",
+   "seq": 127,
    "email": "ratchaneewan.p@cmu.ac.th",
    "name": "รัชนีวรรณ",
    "kind": "staff",
@@ -2263,8 +2335,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000125",
-   "seq": 115,
+   "id": "DTY-2/2569-MID-000129",
+   "seq": 128,
    "email": "atikant.s@cmu.ac.th",
    "name": "อติกานต์",
    "kind": "staff",
@@ -2281,8 +2353,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000126",
-   "seq": 122,
+   "id": "DTY-2/2569-MID-000130",
+   "seq": 129,
    "email": "reg:ณิศนีญ์ ชัยประกอบวิริยะ",
    "name": "ณิศนีญ์",
    "kind": "faculty",
@@ -2299,8 +2371,8 @@
    "sec": "801"
   },
   {
-   "id": "DTY-2/2569-MID-000127",
-   "seq": 128,
+   "id": "DTY-2/2569-MID-000131",
+   "seq": 130,
    "email": "reg:พรชนก เรืองวีรยุทธ",
    "name": "พรชนก",
    "kind": "faculty",
@@ -2317,8 +2389,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000128",
-   "seq": 5,
+   "id": "DTY-2/2569-MID-000132",
+   "seq": 131,
    "email": "chanachon.th@cmu.ac.th",
    "name": "ชนะชล",
    "kind": "staff",
@@ -2335,8 +2407,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000129",
-   "seq": 129,
+   "id": "DTY-2/2569-MID-000133",
+   "seq": 132,
    "email": "reg:ธัญณ์ณภัทร์ เจริญพานิช",
    "name": "ธัญณ์ณภัทร์",
    "kind": "faculty",
@@ -2353,8 +2425,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000130",
-   "seq": 132,
+   "id": "DTY-2/2569-MID-000134",
+   "seq": 133,
    "email": "pitcharee.l@cmu.ac.th",
    "name": "พิชชารีย์",
    "kind": "staff",
@@ -2371,8 +2443,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000131",
-   "seq": 138,
+   "id": "DTY-2/2569-MID-000135",
+   "seq": 134,
    "email": "laddaporn.y@cmu.ac.th",
    "name": "ลัดดาภรณ์",
    "kind": "staff",
@@ -2389,8 +2461,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000132",
-   "seq": 136,
+   "id": "DTY-2/2569-MID-000136",
+   "seq": 135,
    "email": "phatlapha.o@cmu.ac.th",
    "name": "ภัทรลภา",
    "kind": "staff",
@@ -2407,8 +2479,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000133",
-   "seq": 134,
+   "id": "DTY-2/2569-MID-000137",
+   "seq": 136,
    "email": "nattaya.siri@cmu.ac.th",
    "name": "ณัฐธยาน์",
    "kind": "staff",
@@ -2425,8 +2497,8 @@
    "sec": "003"
   },
   {
-   "id": "DTY-2/2569-MID-000134",
-   "seq": 130,
+   "id": "DTY-2/2569-MID-000138",
+   "seq": 137,
    "email": "pornchanok.s@cmu.ac.th",
    "name": "พรชนก",
    "kind": "staff",
@@ -2443,8 +2515,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000135",
-   "seq": 133,
+   "id": "DTY-2/2569-MID-000139",
+   "seq": 138,
    "email": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
    "name": "พิชญ์อาภา",
    "kind": "faculty",
@@ -2461,7 +2533,7 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000136",
+   "id": "DTY-2/2569-MID-000140",
    "seq": 139,
    "email": "reg:เบญจมาศ นิลสุวรรณ์",
    "name": "เบญจมาศ",
@@ -2479,8 +2551,8 @@
    "sec": "002"
   },
   {
-   "id": "DTY-2/2569-MID-000137",
-   "seq": 137,
+   "id": "DTY-2/2569-MID-000141",
+   "seq": 140,
    "email": "reg:พฤดี หงุ่ยตระกูล",
    "name": "พฤดี",
    "kind": "faculty",
@@ -2497,8 +2569,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000138",
-   "seq": 131,
+   "id": "DTY-2/2569-MID-000142",
+   "seq": 141,
    "email": "reg:พรชนก เรืองวีรยุทธ",
    "name": "พรชนก",
    "kind": "faculty",
@@ -2515,8 +2587,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000139",
-   "seq": 135,
+   "id": "DTY-2/2569-MID-000143",
+   "seq": 142,
    "email": "reg:ปราน จินตะเวช",
    "name": "ปราน",
    "kind": "faculty",
@@ -2533,8 +2605,8 @@
    "sec": "003"
   },
   {
-   "id": "DTY-2/2569-MID-000140",
-   "seq": 140,
+   "id": "DTY-2/2569-MID-000144",
+   "seq": 143,
    "email": "pitcha.k@cmu.ac.th",
    "name": "พิชชา",
    "kind": "staff",
@@ -2551,8 +2623,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000141",
-   "seq": 141,
+   "id": "DTY-2/2569-MID-000145",
+   "seq": 144,
    "email": "reg:อัจฉรา บรรจงประเสริฐ",
    "name": "อัจฉรา",
    "kind": "faculty",
@@ -2569,8 +2641,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000142",
-   "seq": 142,
+   "id": "DTY-2/2569-MID-000146",
+   "seq": 145,
    "email": "phusanisa.sai@cmu.ac.th",
    "name": "ภูษณิศา",
    "kind": "staff",
@@ -2587,8 +2659,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000143",
-   "seq": 143,
+   "id": "DTY-2/2569-MID-000147",
+   "seq": 146,
    "email": "reg:ณิศนีญ์ ชัยประกอบวิริยะ",
    "name": "ณิศนีญ์",
    "kind": "faculty",
@@ -2605,8 +2677,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000144",
-   "seq": 6,
+   "id": "DTY-2/2569-MID-000148",
+   "seq": 147,
    "email": "thiraphan.y@cmu.ac.th",
    "name": "ธีราภัณฑ์",
    "kind": "staff",
@@ -2623,8 +2695,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000145",
-   "seq": 145,
+   "id": "DTY-2/2569-MID-000149",
+   "seq": 148,
    "email": "veeraphat.han@cmu.ac.th",
    "name": "วีรภัทร์",
    "kind": "staff",
@@ -2641,8 +2713,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000146",
-   "seq": 146,
+   "id": "DTY-2/2569-MID-000150",
+   "seq": 149,
    "email": "waricha.s@cmu.ac.th",
    "name": "วริชา",
    "kind": "staff",
@@ -2659,8 +2731,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000147",
-   "seq": 148,
+   "id": "DTY-2/2569-MID-000151",
+   "seq": 150,
    "email": "supheerutai.b@cmu.ac.th",
    "name": "สุภีฤทัย",
    "kind": "staff",
@@ -2677,8 +2749,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000148",
-   "seq": 150,
+   "id": "DTY-2/2569-MID-000152",
+   "seq": 151,
    "email": "isaree.ph@cmu.ac.th",
    "name": "อิสรีย์",
    "kind": "staff",
@@ -2695,8 +2767,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000149",
-   "seq": 144,
+   "id": "DTY-2/2569-MID-000153",
+   "seq": 152,
    "email": "warinthorn.s@cmu.ac.th",
    "name": "วรินทร",
    "kind": "staff",
@@ -2713,8 +2785,8 @@
    "sec": ""
   },
   {
-   "id": "DTY-2/2569-MID-000150",
-   "seq": 147,
+   "id": "DTY-2/2569-MID-000154",
+   "seq": 153,
    "email": "reg:มาลินี คุ้มสุภา",
    "name": "มาลินี",
    "kind": "faculty",
@@ -2731,8 +2803,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000151",
-   "seq": 149,
+   "id": "DTY-2/2569-MID-000155",
+   "seq": 154,
    "email": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
    "name": "พิชญ์อาภา",
    "kind": "faculty",
@@ -2749,8 +2821,8 @@
    "sec": "001"
   },
   {
-   "id": "DTY-2/2569-MID-000152",
-   "seq": 151,
+   "id": "DTY-2/2569-MID-000156",
+   "seq": 155,
    "email": "reg:ปฐมาวดี จงรักษ์",
    "name": "ปฐมาวดี",
    "kind": "faculty",
@@ -2776,13 +2848,13 @@
    "canProctor": true,
    "inDistPool": false,
    "stackBefore": 12,
-   "stackAfter": 14,
+   "stackAfter": 15,
    "distBefore": null,
    "distAfter": null,
-   "roundProctor": 2,
+   "roundProctor": 3,
    "roundDist": 0,
    "roundOpener": 0,
-   "roundTotal": 2,
+   "roundTotal": 3,
    "cells": {
     "before": [
      0,
@@ -2810,7 +2882,7 @@
     "after": [
      0,
      0,
-     0,
+     1,
      0,
      0,
      0,
@@ -3736,13 +3808,13 @@
    "canProctor": true,
    "inDistPool": false,
    "stackBefore": 11,
-   "stackAfter": 14,
+   "stackAfter": 15,
    "distBefore": null,
    "distAfter": null,
-   "roundProctor": 3,
+   "roundProctor": 4,
    "roundDist": 0,
    "roundOpener": 0,
-   "roundTotal": 3,
+   "roundTotal": 4,
    "cells": {
     "before": [
      1,
@@ -3770,7 +3842,7 @@
     "after": [
      0,
      0,
-     0,
+     1,
      0,
      0,
      0,
@@ -3800,13 +3872,13 @@
    "canProctor": true,
    "inDistPool": true,
    "stackBefore": 13,
-   "stackAfter": 15,
+   "stackAfter": 16,
    "distBefore": 7,
    "distAfter": 8,
-   "roundProctor": 1,
+   "roundProctor": 2,
    "roundDist": 1,
    "roundOpener": 0,
-   "roundTotal": 2,
+   "roundTotal": 3,
    "cells": {
     "before": [
      1,
@@ -3834,7 +3906,7 @@
     "after": [
      0,
      0,
-     0,
+     1,
      0,
      0,
      0,
@@ -3992,13 +4064,13 @@
    "canProctor": true,
    "inDistPool": false,
    "stackBefore": 11,
-   "stackAfter": 14,
+   "stackAfter": 15,
    "distBefore": null,
    "distAfter": null,
-   "roundProctor": 3,
+   "roundProctor": 4,
    "roundDist": 0,
    "roundOpener": 0,
-   "roundTotal": 3,
+   "roundTotal": 4,
    "cells": {
     "before": [
      0,
@@ -4026,7 +4098,7 @@
     "after": [
      0,
      0,
-     0,
+     1,
      0,
      1,
      0,
@@ -4822,8 +4894,8 @@
    "min": 2.0,
    "max": 4.0,
    "median": 3.0,
-   "mean": 3.0,
-   "sd": 0.56,
+   "mean": 3.12,
+   "sd": 0.54,
    "n": 32
   },
   "สแตครวมก่อน": {
@@ -4837,9 +4909,9 @@
   "สแตครวมหลัง": {
    "min": 8.0,
    "max": 21.0,
-   "median": 14.0,
-   "mean": 14.34,
-   "sd": 2.59,
+   "median": 15.0,
+   "mean": 14.47,
+   "sd": 2.61,
    "n": 32
   },
   "สแตคจ่ายก่อน (pool)": {
