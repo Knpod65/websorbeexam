@@ -752,23 +752,43 @@ if OPTIMIZED:
 #                           เย็น ถอน กชกานต์/พรชนก เติม พิชชารีย์/ณัฐธยาน์
 #    พิชชารีย์ถูกเรียกทั้งบ่ายและเย็น เป็นของคณะมนุษยศาสตร์เอง เราไม่ได้สั่ง
 ENG_2569 = [
-    ('2027-01-18', '12:00-15:00', 'P2', '001102',
-     ['สิรินภัทร', 'พิชชารีย์', 'ธนภัทร', 'ณภัคสุรางค์', 'อิสรีย์', 'ภัทรลภา', 'วชิรวิทย์']),
-    ('2027-01-18', '15:30-18:30', 'P3', '001201',
-     ['ชัยตรี', 'สิริมา', 'พิชชารีย์', 'วีรภัทร์', 'ณัฐธยาน์', 'วรินทร']),
+    # (ชื่อย่อในระบบเรา, ช่วง, คาบ, ห้องตามคำสั่ง, [วิชา/ตอน])
+    ('สิรินภัทร',   '12:00-15:00', 'P2', 'PSB1204', ['001102/071']),
+    ('พิชชารีย์',   '12:00-15:00', 'P2', 'PSB1201', ['001102/015']),
+    ('ธนภัทร',      '12:00-15:00', 'P2', 'PSB1201', ['001102/015']),
+    ('ณภัคสุรางค์', '12:00-15:00', 'P2', 'PSB1205', ['001102/043']),
+    ('ภัทรลภา',     '12:00-15:00', 'P2', 'PSB1206', ['001102/120']),
+    ('อิสรีย์',     '12:00-15:00', 'P2', 'PSB1101',
+     ['001102/034', '001102/087', '001102/803']),
+    # วชิรวิทย์ไม่ได้อยู่ในคำสั่ง 634 แต่อยู่ในตารางภาคพิเศษที่แนบคำสั่ง 633
+    ('วชิรวิทย์',   '12:00-15:00', 'P2', 'PSB1101', ['001102/803']),
+    ('ชัยตรี',      '15:30-18:30', 'P3', 'PSB1310', ['001201/146']),
+    ('ณัฐธยาน์',    '15:30-18:30', 'P3', 'PSB1309', ['001201/151']),
+    ('พิชชารีย์',   '15:30-18:30', 'P3', 'PSB1308', ['001201/178']),
+    ('วรินทร',      '15:30-18:30', 'P3', 'PSB1302', ['001201/059', '001201/173']),
+    ('วีรภัทร์',    '15:30-18:30', 'P3', 'PSB1204', ['001201/026']),
+    ('สิริมา',      '15:30-18:30', 'P3', 'PSB1101',
+     ['001201/065', '001201/095', '001201/125']),
 ]
+# ห้อง PSB1101 ปิดใช้งานทั้งภาคการศึกษา — แจ้งคณะมนุษยศาสตร์ให้ย้ายแล้ว
+# ยังไม่แก้ห้องในตารางนี้ เพราะคำสั่งของเขายังระบุห้องเดิม รอเขาออกคำสั่งแก้ไข
+ENG_CLOSED_ROOM = 'PSB1101'
 eng_duties, eng_clash = [], []
 mine_by_day = {}
 for d in duties:
     mine_by_day.setdefault((d['pid'], d['date']), []).append(d)
-for date, time, per, code, who in ENG_2569:
-    for n in who:
-        if n not in pid:
-            raise SystemExit('เวรอังกฤษ: ไม่รู้จักชื่อ ' + n)
-        eng_duties.append({'pid': pid[n], 'date': date, 'time': time, 'p': per, 'code': code})
+ENG_DATE = '2027-01-18'
+for n, time, per, room, secs in ENG_2569:
+    if n not in pid:
+        raise SystemExit('เวรอังกฤษ: ไม่รู้จักชื่อ ' + n)
+    date = ENG_DATE
+    eng_duties.append({'pid': pid[n], 'date': date, 'time': time, 'p': per,
+                       'code': secs[0].split('/')[0], 'room': room, 'secs': secs,
+                       'closed': room == ENG_CLOSED_ROOM})
+    if True:
         for d in mine_by_day.get((pid[n], date), []):
             eng_clash.append({'name': n, 'date': date, 'engTime': time, 'engPeriod': per,
-                              'engCode': code, 'time': d['time'], 'period': d['p'],
+                              'engCode': secs[0], 'time': d['time'], 'period': d['p'],
                               'role': d['role'], 'room': d.get('room', ''),
                               'same': d['p'] == per})
 if eng_clash:
@@ -816,6 +836,11 @@ DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'duties': duties, 'rooms': rooms,
         'problems': [n for n in notes if n.startswith('ไม่รวม')] + merged_notes + OPEN_CLASH,
         'roomBldg': {}, 'distBldg': {}, 'unavail': unavail,
+        # ห้องที่มีชื่อเรียกจริงของตัวเอง — หน้าเว็บขึ้นชื่อแทนรหัสภายใน
+        # ใบคำสั่งกับตารางสอบเรียกห้องนี้ว่าห้องประชุมใหญ่มาตั้งแต่ต้น
+        # ถ้าหน้าเว็บยังขึ้น AUD50 คนจะนึกว่าเป็นคนละห้องกัน
+        'roomNames': {'AUD50': {'th': 'ห้องประชุมใหญ่ อาคาร 50 ปีฯ',
+                                'en': 'Grand Auditorium, 50th Anniversary Building'}},
         'swaps': [{'name': pname[d['pid']], 'from': d['fromName'], 'date': d['date'],
                    'time': d['time'], 'role': d['role']}
                   for d in duties if d.get('swapped')],

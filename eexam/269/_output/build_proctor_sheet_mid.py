@@ -16,7 +16,8 @@ OUT   = 'ตารางคุมสอบกลางภาค_2-2569.xlsx'
 
 HEAD  = 'ตารางคุมสอบกลางภาค ประจำภาคการศึกษาที่ 2 ปีการศึกษา 2569'
 ENG_HEAD = 'ตารางคุมสอบกลางภาคกลุ่มวิชาภาษาอังกฤษ ประจำภาคการศึกษาที่ 2 ปีการศึกษา 2569'
-ENG_NOTE = 'ห้องสอบและจำนวนนักศึกษารอข้อมูลจากกลุ่มวิชาภาษาอังกฤษ'
+ENG_NOTE = ('ตามคำสั่งคณะมนุษยศาสตร์ ที่ 634/2569 และตารางสอบภาคพิเศษแนบคำสั่งที่ 633/2569 '
+            '— ไม่ใช่เวรของคณะ ไม่นับสแตค ไม่เข้าใบเบิก')
 
 # อาจารย์ต่างชาติ: เล่มของผู้ดูแลเขียนคำนำหน้าแบบไทย
 OVERRIDE = {'LEE KIAN CHENG': 'รศ.ดร.LEE', 'MATTHEW ROBSON': 'อ.ดร.Matthew'}
@@ -247,8 +248,10 @@ for date in D['days']:
 
 # ---------- ตารางกลุ่มวิชาภาษาอังกฤษ ----------
 eng = {}
+# แยกรายคน ไม่รวมเป็นก้อนตามวิชาอีกแล้ว — แต่ละคนต้องรู้ห้องและตอนของตัวเอง
 for x in D.get('engDuties', []):
-    eng.setdefault((x['date'], x['time'], x['code']), []).append(NAME[x['pid']])
+    eng.setdefault((x['date'], x['time'], str(x.get('room') or ''),
+                    NAME[x['pid']]), []).extend(x.get('secs') or [x['code']])
 if eng:
     ws.row_dimensions[row].height = 16.5
     row += 1
@@ -258,7 +261,11 @@ if eng:
         put_day(th_date(date))
         keys = sorted(k for k in eng if k[0] == date)
         for i, k in enumerate(keys):
-            put_row((k[1], k[2], None, None, None, ', '.join(sorted(eng[k])), None),
+            secs = eng[k]
+            code = secs[0].split('/')[0]
+            sec_txt = ', '.join(x.split('/')[1] for x in secs)
+            room = k[2] + (' (ปิดใช้งาน รอย้าย)' if k[2] == 'PSB1101' else '')
+            put_row((k[1], code, sec_txt, room, None, k[3], None),
                     first=True, last=True)
 
 # ตั้งค่าหน้ากระดาษแบบเดียวกับเล่มของผู้ดูแล: A4 แนวตั้ง ย่อให้พอดีความกว้าง
