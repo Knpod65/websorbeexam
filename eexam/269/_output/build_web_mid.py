@@ -773,6 +773,8 @@ ENG_2569 = [
 # ห้อง PSB1101 ปิดใช้งานทั้งภาคการศึกษา — แจ้งคณะมนุษยศาสตร์ให้ย้ายแล้ว
 # ยังไม่แก้ห้องในตารางนี้ เพราะคำสั่งของเขายังระบุห้องเดิม รอเขาออกคำสั่งแก้ไข
 ENG_CLOSED_ROOM = 'PSB1101'
+# ใบคำสั่งต้นทาง — ส่วนใหญ่มาจาก 634/2569 ยกเว้นภาคพิเศษที่แนบคำสั่ง 633/2569
+ENG_ORDER = {'วชิรวิทย์': '633/2569'}
 eng_duties, eng_clash = [], []
 mine_by_day = {}
 for d in duties:
@@ -784,6 +786,7 @@ for n, time, per, room, secs in ENG_2569:
     date = ENG_DATE
     eng_duties.append({'pid': pid[n], 'date': date, 'time': time, 'p': per,
                        'code': secs[0].split('/')[0], 'room': room, 'secs': secs,
+                       'order': ENG_ORDER.get(n, '634/2569'),
                        'closed': room == ENG_CLOSED_ROOM})
     if True:
         for d in mine_by_day.get((pid[n], date), []):

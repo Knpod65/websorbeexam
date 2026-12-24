@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "locked_at": "2026-12-24T13:29:35",
+ "locked_at": "2026-12-24T13:38:24",
  "locked_by": "pungpoundpound@gmail.com",
  "note": [
   "ร่างทางการของรอบนี้ — ตรึงตอนผู้ดูแลกดล็อก ไม่คำนวณสดทีหลัง",
@@ -11,12 +11,12 @@
  ],
  "source": {
   "opt_output_MID.json": "e30df4dd11b1041ebb87b50165034ebdbc6b56d493445f66ef99295c48f83d27",
-  "web_data_mid.json": "a42c933bc7648a71ba88a04ba6d8d4632393d134769150414ba2764f1df4874f",
+  "web_data_mid.json": "6354a92cf7f7e6a27b9aad4f3b58c85e4731f1fa4e899a698297ffaa013ad971",
   "opt_input_MID.json": "1f198d2335f72be2c3c56a23f4f590f7723ee493b36c044c443c4608e1e8c20c",
   "admin_snapshot_mid.json": "8bed2bbb5266a6ccd6df3a9b1a00eae2774e31e32604434a2d10b388a80ae3b2"
  },
  "page": {
-  "_web_mid.html": "8557fd0e41e0ea341590178fefd0d0c1d825da8206220e43a68d4d1249889d8e"
+  "_web_mid.html": "2cf6501b47cb3b81893c1e3736d8d118f75c8e67a6d7001d524da6107e5aa928"
  },
  "summary": {
   "duties": 156,
