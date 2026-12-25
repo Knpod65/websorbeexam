@@ -34,6 +34,11 @@ def th_date(iso):
 D = json.load(io.open(SRC, encoding='utf-8'))
 TT = json.load(io.open(TITLE, encoding='utf-8'))['people']
 
+# ห้องที่มีชื่อเรียกจริงของตัวเอง — ใบนี้ต้องเรียกเหมือนใบคำสั่งและตารางสอบ
+# ถ้าใบหนึ่งเขียน AUD50 อีกใบเขียนห้องประชุมใหญ่ คนอ่านจะนึกว่าเป็นคนละห้อง
+ROOMNAME = dict((k, v['th']) for k, v in (D.get('roomNames') or {}).items())
+def rm(c): return ROOMNAME.get(c, c or '')
+
 fac_by_first = {}
 for p in TT.values():
     if p['kind'] == 'faculty':
@@ -229,7 +234,7 @@ for date in D['days']:
             #    เพราะคอลัมน์กรรมการผสานเซลล์ตาม "ห้อง" ถ้าทุกตอนกลายเป็น online เหมือนกัน
             #    มันจะผสานรวดเดียวทั้ง 21 ตอน แล้วเหลือชื่ออาจารย์แค่แถวแรก
             put_row((time if i == 0 else None, r['course'], r['sec'],
-                     str(r['room']).split('#')[0], r['n'],
+                     rm(str(r['room']).split('#')[0]), r['n'],
                      committee(r), pair(date, time) if i == 0 else None),
                     first=(i == 0), last=(i == len(rows_) - 1))
         merge('A', r0, row - 1)
@@ -250,7 +255,7 @@ for date in D['days']:
 eng = {}
 # แยกรายคน ไม่รวมเป็นก้อนตามวิชาอีกแล้ว — แต่ละคนต้องรู้ห้องและตอนของตัวเอง
 for x in D.get('engDuties', []):
-    eng.setdefault((x['date'], x['time'], str(x.get('room') or ''),
+    eng.setdefault((x['date'], x['time'], rm(str(x.get('room') or '')),
                     NAME[x['pid']]), []).extend(x.get('secs') or [x['code']])
 if eng:
     ws.row_dimensions[row].height = 16.5
