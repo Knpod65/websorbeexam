@@ -1,7 +1,7 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-24T15:36:20",
- "lockedAt": "2026-12-24T14:57:14",
+ "generated": "2026-12-25T11:13:23",
+ "lockedAt": "2026-12-25T10:14:22",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
   "email = เจ้าของตามร่างที่ล็อก (ตัวนับสแตค) · owner = คนที่ทำเวรจริง"
@@ -48,7 +48,7 @@
    "period": "P1",
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126326|001|000+2/2569-MID|126326|701|000",
    "course": "126326",
@@ -56,7 +56,8 @@
    "owner": "reg:matthew robson",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000003",
@@ -246,7 +247,7 @@
    "period": "P3",
    "weekday": 1,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1205",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126428|001|000",
    "course": "126428",
@@ -254,7 +255,8 @@
    "owner": "sapanyu.wong@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000012",
@@ -378,7 +380,7 @@
    "period": "P3",
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1301",
+   "room": "PSB1205",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126428|001|000",
    "course": "126428",
@@ -386,7 +388,8 @@
    "owner": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000018",
@@ -598,7 +601,7 @@
    "period": "P2",
    "weekday": 2,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "sectionKey": "2/2569-MID|128304|001|000",
    "course": "128304",
@@ -606,7 +609,8 @@
    "owner": "veeraphat.han@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000028",
@@ -708,7 +712,7 @@
    "period": "P2",
    "weekday": 2,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "sectionKey": "2/2569-MID|128304|001|000",
    "course": "128304",
@@ -716,7 +720,8 @@
    "owner": "reg:พิกุล อิทธิหิรัญวงศ์",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000033",
@@ -1082,7 +1087,7 @@
    "period": "P2",
    "weekday": 3,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127202|001|000",
    "course": "127202",
@@ -1090,7 +1095,8 @@
    "owner": "chaitri.s@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000050",
@@ -1104,7 +1110,7 @@
    "period": "P2",
    "weekday": 3,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127202|001|000",
    "course": "127202",
@@ -1112,7 +1118,8 @@
    "owner": "thiraphan.y@cmu.ac.th",
    "swapped": true,
    "fromEmail": "supheerutai.b@cmu.ac.th",
-   "fromName": "สุภีฤทัย"
+   "fromName": "สุภีฤทัย",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000051",
@@ -1566,7 +1573,7 @@
    "period": "P2",
    "weekday": 4,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127339|001|000",
    "course": "127339",
@@ -1574,7 +1581,8 @@
    "owner": "wachiravut.ya@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000072",
@@ -1720,7 +1728,7 @@
    "period": "P2",
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127339|001|000",
    "course": "127339",
@@ -1728,7 +1736,8 @@
    "owner": "reg:สุพิชฌาย์ ปัญญา",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000079",
@@ -1918,7 +1927,7 @@
    "period": "P3",
    "weekday": 4,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126101|006|000",
    "course": "126101",
@@ -1926,7 +1935,8 @@
    "owner": "pitcha.k@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000088",
@@ -2072,7 +2082,7 @@
    "period": "P3",
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126101|006|000",
    "course": "126101",
@@ -2080,7 +2090,8 @@
    "owner": "reg:พิชญ์อาภา พิศุทธิ์เศรณี",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000095",
@@ -2732,7 +2743,7 @@
    "period": "P1",
    "weekday": 6,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1309",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127100|001|000",
    "course": "127100",
@@ -2740,7 +2751,8 @@
    "owner": "wachirawit.s@cmu.ac.th",
    "swapped": true,
    "fromEmail": "rungtiwa.p@cmu.ac.th",
-   "fromName": "รุ่งทิวา"
+   "fromName": "รุ่งทิวา",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000125",
@@ -2754,7 +2766,7 @@
    "period": "P1",
    "weekday": 6,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1309",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127100|001|000",
    "course": "127100",
@@ -2762,7 +2774,8 @@
    "owner": "wipawee.s@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000126",
@@ -2996,7 +3009,7 @@
    "period": "P2",
    "weekday": 6,
    "role": "คุมสอบ",
-   "room": "PSB1301",
+   "room": "PSB1311",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126330|001|000",
    "course": "126330",
@@ -3004,7 +3017,8 @@
    "owner": "thiraphan.y@cmu.ac.th",
    "swapped": true,
    "fromEmail": "phatlapha.o@cmu.ac.th",
-   "fromName": "ภัทรลภา"
+   "fromName": "ภัทรลภา",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000137",
@@ -3106,7 +3120,7 @@
    "period": "P2",
    "weekday": 6,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1301",
+   "room": "PSB1311",
    "zone": "PS",
    "sectionKey": "2/2569-MID|126330|001|000",
    "course": "126330",
@@ -3114,7 +3128,8 @@
    "owner": "reg:พฤดี หงุ่ยตระกูล",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1301"
   },
   {
    "id": "DTY-2/2569-MID-000142",

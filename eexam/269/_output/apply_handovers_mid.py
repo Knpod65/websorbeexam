@@ -191,6 +191,31 @@ for _ in range(6):
     pending = [h for h, _ in again]
     refused = again
 
+# ── เลิกใช้ห้องทั้งช่วง — ทุกใบเวรในห้องนั้นย้ายตามผังไปพร้อมกัน ──
+# ไฟล์เดียวกับที่ apply_room_moves_mid.py ใช้ย้ายผังห้อง ต้องอ่านจากที่เดียวกัน
+# ไม่งั้นผังชี้ห้องหนึ่ง ใบเวรชี้อีกห้องหนึ่ง แล้ว build_web_mid.py จะฟ้อง
+# ร่างที่ล็อกไม่ถูกแก้ ที่เปลี่ยนคือตารางจริง เหมือนการยกเวรทุกประการ
+_RM = '../_data/room_moves_after_lock_2-2569.json'
+slot_moved = []
+if os.path.exists(_RM):
+    for mv in json.load(io.open(_RM, encoding='utf-8'))['moves']:
+        hit = [d for d in duties if d['date'] == mv['date']
+               and d['start'] == mv['start'] and d['room'] == mv['from']]
+        if not hit:
+            # ร่างที่ล็อกถูกเขียนใหม่หลังย้ายไปแล้ว — ปลายทางถือใบเวรอยู่ ถือว่าเสร็จ
+            if any(d['date'] == mv['date'] and d['start'] == mv['start']
+                   and d['room'] == mv['to'] for d in duties):
+                continue
+            raise SystemExit('เลิกใช้ห้อง: หาใบเวรใน %s %s %s ไม่เจอ'
+                             % (mv['date'], mv['start'], mv['from']))
+        for d in hit:
+            d['movedFrom'] = d['room']
+            d['room'] = mv['to']
+        slot_moved.append((mv, len(hit)))
+    for mv, n in slot_moved:
+        print('   เลิกใช้ห้อง %s %s %s → %s (%d ใบ)'
+              % (mv['date'], mv['start'], mv['from'], mv['to'], n))
+
 # ── ย้ายห้องรายคน — คนเดิม ช่วงเดิม เปลี่ยนแค่ห้อง ไม่ใช่การยกเวร ──
 moved = []
 for mv in HAND.get('room_moves', []):

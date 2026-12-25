@@ -54,7 +54,7 @@
    }
   ],
   "source": "opt_output_MID.json + handovers_mid.json",
-  "locked_at": "2026-12-24T14:57:14",
+  "locked_at": "2026-12-25T10:14:22",
   "swaps_applied": 29
  },
  "online_courses": [
@@ -272,7 +272,7 @@
    "course": "126326+126326",
    "sec": "001+701",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -446,7 +446,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 40,
+   "seatsMax": 44,
    "seatsUsable": 38,
    "isExtra": false,
    "extraKind": "",
@@ -897,7 +897,7 @@
    "course": "126428",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1205",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -1075,7 +1075,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 44,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -2293,7 +2293,7 @@
    "course": "128304",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -2475,7 +2475,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 44,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -4205,7 +4205,7 @@
    "course": "127202",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -4355,7 +4355,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 32,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -6396,7 +6396,7 @@
    "course": "127339",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -6546,7 +6546,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 32,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -7737,7 +7737,7 @@
    "course": "126101",
    "sec": "006",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -7891,7 +7891,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 44,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -10615,7 +10615,7 @@
    "course": "127100",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1309",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -10797,7 +10797,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 44,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -11633,7 +11633,7 @@
    "course": "126330",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1301",
+   "room": "PSB1311",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -11755,7 +11755,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 42,
+   "seatsMax": 25,
    "seatsUsable": 40,
    "isExtra": false,
    "extraKind": "",
@@ -13014,9 +13014,10 @@
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|126326|001|000+2/2569-MID|126326|701|000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000002"
+   "dutyId": "DTY-2/2569-MID-000002",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "chanachon.th@cmu.ac.th",
@@ -13131,9 +13132,10 @@
    "weekday": 1,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|126428|001|000",
-   "room": "PSB1301",
+   "room": "PSB1205",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000011"
+   "dutyId": "DTY-2/2569-MID-000011",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "sakawkawin.kan@cmu.ac.th",
@@ -13212,9 +13214,10 @@
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|126428|001|000",
-   "room": "PSB1301",
+   "room": "PSB1205",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000017"
+   "dutyId": "DTY-2/2569-MID-000017",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "isaree.ph@cmu.ac.th",
@@ -13348,9 +13351,10 @@
    "weekday": 2,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|128304|001|000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000027"
+   "dutyId": "DTY-2/2569-MID-000027",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "napaksurang.t@cmu.ac.th",
@@ -13413,9 +13417,10 @@
    "weekday": 2,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|128304|001|000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000032"
+   "dutyId": "DTY-2/2569-MID-000032",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "reg:ราม โชติคุต",
@@ -13637,9 +13642,10 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127202|001|000",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000049"
+   "dutyId": "DTY-2/2569-MID-000049",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "thiraphan.y@cmu.ac.th",
@@ -13650,12 +13656,13 @@
    "weekday": 3,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127202|001|000",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
    "dutyId": "DTY-2/2569-MID-000050",
    "swapped": true,
    "fromEmail": "supheerutai.b@cmu.ac.th",
-   "fromName": "สุภีฤทัย"
+   "fromName": "สุภีฤทัย",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "pitcharee.l@cmu.ac.th",
@@ -13926,9 +13933,10 @@
    "weekday": 4,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127339|001|000",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000071"
+   "dutyId": "DTY-2/2569-MID-000071",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "ratchaneewan.p@cmu.ac.th",
@@ -14017,9 +14025,10 @@
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|127339|001|000",
-   "room": "PSB1301",
+   "room": "PSB1307",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000078"
+   "dutyId": "DTY-2/2569-MID-000078",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "reg:กัญญณัฏฐา อิทธินิติวุฒิ",
@@ -14143,9 +14152,10 @@
    "weekday": 4,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|126101|006|000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000087"
+   "dutyId": "DTY-2/2569-MID-000087",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "napaksurang.t@cmu.ac.th",
@@ -14237,9 +14247,10 @@
    "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|126101|006|000",
-   "room": "PSB1301",
+   "room": "PSB1308",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000094"
+   "dutyId": "DTY-2/2569-MID-000094",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "reg:เบญจมาศ นิลสุวรรณ์",
@@ -14651,12 +14662,13 @@
    "weekday": 6,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127100|001|000",
-   "room": "PSB1301",
+   "room": "PSB1309",
    "zone": "PS",
    "dutyId": "DTY-2/2569-MID-000124",
    "swapped": true,
    "fromEmail": "rungtiwa.p@cmu.ac.th",
-   "fromName": "รุ่งทิวา"
+   "fromName": "รุ่งทิวา",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "wipawee.s@cmu.ac.th",
@@ -14667,9 +14679,10 @@
    "weekday": 6,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|127100|001|000",
-   "room": "PSB1301",
+   "room": "PSB1309",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000125"
+   "dutyId": "DTY-2/2569-MID-000125",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "sapanyu.wong@cmu.ac.th",
@@ -14819,12 +14832,13 @@
    "weekday": 6,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|126330|001|000",
-   "room": "PSB1301",
+   "room": "PSB1311",
    "zone": "PS",
    "dutyId": "DTY-2/2569-MID-000136",
    "swapped": true,
    "fromEmail": "phatlapha.o@cmu.ac.th",
-   "fromName": "ภัทรลภา"
+   "fromName": "ภัทรลภา",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "nattaya.siri@cmu.ac.th",
@@ -14890,9 +14904,10 @@
    "weekday": 6,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|126330|001|000",
-   "room": "PSB1301",
+   "room": "PSB1311",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000141"
+   "dutyId": "DTY-2/2569-MID-000141",
+   "movedFrom": "PSB1301"
   },
   {
    "email": "reg:พรชนก เรืองวีรยุทธ",
