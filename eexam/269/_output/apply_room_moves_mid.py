@@ -27,6 +27,24 @@ for r in csv.DictReader(io.open('../_data/rooms.csv', encoding='utf-8-sig')):
 out = json.load(io.open(SRC, encoding='utf-8'))
 mv_all = json.load(io.open(MOV, encoding='utf-8'))['moves']
 
+# ช่วงเวลาที่ห้องใช้ไม่ได้ — ย้ายเข้าไปไม่ได้ และถ้ามีตอนสอบค้างอยู่ต้องรู้ด้วย
+# เทียบแบบคาบเกี่ยว ไม่ใช่เท่ากันเป๊ะ ๆ เพราะสอบ 08:00-11:00 ก็กินเวลา 9-11 ที่เขากันไว้
+BLK = json.load(io.open('../_data/room_blocks_2-2569.json',
+                        encoding='utf-8')).get('blocked_windows', [])
+def blocked(room, date, start, end):
+    for b in BLK:
+        if b['room'] == room and b['date'] == date \
+           and start < b['to'] and b['from'] < end:
+            return b
+    return None
+
+for a in out['allocations']:
+    b = blocked(a['room'], a['date'], a['start'], a['end'])
+    if b and not any(m['date'] == a['date'] and m['start'] == a['start']
+                     and m['from'] == a['room'] for m in mv_all):
+        raise SystemExit('ห้องถูกกันไว้: %s %s %s-%s ยังมีตอนสอบอยู่ — %s'
+                         % (a['room'], a['date'], a['start'], a['end'], b['reason']))
+
 # ห้องที่ถูกจองไว้แล้วในแต่ละช่วง — ปลายทางต้องว่างจริง
 busy = collections.defaultdict(set)
 for a in out['allocations']:
@@ -53,6 +71,10 @@ for mv in mv_all:
     if mv['to'] in busy[(mv['date'], mv['start'])]:
         raise SystemExit('ย้ายห้อง: ปลายทาง %s %s %s ไม่ว่าง'
                          % (mv['date'], mv['start'], mv['to']))
+    b = blocked(mv['to'], mv['date'], hit[0]['start'], hit[0]['end'])
+    if b:
+        raise SystemExit('ย้ายห้อง: ปลายทาง %s ถูกกันไว้ %s %s-%s — %s'
+                         % (mv['to'], b['date'], b['from'], b['to'], b['reason']))
     if cap.get(mv['to'], 0) < hit[0]['students']:
         raise SystemExit('ย้ายห้อง: %s รับ %d ที่ แต่มี %d คน'
                          % (mv['to'], cap.get(mv['to'], 0), hit[0]['students']))

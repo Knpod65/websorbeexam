@@ -54,7 +54,7 @@
    }
   ],
   "source": "opt_output_MID.json + handovers_mid.json",
-  "locked_at": "2026-12-25T10:14:22",
+  "locked_at": "2026-12-25T11:13:39",
   "swaps_applied": 29
  },
  "online_courses": [
@@ -272,7 +272,7 @@
    "course": "126326+126326",
    "sec": "001+701",
    "lab": "000",
-   "room": "PSB1308",
+   "room": "PSB1310",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -446,7 +446,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 44,
+   "seatsMax": 54,
    "seatsUsable": 38,
    "isExtra": false,
    "extraKind": "",
@@ -13014,7 +13014,7 @@
    "weekday": 1,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|126326|001|000+2/2569-MID|126326|701|000",
-   "room": "PSB1308",
+   "room": "PSB1310",
    "zone": "PS",
    "dutyId": "DTY-2/2569-MID-000002",
    "movedFrom": "PSB1301"
