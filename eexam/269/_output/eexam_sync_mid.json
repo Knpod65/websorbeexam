@@ -1,0 +1,2280 @@
+{
+ "round": "2/2569-MID",
+ "generated": "2026-12-29",
+ "source": "web_data_mid.json (ชุดเดียวกับหน้าเว็บที่ประกาศ)",
+ "note": [
+  "ส่งกลับขึ้น e-EXAM Data: Schedules · Room_Assignments · Invigilators",
+  "ผู้คุม = เฉพาะคนคุมสอบ ไม่รวมคนจ่ายข้อสอบและคนเปิดห้อง",
+  "ตอนที่สอบออนไลน์ไม่มีแถวห้อง แต่ยังมีวันเวลาไว้ให้อ้างอิง",
+  "guest = ตอนที่ขอใช้ห้องของคณะ ไม่ได้อยู่ในร่างตารางสอบของเรา"
+ ],
+ "summary": {
+  "sections": 87,
+  "rooms": 76,
+  "invigSlips": 77,
+  "online": 21,
+  "guest": 4
+ },
+ "sections": [
+  {
+   "sectionKey": "2/2569-MID|126101|001|000",
+   "course": "126101",
+   "sec": "001",
+   "title": "Introduction to International Relations",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 73,
+     "invigilators": [
+      {
+       "short": "สัพพัญญู",
+       "full": "นายสัพพัญญู วงศ์ชัย",
+       "email": "sapanyu.wong@cmu.ac.th"
+      },
+      {
+       "short": "อารยา",
+       "full": "นางสาวอารยา ฟ้ารุ่งสาง",
+       "email": "araya.fa@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ศิรดา เขมานิฏฐาไท",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|002|000",
+   "course": "126101",
+   "sec": "002",
+   "title": "Introduction to International Relations",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1310",
+     "students": 49,
+     "invigilators": [
+      {
+       "short": "ณภัคสุรางค์",
+       "full": "นางสาวณภัคสุรางค์ ธนาณิศสุรางค์",
+       "email": "napaksurang.t@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "เบญจมาศ นิลสุวรรณ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|004|000",
+   "course": "126101",
+   "sec": "004",
+   "title": "Introduction to International Relations",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1208",
+     "students": 18,
+     "invigilators": [
+      {
+       "short": "ณัฐธยาน์",
+       "full": "นางสาวณัฐธยาน์ ศิริปัญญา",
+       "email": "nattaya.siri@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "กัญญณัฏฐา อิทธินิติวุฒิ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|005|000",
+   "course": "126101",
+   "sec": "005",
+   "title": "Introduction to International Relations",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1201",
+     "students": 43,
+     "invigilators": [
+      {
+       "short": "สกาวกวิน",
+       "full": "นางสาวสกาวกวิน กาญจนเสมา",
+       "email": "sakawkawin.kan@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "อัจฉรา บรรจงประเสริฐ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|006|000",
+   "course": "126101",
+   "sec": "006",
+   "title": "Introduction to International Relations",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1308",
+     "students": 33,
+     "invigilators": [
+      {
+       "short": "พิชชา",
+       "full": "พิชชา",
+       "email": ""
+      }
+     ],
+     "facultyProctor": "พิชญ์อาภา พิศุทธิ์เศรณี",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126101|701|000",
+   "course": "126101",
+   "sec": "701",
+   "title": "Introduction to International Relations",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 38,
+     "invigilators": [
+      {
+       "short": "อิสรีย์",
+       "full": "นางสาวอิสรีย์ พงศ์ทิวาพรรณ",
+       "email": "isaree.ph@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "LEE KIAN CHENG",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126102|001|000",
+   "course": "126102",
+   "sec": "001",
+   "title": "Introduction to ASEAN",
+   "date": "2027-01-22",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 76,
+     "invigilators": [
+      {
+       "short": "วริชา",
+       "full": "นางสาววริชา สร้อยสวิง",
+       "email": "waricha.s@cmu.ac.th"
+      },
+      {
+       "short": "วีรภัทร์",
+       "full": "นายวีรภัทร์ หาญสุข",
+       "email": "veeraphat.han@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พฤดี หงุ่ยตระกูล",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126211|001|000",
+   "course": "126211",
+   "sec": "001",
+   "title": "International Relations Theories",
+   "date": "2027-01-19",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 90,
+     "invigilators": [
+      {
+       "short": "ธนภัทร",
+       "full": "นายธนภัทร ปัญญาวุฒิ",
+       "email": "thanapat.p@cmu.ac.th"
+      },
+      {
+       "short": "อิสรีย์",
+       "full": "นางสาวอิสรีย์ พงศ์ทิวาพรรณ",
+       "email": "isaree.ph@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "นรุตม์ เจริญศรี",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126303|001|000",
+   "course": "126303",
+   "sec": "001",
+   "title": "Research Methods for International Relations",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 92,
+     "invigilators": [
+      {
+       "short": "สิรินภัทร",
+       "full": "นางสิรินภัทร สมพงษ์",
+       "email": "ketsinee.s@cmu.ac.th"
+      },
+      {
+       "short": "อติกานต์",
+       "full": "นายอติกานต์ แสงวิลัย",
+       "email": "atikant.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "กมลพร กัญชนะ",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126324|001|000",
+   "course": "126324",
+   "sec": "001",
+   "title": "International Organizations",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 70,
+     "invigilators": [
+      {
+       "short": "ฐิตารีย์",
+       "full": "นางสาวฐิตารีย์ บูรณะธนะสิทธิ์",
+       "email": "thitaree.b@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "อัจฉรา บรรจงประเสริฐ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126324|002|000",
+   "course": "126324",
+   "sec": "002",
+   "title": "International Organizations",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1310",
+     "students": 50,
+     "invigilators": [
+      {
+       "short": "รัชนีวรรณ",
+       "full": "นางสาวรัชนีวรรณ ปัญญาเทพ",
+       "email": "ratchaneewan.p@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "กัญญณัฏฐา อิทธินิติวุฒิ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126326|001|000",
+   "course": "126326",
+   "sec": "001",
+   "title": "Geopolitics",
+   "date": "2027-01-18",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1310",
+     "students": 37,
+     "invigilators": [],
+     "facultyProctor": "MATTHEW ROBSON",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126326|701|000",
+   "course": "126326",
+   "sec": "701",
+   "title": "Geopolitics",
+   "date": "2027-01-18",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1310",
+     "students": 2,
+     "invigilators": [],
+     "facultyProctor": "MATTHEW ROBSON",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126330|001|000",
+   "course": "126330",
+   "sec": "001",
+   "title": "Readings in International Relations 2",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1311",
+     "students": 25,
+     "invigilators": [
+      {
+       "short": "ธีราภัณฑ์",
+       "full": "นางธีราภัณฑ์ ยะโสภา",
+       "email": "thiraphan.y@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พฤดี หงุ่ยตระกูล",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126330|002|000",
+   "course": "126330",
+   "sec": "002",
+   "title": "Readings in International Relations 2",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 20,
+     "invigilators": [
+      {
+       "short": "ณัฏฐพัชร",
+       "full": "นางสาวณัฏฐพัชร ศรีรินทร์",
+       "email": "wipawee.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "เบญจมาศ นิลสุวรรณ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126330|003|000",
+   "course": "126330",
+   "sec": "003",
+   "title": "Readings in International Relations 2",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 25,
+     "invigilators": [
+      {
+       "short": "ณัฐธยาน์",
+       "full": "นางสาวณัฐธยาน์ ศิริปัญญา",
+       "email": "nattaya.siri@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ปราน จินตะเวช",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126335|001|000",
+   "course": "126335",
+   "sec": "001",
+   "title": "International Security Studies",
+   "date": "2027-01-20",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 11,
+     "invigilators": [],
+     "facultyProctor": "MATTHEW ROBSON",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126345|001|000",
+   "course": "126345",
+   "sec": "001",
+   "title": "The United States of America in the World Politics",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 28,
+     "invigilators": [
+      {
+       "short": "ฐิตารีย์",
+       "full": "นางสาวฐิตารีย์ บูรณะธนะสิทธิ์",
+       "email": "thitaree.b@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "วรรณภา ลีระศิริ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126347|001|000",
+   "course": "126347",
+   "sec": "001",
+   "title": "South Asian Studies",
+   "date": "2027-01-21",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 20,
+     "invigilators": [
+      {
+       "short": "ชัยตรี",
+       "full": "นายชัยตรี ศรีใจ",
+       "email": "chaitri.s@cmu.ac.th"
+      },
+      {
+       "short": "มาธวี",
+       "full": "นางสาวมาธวี เมืองศรี",
+       "email": "mathawee.m@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126351|001|000",
+   "course": "126351",
+   "sec": "001",
+   "title": "The European Union in World Politics",
+   "date": "2027-01-19",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 25,
+     "invigilators": [
+      {
+       "short": "กชกานต์",
+       "full": "นางสาวกชกานต์ ทองรัตน์",
+       "email": "kotchakarn.th@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พฤดี หงุ่ยตระกูล",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126428|001|000",
+   "course": "126428",
+   "sec": "001",
+   "title": "Thailand’s Foreign Policy",
+   "date": "2027-01-18",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1205",
+     "students": 39,
+     "invigilators": [
+      {
+       "short": "สัพพัญญู",
+       "full": "นายสัพพัญญู วงศ์ชัย",
+       "email": "sapanyu.wong@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "กัญญณัฏฐา อิทธินิติวุฒิ",
+     "staffNeeded": 1
+    },
+    {
+     "room": "PSB1307",
+     "students": 30,
+     "invigilators": [
+      {
+       "short": "รุ่งทิวา",
+       "full": "นางสาวรุ่งทิวา ปาลี",
+       "email": "rungtiwa.p@cmu.ac.th"
+      },
+      {
+       "short": "สกาวกวิน",
+       "full": "นางสาวสกาวกวิน กาญจนเสมา",
+       "email": "sakawkawin.kan@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    },
+    {
+     "room": "PSB1311",
+     "students": 23,
+     "invigilators": [
+      {
+       "short": "รัชนีวรรณ",
+       "full": "นางสาวรัชนีวรรณ ปัญญาเทพ",
+       "email": "ratchaneewan.p@cmu.ac.th"
+      },
+      {
+       "short": "วชิราวุธ",
+       "full": "นายวชิราวุธ ยาเก๋",
+       "email": "wachiravut.ya@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 3
+  },
+  {
+   "sectionKey": "2/2569-MID|126436|001|000",
+   "course": "126436",
+   "sec": "001",
+   "title": "Peace and Conflict Studies",
+   "date": "2027-01-22",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 25,
+     "invigilators": [
+      {
+       "short": "ธีราภัณฑ์",
+       "full": "นางธีราภัณฑ์ ยะโสภา",
+       "email": "thiraphan.y@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "MATTHEW ROBSON",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126436|701|000",
+   "course": "126436",
+   "sec": "701",
+   "title": "Peace and Conflict Studies",
+   "date": "2027-01-22",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 7,
+     "invigilators": [
+      {
+       "short": "ธีราภัณฑ์",
+       "full": "นางธีราภัณฑ์ ยะโสภา",
+       "email": "thiraphan.y@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "MATTHEW ROBSON",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126440|001|000",
+   "course": "126440",
+   "sec": "001",
+   "title": "ขอใช้ห้องสอบกลางภาค",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": true,
+   "ownPapers": true,
+   "rooms": [
+    {
+     "room": "PSB1311",
+     "students": 16,
+     "invigilators": [
+      {
+       "short": "ณัฏฐพัชร",
+       "full": "นางสาวณัฏฐพัชร ศรีรินทร์",
+       "email": "wipawee.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ศิรดา เขมานิฏฐาไท",
+     "staffNeeded": 1
+    },
+    {
+     "room": "PSB1312",
+     "students": 16,
+     "invigilators": [
+      {
+       "short": "ณัฐธยาน์",
+       "full": "นางสาวณัฐธยาน์ ศิริปัญญา",
+       "email": "nattaya.siri@cmu.ac.th"
+      },
+      {
+       "short": "ลัดดาภรณ์",
+       "full": "นางสาวลัดดาภรณ์ ยาบุญนะ",
+       "email": "laddaporn.y@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|126441|001|000",
+   "course": "126441",
+   "sec": "001",
+   "title": "International Politics during the Cold War",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 32,
+     "invigilators": [
+      {
+       "short": "สกาวกวิน",
+       "full": "นางสาวสกาวกวิน กาญจนเสมา",
+       "email": "sakawkawin.kan@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พิชญ์อาภา พิศุทธิ์เศรณี",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126444|001|000",
+   "course": "126444",
+   "sec": "001",
+   "title": "Gender in International Relations",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 32,
+     "invigilators": [
+      {
+       "short": "สารัตถ์",
+       "full": "นายสารัตถ์ ขัตติยะ",
+       "email": "sarat.khattiya@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "วรรณภา ลีระศิริ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126445|001|000",
+   "course": "126445",
+   "sec": "001",
+   "title": "Political Economy of Chinese in SEA",
+   "date": "2027-01-22",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1303",
+     "students": 7,
+     "invigilators": [],
+     "facultyProctor": "LEE KIAN CHENG",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126445|701|000",
+   "course": "126445",
+   "sec": "701",
+   "title": "Political Economy of Chinese in SEA",
+   "date": "2027-01-22",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1303",
+     "students": 1,
+     "invigilators": [],
+     "facultyProctor": "LEE KIAN CHENG",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126449|001|000",
+   "course": "126449",
+   "sec": "001",
+   "title": "Environment and International Relations",
+   "date": "2027-01-23",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1302",
+     "students": 55,
+     "invigilators": [],
+     "facultyProctor": "อัจฉรา บรรจงประเสริฐ",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126450|001|000",
+   "course": "126450",
+   "sec": "001",
+   "title": "Non-State Actors in World Politics",
+   "date": "2027-01-22",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 36,
+     "invigilators": [
+      {
+       "short": "ภัทรลภา",
+       "full": "นางสาวภัทรลภา อุพพา",
+       "email": "phatlapha.o@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "กมลพร กัญชนะ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126451|001|000",
+   "course": "126451",
+   "sec": "001",
+   "title": "Cities in World Politics",
+   "date": "2027-01-21",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 27,
+     "invigilators": [],
+     "facultyProctor": "นรุตม์ เจริญศรี",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126452|001|000",
+   "course": "126452",
+   "sec": "001",
+   "title": "Soft Power in International Relations",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 38,
+     "invigilators": [
+      {
+       "short": "สกาวกวิน",
+       "full": "นางสาวสกาวกวิน กาญจนเสมา",
+       "email": "sakawkawin.kan@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พิชญ์อาภา พิศุทธิ์เศรณี",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126456|001|000",
+   "course": "126456",
+   "sec": "001",
+   "title": "International Politics of Global Health",
+   "date": "2027-01-19",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 28,
+     "invigilators": [
+      {
+       "short": "พิชชารีย์",
+       "full": "นางสาวพิชชารีย์ ลิ่วเกียรติ",
+       "email": "pitcharee.l@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "นรุตม์ เจริญศรี",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126460|001|000",
+   "course": "126460",
+   "sec": "001",
+   "title": "Energy Security in World Politics",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 21,
+     "invigilators": [
+      {
+       "short": "อิสรีย์",
+       "full": "นางสาวอิสรีย์ พงศ์ทิวาพรรณ",
+       "email": "isaree.ph@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "กมลพร กัญชนะ",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|126461|001|000",
+   "course": "126461",
+   "sec": "001",
+   "title": "Media, Culture and Politics in Asia",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 34,
+     "invigilators": [
+      {
+       "short": "สิริมา",
+       "full": "นางสาวสิริมา ชินสมุทร",
+       "email": "sirima.ch@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "อัจฉรียา สายศิลป์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|001|000",
+   "course": "127100",
+   "sec": "001",
+   "title": "Politics in Everyday Life",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1302",
+     "students": 58,
+     "invigilators": [
+      {
+       "short": "สัพพัญญู",
+       "full": "นายสัพพัญญู วงศ์ชัย",
+       "email": "sapanyu.wong@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พรชนก เรืองวีรยุทธ",
+     "staffNeeded": 1
+    },
+    {
+     "room": "PSB1308",
+     "students": 42,
+     "invigilators": [
+      {
+       "short": "ธีราภัณฑ์",
+       "full": "นางธีราภัณฑ์ ยะโสภา",
+       "email": "thiraphan.y@cmu.ac.th"
+      },
+      {
+       "short": "อารยา",
+       "full": "นางสาวอารยา ฟ้ารุ่งสาง",
+       "email": "araya.fa@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    },
+    {
+     "room": "PSB1309",
+     "students": 40,
+     "invigilators": [
+      {
+       "short": "ณัฏฐพัชร",
+       "full": "นางสาวณัฏฐพัชร ศรีรินทร์",
+       "email": "wipawee.s@cmu.ac.th"
+      },
+      {
+       "short": "วชิรวิทย์",
+       "full": "นายวชิรวิทย์ สิทธิอาษา",
+       "email": "wachirawit.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 3
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|701|000",
+   "course": "127100",
+   "sec": "701",
+   "title": "Politics in Everyday Life",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "10:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 16,
+     "invigilators": [
+      {
+       "short": "สกาวกวิน",
+       "full": "นางสาวสกาวกวิน กาญจนเสมา",
+       "email": "sakawkawin.kan@cmu.ac.th"
+      },
+      {
+       "short": "สิรินภัทร",
+       "full": "นางสิรินภัทร สมพงษ์",
+       "email": "ketsinee.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127100|801|000",
+   "course": "127100",
+   "sec": "801",
+   "title": "Politics in Everyday Life",
+   "date": "2027-01-23",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 143,
+     "invigilators": [
+      {
+       "short": "ฐิตารีย์",
+       "full": "นางสาวฐิตารีย์ บูรณะธนะสิทธิ์",
+       "email": "thitaree.b@cmu.ac.th"
+      },
+      {
+       "short": "ณัฐธยาน์",
+       "full": "นางสาวณัฐธยาน์ ศิริปัญญา",
+       "email": "nattaya.siri@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ณิศนีญ์ ชัยประกอบวิริยะ",
+     "staffNeeded": 2
+    },
+    {
+     "room": "PSB1201",
+     "students": 46,
+     "invigilators": [
+      {
+       "short": "พิชชา",
+       "full": "พิชชา",
+       "email": ""
+      },
+      {
+       "short": "สารัตถ์",
+       "full": "นายสารัตถ์ ขัตติยะ",
+       "email": "sarat.khattiya@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|127101|001|000",
+   "course": "127101",
+   "sec": "001",
+   "title": "Introduction to Political Science",
+   "date": "2027-01-24",
+   "start": "08:00",
+   "end": "11:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 14,
+     "invigilators": [],
+     "facultyProctor": "ณิศนีญ์ ชัยประกอบวิริยะ",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127202|001|000",
+   "course": "127202",
+   "sec": "001",
+   "title": "Western Political Philosophy",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1302",
+     "students": 47,
+     "invigilators": [
+      {
+       "short": "พิชชารีย์",
+       "full": "นางสาวพิชชารีย์ ลิ่วเกียรติ",
+       "email": "pitcharee.l@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "วันพัฒน์ ยังมีวิทยา",
+     "staffNeeded": 1
+    },
+    {
+     "room": "PSB1307",
+     "students": 32,
+     "invigilators": [
+      {
+       "short": "ชัยตรี",
+       "full": "นายชัยตรี ศรีใจ",
+       "email": "chaitri.s@cmu.ac.th"
+      },
+      {
+       "short": "ธีราภัณฑ์",
+       "full": "นางธีราภัณฑ์ ยะโสภา",
+       "email": "thiraphan.y@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|127205|001|000",
+   "course": "127205",
+   "sec": "001",
+   "title": "Politics and Local Government",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1201",
+     "students": 41,
+     "invigilators": [
+      {
+       "short": "สิริมา",
+       "full": "นางสาวสิริมา ชินสมุทร",
+       "email": "sirima.ch@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พินสุดา วงศ์อนันต์",
+     "staffNeeded": 1
+    },
+    {
+     "room": "PSB1205",
+     "students": 36,
+     "invigilators": [
+      {
+       "short": "ภูษณิศา",
+       "full": "นางสาวภูษณิศา สายคำ",
+       "email": "phusanisa.sai@cmu.ac.th"
+      },
+      {
+       "short": "วริชา",
+       "full": "นางสาววริชา สร้อยสวิง",
+       "email": "waricha.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|127312|001|000",
+   "course": "127312",
+   "sec": "001",
+   "title": "Modern Thai State and Political Dynamics",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 93,
+     "invigilators": [
+      {
+       "short": "มาธวี",
+       "full": "นางสาวมาธวี เมืองศรี",
+       "email": "mathawee.m@cmu.ac.th"
+      },
+      {
+       "short": "วชิรวิทย์",
+       "full": "นายวชิรวิทย์ สิทธิอาษา",
+       "email": "wachirawit.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "มาลินี คุ้มสุภา",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127314|001|000",
+   "course": "127314",
+   "sec": "001",
+   "title": "Politics and Government in Upper Northern Thailand",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "AUD50",
+     "students": 81,
+     "invigilators": [
+      {
+       "short": "วริชา",
+       "full": "นางสาววริชา สร้อยสวิง",
+       "email": "waricha.s@cmu.ac.th"
+      },
+      {
+       "short": "สิรินภัทร",
+       "full": "นางสิรินภัทร สมพงษ์",
+       "email": "ketsinee.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "สุพิชฌาย์ ปัญญา",
+     "staffNeeded": 2
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127318|001|000",
+   "course": "127318",
+   "sec": "001",
+   "title": "Social Movements and Politics of Contention",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1309",
+     "students": 39,
+     "invigilators": [
+      {
+       "short": "ณภัคสุรางค์",
+       "full": "นางสาวณภัคสุรางค์ ธนาณิศสุรางค์",
+       "email": "napaksurang.t@cmu.ac.th"
+      },
+      {
+       "short": "วชิรวิทย์",
+       "full": "นายวชิรวิทย์ สิทธิอาษา",
+       "email": "wachirawit.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "",
+     "staffNeeded": 2
+    },
+    {
+     "room": "PSB1310",
+     "students": 49,
+     "invigilators": [
+      {
+       "short": "รัชนีวรรณ",
+       "full": "นางสาวรัชนีวรรณ ปัญญาเทพ",
+       "email": "ratchaneewan.p@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "มานิตา หนูสวัสดิ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|127330|001|000",
+   "course": "127330",
+   "sec": "001",
+   "title": "Political Psychology",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1302",
+     "students": 56,
+     "invigilators": [
+      {
+       "short": "ณภัคสุรางค์",
+       "full": "นางสาวณภัคสุรางค์ ธนาณิศสุรางค์",
+       "email": "napaksurang.t@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ราม โชติคุต",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127333|001|000",
+   "course": "127333",
+   "sec": "001",
+   "title": "Politics in Public Policy Process",
+   "date": "2027-01-22",
+   "start": "09:00",
+   "end": "12:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1303",
+     "students": 6,
+     "invigilators": [],
+     "facultyProctor": "ฉัตรทิพย์ ชัยฉกรรจ์",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127339|001|000",
+   "course": "127339",
+   "sec": "001",
+   "title": "Politics and Government in Post-Communist Countries",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 32,
+     "invigilators": [
+      {
+       "short": "วชิราวุธ",
+       "full": "นายวชิราวุธ ยาเก๋",
+       "email": "wachiravut.ya@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "สุพิชฌาย์ ปัญญา",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127341|001|000",
+   "course": "127341",
+   "sec": "001",
+   "title": "Data Analytics and Data Visualization for Political Science",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "14:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1303",
+     "students": 6,
+     "invigilators": [],
+     "facultyProctor": "พรชนก เรืองวีรยุทธ",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127429|001|000",
+   "course": "127429",
+   "sec": "001",
+   "title": "Republicanism",
+   "date": "2027-01-20",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 27,
+     "invigilators": [],
+     "facultyProctor": "วันพัฒน์ ยังมีวิทยา",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127725|001|000",
+   "course": "127725",
+   "sec": "001",
+   "title": "Politics and Conflict Resolution",
+   "date": "2027-01-23",
+   "start": "10:00",
+   "end": "12:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1303",
+     "students": 4,
+     "invigilators": [],
+     "facultyProctor": "ธัญณ์ณภัทร์ เจริญพานิช",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|127725|801|000",
+   "course": "127725",
+   "sec": "801",
+   "title": "Politics and Conflict Resolution",
+   "date": "2027-01-23",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": true,
+   "ownPapers": true,
+   "rooms": [
+    {
+     "room": "PSB1208",
+     "students": 16,
+     "invigilators": [],
+     "facultyProctor": "มาลินี คุ้มสุภา , ธัญณ์ณภัทร์ เจริญพานิช",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128201|001|000",
+   "course": "128201",
+   "sec": "001",
+   "title": "Thai Public Administration",
+   "date": "2027-01-19",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1307",
+     "students": 30,
+     "invigilators": [
+      {
+       "short": "สิริมา",
+       "full": "นางสาวสิริมา ชินสมุทร",
+       "email": "sirima.ch@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พิกุล อิทธิหิรัญวงศ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128201|002|000",
+   "course": "128201",
+   "sec": "002",
+   "title": "Thai Public Administration",
+   "date": "2027-01-19",
+   "start": "15:30",
+   "end": "18:30",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1201",
+     "students": 48,
+     "invigilators": [
+      {
+       "short": "สารัตถ์",
+       "full": "นายสารัตถ์ ขัตติยะ",
+       "email": "sarat.khattiya@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ธันยวัฒน์ รัตนสัค",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128304|001|000",
+   "course": "128304",
+   "sec": "001",
+   "title": "Public Policy and Policy Development",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1308",
+     "students": 40,
+     "invigilators": [
+      {
+       "short": "วีรภัทร์",
+       "full": "นายวีรภัทร์ หาญสุข",
+       "email": "veeraphat.han@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พิกุล อิทธิหิรัญวงศ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128304|002|000",
+   "course": "128304",
+   "sec": "002",
+   "title": "Public Policy and Policy Development",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1201",
+     "students": 47,
+     "invigilators": [
+      {
+       "short": "ลัดดาภรณ์",
+       "full": "นางสาวลัดดาภรณ์ ยาบุญนะ",
+       "email": "laddaporn.y@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ธันยวัฒน์ รัตนสัค",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128305|001|000",
+   "course": "128305",
+   "sec": "001",
+   "title": "Planning in Public Sector",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1302",
+     "students": 42,
+     "invigilators": [
+      {
+       "short": "กชกานต์",
+       "full": "นางสาวกชกานต์ ทองรัตน์",
+       "email": "kotchakarn.th@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "วรพงศ์ ตระการศิรินนท์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128305|002|000",
+   "course": "128305",
+   "sec": "002",
+   "title": "Planning in Public Sector",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1201",
+     "students": 45,
+     "invigilators": [
+      {
+       "short": "ณัฐธยาน์",
+       "full": "นางสาวณัฐธยาน์ ศิริปัญญา",
+       "email": "nattaya.siri@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ปฐมาวดี จงรักษ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128306|001|000",
+   "course": "128306",
+   "sec": "001",
+   "title": "Public Finance Administration",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 33,
+     "invigilators": [
+      {
+       "short": "วชิราวุธ",
+       "full": "นายวชิราวุธ ยาเก๋",
+       "email": "wachiravut.ya@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "วรพงศ์ ตระการศิรินนท์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128306|002|000",
+   "course": "128306",
+   "sec": "002",
+   "title": "Public Finance Administration",
+   "date": "2027-01-21",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1205",
+     "students": 42,
+     "invigilators": [
+      {
+       "short": "ธนภัทร",
+       "full": "นายธนภัทร ปัญญาวุฒิ",
+       "email": "thanapat.p@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ไกรวุฒิ ใจคำปัน",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128334|001|000",
+   "course": "128334",
+   "sec": "001",
+   "title": "Public Choice",
+   "date": "2027-01-22",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1208",
+     "students": 17,
+     "invigilators": [
+      {
+       "short": "ชัยตรี",
+       "full": "นายชัยตรี ศรีใจ",
+       "email": "chaitri.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ไกรวุฒิ ใจคำปัน",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128423|001|000",
+   "course": "128423",
+   "sec": "001",
+   "title": "Human Resource Information Systems",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1308",
+     "students": 41,
+     "invigilators": [
+      {
+       "short": "ธนภัทร",
+       "full": "นายธนภัทร ปัญญาวุฒิ",
+       "email": "thanapat.p@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "พนม กุณาวงค์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128447|001|000",
+   "course": "128447",
+   "sec": "001",
+   "title": "Security and Border Affairs",
+   "date": "2027-01-18",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 13,
+     "invigilators": [
+      {
+       "short": "ณัฏฐพัชร",
+       "full": "นางสาวณัฏฐพัชร ศรีรินทร์",
+       "email": "wipawee.s@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ฐิติวุฒิ บุญยวงศ์วิวัชร",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|128448|001|000",
+   "course": "128448",
+   "sec": "001",
+   "title": "Governance and Development Policy",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1207",
+     "students": 20,
+     "invigilators": [
+      {
+       "short": "อิสรีย์",
+       "full": "นางสาวอิสรีย์ พงศ์ทิวาพรรณ",
+       "email": "isaree.ph@cmu.ac.th"
+      }
+     ],
+     "facultyProctor": "ปฐมาวดี จงรักษ์",
+     "staffNeeded": 1
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|001|000",
+   "course": "140104",
+   "sec": "001",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|002|000",
+   "course": "140104",
+   "sec": "002",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|003|000",
+   "course": "140104",
+   "sec": "003",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|004|000",
+   "course": "140104",
+   "sec": "004",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|005|000",
+   "course": "140104",
+   "sec": "005",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|006|000",
+   "course": "140104",
+   "sec": "006",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|007|000",
+   "course": "140104",
+   "sec": "007",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|008|000",
+   "course": "140104",
+   "sec": "008",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|009|000",
+   "course": "140104",
+   "sec": "009",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|010|000",
+   "course": "140104",
+   "sec": "010",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|011|000",
+   "course": "140104",
+   "sec": "011",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|012|000",
+   "course": "140104",
+   "sec": "012",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|013|000",
+   "course": "140104",
+   "sec": "013",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|014|000",
+   "course": "140104",
+   "sec": "014",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|015|000",
+   "course": "140104",
+   "sec": "015",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|016|000",
+   "course": "140104",
+   "sec": "016",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|701|000",
+   "course": "140104",
+   "sec": "701",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|702|000",
+   "course": "140104",
+   "sec": "702",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|703|000",
+   "course": "140104",
+   "sec": "703",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|704|000",
+   "course": "140104",
+   "sec": "704",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|801|000",
+   "course": "140104",
+   "sec": "801",
+   "title": "Citizenship",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": true,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [],
+   "roomCount": 0
+  },
+  {
+   "sectionKey": "2/2569-MID|140104|on-site|000",
+   "course": "140104",
+   "sec": "on-site",
+   "title": "Citizenship (ที่นั่ง on-site)",
+   "date": "2027-01-20",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": false,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1204",
+     "students": 38,
+     "invigilators": [],
+     "facultyProctor": "",
+     "staffNeeded": 0
+    },
+    {
+     "room": "PSB1206",
+     "students": 42,
+     "invigilators": [],
+     "facultyProctor": "",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 2
+  },
+  {
+   "sectionKey": "2/2569-MID|213201|001|000",
+   "course": "213201",
+   "sec": "001",
+   "title": "ขอใช้ห้องสอบกลางภาค",
+   "date": "2027-01-19",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": true,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1310",
+     "students": 50,
+     "invigilators": [],
+     "facultyProctor": "",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  },
+  {
+   "sectionKey": "2/2569-MID|213312|001|000",
+   "course": "213312",
+   "sec": "001",
+   "title": "ขอใช้ห้องสอบกลางภาค",
+   "date": "2027-01-24",
+   "start": "12:00",
+   "end": "15:00",
+   "online": false,
+   "guest": true,
+   "ownPapers": false,
+   "rooms": [
+    {
+     "room": "PSB1205",
+     "students": 37,
+     "invigilators": [],
+     "facultyProctor": "",
+     "staffNeeded": 0
+    }
+   ],
+   "roomCount": 1
+  }
+ ]
+}
