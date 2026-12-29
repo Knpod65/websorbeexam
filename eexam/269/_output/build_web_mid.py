@@ -959,6 +959,20 @@ if not HAVE_SRC:
         _fix.append(_n)
     notes = _fix
 
+# ชื่อคนช่วยคุมของผู้จ่ายข้อสอบ ต้องเป็นคนที่ "มาจริง" ไม่ใช่เจ้าของใบตามร่างที่ล็อก
+# กติกาว่าห้องไหนได้คนช่วย (โควตาคน - อาจารย์ - พนักงานที่จัดให้ และช่วงนั้นมีห้องเดียว)
+# คำนวณไว้ตั้งแต่ก่อนรู้ผล optimizer จึงยังถูกอยู่ แต่ "ชื่อ" ตอนนั้นมาจากใบก่อนแลกเวร
+# ถ้าไม่ตามมาแก้ ใบเซ็นชื่อหน้างานกับเมลถึงอาจารย์จะขึ้นชื่อคนที่ไม่ได้มา
+_dist_now = collections.defaultdict(list)
+for _d in duties:
+    if _d['role'] == 'dist':
+        _dist_now[(_d['date'], _d['time'])].append(pname[_d['pid']])
+for _k, _cs in rooms.items():
+    _date, _time, _rm = _k.split('|')
+    for _c in _cs:
+        if _c.get('distHelp') and _dist_now.get((_date, _time)):
+            _c['distHelp'] = ' , '.join(sorted(set(_dist_now[(_date, _time)])))
+
 DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'cellHistory': True,
         'summary': {'rooms': len(rooms), 'slots': len(slots), 'duties': len(duties),
