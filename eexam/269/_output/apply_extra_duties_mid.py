@@ -86,8 +86,12 @@ for x in doc['duties']:
     # ห้องละกี่คน — ห้ามเกินโควตาที่ตั้งไว้ และห้ามคนเดิมซ้ำห้อง
     have = [d for d in OUT['duties'] if d.get('room') == room and d['date'] == date
             and d['start'] == start and d['role'] in ('คุมสอบ', 'อาจารย์คุมวิชาตนเอง')]
+    # facultyBase = อาจารย์ประจำวิชายืนพื้นในห้องนั้นหนึ่งคน จึงกินโควตาไปหนึ่งที่
+    # ตอนที่แยกหลายห้องตั้ง facultyBase ได้ห้องเดียว เพราะอาจารย์ยืนได้ห้องเดียว
     want = int((gh[0].get('staffNeeded') if gh else 0)
                or (here[0].get('staffNeeded') if here else 0) or 0)
+    if gh and gh[0].get('facultyBase'):
+        want = max(0, want - 1)
     if gh and want and len(have) >= want:
         raise SystemExit('เพิ่มเวร: %s มีผู้คุมครบ %d คนแล้ว' % (room, want))
 
@@ -115,9 +119,9 @@ for g in GUEST:
     have = [d for d in OUT['duties'] if d.get('room') == g['room']
             and d['date'] == g['date'] and d['start'] == g['start']
             and d['role'] in ('คุมสอบ', 'อาจารย์คุมวิชาตนเอง')]
-    want = int(g.get('staffNeeded') or 0)
+    want = max(0, int(g.get('staffNeeded') or 0) - (1 if g.get('facultyBase') else 0))
     if len(have) < want:
-        print('⚠️ %s %s %s: ผู้คุม %d คน จากโควตา %d — ยังขาด %d'
+        print('⚠️ %s %s %s: พนักงานของคณะ %d คน ต้องการ %d — ยังขาด %d'
               % (g['room'], g['date'], g['start'], len(have), want, want - len(have)))
 
 if WRITE:
