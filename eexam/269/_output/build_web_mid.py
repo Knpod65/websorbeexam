@@ -780,7 +780,10 @@ if OPTIMIZED:
             'teacher': ' , '.join(g.get('teachers') or
                                   ([g['teacher']] if g.get('teacher') else [])),
             'teacherOptions': None,
-            'facultyHere': bool(g.get('facultyProctor')), 'facultyRoom': None,
+            # อาจารย์ยืนพื้นที่รู้ชื่อแล้ว ก็อยู่ในห้องนั้นจริงเหมือนกัน
+            'facultyHere': bool(g.get('facultyProctor')) or bool(
+                g.get('facultyBase') and (g.get('teachers') or g.get('teacher'))),
+            'facultyRoom': None,
             # ourStaff = คณะจัดกรรมการให้ ทั้งที่ตอนนี้ไม่ได้อยู่ในร่าง
             # ใบเวรของคนพวกนี้อยู่ใน opt_output_MID.json แล้ว (apply_extra_duties_mid.py)
             # จึงนับเข้าภาระรายคนและสแตคเองตามปกติ ที่นี่บอกแค่โควตาของห้อง
