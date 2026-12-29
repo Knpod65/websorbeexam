@@ -745,6 +745,49 @@ if OPTIMIZED:
     if n_online:
         print('วิชาที่สอบออนไลน์: เพิ่ม %d แถว (ไม่มีใบเวร ไม่เข้าสแตค)' % n_online)
 
+    # ── ตอนที่ขอใช้ห้องของคณะอย่างเดียว ──
+    # ไม่ได้อยู่ในร่าง ไม่มีกรรมการของเรา แต่กินห้องจริง จึงต้องขึ้นในผังห้อง
+    # ไม่งั้นรอบหน้าที่หาห้องให้ใครสักคน เราจะจัดซ้อนห้องที่มีคนสอบอยู่แล้ว
+    _G = '../_data/guest_sections_2-2569.json'
+    _g = json.load(io.open(_G, encoding='utf-8'))['sections'] if os.path.exists(_G) else []
+    _gblk = json.load(io.open('../_data/room_blocks_2-2569.json',
+                              encoding='utf-8')).get('blocked_windows', [])
+    for g in _g:
+        _t = '%s-%s' % (g['start'], g['end'])
+        _key = '%s|%s|%s' % (g['date'], _t, g['room'])
+        # ห้องต้องว่างจริงในเวลาที่คาบเกี่ยวกัน ไม่ใช่แค่ช่วงที่สะกดเหมือนกัน
+        for k in rooms:
+            _d, _tt, _r = k.split('|')
+            if _d != g['date'] or _r != g['room']:
+                continue
+            _s, _e = _tt.split('-')
+            if _s < g['end'] and g['start'] < _e:
+                raise SystemExit('ขอใช้ห้อง %s/%s: %s ไม่ว่าง %s %s'
+                                 % (g['code'], g['sec'], g['room'], g['date'], _tt))
+        if CAPS.get(g['room'], 0) < g['students']:
+            raise SystemExit('ขอใช้ห้อง %s/%s: %s รับ %d ที่ แต่มี %d คน'
+                             % (g['code'], g['sec'], g['room'],
+                                CAPS.get(g['room'], 0), g['students']))
+        for b in _gblk:
+            if b['room'] == g['room'] and b['date'] == g['date'] \
+               and g['start'] < b['to'] and b['from'] < g['end']:
+                raise SystemExit('ขอใช้ห้อง %s/%s: %s ถูกกันไว้ — %s'
+                                 % (g['code'], g['sec'], g['room'], b['reason']))
+        rooms[_key] = [{
+            'code': g['code'], 'sec': g['sec'], 'name': g.get('title', ''),
+            'room': g['room'], 'n': g['students'], 'full': 0,
+            'teacher': g.get('teacher', ''), 'teacherOptions': None,
+            'facultyHere': False, 'facultyRoom': None,
+            'need': 0, 'distHelp': None, 'helper': None, 'online': False,
+            # ownPapers = นำข้อสอบมาเอง จึงไม่ใช้คนจ่ายข้อสอบของช่วงนั้น
+            # ไม่ใช่ selfRun เพราะ selfRun หมายถึงห้องที่คณะกันให้วิชาออนไลน์
+            'guest': True, 'ownPapers': bool(g.get('ownPapers')),
+            'range': '(ขอใช้ห้อง)', 'squeeze': 0, 'added': True,
+            'key': '%s/%s' % (g['code'], g['sec']),
+        }]
+    if _g:
+        print('ตอนที่ขอใช้ห้องอย่างเดียว: เพิ่ม %d แถว (ไม่มีกรรมการของเรา ไม่เข้าสแตค)' % len(_g))
+
     print('ใช้ผลจาก optimizer: เวร %d ใบ (คุมสอบ %d · จ่ายข้อสอบ %d · เปิดห้อง %d)'
           % (len(duties), sum(1 for d in duties if d['role'] == 'proctor'),
              sum(1 for d in duties if d['role'] == 'dist'),
