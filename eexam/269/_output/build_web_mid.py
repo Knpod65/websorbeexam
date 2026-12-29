@@ -807,13 +807,26 @@ if eng_clash:
         print('   %-12s อังกฤษ %s %s · ของเรา %s %s' % (c['name'], c['engPeriod'], c['engTime'],
                                                         c['period'], c['time']))
 
+# ห้องที่มีชื่อเรียกจริงของตัวเอง — ทั้งหน้าเว็บและข้อความบนหน้าต้องเรียกเหมือนกัน
+# ใบคำสั่งกับตารางสอบเรียกห้องนี้ว่าห้องประชุมใหญ่มาตั้งแต่ต้น
+# ถ้าหน้าเว็บยังขึ้น AUD50 คนจะนึกว่าเป็นคนละห้องกัน
+ROOM_NAMES = {'AUD50': {'th': 'ห้องประชุมใหญ่ อาคาร 50 ปีฯ',
+                        'en': 'Grand Auditorium, 50th Anniversary Building'}}
+def rm_name(code):
+    return (ROOM_NAMES.get(code) or {}).get('th', code or '')
+
 # ⑥ ประกาศ/บันทึกการตัดสินใจ — แสดงบนหน้าเว็บ ไม่เงียบไว้
 _psb1207 = ' , '.join(sorted({pname[d['pid']] for d in duties
                                if d['date'] == '2027-01-23' and d['time'] == '08:00-10:00'
                                and d['room'] == 'PSB1207'}))
-OPEN_CLASH = ['23 ม.ค. เช้า: อ.พรชนก เรืองวีรยุทธ คุม 127100/001 ที่ PSB1310 '
-              'ห้อง PSB1207 (127100/701) จึงไม่มีอาจารย์ ใช้พนักงานเต็มโควตา 2 คน คือ '
-              + _psb1207]
+# ห้องที่ท่านไปคุมจริงต้องอ่านจากผัง ไม่ใช่เขียนเลขห้องทับไว้
+# เพราะผังย้ายห้องมาหลายรอบแล้ว ประโยคที่เขียนเลขห้องตายตัวจะค้างอยู่กับผังเก่า
+_pornchanok = sorted({c['room'] for k, cs in rooms.items() for c in cs
+                      if k.startswith('2027-01-23|08:00-11:00|')
+                      and c['key'] == '127100/001' and c.get('facultyHere')})
+OPEN_CLASH = ['23 ม.ค. เช้า: อ.พรชนก เรืองวีรยุทธ คุม 127100/001 ที่ %s '
+              'ห้อง PSB1207 (127100/701) จึงไม่มีอาจารย์ ใช้พนักงานเต็มโควตา 2 คน คือ %s'
+              % (' , '.join(rm_name(r) for r in _pornchanok) or '(ไม่พบในผัง)', _psb1207)]
 
 # ── เก็บสิ่งที่มาจากแฟ้มของผู้ดูแลไว้ใช้วันที่แฟ้มไม่อยู่ ──
 # เขียนทับทุกครั้งที่ยังอ่านแฟ้มจริงได้ เก็บเฉพาะสามอย่างที่สร้างจากที่อื่นไม่ได้
@@ -831,6 +844,47 @@ if HAVE_SRC:
               io.open(SNAP_SRC, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 refresh_team_stats()
+# ── ข้อความบนหน้าเว็บต้องพูดถึงผังปัจจุบัน ไม่ใช่ผังตอนที่สแน็ปช็อตถูกเก็บ ──
+# สแน็ปช็อตของผู้ดูแลเป็นบันทึกย้อนหลัง แก้ไม่ได้ แต่เอามาขึ้นหน้าเว็บดิบ ๆ ไม่ได้เหมือนกัน
+# เพราะหลังจากนั้นเราย้ายห้องไปหลายรอบ คนอ่านจะเจอเลขห้องที่ไม่ตรงกับตารางข้างล่าง
+if not HAVE_SRC:
+    # ① บันทึกการรวมห้อง — อ่านจากห้องที่ถือตอนสอบอยู่จริงตอนนี้
+    #    ไม่เขียนห้องต้นทางอีกแล้ว เพราะห้องต้นทางเป็นของผังผู้ดูแล ไม่ใช่ของเรา
+    _m = []
+    for _k in sorted(rooms):
+        _d, _t, _r = _k.split('|')
+        if not any(c.get('merged') for c in rooms[_k]):
+            continue
+        # เขียนชื่ออาจารย์กับตอนที่ถูกรวมให้ครบ ข้อความ merged ในการ์ดเป็นประโยคกลาง ๆ
+        _tch = sorted({str(c.get('teacher') or '') for c in rooms[_k]} - {''})
+        _sec = ' และ '.join('%s/%s' % (c['code'], c['sec']) for c in rooms[_k])
+        _m.append('รวมห้อง %s %s: %s (%d คน) — %sคุม %s พร้อมกัน'
+                  % (_d, _t, rm_name(_r), sum(c['n'] for c in rooms[_k]),
+                     (', '.join(_tch) + ' ') if _tch else 'อาจารย์ท่านเดียวกัน',
+                     _sec))
+    merged_notes = _m
+
+    # ② ห้องที่กันไว้ — เดิมเขียนว่าไม่มีข้อมูลห้องว่างรายครึ่งชั่วโมง ตอนนี้มีแล้วบางส่วน
+    _blk = json.load(io.open('../_data/room_blocks_2-2569.json', encoding='utf-8'))
+    _win = ' · '.join('%s %s %s-%s' % (w['room'], w['date'], w['from'], w['to'])
+                      for w in _blk.get('blocked_windows', []))
+    _fix = []
+    for _n in notes:
+        if 'ห้องว่างทั้งวัน' in _n:
+            _n = _n.replace(
+                'ไม่มีข้อมูลตารางห้อง/ห้องว่างรายครึ่งชั่วโมง จึงถือว่าห้องว่างทั้งวัน',
+                'ถือว่าห้องว่างทั้งวัน ยกเว้นช่วงที่ผู้ดูแลแจ้งว่าใช้ไม่ได้' +
+                (' (%s)' % _win if _win else ''))
+        if _n.startswith('ห้อง:'):
+            _used = sorted({a.split('|')[2] for a in rooms if not a.split('|')[2].startswith('online')})
+            _n = ('ห้อง: ใช้จริงรอบนี้ %d ห้อง ทั้งหมดอยู่โซน PS · '
+                  'ไม่ใช้ PSB1101 (ปิดทั้งภาคการศึกษา) · ไม่ใช้ PSB1301 (ที่นั่งสอบยังไม่ยืนยัน) · '
+                  'ไม่ใช้ห้องคณะเศรษฐศาสตร์ทั้ง 4 ห้อง · เผื่อเว้นห้องละ 2 ที่' % len(_used))
+        if _n.startswith('สรุป:'):
+            continue        # ตัวเลขของผังผู้ดูแล ไม่ใช่ของผังนี้ — หน้าเว็บมีตัวเลขจริงอยู่แล้ว
+        _fix.append(_n)
+    notes = _fix
+
 DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         'cellHistory': True,
         'summary': {'rooms': len(rooms), 'slots': len(slots), 'duties': len(duties),
@@ -848,8 +902,7 @@ DATA = {'round': ROUND, 'generated': datetime.date.today().isoformat(),
         # ห้องที่มีชื่อเรียกจริงของตัวเอง — หน้าเว็บขึ้นชื่อแทนรหัสภายใน
         # ใบคำสั่งกับตารางสอบเรียกห้องนี้ว่าห้องประชุมใหญ่มาตั้งแต่ต้น
         # ถ้าหน้าเว็บยังขึ้น AUD50 คนจะนึกว่าเป็นคนละห้องกัน
-        'roomNames': {'AUD50': {'th': 'ห้องประชุมใหญ่ อาคาร 50 ปีฯ',
-                                'en': 'Grand Auditorium, 50th Anniversary Building'}},
+        'roomNames': ROOM_NAMES,
         'swaps': [{'name': pname[d['pid']], 'from': d['fromName'], 'date': d['date'],
                    'time': d['time'], 'role': d['role']}
                   for d in duties if d.get('swapped')],
