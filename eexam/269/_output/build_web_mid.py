@@ -781,7 +781,18 @@ if OPTIMIZED:
                                   ([g['teacher']] if g.get('teacher') else [])),
             'teacherOptions': None,
             'facultyHere': bool(g.get('facultyProctor')), 'facultyRoom': None,
-            'need': 0, 'distHelp': None, 'helper': None, 'online': False,
+            # ourStaff = คณะจัดกรรมการให้ ทั้งที่ตอนนี้ไม่ได้อยู่ในร่าง
+            # ใบเวรของคนพวกนี้อยู่ใน opt_output_MID.json แล้ว (apply_extra_duties_mid.py)
+            # จึงนับเข้าภาระรายคนและสแตคเองตามปกติ ที่นี่บอกแค่โควตาของห้อง
+            # facultyBase = อาจารย์ประจำวิชายืนพื้นในห้องนั้นหนึ่งคน จึงหักออกจากโควตา
+            'ourStaff': bool(g.get('ourStaff')),
+            'facultyBase': bool(g.get('facultyBase')),
+            'facultyPending': bool(g.get('facultyBase')) and not (
+                g.get('teachers') or g.get('teacher')),
+            'need': (max(0, int(g.get('staffNeeded') or 0)
+                         - (1 if g.get('facultyBase') else 0))
+                     if g.get('ourStaff') else 0),
+            'distHelp': None, 'helper': None, 'online': False,
             # ownPapers = นำข้อสอบมาเอง จึงไม่ใช้คนจ่ายข้อสอบของช่วงนั้น
             # ไม่ใช่ selfRun เพราะ selfRun หมายถึงห้องที่คณะกันให้วิชาออนไลน์
             'guest': True, 'ownPapers': bool(g.get('ownPapers')),
@@ -789,7 +800,9 @@ if OPTIMIZED:
             'key': '%s/%s' % (g['code'], g['sec']),
         }]
     if _g:
-        print('ตอนที่ขอใช้ห้องอย่างเดียว: เพิ่ม %d แถว (ไม่มีกรรมการของเรา ไม่เข้าสแตค)' % len(_g))
+        _ours = sum(1 for g in _g if g.get('ourStaff'))
+        print('ตอนที่ขอใช้ห้อง: เพิ่ม %d แถว (คณะจัดกรรมการให้ %d แถว · '
+              'ที่เหลือไม่มีกรรมการของเรา ไม่เข้าสแตค)' % (len(_g), _ours))
 
     print('ใช้ผลจาก optimizer: เวร %d ใบ (คุมสอบ %d · จ่ายข้อสอบ %d · เปิดห้อง %d)'
           % (len(duties), sum(1 for d in duties if d['role'] == 'proctor'),
@@ -976,15 +989,42 @@ if os.path.exists('locked_mid.json'):
     _L = json.load(io.open('locked_mid.json', encoding='utf-8'))
     if _L['round'] == ROUND:
         _bn = {p['name']: p for p in people}
+        # เวรที่เพิ่มหลังล็อกเป็นงานใหม่จริง ไม่ใช่การแลก จึงต้องขยับสแตคได้
+        # แต่ขยับได้ "เท่าจำนวนใบที่เพิ่ม" เท่านั้น ส่วนเกินกว่านั้นยังเป็นข้อผิดพลาด
+        # ช่องรายวัน-ช่วงก็ขยับได้เฉพาะช่องของใบที่เพิ่ม ช่องอื่นต้องนิ่งสนิท
+        _CELL = {'P1': 0, 'P2': 1, 'P3': 2}
+        _plus = collections.Counter()
+        _pcell = collections.defaultdict(collections.Counter)
+        _inlock = {(_x['email'], _x['date'], _x['start'], _x.get('room') or '')
+                   for _x in _L['duties']}
+        for _d in (OUT['duties'] if OPTIMIZED else []):
+            if not _d.get('addedAfterLock'):
+                continue
+            if (_d['email'], _d['date'], _d['start'],
+                    _d.get('room') or '') in _inlock:
+                continue               # ล็อกใหม่ไปแล้ว ตัวเลขที่ตรึงไว้รวมใบนี้อยู่แล้ว
+            _nm = email2name.get(_d['email'], '')
+            _plus[_nm] += 1
+            _wd = datetime.date.fromisoformat(_d['date']).weekday()
+            _pcell[_nm][_wd * 3 + _CELL[_d['period']]] += 1
         _off = []
         for _s in _L['stack']:
             _p = _bn.get(_s['name'])
             if not _p:
                 _off.append('%s: ไม่มีในหน้าเว็บ' % _s['name']); continue
+            _n = _plus.get(_s['name'], 0)
             for _f in ('roundProctor', 'roundDist', 'roundOpener', 'roundTotal', 'stackAfter'):
-                if (_p[_f] or 0) != (_s[_f] or 0):
-                    _off.append('%s %s: ล็อกไว้ %s ≠ หน้าเว็บ %s' % (_s['name'], _f, _s[_f], _p[_f]))
-            if _p['after'] != _s['cells']['after']:
+                _want = (_s[_f] or 0) + (_n if _f in ('roundProctor', 'roundTotal',
+                                                      'stackAfter') else 0)
+                if (_p[_f] or 0) != _want:
+                    _off.append('%s %s: ล็อกไว้ %s%s ≠ หน้าเว็บ %s'
+                                % (_s['name'], _f, _s[_f],
+                                   ' (+%d ใบที่เพิ่มหลังล็อก)' % _n if _n and _want != _s[_f] else '',
+                                   _p[_f]))
+            _wantc = list(_s['cells']['after'])
+            for _i, _c in _pcell.get(_s['name'], {}).items():
+                _wantc[_i] += _c
+            if _p['after'] != _wantc:
                 _off.append('%s: ช่องสแตครายวัน-ช่วงไม่ตรงกับที่ล็อก' % _s['name'])
         if _off:
             raise SystemExit('สแตคบนหน้าเว็บไม่ตรงกับร่างที่ล็อก — การแลกเวรต้องไม่ขยับสแตค:\n  '

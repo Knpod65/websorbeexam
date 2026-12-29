@@ -268,11 +268,32 @@ for mv in HAND.get('room_moves', []):
     d['room'] = mv['To_Room']
     moved.append(mv)
 
+# ── เวรที่เพิ่มขึ้นใหม่หลังล็อก — ไม่ใช่การแลก แต่เป็นงานที่เพิ่งเกิด ──
+# อยู่ในร่างฐาน (apply_extra_duties_mid.py เขียนไว้) แต่ไม่มีในร่างที่ล็อก
+# ถ้าไม่หยิบมาด้วย ตารางจริงจะไม่มีใบพวกนี้ แล้วห้องนั้นจะไม่มีใครคุม
+# ใบพวกนี้ "ขยับสแตค +1 จริง" จึงไม่เข้าด่านตรวจว่าสแตคไม่ขยับด้านล่าง
+# สแตคชุดใหม่จะถูกตรึงตอน freeze_mid.py --relock ไม่ใช่ที่นี่
+_BASE = json.load(io.open('opt_output_MID.json', encoding='utf-8'))
+_maxseq = max([d.get('seq', 0) for d in duties] or [0])
+extra = []
+for i, d in enumerate(x for x in _BASE['duties'] if x.get('addedAfterLock')):
+    if any(o['email'] == d['email'] and o['date'] == d['date']
+           and o['start'] == d['start'] and o.get('room') == d.get('room')
+           for o in duties):
+        continue                       # ล็อกใหม่ไปแล้ว ใบนี้อยู่ในร่างที่ล็อกเรียบร้อย
+    row = dict(d, owner=d['email'], swapped=False, fromEmail='', fromName='',
+               id='DTY-%s-EXT%03d' % (ROUND, i + 1), seq=_maxseq + i + 1,
+               name=NAME.get(d['email'], ''))
+    duties.append(row)
+    extra.append(row)
+
 # ── ด่านสุดท้าย: สแตคต้องไม่ขยับ ──
 # นับจาก "เจ้าของเดิมตามร่างที่ล็อก" ไม่ใช่เจ้าของหลังแลก
 ROLE = {'คุมสอบ': 'roundProctor', 'จ่ายข้อสอบ': 'roundDist', 'เปิดห้อง': 'roundOpener'}
 got = collections.Counter()
 for d in duties:
+    if d.get('addedAfterLock'):
+        continue                       # งานที่เพิ่งเพิ่ม ไม่ได้อยู่ในตัวเลขที่ล็อกไว้
     f = ROLE.get(d['role'])
     if f:
         got[(d['email'], f)] += 1
@@ -290,7 +311,8 @@ io.open('final_duties_mid.json', 'w', encoding='utf-8').write(json.dumps({
     'note': ['ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json',
              'email = เจ้าของตามร่างที่ล็อก (ตัวนับสแตค) · owner = คนที่ทำเวรจริง'],
     'summary': {'duties': len(duties), 'swapped': len(applied),
-                'waiting': len(waiting), 'refused': len(refused), 'roomMoves': len(moved)},
+                'waiting': len(waiting), 'refused': len(refused), 'roomMoves': len(moved),
+                'addedAfterLock': len(extra)},
     'duties': duties,
     'waiting': waiting,
     'refused': [{'h': h, 'why': w} for h, w in refused]},
@@ -316,6 +338,9 @@ for d in sorted(duties, key=lambda x: x.get('seq', 0)):
         row['movedFrom'] = d['movedFrom']
     if d.get('movedFromSlot'):
         row['movedFromSlot'] = d['movedFromSlot']
+    if d.get('addedAfterLock'):
+        row['addedAfterLock'] = True
+        row['addedReason'] = d.get('addedReason', '')
     fin['duties'].append(row)
 op = {d['date']: d['owner'] for d in duties if d['role'] == 'เปิดห้อง'}
 fin['openers'] = [dict(o, email=op.get(o['date'], o['email'])) for o in OUT['openers']]
@@ -336,5 +361,8 @@ for h in waiting:
           % (h.get('Exam_Date', ''), h.get('Period', ''), h.get('From_Name', ''),
              h.get('Duty', h.get('Duty_ID', '')), h.get('To_Name', ''),
              h.get('Status', 'ยังไม่ตกลง')))
+for d in extra:
+    print('   + เวรเพิ่มหลังล็อก %s %s %s %s (สแตคขยับ +1 ต้องล็อกใหม่)'
+          % (d['name'] or d['email'], d['date'], d['start'], d.get('room') or '-'))
 print('   สแตคตามร่างที่ล็อกไม่ขยับ (ตรวจครบ %d คน)' % len(LOCK['stack']))
 print('   เขียน final_duties_mid.json · opt_output_MID.final.json')

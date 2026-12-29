@@ -63,6 +63,9 @@ for k, cards in sorted(web['rooms'].items()):
     # นำข้อสอบมาเอง = คนจ่ายข้อสอบของช่วงนั้นไม่ได้เดินมาห้องนี้
     GUEST = bool(cards) and all(c.get('guest') for c in cards)
     OWNP = GUEST and all(c.get('ownPapers') for c in cards)
+    # ตอนที่ขอใช้ห้อง แต่ผู้ดูแลให้คณะจัดกรรมการให้ — เข้าใบคำสั่งและใบเบิกตามปกติ
+    OURS = GUEST and all(c.get('ourStaff') for c in cards)
+    FACPEND = OURS and any(c.get('facultyPending') for c in cards)
     teach = sorted({c['teacher'] for c in cards if c.get('facultyHere') and c['teacher']})
     away = sorted({'%s (ไปคุมที่ %s)' % (c['teacher'], c['facultyRoom'])
                    for c in cards if c['teacher'] and c.get('facultyRoom')})
@@ -84,8 +87,10 @@ for k, cards in sorted(web['rooms'].items()):
         'ผู้เปิดห้อง': ', '.join(sorted({nm[d['pid']] for d in duties
                                        if d['date'] == date and d['role'] == 'opener'})),
         'หมายเหตุ': ('คณะกันห้องให้ ไม่จัดคนคุมและคนจ่ายข้อสอบ อาจารย์ดูแลเอง' if SELF_RUN
-                    else ('ขอใช้ห้องอย่างเดียว ไม่เข้าใบคำสั่งและใบเบิก'
+                    else (('ขอใช้ห้อง คณะจัดกรรมการให้ อาจารย์ประจำวิชายืนพื้นหนึ่งคน'
+                           if OURS else 'ขอใช้ห้องอย่างเดียว ไม่เข้าใบคำสั่งและใบเบิก')
                           + (' · นำข้อสอบมาเอง' if OWNP else '')
+                          + (' · ยังไม่ได้ชื่ออาจารย์ประจำวิชา' if FACPEND else '')
                           + (' · อาจารย์ประจำวิชาคุมเอง'
                              if all(c.get('facultyHere') for c in cards) else '')) if GUEST
                     else ' · '.join(sorted({c['merged'] for c in cards if c.get('merged')}))),

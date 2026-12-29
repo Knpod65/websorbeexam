@@ -142,6 +142,20 @@ for a in out_['allocations']:
             e['secs'].append((c, sec))
 
 
+# ตอนที่โผล่มาหลังล็อกและคณะจัดกรรมการให้ ไม่ได้อยู่ใน allocations
+# แต่ใบเบิกอ่านวิชา-ตอนของห้องจากตารางนี้ ถ้าไม่เติมไว้ช่องวิชาจะเป็นขีด
+_GST = os.path.join(HERE, '../_data/guest_sections_2-2569.json')
+if os.path.exists(_GST):
+    for _g in json.load(open(_GST, encoding='utf-8'))['sections']:
+        if not _g.get('ourStaff'):
+            continue
+        _e = slot_rooms.setdefault((_g['date'], _g['start']), {}) \
+                       .setdefault(_g['room'], {'n': 0, 'secs': []})
+        _e['n'] += int(_g.get('students') or 0)
+        if (_g['code'], _g['sec']) not in _e['secs']:
+            _e['secs'].append((_g['code'], _g['sec']))
+
+
 def ranked(date, start, zone):
     """ห้องในช่วงนั้น เรียงจากคนมากไปน้อย — จำกัดเฉพาะโซนเดียวกันถ้ารู้โซน"""
     rooms = slot_rooms.get((date, start), {})
