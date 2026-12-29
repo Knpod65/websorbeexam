@@ -548,7 +548,7 @@
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "start": "12:00",
    "end": "15:00",
    "window": {
@@ -734,7 +734,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 44,
+   "seatsMax": 60,
    "seatsUsable": 42,
    "isExtra": false,
    "extraKind": "",

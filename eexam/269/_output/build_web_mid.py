@@ -205,7 +205,8 @@ for pp in people:
 # stackGot นับ "ใบที่นับสแตค" ต่อคน ซึ่งอิงเจ้าของตามร่างที่ล็อก ไม่ใช่คนที่ทำเวรจริง
 duties = []
 stackGot = collections.Counter()
-def add(name, date, time, period, role, room, code='', sec='', swap=None, stackName=None):
+def add(name, date, time, period, role, room, code='', sec='', swap=None, stackName=None,
+        slotFrom=None):
     # name = คนที่ทำเวรจริง (ขึ้นบนการ์ด) · stackName = คนที่นับสแตค (เจ้าของตามร่างที่ล็อก)
     # สองค่านี้ต่างกันเฉพาะใบที่แลกกัน — การแลกไม่ย้ายตัวเลขสแตคไปไหน
     name = str(name).strip()
@@ -219,7 +220,11 @@ def add(name, date, time, period, role, room, code='', sec='', swap=None, stackN
         row['swapped'] = True
         row['fromName'] = swap
     duties.append(row)
-    byname[stackName or name]['after'][cell(date, period)] += 1
+    # ช่องสแตครายวัน-ช่วงเป็นของ "ร่างที่ล็อก" ไม่ใช่ของตารางจริง
+    # ตอนสอบที่ถูกยกไปวันอื่นหลังล็อก ช่องจึงยังอยู่วันเดิมตามร่าง
+    # (ผู้ดูแลจะไปแก้ร่างตารางสอบทีหลัง แล้วค่อยล็อกใหม่ทั้งชุด)
+    _cd, _cp = slotFrom or (date, period)
+    byname[stackName or name]['after'][cell(_cd, _cp)] += 1
     stackGot[(stackName or name, role)] += 1
 
 for r in proctor:
@@ -619,6 +624,12 @@ if OPTIMIZED:
     for q in people:
         q['after'] = [0] * 21
         q['roundProctor'] = q['roundDist'] = q['roundOpener'] = q['roundTotal'] = 0
+    def _slot_origin(d):
+        # movedFromSlot = "วันเดิม เวลาเดิม ห้องเดิม" ที่ apply_handovers_mid.py เขียนไว้
+        v = str(d.get('movedFromSlot') or '').split()
+        if len(v) < 2:
+            return None
+        return (v[0], 'P1' if v[1] < '12:00' else ('P2' if v[1] < '15:30' else 'P3'))
     for d in OUT['duties']:
         if d['role'] not in ROLE:
             continue           # อาจารย์คุมวิชาตนเอง ไม่ใช่เวรพนักงาน
@@ -630,7 +641,8 @@ if OPTIMIZED:
         add(who, d['date'], d['start'] + '-' + d['end'], d['period'], ROLE[d['role']],
             d.get('room'), kk[1] if len(kk) > 2 else '', kk[2] if len(kk) > 2 else '',
             swap=d.get('fromName'),
-            stackName=email2name.get(d['fromEmail']) if d.get('fromEmail') else None)
+            stackName=email2name.get(d['fromEmail']) if d.get('fromEmail') else None,
+            slotFrom=_slot_origin(d))
     # เปิดห้องนับวันละ 1 ใบ ลงที่ช่วงแรกของวัน เหมือนโหมดผู้ดูแล
     _opswap = {(x['date'], x['email']): x.get('fromName')
                for x in OUT['duties'] if x['role'] == 'เปิดห้อง' and x.get('swapped')}

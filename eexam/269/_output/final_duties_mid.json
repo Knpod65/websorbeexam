@@ -1,7 +1,7 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-29T13:23:39",
- "lockedAt": "2026-12-25T14:54:25",
+ "generated": "2026-12-29T13:52:12",
+ "lockedAt": "2026-12-29T13:33:11",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
   "email = เจ้าของตามร่างที่ล็อก (ตัวนับสแตค) · owner = คนที่ทำเวรจริง"
@@ -109,11 +109,11 @@
    "email": "sakawkawin.kan@cmu.ac.th",
    "name": "สกาวกวิน",
    "kind": "staff",
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "start": "12:00",
    "end": "15:00",
    "period": "P2",
-   "weekday": 1,
+   "weekday": 4,
    "role": "คุมสอบ",
    "room": "PSB1302",
    "zone": "PS",
@@ -123,7 +123,8 @@
    "owner": "kotchakarn.th@cmu.ac.th",
    "swapped": true,
    "fromEmail": "sakawkawin.kan@cmu.ac.th",
-   "fromName": "สกาวกวิน"
+   "fromName": "สกาวกวิน",
+   "movedFromSlot": "2027-01-18 12:00 PSB1302"
   },
   {
    "id": "DTY-2/2569-MID-000006",
@@ -197,11 +198,11 @@
    "email": "reg:วรพงศ์ ตระการศิรินนท์",
    "name": "วรพงศ์",
    "kind": "faculty",
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "start": "12:00",
    "end": "15:00",
    "period": "P2",
-   "weekday": 1,
+   "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "room": "PSB1302",
    "zone": "PS",
@@ -211,7 +212,8 @@
    "owner": "reg:วรพงศ์ ตระการศิรินนท์",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFromSlot": "2027-01-18 12:00 PSB1302"
   },
   {
    "id": "DTY-2/2569-MID-000010",

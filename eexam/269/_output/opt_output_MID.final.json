@@ -54,7 +54,7 @@
    }
   ],
   "source": "opt_output_MID.json + handovers_mid.json",
-  "locked_at": "2026-12-25T14:54:25",
+  "locked_at": "2026-12-29T13:33:11",
   "swaps_applied": 30
  },
  "online_courses": [
@@ -551,7 +551,7 @@
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "start": "12:00",
    "end": "15:00",
    "window": {
@@ -737,7 +737,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 44,
+   "seatsMax": 60,
    "seatsUsable": 42,
    "isExtra": false,
    "extraKind": "",
@@ -13047,11 +13047,11 @@
   },
   {
    "email": "kotchakarn.th@cmu.ac.th",
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "start": "12:00",
    "end": "15:00",
    "period": "P2",
-   "weekday": 1,
+   "weekday": 4,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|128305|001|000",
    "room": "PSB1302",
@@ -13059,7 +13059,8 @@
    "dutyId": "DTY-2/2569-MID-000005",
    "swapped": true,
    "fromEmail": "sakawkawin.kan@cmu.ac.th",
-   "fromName": "สกาวกวิน"
+   "fromName": "สกาวกวิน",
+   "movedFromSlot": "2027-01-18 12:00 PSB1302"
   },
   {
    "email": "thitaree.b@cmu.ac.th",
@@ -13102,16 +13103,17 @@
   },
   {
    "email": "reg:วรพงศ์ ตระการศิรินนท์",
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "start": "12:00",
    "end": "15:00",
    "period": "P2",
-   "weekday": 1,
+   "weekday": 4,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|128305|001|000",
    "room": "PSB1302",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000009"
+   "dutyId": "DTY-2/2569-MID-000009",
+   "movedFromSlot": "2027-01-18 12:00 PSB1302"
   },
   {
    "email": "reg:วรรณภา ลีระศิริ",

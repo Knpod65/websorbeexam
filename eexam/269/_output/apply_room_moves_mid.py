@@ -5,6 +5,8 @@
     python3 -I apply_room_moves_mid.py --write    เขียนจริง
 
 อ่าน ../_data/room_moves_after_lock_2-2569.json แล้วแก้ผังห้องใน opt_output_MID.json
+  moves      ย้ายห้องในช่วงเดิม
+  slot_moves ยกทั้งตอนไปวันหรือเวลาอื่น พร้อมใบเวรที่ผูกกับห้องนั้น
 ส่วนใบเวรที่ผูกกับห้องนั้น apply_handovers_mid.py อ่านไฟล์เดียวกันแล้วย้ายตามเอง
 ต้องรันคู่กันเสมอ ถ้าย้ายแค่ผัง build_web_mid.py จะฟ้องว่าผังกับใบเวรไม่ตรงกัน
 
@@ -82,9 +84,7 @@ for mv in mv_all:
     busy[(mv['date'], mv['start'])].add(mv['to'])
     todo.append((mv, hit[0]))
 
-if done and not todo:
-    print('ย้ายห้องครบแล้วทั้ง %d แถว ไม่มีอะไรให้ทำ' % len(done))
-    raise SystemExit(0)
+ALL_DONE = bool(done) and not todo
 
 for mv, a in todo:
     a['room'] = mv['to']
@@ -93,6 +93,57 @@ for mv, a in todo:
     print('%s %s  %s → %s  %s/%s · %d คน · ที่นั่ง %d'
           % (mv['date'], mv['start'], mv['from'], mv['to'], mv['course'], mv['sec'],
              a['students'], cap[mv['to']]))
+
+# ── ยกทั้งตอนไปวันหรือเวลาอื่น ──
+# ไม่ใช่การย้ายห้อง จึงตรวจกันคนละชุด: ปลายทางต้องว่างในวันเวลาใหม่
+# และตอนนั้นต้องไม่ไปชนกับวิชาอื่นของอาจารย์ท่านเดียวกัน
+slot = json.load(io.open(MOV, encoding='utf-8')).get('slot_moves', [])
+taken = collections.defaultdict(set)
+for a in out['allocations']:
+    taken[(a['date'], a['start'])].add(a['room'])
+PER = lambda t: 'P1' if t < '12:00' else ('P2' if t < '15:30' else 'P3')
+slot_done = []
+for mv in slot:
+    f, t = mv['from'], mv['to']
+    hit = [a for a in out['allocations']
+           if a['date'] == f['date'] and a['start'] == f['start'] and a['room'] == f['room']
+           and str(a['course']) == mv['course'] and str(a['sec']) == mv['sec']]
+    if not hit:
+        if any(a['date'] == t['date'] and a['start'] == t['start'] and a['room'] == t['room']
+               and str(a['course']) == mv['course'] and str(a['sec']) == mv['sec']
+               for a in out['allocations']):
+            slot_done.append(mv)
+            continue
+        raise SystemExit('ยกตอนสอบ: หาแถว %s/%s ที่ %s %s %s ไม่เจอ'
+                         % (mv['course'], mv['sec'], f['date'], f['start'], f['room']))
+    a = hit[0]
+    if t['room'] in taken[(t['date'], t['start'])]:
+        raise SystemExit('ยกตอนสอบ: ปลายทาง %s %s %s ไม่ว่าง'
+                         % (t['room'], t['date'], t['start']))
+    if cap.get(t['room'], 0) < a['students']:
+        raise SystemExit('ยกตอนสอบ: %s รับ %d ที่ แต่มี %d คน'
+                         % (t['room'], cap.get(t['room'], 0), a['students']))
+    b = blocked(t['room'], t['date'], t['start'], t['end'])
+    if b:
+        raise SystemExit('ยกตอนสอบ: ปลายทางถูกกันไว้ — %s' % b['reason'])
+    # อาจารย์ท่านเดียวกันสอบสองวิชาพร้อมกันไม่ได้
+    for o in out['allocations']:
+        if o is a or not a.get('facultyEmail') or o.get('facultyEmail') != a['facultyEmail']:
+            continue
+        if o['date'] == t['date'] and o['start'] < t['end'] and t['start'] < o['end']:
+            raise SystemExit('ยกตอนสอบ: อาจารย์ติดคุม %s/%s ที่ %s ในเวลาเดียวกัน'
+                             % (o['course'], o['sec'], o['room']))
+    taken[(f['date'], f['start'])].discard(f['room'])
+    taken[(t['date'], t['start'])].add(t['room'])
+    hh, mm = (int(x) for x in t['start'].split(':'))
+    eh, em = (int(x) for x in t['end'].split(':'))
+    a.update(date=t['date'], start=t['start'], end=t['end'], room=t['room'],
+             period=PER(t['start']), seatsMax=cap[t['room']],
+             window={'from': hh * 60 + mm, 'to': eh * 60 + em})
+    slot_done.append(mv)
+    print('ยกทั้งตอน %s/%s: %s %s → %s %s-%s ที่ %s (%d คน · ที่นั่ง %d)'
+          % (mv['course'], mv['sec'], f['date'], f['start'],
+             t['date'], t['start'], t['end'], t['room'], a['students'], cap[t['room']]))
 
 left = sorted({a['room'] for a in out['allocations'] if a['room'] == 'PSB1301'})
 print('ย้าย %d แถว · ยังเหลือ PSB1301 ในผัง %d แถว' % (len(todo), len(left)))

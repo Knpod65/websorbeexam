@@ -216,6 +216,41 @@ if os.path.exists(_RM):
         print('   เลิกใช้ห้อง %s %s %s → %s (%d ใบ)'
               % (mv['date'], mv['start'], mv['from'], mv['to'], n))
 
+# ── ยกทั้งตอนไปวันหรือเวลาอื่น — ใบเวรของห้องนั้นไปด้วยทั้งหมด ──
+# ผังห้องถูกยกไปแล้วโดย apply_room_moves_mid.py ใบเวรต้องตามไปวันเดียวกัน
+# ไม่งั้นจะมีคนไปยืนเฝ้าห้องในวันที่ไม่มีการสอบ และวันใหม่จะไม่มีใครคุม
+# ร่างที่ล็อกยังเก็บวันเดิมไว้ ผู้ดูแลจะไปแก้ร่างตารางสอบทีหลังเอง
+slot_moved = []
+if os.path.exists(_RM):
+    for mv in json.load(io.open(_RM, encoding='utf-8')).get('slot_moves', []):
+        f, t = mv['from'], mv['to']
+        hit = [d for d in duties if d['date'] == f['date']
+               and d['start'] == f['start'] and d['room'] == f['room']]
+        if not hit:
+            if any(d['date'] == t['date'] and d['start'] == t['start']
+                   and d['room'] == t['room'] for d in duties):
+                continue
+            raise SystemExit('ยกตอนสอบ: หาใบเวรใน %s %s %s ไม่เจอ'
+                             % (f['date'], f['start'], f['room']))
+        wd = datetime.date.fromisoformat(t['date']).isoweekday()
+        per = 'P1' if t['start'] < '12:00' else ('P2' if t['start'] < '15:30' else 'P3')
+        for d in hit:
+            # วันใหม่คนเดิมต้องว่าง กติกาหนึ่งเวรต่อวันยังใช้อยู่
+            clash = [o for o in duties if o is not d and o['owner'] == d['owner']
+                     and o['date'] == t['date']]
+            if clash and not mv.get('Allow_Overlap'):
+                raise SystemExit('ยกตอนสอบ: %s มีเวรวันที่ %s อยู่แล้ว (%s %s)'
+                                 % (NAME.get(d['owner'], d['owner']), t['date'],
+                                    clash[0]['start'], clash[0]['role']))
+            d['movedFromSlot'] = '%s %s %s' % (d['date'], d['start'], d['room'])
+            d.update(date=t['date'], start=t['start'], end=t['end'],
+                     period=per, weekday=wd, room=t['room'])
+        slot_moved.append((mv, len(hit)))
+    for mv, n in slot_moved:
+        print('   ยกทั้งตอน %s/%s %s %s → %s %s (%d ใบ)'
+              % (mv['course'], mv['sec'], mv['from']['date'], mv['from']['start'],
+                 mv['to']['date'], mv['to']['start'], n))
+
 # ── ย้ายห้องรายคน — คนเดิม ช่วงเดิม เปลี่ยนแค่ห้อง ไม่ใช่การยกเวร ──
 moved = []
 for mv in HAND.get('room_moves', []):
@@ -279,6 +314,8 @@ for d in sorted(duties, key=lambda x: x.get('seq', 0)):
         row.update(swapped=True, fromEmail=d['fromEmail'], fromName=d['fromName'])
     if d.get('movedFrom'):
         row['movedFrom'] = d['movedFrom']
+    if d.get('movedFromSlot'):
+        row['movedFromSlot'] = d['movedFromSlot']
     fin['duties'].append(row)
 op = {d['date']: d['owner'] for d in duties if d['role'] == 'เปิดห้อง'}
 fin['openers'] = [dict(o, email=op.get(o['date'], o['email'])) for o in OUT['openers']]
