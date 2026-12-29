@@ -59,6 +59,10 @@ for k, cards in sorted(web['rooms'].items()):
     # คนจ่ายข้อสอบของช่วงนั้นมีอยู่จริง แต่ไม่ได้เดินข้อสอบมาที่ห้องนี้
     # ถ้าปล่อยให้ชื่อเขาขึ้นในแถวนี้ จะอ่านเหมือนคณะส่งคนมาดูแลห้องนี้ด้วย
     SELF_RUN = bool(cards) and all(c.get('selfRun') for c in cards)
+    # ตอนที่ขอใช้ห้องอย่างเดียว — ใบนี้ต้องพูดตรงกับหน้าเผยแพร่
+    # นำข้อสอบมาเอง = คนจ่ายข้อสอบของช่วงนั้นไม่ได้เดินมาห้องนี้
+    GUEST = bool(cards) and all(c.get('guest') for c in cards)
+    OWNP = GUEST and all(c.get('ownPapers') for c in cards)
     teach = sorted({c['teacher'] for c in cards if c.get('facultyHere') and c['teacher']})
     away = sorted({'%s (ไปคุมที่ %s)' % (c['teacher'], c['facultyRoom'])
                    for c in cards if c['teacher'] and c.get('facultyRoom')})
@@ -75,11 +79,15 @@ for k, cards in sorted(web['rooms'].items()):
         'อาจารย์ที่ไม่ได้อยู่ห้องนี้': ', '.join(away),
         'กรรมการคุมสอบ': ', '.join(sorted(nm[d['pid']] for d in here if d['role'] == 'proctor')),
         'ผู้จ่ายข้อสอบมาช่วยคุม': ', '.join(sorted({c['distHelp'] for c in cards if c.get('distHelp')})),
-        'ผู้จ่ายข้อสอบ': ('' if SELF_RUN else
+        'ผู้จ่ายข้อสอบ': ('' if (SELF_RUN or OWNP) else
                         ', '.join(sorted({nm[d['pid']] for d in slot if d['role'] == 'dist'}))),
         'ผู้เปิดห้อง': ', '.join(sorted({nm[d['pid']] for d in duties
                                        if d['date'] == date and d['role'] == 'opener'})),
         'หมายเหตุ': ('คณะกันห้องให้ ไม่จัดคนคุมและคนจ่ายข้อสอบ อาจารย์ดูแลเอง' if SELF_RUN
+                    else ('ขอใช้ห้องอย่างเดียว ไม่เข้าใบคำสั่งและใบเบิก'
+                          + (' · นำข้อสอบมาเอง' if OWNP else '')
+                          + (' · อาจารย์ประจำวิชาคุมเอง'
+                             if all(c.get('facultyHere') for c in cards) else '')) if GUEST
                     else ' · '.join(sorted({c['merged'] for c in cards if c.get('merged')}))),
     })
 # ── 1ข. วิชาที่สอบออนไลน์ทั้งวิชา — แถวละตอน ──

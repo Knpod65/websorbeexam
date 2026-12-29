@@ -776,8 +776,11 @@ if OPTIMIZED:
         rooms[_key] = [{
             'code': g['code'], 'sec': g['sec'], 'name': g.get('title', ''),
             'room': g['room'], 'n': g['students'], 'full': 0,
-            'teacher': g.get('teacher', ''), 'teacherOptions': None,
-            'facultyHere': False, 'facultyRoom': None,
+            # facultyProctor = อาจารย์ประจำวิชาคุมเอง จึงขึ้นชื่อในช่องผู้คุมจริง ๆ
+            'teacher': ' , '.join(g.get('teachers') or
+                                  ([g['teacher']] if g.get('teacher') else [])),
+            'teacherOptions': None,
+            'facultyHere': bool(g.get('facultyProctor')), 'facultyRoom': None,
             'need': 0, 'distHelp': None, 'helper': None, 'online': False,
             # ownPapers = นำข้อสอบมาเอง จึงไม่ใช้คนจ่ายข้อสอบของช่วงนั้น
             # ไม่ใช่ selfRun เพราะ selfRun หมายถึงห้องที่คณะกันให้วิชาออนไลน์
