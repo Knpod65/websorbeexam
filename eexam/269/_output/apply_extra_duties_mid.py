@@ -32,6 +32,18 @@ LOCK = json.load(io.open('locked_mid.json', encoding='utf-8'))
 GUEST = json.load(io.open(GST, encoding='utf-8'))['sections'] if os.path.exists(GST) else []
 
 STACK = {s['email']: s for s in LOCK['stack']}
+
+# อาจารย์ประจำวิชาไม่ได้อยู่ในสแตค เพราะสแตคนับเฉพาะพนักงานของคณะ
+# แต่อาจารย์ที่คุมวิชาตนเองก็ต้องมีใบเวร ไม่งั้นใบคำสั่งจะไม่มีชื่อท่าน
+#
+# ⚠️ ใบเวรพวกนี้ใช้คีย์ 'reg:<ชื่อ-นามสกุล>' ไม่ใช่อีเมล เพราะมาจากแฟ้มสำนักทะเบียน
+#    ถ้าใส่อีเมลจริงลงไป ใบคำสั่งจะแตกเป็นคนละคนสองคน ชื่อเดียวกันสองหน้า
+#    จึงยอมรับเฉพาะคีย์ที่มีอยู่แล้วในร่างที่ล็อก
+FAC = {}
+for _d in LOCK['duties']:
+    if _d.get('role') == 'อาจารย์คุมวิชาตนเอง' and str(_d.get('email', '')).startswith('reg:'):
+        FAC[_d['email']] = {'email': _d['email'], 'name': _d.get('name') or _d['email'][4:]}
+
 UNAVAIL = set(INP.get('unavail') or {})
 ZONE = {r['code']: r.get('zone', '') for r in INP['rooms']}
 WHY = {}
@@ -52,7 +64,8 @@ for x in doc['duties']:
         kept += 1
         continue
 
-    p = STACK.get(em)
+    OWN = x['role'] == 'อาจารย์คุมวิชาตนเอง'
+    p = STACK.get(em) or (FAC.get(em) if OWN else None)
     if not p:
         raise SystemExit('เพิ่มเวร: ไม่รู้จัก %s (%s)' % (x.get('name') or em, em))
     if x['role'] == 'คุมสอบ' and not p.get('canProctor', True):
@@ -78,7 +91,7 @@ for x in doc['duties']:
     if not here and not gh:
         raise SystemExit('เพิ่มเวร: %s %s %s-%s ไม่มีการสอบในช่วงนั้น'
                          % (room, date, start, end))
-    if gh and not any(g.get('ourStaff') for g in gh):
+    if gh and not OWN and not any(g.get('ourStaff') for g in gh):
         raise SystemExit('เพิ่มเวร: %s/%s ที่ %s เป็นตอนที่ขอใช้ห้องอย่างเดียว '
                          '(ourStaff ไม่ได้ตั้งไว้) คณะไม่ได้จัดกรรมการให้'
                          % (gh[0]['code'], gh[0]['sec'], room))

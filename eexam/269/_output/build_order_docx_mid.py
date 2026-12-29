@@ -147,7 +147,8 @@ for a in out_['allocations']:
 _GST = os.path.join(HERE, '../_data/guest_sections_2-2569.json')
 if os.path.exists(_GST):
     for _g in json.load(open(_GST, encoding='utf-8'))['sections']:
-        if not _g.get('ourStaff'):
+        # อาจารย์ประจำวิชาคุมเองก็ต้องรู้ว่าห้องนั้นสอบวิชาอะไร ไม่ใช่แค่ตอนที่คณะจัดกรรมการให้
+        if not _g.get('ourStaff') and not _g.get('facultyProctor'):
             continue
         _e = slot_rooms.setdefault((_g['date'], _g['start']), {}) \
                        .setdefault(_g['room'], {'n': 0, 'secs': []})
