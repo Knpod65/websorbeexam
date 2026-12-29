@@ -1,14 +1,14 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-25T14:54:23",
- "lockedAt": "2026-12-25T11:13:39",
+ "generated": "2026-12-29T13:23:39",
+ "lockedAt": "2026-12-25T14:54:25",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
   "email = เจ้าของตามร่างที่ล็อก (ตัวนับสแตค) · owner = คนที่ทำเวรจริง"
  ],
  "summary": {
   "duties": 156,
-  "swapped": 29,
+  "swapped": 30,
   "waiting": 0,
   "refused": 0,
   "roomMoves": 0
@@ -120,10 +120,10 @@
    "sectionKey": "2/2569-MID|128305|001|000",
    "course": "128305",
    "sec": "001",
-   "owner": "sakawkawin.kan@cmu.ac.th",
-   "swapped": false,
-   "fromEmail": "",
-   "fromName": ""
+   "owner": "kotchakarn.th@cmu.ac.th",
+   "swapped": true,
+   "fromEmail": "sakawkawin.kan@cmu.ac.th",
+   "fromName": "สกาวกวิน"
   },
   {
    "id": "DTY-2/2569-MID-000006",
