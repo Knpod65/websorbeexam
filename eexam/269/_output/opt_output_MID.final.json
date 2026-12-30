@@ -55,7 +55,7 @@
   ],
   "source": "opt_output_MID.json + handovers_mid.json",
   "locked_at": "2026-12-29T16:52:18",
-  "swaps_applied": 30
+  "swaps_applied": 31
  },
  "online_courses": [
   {
@@ -14596,7 +14596,7 @@
    "fromName": "กชกานต์"
   },
   {
-   "email": "thitaree.b@cmu.ac.th",
+   "email": "sirima.ch@cmu.ac.th",
    "date": "2027-01-23",
    "start": "08:00",
    "end": "11:00",
@@ -14606,7 +14606,10 @@
    "sectionKey": "2/2569-MID|127100|801|000",
    "room": "AUD50",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000119"
+   "dutyId": "DTY-2/2569-MID-000119",
+   "swapped": true,
+   "fromEmail": "thitaree.b@cmu.ac.th",
+   "fromName": "ฐิตารีย์"
   },
   {
    "email": "sarat.khattiya@cmu.ac.th",
@@ -15230,7 +15233,7 @@
   "chanachon.th@cmu.ac.th": 4,
   "wipawee.s@cmu.ac.th": 4,
   "kotchakarn.th@cmu.ac.th": 2,
-  "thitaree.b@cmu.ac.th": 3,
+  "thitaree.b@cmu.ac.th": 2,
   "phusanisa.sai@cmu.ac.th": 3,
   "sapanyu.wong@cmu.ac.th": 3,
   "sakawkawin.kan@cmu.ac.th": 5,
@@ -15247,7 +15250,7 @@
   "phatlapha.o@cmu.ac.th": 3,
   "sarat.khattiya@cmu.ac.th": 3,
   "pitcharee.l@cmu.ac.th": 2,
-  "sirima.ch@cmu.ac.th": 3,
+  "sirima.ch@cmu.ac.th": 4,
   "warinthorn.s@cmu.ac.th": 4,
   "pitcha.k@cmu.ac.th": 5,
   "ketsinee.s@cmu.ac.th": 3,

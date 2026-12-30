@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-30T13:57:53",
+ "generated": "2026-12-30T15:13:39",
  "lockedAt": "2026-12-29T16:52:18",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
@@ -8,7 +8,7 @@
  ],
  "summary": {
   "duties": 161,
-  "swapped": 30,
+  "swapped": 31,
   "waiting": 0,
   "refused": 0,
   "roomMoves": 0,
@@ -2646,10 +2646,10 @@
    "sectionKey": "2/2569-MID|127100|801|000",
    "course": "127100",
    "sec": "801",
-   "owner": "thitaree.b@cmu.ac.th",
-   "swapped": false,
-   "fromEmail": "",
-   "fromName": ""
+   "owner": "sirima.ch@cmu.ac.th",
+   "swapped": true,
+   "fromEmail": "thitaree.b@cmu.ac.th",
+   "fromName": "ฐิตารีย์"
   },
   {
    "id": "DTY-2/2569-MID-000120",

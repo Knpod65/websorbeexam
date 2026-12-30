@@ -1177,14 +1177,14 @@
      "students": 140,
      "invigilators": [
       {
-       "short": "ฐิตารีย์",
-       "full": "นางสาวฐิตารีย์ บูรณะธนะสิทธิ์",
-       "email": "thitaree.b@cmu.ac.th"
-      },
-      {
        "short": "ณัฐธยาน์",
        "full": "นางสาวณัฐธยาน์ ศิริปัญญา",
        "email": "nattaya.siri@cmu.ac.th"
+      },
+      {
+       "short": "สิริมา",
+       "full": "นางสาวสิริมา ชินสมุทร",
+       "email": "sirima.ch@cmu.ac.th"
       }
      ],
      "facultyProctor": "ณิศนีญ์ ชัยประกอบวิริยะ",
