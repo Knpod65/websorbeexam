@@ -1,7 +1,7 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-29T16:52:16",
- "lockedAt": "2026-12-29T16:49:20",
+ "generated": "2026-12-30T11:29:10",
+ "lockedAt": "2026-12-29T16:52:18",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
   "email = เจ้าของตามร่างที่ล็อก (ตัวนับสแตค) · owner = คนที่ทำเวรจริง"
@@ -12,7 +12,7 @@
   "waiting": 0,
   "refused": 0,
   "roomMoves": 0,
-  "addedAfterLock": 2
+  "addedAfterLock": 0
  },
  "duties": [
   {
@@ -3531,7 +3531,11 @@
    "fromName": ""
   },
   {
+   "id": "DTY-2/2569-MID-000160",
+   "seq": 159,
    "email": "reg:มาลินี คุ้มสุภา",
+   "name": "มาลินี",
+   "kind": "faculty",
    "date": "2027-01-23",
    "start": "12:00",
    "end": "15:00",
@@ -3541,18 +3545,19 @@
    "room": "PSB1208",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127725|801|000",
-   "addedAfterLock": true,
-   "addedReason": "เตรียมข้อสอบมาเอง อาจารย์ประจำวิชาคุมเอง ต้องมีใบคำสั่งด้วย",
+   "course": "127725",
+   "sec": "801",
    "owner": "reg:มาลินี คุ้มสุภา",
    "swapped": false,
    "fromEmail": "",
-   "fromName": "",
-   "id": "DTY-2/2569-MID-EXT004",
-   "seq": 162,
-   "name": "มาลินี"
+   "fromName": ""
   },
   {
+   "id": "DTY-2/2569-MID-000161",
+   "seq": 160,
    "email": "reg:ธัญณ์ณภัทร์ เจริญพานิช",
+   "name": "ธัญณ์ณภัทร์",
+   "kind": "faculty",
    "date": "2027-01-23",
    "start": "12:00",
    "end": "15:00",
@@ -3562,15 +3567,12 @@
    "room": "PSB1208",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127725|801|000",
-   "addedAfterLock": true,
-   "addedReason": "คุมร่วมกับ อ.มาลินี ต่อจากตอน 001 ของตนเองที่ PSB1303 เช้าวันเดียวกัน",
+   "course": "127725",
+   "sec": "801",
    "owner": "reg:ธัญณ์ณภัทร์ เจริญพานิช",
    "swapped": false,
    "fromEmail": "",
-   "fromName": "",
-   "id": "DTY-2/2569-MID-EXT005",
-   "seq": 163,
-   "name": "ธัญณ์ณภัทร์"
+   "fromName": ""
   }
  ],
  "waiting": [],

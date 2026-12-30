@@ -1,17 +1,17 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "source": "web_data_mid.json (ชุดเดียวกับหน้าเว็บที่ประกาศ)",
  "note": [
   "ส่งกลับขึ้น e-EXAM Data: Schedules · Room_Assignments · Invigilators",
-  "ผู้คุม = เฉพาะคนคุมสอบ ไม่รวมคนจ่ายข้อสอบและคนเปิดห้อง",
+  "ผู้คุม = คนคุมสอบ และคนจ่ายข้อสอบที่นับเป็นกรรมการของห้องนั้น ไม่รวมคนเปิดห้อง",
   "ตอนที่สอบออนไลน์ไม่มีแถวห้อง แต่ยังมีวันเวลาไว้ให้อ้างอิง",
   "guest = ตอนที่ขอใช้ห้องของคณะ ไม่ได้อยู่ในร่างตารางสอบของเรา"
  ],
  "summary": {
   "sections": 87,
   "rooms": 76,
-  "invigSlips": 77,
+  "invigSlips": 84,
   "online": 21,
   "guest": 4
  },
@@ -151,8 +151,8 @@
      "invigilators": [
       {
        "short": "พิชชา",
-       "full": "พิชชา",
-       "email": ""
+       "full": "นางสาวพีชชา กาบปินะ",
+       "email": "pitcha.k@cmu.ac.th"
       }
      ],
      "facultyProctor": "พิชญ์อาภา พิศุทธิ์เศรณี",
@@ -359,7 +359,13 @@
     {
      "room": "PSB1310",
      "students": 37,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "มาธวี",
+       "full": "นางสาวมาธวี เมืองศรี",
+       "email": "mathawee.m@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "MATTHEW ROBSON",
      "staffNeeded": 0
     }
@@ -381,7 +387,13 @@
     {
      "room": "PSB1310",
      "students": 2,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "มาธวี",
+       "full": "นางสาวมาธวี เมืองศรี",
+       "email": "mathawee.m@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "MATTHEW ROBSON",
      "staffNeeded": 0
     }
@@ -487,7 +499,13 @@
     {
      "room": "PSB1207",
      "students": 11,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "พิชชา",
+       "full": "นางสาวพีชชา กาบปินะ",
+       "email": "pitcha.k@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "MATTHEW ROBSON",
      "staffNeeded": 0
     }
@@ -864,7 +882,13 @@
     {
      "room": "PSB1302",
      "students": 55,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "พิชชา",
+       "full": "นางสาวพีชชา กาบปินะ",
+       "email": "pitcha.k@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "อัจฉรา บรรจงประเสริฐ",
      "staffNeeded": 0
     }
@@ -914,7 +938,13 @@
     {
      "room": "PSB1307",
      "students": 27,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "ภัทรลภา",
+       "full": "นางสาวภัทรลภา อุพพา",
+       "email": "phatlapha.o@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "นรุตม์ เจริญศรี",
      "staffNeeded": 0
     }
@@ -1166,8 +1196,8 @@
      "invigilators": [
       {
        "short": "พิชชา",
-       "full": "พิชชา",
-       "email": ""
+       "full": "นางสาวพีชชา กาบปินะ",
+       "email": "pitcha.k@cmu.ac.th"
       },
       {
        "short": "สารัตถ์",
@@ -1196,7 +1226,13 @@
     {
      "room": "PSB1207",
      "students": 14,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "วรินทร",
+       "full": "นางสาววรินทร สมฟอง",
+       "email": "warinthorn.s@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "ณิศนีญ์ ชัยประกอบวิริยะ",
      "staffNeeded": 0
     }
@@ -1522,7 +1558,13 @@
     {
      "room": "PSB1307",
      "students": 27,
-     "invigilators": [],
+     "invigilators": [
+      {
+       "short": "มาธวี",
+       "full": "นางสาวมาธวี เมืองศรี",
+       "email": "mathawee.m@cmu.ac.th"
+      }
+     ],
      "facultyProctor": "วันพัฒน์ ยังมีวิทยา",
      "staffNeeded": 0
     }

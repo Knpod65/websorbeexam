@@ -54,7 +54,7 @@
    }
   ],
   "source": "opt_output_MID.json + handovers_mid.json",
-  "locked_at": "2026-12-29T16:49:20",
+  "locked_at": "2026-12-29T16:52:18",
   "swaps_applied": 30
  },
  "online_courses": [
@@ -15171,9 +15171,7 @@
    "sectionKey": "2/2569-MID|127725|801|000",
    "room": "PSB1208",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-EXT004",
-   "addedAfterLock": true,
-   "addedReason": "เตรียมข้อสอบมาเอง อาจารย์ประจำวิชาคุมเอง ต้องมีใบคำสั่งด้วย"
+   "dutyId": "DTY-2/2569-MID-000160"
   },
   {
    "email": "reg:ธัญณ์ณภัทร์ เจริญพานิช",
@@ -15186,9 +15184,7 @@
    "sectionKey": "2/2569-MID|127725|801|000",
    "room": "PSB1208",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-EXT005",
-   "addedAfterLock": true,
-   "addedReason": "คุมร่วมกับ อ.มาลินี ต่อจากตอน 001 ของตนเองที่ PSB1303 เช้าวันเดียวกัน"
+   "dutyId": "DTY-2/2569-MID-000161"
   }
  ],
  "shortages": [],
