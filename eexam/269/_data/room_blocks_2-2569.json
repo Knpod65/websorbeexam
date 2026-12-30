@@ -20,6 +20,12 @@
       "reason": "ผู้ดูแลแจ้งว่าใช้ห้องนี้ไม่ได้ในรอบนี้ (21 ธ.ค. 2569)",
       "decided_by": "pungpoundpound@gmail.com",
       "decided_at": "2026-12-21"
+    },
+    {
+      "room": "PSB1301",
+      "reason": "เลิกใช้ทั้งรอบ — ความจุไม่เคยยืนยัน แฟ้มความจุเขียนว่า USAC ใช้งาน ไม่ระบุที่นั่งสอบ เลข 42 ที่เคยใช้มาจากคอลัมน์ที่นั่งแบบโควิด ย้ายทุกตอนออกแล้วตาม room_moves_after_lock_2-2569.json (30 ธ.ค. 2569)",
+      "decided_by": "pungpoundpound@gmail.com",
+      "decided_at": "2026-12-30"
     }
   ],
   "blocked_windows": [
