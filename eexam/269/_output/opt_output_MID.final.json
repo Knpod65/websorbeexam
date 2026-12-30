@@ -5212,7 +5212,7 @@
    "course": "127429",
    "sec": "001",
    "lab": "000",
-   "room": "PSB1307",
+   "room": "PSB1310",
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
@@ -5342,7 +5342,7 @@
    "hasRealIds": false,
    "borrowed": false,
    "squeeze": 0,
-   "seatsMax": 32,
+   "seatsMax": 54,
    "seatsUsable": 30,
    "isExtra": false,
    "extraKind": "",
@@ -13834,9 +13834,10 @@
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|127429|001|000",
-   "room": "PSB1307",
+   "room": "PSB1310",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000063"
+   "dutyId": "DTY-2/2569-MID-000063",
+   "movedFrom": "PSB1307"
   },
   {
    "email": "phatlapha.o@cmu.ac.th",

@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-30T13:09:38",
+ "generated": "2026-12-30T13:21:27",
  "lockedAt": "2026-12-29T16:52:18",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
@@ -1400,7 +1400,7 @@
    "period": "P3",
    "weekday": 3,
    "role": "อาจารย์คุมวิชาตนเอง",
-   "room": "PSB1307",
+   "room": "PSB1310",
    "zone": "PS",
    "sectionKey": "2/2569-MID|127429|001|000",
    "course": "127429",
@@ -1408,7 +1408,8 @@
    "owner": "reg:วันพัฒน์ ยังมีวิทยา",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFrom": "PSB1307"
   },
   {
    "id": "DTY-2/2569-MID-000064",
