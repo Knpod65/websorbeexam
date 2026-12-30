@@ -2297,14 +2297,14 @@
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
-   "date": "2027-01-19",
-   "start": "12:00",
-   "end": "15:00",
+   "date": "2027-01-24",
+   "start": "15:30",
+   "end": "18:30",
    "window": {
-    "from": 720,
-    "to": 900
+    "from": 930,
+    "to": 1110
    },
-   "period": "P2",
+   "period": "P3",
    "students": 40,
    "idFrom": "",
    "idTo": "",
@@ -3125,7 +3125,7 @@
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
-   "date": "2027-01-19",
+   "date": "2027-01-23",
    "start": "15:30",
    "end": "18:30",
    "window": {
@@ -13349,17 +13349,18 @@
   },
   {
    "email": "veeraphat.han@cmu.ac.th",
-   "date": "2027-01-19",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 2,
+   "date": "2027-01-24",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 7,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|128304|001|000",
    "room": "PSB1308",
    "zone": "PS",
    "dutyId": "DTY-2/2569-MID-000027",
-   "movedFrom": "PSB1301"
+   "movedFrom": "PSB1301",
+   "movedFromSlot": "2027-01-19 12:00 PSB1308"
   },
   {
    "email": "napaksurang.t@cmu.ac.th",
@@ -13415,17 +13416,18 @@
   },
   {
    "email": "reg:พิกุล อิทธิหิรัญวงศ์",
-   "date": "2027-01-19",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 2,
+   "date": "2027-01-24",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 7,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|128304|001|000",
    "room": "PSB1308",
    "zone": "PS",
    "dutyId": "DTY-2/2569-MID-000032",
-   "movedFrom": "PSB1301"
+   "movedFrom": "PSB1301",
+   "movedFromSlot": "2027-01-19 12:00 PSB1308"
   },
   {
    "email": "reg:ราม โชติคุต",
@@ -13468,16 +13470,17 @@
   },
   {
    "email": "sirima.ch@cmu.ac.th",
-   "date": "2027-01-19",
+   "date": "2027-01-23",
    "start": "15:30",
    "end": "18:30",
    "period": "P3",
-   "weekday": 2,
+   "weekday": 6,
    "role": "คุมสอบ",
    "sectionKey": "2/2569-MID|128201|001|000",
    "room": "PSB1307",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000036"
+   "dutyId": "DTY-2/2569-MID-000036",
+   "movedFromSlot": "2027-01-19 15:30 PSB1307"
   },
   {
    "email": "warinthorn.s@cmu.ac.th",
@@ -13520,16 +13523,17 @@
   },
   {
    "email": "reg:พิกุล อิทธิหิรัญวงศ์",
-   "date": "2027-01-19",
+   "date": "2027-01-23",
    "start": "15:30",
    "end": "18:30",
    "period": "P3",
-   "weekday": 2,
+   "weekday": 6,
    "role": "อาจารย์คุมวิชาตนเอง",
    "sectionKey": "2/2569-MID|128201|001|000",
    "room": "PSB1307",
    "zone": "PS",
-   "dutyId": "DTY-2/2569-MID-000040"
+   "dutyId": "DTY-2/2569-MID-000040",
+   "movedFromSlot": "2027-01-19 15:30 PSB1307"
   },
   {
    "email": "pitcha.k@cmu.ac.th",

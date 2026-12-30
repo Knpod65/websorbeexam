@@ -2294,14 +2294,14 @@
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
-   "date": "2027-01-19",
-   "start": "12:00",
-   "end": "15:00",
+   "date": "2027-01-24",
+   "start": "15:30",
+   "end": "18:30",
    "window": {
-    "from": 720,
-    "to": 900
+    "from": 930,
+    "to": 1110
    },
-   "period": "P2",
+   "period": "P3",
    "students": 40,
    "idFrom": "",
    "idTo": "",
@@ -3122,7 +3122,7 @@
    "zone": "PS",
    "ownerFaculty": "",
    "seq": 1,
-   "date": "2027-01-19",
+   "date": "2027-01-23",
    "start": "15:30",
    "end": "18:30",
    "window": {

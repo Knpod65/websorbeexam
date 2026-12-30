@@ -1,6 +1,6 @@
 {
  "round": "2/2569-MID",
- "generated": "2026-12-30T13:21:27",
+ "generated": "2026-12-30T13:57:53",
  "lockedAt": "2026-12-29T16:52:18",
  "note": [
   "ตารางจริงหลังแลก — สแตคไม่เปลี่ยนตามแฟ้มนี้ อยู่ที่ locked_mid.json",
@@ -598,11 +598,11 @@
    "email": "veeraphat.han@cmu.ac.th",
    "name": "วีรภัทร์",
    "kind": "staff",
-   "date": "2027-01-19",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 2,
+   "date": "2027-01-24",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 7,
    "role": "คุมสอบ",
    "room": "PSB1308",
    "zone": "PS",
@@ -613,7 +613,8 @@
    "swapped": false,
    "fromEmail": "",
    "fromName": "",
-   "movedFrom": "PSB1301"
+   "movedFrom": "PSB1301",
+   "movedFromSlot": "2027-01-19 12:00 PSB1308"
   },
   {
    "id": "DTY-2/2569-MID-000028",
@@ -709,11 +710,11 @@
    "email": "reg:พิกุล อิทธิหิรัญวงศ์",
    "name": "พิกุล",
    "kind": "faculty",
-   "date": "2027-01-19",
-   "start": "12:00",
-   "end": "15:00",
-   "period": "P2",
-   "weekday": 2,
+   "date": "2027-01-24",
+   "start": "15:30",
+   "end": "18:30",
+   "period": "P3",
+   "weekday": 7,
    "role": "อาจารย์คุมวิชาตนเอง",
    "room": "PSB1308",
    "zone": "PS",
@@ -724,7 +725,8 @@
    "swapped": false,
    "fromEmail": "",
    "fromName": "",
-   "movedFrom": "PSB1301"
+   "movedFrom": "PSB1301",
+   "movedFromSlot": "2027-01-19 12:00 PSB1308"
   },
   {
    "id": "DTY-2/2569-MID-000033",
@@ -798,11 +800,11 @@
    "email": "sirima.ch@cmu.ac.th",
    "name": "สิริมา",
    "kind": "staff",
-   "date": "2027-01-19",
+   "date": "2027-01-23",
    "start": "15:30",
    "end": "18:30",
    "period": "P3",
-   "weekday": 2,
+   "weekday": 6,
    "role": "คุมสอบ",
    "room": "PSB1307",
    "zone": "PS",
@@ -812,7 +814,8 @@
    "owner": "sirima.ch@cmu.ac.th",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFromSlot": "2027-01-19 15:30 PSB1307"
   },
   {
    "id": "DTY-2/2569-MID-000037",
@@ -886,11 +889,11 @@
    "email": "reg:พิกุล อิทธิหิรัญวงศ์",
    "name": "พิกุล",
    "kind": "faculty",
-   "date": "2027-01-19",
+   "date": "2027-01-23",
    "start": "15:30",
    "end": "18:30",
    "period": "P3",
-   "weekday": 2,
+   "weekday": 6,
    "role": "อาจารย์คุมวิชาตนเอง",
    "room": "PSB1307",
    "zone": "PS",
@@ -900,7 +903,8 @@
    "owner": "reg:พิกุล อิทธิหิรัญวงศ์",
    "swapped": false,
    "fromEmail": "",
-   "fromName": ""
+   "fromName": "",
+   "movedFromSlot": "2027-01-19 15:30 PSB1307"
   },
   {
    "id": "DTY-2/2569-MID-000041",
