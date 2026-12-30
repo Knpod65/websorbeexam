@@ -30,7 +30,7 @@
    "rooms": [
     {
      "room": "AUD50",
-     "students": 73,
+     "students": 71,
      "invigilators": [
       {
        "short": "สัพพัญญู",
@@ -175,7 +175,7 @@
    "rooms": [
     {
      "room": "PSB1204",
-     "students": 38,
+     "students": 37,
      "invigilators": [
       {
        "short": "อิสรีย์",
@@ -203,7 +203,7 @@
    "rooms": [
     {
      "room": "AUD50",
-     "students": 76,
+     "students": 75,
      "invigilators": [
       {
        "short": "วริชา",
@@ -330,7 +330,7 @@
    "rooms": [
     {
      "room": "PSB1310",
-     "students": 50,
+     "students": 48,
      "invigilators": [
       {
        "short": "รัชนีวรรณ",
@@ -554,7 +554,7 @@
    "rooms": [
     {
      "room": "PSB1207",
-     "students": 20,
+     "students": 19,
      "invigilators": [
       {
        "short": "ชัยตรี",
@@ -809,7 +809,7 @@
    "rooms": [
     {
      "room": "PSB1204",
-     "students": 32,
+     "students": 31,
      "invigilators": [
       {
        "short": "สารัตถ์",
@@ -937,7 +937,7 @@
    "rooms": [
     {
      "room": "PSB1307",
-     "students": 27,
+     "students": 26,
      "invigilators": [
       {
        "short": "ภัทรลภา",
@@ -965,7 +965,7 @@
    "rooms": [
     {
      "room": "PSB1204",
-     "students": 38,
+     "students": 39,
      "invigilators": [
       {
        "short": "สกาวกวิน",
@@ -1174,7 +1174,7 @@
    "rooms": [
     {
      "room": "AUD50",
-     "students": 143,
+     "students": 140,
      "invigilators": [
       {
        "short": "ฐิตารีย์",
@@ -1225,7 +1225,7 @@
    "rooms": [
     {
      "room": "PSB1207",
-     "students": 14,
+     "students": 13,
      "invigilators": [
       {
        "short": "วรินทร",
@@ -1457,7 +1457,7 @@
    "rooms": [
     {
      "room": "PSB1302",
-     "students": 56,
+     "students": 60,
      "invigilators": [
       {
        "short": "ณภัคสุรางค์",
@@ -1585,7 +1585,7 @@
    "rooms": [
     {
      "room": "PSB1303",
-     "students": 4,
+     "students": 3,
      "invigilators": [],
      "facultyProctor": "ธัญณ์ณภัทร์ เจริญพานิช",
      "staffNeeded": 0
@@ -1629,7 +1629,7 @@
    "rooms": [
     {
      "room": "PSB1307",
-     "students": 30,
+     "students": 29,
      "invigilators": [
       {
        "short": "สิริมา",
@@ -1657,7 +1657,7 @@
    "rooms": [
     {
      "room": "PSB1201",
-     "students": 48,
+     "students": 47,
      "invigilators": [
       {
        "short": "สารัตถ์",
@@ -1713,7 +1713,7 @@
    "rooms": [
     {
      "room": "PSB1201",
-     "students": 47,
+     "students": 46,
      "invigilators": [
       {
        "short": "ลัดดาภรณ์",
@@ -1741,7 +1741,7 @@
    "rooms": [
     {
      "room": "PSB1302",
-     "students": 42,
+     "students": 41,
      "invigilators": [
       {
        "short": "กชกานต์",
@@ -1797,7 +1797,7 @@
    "rooms": [
     {
      "room": "PSB1204",
-     "students": 33,
+     "students": 32,
      "invigilators": [
       {
        "short": "วชิราวุธ",

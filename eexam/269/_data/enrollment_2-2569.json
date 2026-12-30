@@ -1,0 +1,391 @@
+{
+ "round": "2/2569-MID",
+ "source": "studentfacofregistall.xlsx ของสำนักทะเบียน ดึงเมื่อ 30 ธ.ค. 2569",
+ "note": [
+  "จำนวนผู้ลงทะเบียนล่าสุดรายตอน ใช้ปรับผังที่ล็อกไว้ให้ตรงกับทะเบียน",
+  "",
+  "regist = จำนวนแถวในแฟ้มทะเบียน รวมคนที่ถอนแล้ว",
+  "withdrawn = จำนวนคนที่ GRADE เป็น W ซึ่งยังนับอยู่ใน regist",
+  "ผู้ดูแลสั่งไว้ว่าคนถอนยังคงชื่อในใบเซ็นชื่อ และไม่หักออกจากจำนวนที่วางแผน (30 ธ.ค. 2569)",
+  "ฉะนั้น regist คือตัวเลขที่ใช้ ไม่ใช่ regist ลบ withdrawn",
+  "",
+  "ในแฟ้มนี้มีแต่ตัวเลขรวมรายตอน ไม่มีข้อมูลนักศึกษารายคน",
+  "รายชื่อจริงอยู่ที่ _output/outputs/work/ ซึ่ง .gitignore กันไว้ ห้ามย้ายออกมา",
+  "",
+  "apply_enrollment_mid.py เป็นตัวเดียวที่อ่านแฟ้มนี้",
+  "มันกระจายส่วนต่างแบบขยับน้อยที่สุด ไม่ใช่เกลี่ยใหม่ทั้งตอน",
+  "และจะฟ้องแล้วหยุดถ้าห้องล้น หรือถ้าโควตาผู้คุมของห้องไหนเปลี่ยน",
+  "เพราะโควตาที่เปลี่ยนแปลว่าต้องเพิ่มหรือลดกรรมการ ซึ่งขยับสแตคของคน",
+  "เรื่องนั้นผู้ดูแลต้องตัดสินเอง สคริปต์ตัดสินแทนไม่ได้"
+ ],
+ "sections": [
+  {
+   "course": "126101",
+   "sec": "001",
+   "regist": 71,
+   "withdrawn": 0
+  },
+  {
+   "course": "126101",
+   "sec": "002",
+   "regist": 49,
+   "withdrawn": 0
+  },
+  {
+   "course": "126101",
+   "sec": "004",
+   "regist": 18,
+   "withdrawn": 1
+  },
+  {
+   "course": "126101",
+   "sec": "005",
+   "regist": 43,
+   "withdrawn": 0
+  },
+  {
+   "course": "126101",
+   "sec": "006",
+   "regist": 33,
+   "withdrawn": 0
+  },
+  {
+   "course": "126101",
+   "sec": "701",
+   "regist": 37,
+   "withdrawn": 0
+  },
+  {
+   "course": "126102",
+   "sec": "001",
+   "regist": 75,
+   "withdrawn": 0
+  },
+  {
+   "course": "126211",
+   "sec": "001",
+   "regist": 90,
+   "withdrawn": 0
+  },
+  {
+   "course": "126303",
+   "sec": "001",
+   "regist": 92,
+   "withdrawn": 0
+  },
+  {
+   "course": "126324",
+   "sec": "001",
+   "regist": 70,
+   "withdrawn": 0
+  },
+  {
+   "course": "126324",
+   "sec": "002",
+   "regist": 48,
+   "withdrawn": 0
+  },
+  {
+   "course": "126326",
+   "sec": "001",
+   "regist": 37,
+   "withdrawn": 0
+  },
+  {
+   "course": "126326",
+   "sec": "701",
+   "regist": 2,
+   "withdrawn": 0
+  },
+  {
+   "course": "126330",
+   "sec": "001",
+   "regist": 25,
+   "withdrawn": 1
+  },
+  {
+   "course": "126330",
+   "sec": "002",
+   "regist": 20,
+   "withdrawn": 0
+  },
+  {
+   "course": "126330",
+   "sec": "003",
+   "regist": 25,
+   "withdrawn": 0
+  },
+  {
+   "course": "126335",
+   "sec": "001",
+   "regist": 11,
+   "withdrawn": 0
+  },
+  {
+   "course": "126345",
+   "sec": "001",
+   "regist": 28,
+   "withdrawn": 0
+  },
+  {
+   "course": "126347",
+   "sec": "001",
+   "regist": 19,
+   "withdrawn": 0
+  },
+  {
+   "course": "126351",
+   "sec": "001",
+   "regist": 25,
+   "withdrawn": 0
+  },
+  {
+   "course": "126428",
+   "sec": "001",
+   "regist": 92,
+   "withdrawn": 0
+  },
+  {
+   "course": "126436",
+   "sec": "001",
+   "regist": 25,
+   "withdrawn": 0
+  },
+  {
+   "course": "126436",
+   "sec": "701",
+   "regist": 7,
+   "withdrawn": 0
+  },
+  {
+   "course": "126441",
+   "sec": "001",
+   "regist": 32,
+   "withdrawn": 1
+  },
+  {
+   "course": "126444",
+   "sec": "001",
+   "regist": 31,
+   "withdrawn": 0
+  },
+  {
+   "course": "126445",
+   "sec": "001",
+   "regist": 7,
+   "withdrawn": 0
+  },
+  {
+   "course": "126445",
+   "sec": "701",
+   "regist": 1,
+   "withdrawn": 0
+  },
+  {
+   "course": "126449",
+   "sec": "001",
+   "regist": 55,
+   "withdrawn": 0
+  },
+  {
+   "course": "126450",
+   "sec": "001",
+   "regist": 36,
+   "withdrawn": 0
+  },
+  {
+   "course": "126451",
+   "sec": "001",
+   "regist": 26,
+   "withdrawn": 0
+  },
+  {
+   "course": "126452",
+   "sec": "001",
+   "regist": 39,
+   "withdrawn": 2
+  },
+  {
+   "course": "126456",
+   "sec": "001",
+   "regist": 28,
+   "withdrawn": 0
+  },
+  {
+   "course": "126460",
+   "sec": "001",
+   "regist": 21,
+   "withdrawn": 0
+  },
+  {
+   "course": "126461",
+   "sec": "001",
+   "regist": 34,
+   "withdrawn": 0
+  },
+  {
+   "course": "127100",
+   "sec": "001",
+   "regist": 140,
+   "withdrawn": 1
+  },
+  {
+   "course": "127100",
+   "sec": "701",
+   "regist": 16,
+   "withdrawn": 0
+  },
+  {
+   "course": "127100",
+   "sec": "801",
+   "regist": 186,
+   "withdrawn": 0
+  },
+  {
+   "course": "127101",
+   "sec": "001",
+   "regist": 13,
+   "withdrawn": 0
+  },
+  {
+   "course": "127202",
+   "sec": "001",
+   "regist": 79,
+   "withdrawn": 0
+  },
+  {
+   "course": "127205",
+   "sec": "001",
+   "regist": 77,
+   "withdrawn": 1
+  },
+  {
+   "course": "127312",
+   "sec": "001",
+   "regist": 93,
+   "withdrawn": 0
+  },
+  {
+   "course": "127314",
+   "sec": "001",
+   "regist": 81,
+   "withdrawn": 0
+  },
+  {
+   "course": "127318",
+   "sec": "001",
+   "regist": 88,
+   "withdrawn": 1
+  },
+  {
+   "course": "127330",
+   "sec": "001",
+   "regist": 60,
+   "withdrawn": 0
+  },
+  {
+   "course": "127333",
+   "sec": "001",
+   "regist": 6,
+   "withdrawn": 0
+  },
+  {
+   "course": "127339",
+   "sec": "001",
+   "regist": 32,
+   "withdrawn": 0
+  },
+  {
+   "course": "127341",
+   "sec": "001",
+   "regist": 6,
+   "withdrawn": 0
+  },
+  {
+   "course": "127429",
+   "sec": "001",
+   "regist": 27,
+   "withdrawn": 0
+  },
+  {
+   "course": "127725",
+   "sec": "001",
+   "regist": 3,
+   "withdrawn": 0
+  },
+  {
+   "course": "128201",
+   "sec": "001",
+   "regist": 29,
+   "withdrawn": 0
+  },
+  {
+   "course": "128201",
+   "sec": "002",
+   "regist": 47,
+   "withdrawn": 0
+  },
+  {
+   "course": "128304",
+   "sec": "001",
+   "regist": 40,
+   "withdrawn": 0
+  },
+  {
+   "course": "128304",
+   "sec": "002",
+   "regist": 46,
+   "withdrawn": 0
+  },
+  {
+   "course": "128305",
+   "sec": "001",
+   "regist": 41,
+   "withdrawn": 0
+  },
+  {
+   "course": "128305",
+   "sec": "002",
+   "regist": 45,
+   "withdrawn": 0
+  },
+  {
+   "course": "128306",
+   "sec": "001",
+   "regist": 32,
+   "withdrawn": 0
+  },
+  {
+   "course": "128306",
+   "sec": "002",
+   "regist": 42,
+   "withdrawn": 0
+  },
+  {
+   "course": "128334",
+   "sec": "001",
+   "regist": 17,
+   "withdrawn": 0
+  },
+  {
+   "course": "128423",
+   "sec": "001",
+   "regist": 41,
+   "withdrawn": 0
+  },
+  {
+   "course": "128447",
+   "sec": "001",
+   "regist": 13,
+   "withdrawn": 0
+  },
+  {
+   "course": "128448",
+   "sec": "001",
+   "regist": 20,
+   "withdrawn": 0
+  }
+ ],
+ "decided_by": "pungpoundpound@gmail.com",
+ "decided_at": "2026-12-30"
+}
