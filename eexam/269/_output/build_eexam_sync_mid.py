@@ -85,6 +85,14 @@ for key, cards in WEB['rooms'].items():
             # อาจารย์ประจำวิชาที่อยู่ในห้องนั้นจริง นับเป็นผู้คุมของห้องด้วย
             'facultyProctor': (c.get('teacher') or '') if c.get('facultyHere') else '',
             'staffNeeded': int(c.get('need') or 0)})
+        # ห้องที่กลุ่มนี้ไปนั่งสมทบอยู่คนละช่วงกับเวลาสอบของตอน
+        # ถ้าไม่ติดเวลากำกับไว้ ต้นทางจะอ่านว่าตอนนี้สอบห้องนี้ในเวลาของตัวเอง
+        if c.get('coSeat'):
+            e['rooms'][-1].update({'coSeat': True, 'at': time,
+                                   'why': 'กลุ่มที่ย้ายไปนั่งสอบรอบ %s ห้องนี้' % time})
+        if c.get('movedOut'):
+            e['rooms'][-1].update({'movedOut': int(c['movedOut']),
+                                   'movedTo': c.get('movedTo') or ''})
 
 # ตอนที่แยกหลายห้อง ต้องเรียงห้องให้คงที่ ไม่งั้นรันทีไรสลับที ดูเหมือนมีการแก้
 for e in sections.values():

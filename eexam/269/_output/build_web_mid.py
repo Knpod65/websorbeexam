@@ -802,6 +802,57 @@ if OPTIMIZED:
             'range': '(ขอใช้ห้อง)', 'squeeze': 0, 'added': True,
             'key': '%s/%s' % (g['code'], g['sec']),
         }]
+    # ⑤ กลุ่มที่ย้ายไปนั่งสอบรวมกับห้องที่มีการสอบของเราอยู่แล้ว
+    # ตรงข้ามกับ guest_sections ที่ต้องการห้องว่าง อันนี้ต้องการห้องที่ "ไม่ว่าง"
+    # เพราะอาศัยผู้คุมชุดเดิมของห้องนั้น ไม่ได้ขอคนเพิ่ม
+    _X = '../_data/extra_seats_2-2569.json'
+    _x = json.load(io.open(_X, encoding='utf-8'))['groups'] if os.path.exists(_X) else []
+    for x in _x:
+        _src = x['from']; _dst = x['to']
+        _skey = [k for k in rooms if k.startswith('%s|%s-' % (_src['date'], _src['start']))
+                 and k.endswith('|' + _src['room'])]
+        if len(_skey) != 1:
+            raise SystemExit('ที่นั่งย้ายช่วง %s/%s: หาห้องต้นทาง %s %s %s ไม่เจอ'
+                             % (x['course'], x['sec'], _src['room'], _src['date'], _src['start']))
+        _sc = [c for c in rooms[_skey[0]]
+               if str(c['code']) == str(x['course']) and str(c['sec']).zfill(3) == str(x['sec']).zfill(3)]
+        if len(_sc) != 1:
+            raise SystemExit('ที่นั่งย้ายช่วง %s/%s: ห้องต้นทาง %s ไม่มีตอนนี้'
+                             % (x['course'], x['sec'], _src['room']))
+        if _sc[0]['n'] < x['students']:
+            raise SystemExit('ที่นั่งย้ายช่วง %s/%s: ห้องต้นทาง %s มี %d คน หักออก %d ไม่ได้'
+                             % (x['course'], x['sec'], _src['room'], _sc[0]['n'], x['students']))
+        _dkey = '%s|%s-%s|%s' % (_dst['date'], _dst['start'], _dst['end'], _dst['room'])
+        if _dkey not in rooms:
+            raise SystemExit('ที่นั่งย้ายช่วง %s/%s: ห้องปลายทาง %s %s %s ไม่มีการสอบของเรา '
+                             '— ถ้าห้องว่างให้ใช้ guest_sections แทน'
+                             % (x['course'], x['sec'], _dst['room'], _dst['date'], _dst['start']))
+        _tot = sum(c['n'] for c in rooms[_dkey]) + x['students']
+        if CAPS.get(_dst['room'], 0) < _tot:
+            raise SystemExit('ที่นั่งย้ายช่วง %s/%s: %s รับ %d ที่ แต่รวมแล้ว %d คน'
+                             % (x['course'], x['sec'], _dst['room'],
+                                CAPS.get(_dst['room'], 0), _tot))
+        _sc[0]['n'] -= x['students']
+        _sc[0]['movedOut'] = x['students']
+        _sc[0]['movedTo'] = '%s น. ห้อง %s' % (_dst['start'], _dst['room'])
+        _host = rooms[_dkey][0]
+        rooms[_dkey].append({
+            'code': x['course'], 'sec': str(x['sec']).zfill(3), 'name': x.get('title', ''),
+            'room': _dst['room'], 'n': x['students'], 'full': 0,
+            'teacher': x.get('teacher', ''), 'teacherOptions': None,
+            # คนคุมของห้องนี้ดูแลทั้งสองวิชา จึงไม่มีโควตาของตัวเองและไม่ต้องขอคนเพิ่ม
+            'facultyHere': bool(x.get('teacher')) and bool(_host.get('facultyHere')),
+            'facultyRoom': None, 'need': 0, 'distHelp': None, 'helper': None,
+            'online': False, 'guest': False, 'coSeat': True,
+            'ownPapers': bool(x.get('ownPapers')),
+            'movedFrom': '%s น. ห้อง %s' % (_src['start'], _src['room']),
+            'range': '(มาสมทบ)', 'squeeze': 0, 'added': True,
+            'key': '%s/%s' % (x['course'], str(x['sec']).zfill(3)),
+        })
+    if _x:
+        print('กลุ่มที่ย้ายไปนั่งรวมช่วงอื่น: %d กลุ่ม (ใช้ผู้คุมชุดเดิมของห้องนั้น ไม่เพิ่มเวร)'
+              % len(_x))
+
     if _g:
         _ours = sum(1 for g in _g if g.get('ourStaff'))
         print('ตอนที่ขอใช้ห้อง: เพิ่ม %d แถว (คณะจัดกรรมการให้ %d แถว · '
